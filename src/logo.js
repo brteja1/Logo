@@ -311,6 +311,16 @@ export function compile(source, active = new Map()) {
         const command = { name, args, line };
         if (name === 'IF') {
           if (tokens[cursor]?.text === 'THEN') cursor++;
+          if (tokens[cursor]?.text === '[') {
+            cursor++;
+            if (depth >= 128) fail('Host instruction-list nesting limit reached (128).', line);
+            command.thenBody = body(depth + 1, line);
+            command.elseBody = [];
+            if (grouped && tokens[cursor++]?.text !== ')') fail('Missing closing parenthesis.', line);
+            if (activeLine !== null) activeLine = tokens[cursor - 1]?.line ?? activeLine;
+            result.push(command);
+            continue;
+          }
           const branchLine = grouped ? null : (tokens[cursor - 1]?.line ?? line);
           if (depth >= 128) fail('Host instruction-list nesting limit reached (128).', line);
           command.thenBody = body(depth + 1, line, { line: branchLine, onElse: true, onParen: grouped });

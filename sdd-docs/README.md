@@ -51,3 +51,11 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
   Read [the evidence index](formal-reasoning/logo/implementation-consolidation/README.md)
   and [the maintenance outcome](changes/implementation-consolidation.md).
   Earlier snapshots retain their dated scope. Windows acceptance remains open.
+
+- [Bracketed IF](reviews/bracket-if.md): browser extension USR-036 and BIF-001–003.
+
+- [Restored overlay Apply](reviews/apply.md): USR-037, APL-001–002 and current Linux evidence.
+
+- [Apply icon sizing](reviews/apply-icon.md): check-mark Apply matched to Close under API-001.
+
+- [Prompt completion removal](reviews/prompt-no-completion.md): NPC-001–002 retain editor assistance and native prompt input.

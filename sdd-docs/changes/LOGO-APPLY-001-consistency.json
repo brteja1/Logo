@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "41b80e41370a2467c6f199d920fd0dea0e0ff038756e1f911cc8ed50aacc0313"
+  },
+  "method": "Whole-set documentary precedence, retained-guarantee and required-scenario review",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/apply/consistency.md"
+  ],
+  "blockingGaps": []
+}

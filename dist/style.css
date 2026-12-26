@@ -43,8 +43,8 @@ dialog::backdrop { background: #0003; }
 #editor-state { margin: 0; }
 h2 { margin: 0; font-size: 19px; }
 .editor-actions { display: flex; flex-wrap: wrap; gap: 6px; }
-#minimize { width: 32px; height: 32px; min-height: 32px; padding: 6px; line-height: 1; display: grid; place-items: center; }
-#minimize svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#apply, #minimize { width: 32px; height: 32px; min-height: 32px; padding: 6px; line-height: 1; display: grid; place-items: center; }
+#apply svg, #minimize svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .expanded-body { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; min-width: 0; }
 .expanded-editor { min-width: 0; min-height: 0; display: flex; flex-direction: column; position: relative; overflow: auto; }
 .code-editor { position: relative; flex: 1; min-height: 40px; border: 1px solid #647768; border-radius: 8px; overflow: hidden; background: #07100955; }

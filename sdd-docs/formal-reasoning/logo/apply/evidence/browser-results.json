@@ -1,0 +1,52 @@
+{
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "results": [
+    {
+      "check": "Apply and Close visible; overlay Run and Stop absent",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Apply retains overlay, clears unapplied state and retains unsaved state",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Apply does not execute main movement",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Invalid Apply retains draft and reports diagnostic",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Invalid Apply retains last valid active procedure",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Apply disabled during execution",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Apply enabled after Stop",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Apply disabled during Save transaction",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Apply enabled after Save cancellation",
+      "pass": true,
+      "value": true
+    }
+  ]
+}

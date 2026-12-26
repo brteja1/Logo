@@ -18,7 +18,7 @@ add('STOP', '', 'Exit the current procedure.');
 add('END', '', 'End a procedure definition.');
 add('TO', ' NAME :SIZE … END', 'Define a procedure. Replace NAME and edit its inputs and body.', 'TO NAME :SIZE\n  FD :SIZE\nEND');
 add('REPEAT', ' count [instructions]', 'Repeat an instruction list. Count must be a nonnegative integer.', 'REPEAT 4 [FD 40 RT 90]');
-add('IF', ' condition command ELSE command', 'Run the rest of the line if TRUE, or the ELSE branch if FALSE.');
+add('IF', ' condition command ELSE command', 'IF condition [commands] runs the bracketed body only if TRUE. Line IF also supports ELSE.');
 add('TEST', ' condition', 'Store TRUE or FALSE in the local procedure test box.');
 add('IFTRUE IFT IFFALSE IFF', ' command', 'Run the rest of the line when the local test box is TRUE or FALSE.');
 add('COUNT FIRST F LAST L BUTFIRST BF BUTLAST BL WORDP LISTP EMPTYP', ' value', 'Inspect a word or list. Selectors require a nonempty input.');

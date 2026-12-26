@@ -82,7 +82,7 @@ The backing store is raster data. This design does not retain a vector scene or 
 
 Session owns the exact-text draft, active source, saved baseline, compiled program, filename and history. The modal textarea edits that draft. Apply compiles before assignment. Load first prepares a compiled candidate, then commits all source and definition fields after protection succeeds. Prompt compilation reads active procedures without installing definitions. History retains at most 100 entries.
 
-The highlighter escapes source markup. A transparent native textarea overlays the syntax layer. Assistance uses draft vocabulary in the editor and an explicit active-vocabulary provider at the prompt. Prompt Enter executes; editor Enter indents. Composition and read-only states suppress assistance. EDIT selects source in this same textarea; it does not create another procedure buffer.
+The highlighter escapes source markup. A transparent native textarea overlays the syntax layer. Assistance uses draft vocabulary in the editor. The prompt has no assistance instance; direct guarded key handling submits Enter and retains native Shift+Enter and history. Prompt Enter executes; editor Enter indents. Composition and read-only states suppress assistance. EDIT selects source in this same textarea; it does not create another procedure buffer.
 
 A native modal covers the canvas with slight transparency and backdrop blur. CSS feature and reduced-transparency checks select an opaque fallback. The underlying drawing remains in its backing canvas. No pan or zoom is part of this increment.
 
@@ -137,3 +137,11 @@ Floating results use host arithmetic and profile formatting.
 BOTH and EITHER convert both Boolean inputs before combination, as MTH-004 requires.
 The [consolidation design](../sdd-docs/architecture/implementation-consolidation.md)
 records the toolbar state mapping and retained guarantees.
+
+
+Bracketed IF uses the existing instruction-list parser for thenBody and an empty elseBody. The existing IF execution frame handles it. Line and parenthesized forms retain their original parser path. See [the bracketed IF design](../sdd-docs/architecture/bracket-if.md).
+
+
+APL-001 restores #apply beside Close. Its guarded handler calls Session.apply, refreshes source labels and hides stale prompt suggestions. It does not start execution. controls disables Apply when runner or busy is active. See [the Apply design](../sdd-docs/architecture/apply.md).
+
+NPC-001 removes prompt suggestion/hint markup and all prompt assistance calls. Editor assistance and Session APIs remain unchanged.

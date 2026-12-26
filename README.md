@@ -59,7 +59,7 @@ The workspace shows the drawing canvas, a header with your filename and status, 
 - Press **Enter** to run the command using your active procedures and current turtle state.
 - Press **Shift+Enter** to insert a new line.
 - Press **Up** or **Down** at the boundary of the prompt to recall previous commands (up to 100 entries).
-- Press **Ctrl+Space** to open completion suggestions, **Tab** to accept a suggestion, and **Esc** to close suggestions.
+- Command completion is disabled at the prompt. **Tab** moves keyboard focus.
 - Drag any edge or corner of the command pane to resize it. With an edge focused, use **Arrow** keys to resize or **Home** to restore its compact size.
 
 ### Program editor (`EDIT` or `ED`)
@@ -104,7 +104,7 @@ Commands and procedure names are case-insensitive.
 - **Boundaries**: the turtle uses `NOWRAP` mode. A move outside `-200` to `200` stops with an error without changing position.
 - **Numeric inputs**: movement and setter commands accept integers from `-32768` through `32767`. `REPEAT` counts must be nonnegative safe integers.
 - **Limits**: instruction-list nesting is limited to 128, execution frames to 256, and output to the latest 100000 characters.
-- **Browser extensions**: `REPEAT`, `BACKWARD`, unnumbered procedure lines, and `EDIT` / `ED` modal editing are browser extensions beyond the December 1974 AIM-313 manual. Physical devices and PDP-11 file operations are outside scope.
+- **Browser extensions**: `REPEAT`, bracketed `IF`, `BACKWARD`, unnumbered procedure lines, and `EDIT` / `ED` modal editing are browser extensions beyond the December 1974 AIM-313 manual. Physical devices and PDP-11 file operations are outside scope.
 
 ## Tests and project documentation
 
@@ -120,3 +120,13 @@ For specification, architecture, and development records, read:
 - [Project architecture](docs/architecture.md)
 - [SDD records](sdd-docs/README.md)
 - [Remaining command plan](sdd-docs/plans/all-commands.md)
+
+Bracketed conditionals are also supported as a browser extension:
+
+```text
+IF :SIZE < 5 [FORWARD :SIZE BACK :SIZE STOP]
+```
+
+The bracketed body runs only for TRUE. Commands after its closing bracket continue normally. STOP inside it exits the current procedure. The AIM-313 line and parenthesized conditional forms remain available.
+
+The editor overlay has an Apply button. Apply validates and installs the draft without running it or closing the editor. It does not mark the draft as saved. Invalid source retains the previous active definitions and the editable draft. Apply is disabled during execution and source transactions.

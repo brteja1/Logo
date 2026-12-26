@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "eea0ca284bcee4c2414f93651ee91a6079248a63239830ce2caf6227b8e93742"
+  },
+  "method": "Documentary whole-set precedence, retained-guarantee and nonvacuity review",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/apply-icon/consistency.md"
+  ],
+  "blockingGaps": []
+}

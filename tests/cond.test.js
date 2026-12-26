@@ -83,3 +83,21 @@ test('conditional syntax and runtime validation errors', () => {
     assert.throws(() => run(badRuntime), /TRUE or FALSE/);
   }
 });
+
+// BIF-001..003: browser extension; existing line/group tests remain above.
+test('bracketed IF bounds execution and supports nested multiline bodies', () => {
+  assert.equal(run('IF "TRUE [PRINT 1] PRINT 2\nIF "FALSE [PRINT 3] PRINT 4').text, '1\n2\n4\n');
+  assert.equal(run('IF "TRUE [\nIF "FALSE [PRINT 9]\nREPEAT 2 [IF "TRUE [PRINT 5]]\n] PRINT 6').text, '5\n5\n6\n');
+  assert.equal(run('IF "TRUE [] PRINT 7\n(IF "TRUE [PRINT 8]) PRINT 9').text, '7\n8\n9\n');
+});
+test('bracketed IF retains procedure STOP and rejects malformed inputs', () => {
+  assert.equal(run('TO P :N\nIF :N < 5 [PRINT :N STOP]\nPRINT 99\nEND\nP 2 PRINT 3').text, '2\n3\n');
+  for (const source of ['IF 1 [PRINT 1]', 'IF "TRUE [PRINT 1', 'IF "TRUE [UNKNOWN]', 'IF "FALSE [PRINT]', 'IF "TRUE [] ELSE PRINT 1']) assert.throws(() => run(source));
+});
+
+test('bracketed IF retains depth bounds and yields for cancellation', () => {
+  assert.throws(() => compile('IF "TRUE ['.repeat(130) + ']'.repeat(130)), /nesting limit/);
+  const it = execute(compile('REPEAT 100000000 [IF "TRUE []]'));
+  for (let i = 0; i < 100; i++) assert.equal(it.next().done, false);
+  assert.equal(it.return().done, true);
+});

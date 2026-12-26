@@ -773,3 +773,37 @@ TBC-001: Collapse `.toolbar-actions` by default at all viewport widths behind `#
 TBC-002: Check in automated tests, build, and Linux Chrome across `1280x900`, `640x480`, `360x480`, and `320x240` that `#toolbar-toggle` is visible and `.toolbar-actions` is collapsed by default, expands on click, and collapses on `Escape` and outside click, while `LOGO` stays visible at the top left. Windows acceptance remains required and open.
 
 Precedence: USR-035 and TBC-001–002 replace the `> 480px` inline toolbar rule in HDR-002 and refine TBR-001–002. Retain all other active UI, file, session, language, and platform requirements.
+
+
+## Bracketed IF browser extension
+
+USR-036: Support IF condition [commands], as requested by the user.
+BIF-001: After the Boolean condition and optional THEN, a square bracket opens an instruction body. Execute that body only for TRUE. For FALSE, skip it. Continue commands after the closing bracket in either case, unless STOP, cancellation or an error exits execution. Support empty, nested and multiline bodies, calls and REPEAT. STOP exits the enclosing procedure, as before. Require balanced brackets and retain the 128 nesting and 256 execution-frame limits.
+BIF-002: Retain line-based and parenthesized IF, THEN, ELSE, TEST and call-local test state. This increment adds the one-body bracket form only. An ELSE attached to that form is not supported. A line-based enclosing IF can still own its matching ELSE. Do not infer two-body IF or IFELSE syntax.
+BIF-003: Check TRUE/FALSE, following commands, nesting, multiline bodies, procedure STOP, invalid predicates, malformed brackets, old conditional forms and cancellation. Update assistance and profile documentation. Run automated tests, build and focused Linux Chrome checks. Windows acceptance remains required and open.
+
+This is an approved browser extension, not an AIM-313 historical claim. It extends CND-001 without replacing the historical forms. Retain all other active requirements, source protection, platform duties and scope exclusions. The example token 3A remains invalid numeric input; do not change number syntax.
+
+
+## Restore overlay Apply
+
+USR-037: Restore the Apply button in the editor overlay.
+APL-001: Show a named Apply button beside Close. Apply validates and installs the complete draft without running top-level commands, changing drawing or turtle state, closing the editor, or confirming saved source. Invalid source retains the draft and last valid active definitions and reports the diagnostic. Refresh applied-state labels and active prompt completion after success.
+APL-002: Disable Apply during execution or source confirmation transactions. Retain main Run/Stop, Close, source protection, editor assistance and existing Session.apply semantics. Check successful and failed Apply, no execution effects, draft retention and execution locking in Linux Chrome. Run automated tests and build. Windows acceptance remains required and open.
+
+Precedence: APL-001 replaces EDX-001's Close-only header restriction. Overlay Run and Stop remain absent. Retain all other active requirements and scope exclusions. No historical language rule changes.
+
+
+## Apply icon and matching size
+
+USR-038: Use an icon for overlay Apply and align its size with Close.
+API-001: Replace visible Apply text with a check-mark SVG icon. Give Apply and Close equal 32 by 32 CSS pixel button boxes and 18 by 18 SVG glyphs, aligned in the same header row. Retain the accessible name and tooltip Apply program, keyboard focus and all APL behavior and lock states. Check computed sizes, alignment, icon/name and retained Apply behavior in Linux Chrome. Windows acceptance remains open. This refines APL-001 appearance only; all other active requirements remain.
+
+
+## Remove command prompt completion
+
+USR-039: Do not offer command completion in the command window.
+NPC-001: Remove completion suggestions, completion acceptance and completion hints from the ? prompt. Do not install editor assistance on that textarea. Retain native exact-text entry, Enter execution, Shift+Enter newline, composition guards, history, EDIT/ED, TO dispatch and execution/source locks. Tab uses native focus navigation. Retain completion, indentation and syntax hints in the program editor.
+NPC-002: Check no prompt suggestions for typed prefixes or Ctrl+Space, Enter execution, Shift+Enter newline, history, composition protection and retained editor completion in Linux Chrome. Run automated tests and build. Windows acceptance remains required and open.
+
+Precedence: NPC-001 replaces prompt completion and prompt syntax-hint provisions in SES-006 and their later retained checks. It does not remove editor assistance or change Logo semantics. Retain all other active requirements, files and scope exclusions.

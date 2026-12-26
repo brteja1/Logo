@@ -110,3 +110,23 @@ Earlier receipts keep their original scope and stale status.
 Windows, real mobile, broad accessibility and full historical acceptance remain open.
 Optional observability remains off. No commit, push or publication is requested.
 Refresh affected evidence when source, requirements, checkers or toolchain inputs change.
+
+
+## Bracketed IF
+
+Gate LOGO-BRACKET-IF-001 validates USR-036 and BIF-001–003. The compiler accepts a single bracketed IF body, with existing Boolean checks and procedure STOP behavior. Historical line/group forms remain. Read sdd-docs/reviews/bracket-if.md and sdd-docs/formal-reasoning/logo/bracket-if/README.md from the project root before reuse. Optional observability stays off. Windows and historical completeness remain open. No commit or push requested.
+
+
+## Restore overlay Apply
+
+Gate LOGO-APPLY-001 validates USR-037 and APL-001–002. Apply installs the draft without execution or Save confirmation and retains the overlay. It is disabled during execution and source transactions. Read sdd-docs/reviews/apply.md and sdd-docs/formal-reasoning/logo/apply/README.md from the root. Linux: 66 automated tests, nine browser checks and build pass. Windows remains open. Optional observability remains off. No commit or push requested.
+
+
+## Apply icon
+
+USR-038 and API-001 use an icon-only Apply button matching Close: 32-pixel boxes and 18-pixel glyphs. Gate LOGO-APPLY-ICON-001 passed. Build and ten Linux browser checks pass. Read sdd-docs/reviews/apply-icon.md and sdd-docs/formal-reasoning/logo/apply-icon/README.md from the root. Earlier appearance evidence is historical. Windows remains open. No commit or push requested.
+
+
+## Prompt completion removed
+
+USR-039 and NPC-001–002 remove suggestions and hints from the ? prompt. Gate LOGO-PROMPT-NO-COMPLETION-001 passed. Direct guarded Enter handling retains execution, native Shift+Enter, history and composition safety. Editor assistance remains. Read sdd-docs/reviews/prompt-no-completion.md and sdd-docs/formal-reasoning/logo/prompt-no-completion/README.md from the root. 66 automated tests, build and 17 Linux browser checks pass. Windows remains open. Optional observability stays off. No commit or push requested.

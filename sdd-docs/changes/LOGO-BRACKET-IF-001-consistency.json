@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "b8bd8fb1ff9a403e5bcfcefbfdd565a733b6b19a893fb0ab2bbb39ec30291b7c"
+  },
+  "method": "Documentary whole-set consistency, explicit extension precedence and required-input/nonvacuity review",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/bracket-if/consistency.md"
+  ],
+  "blockingGaps": []
+}

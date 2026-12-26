@@ -15,7 +15,7 @@ const drawing = document.createElement('canvas');
 drawing.width = drawing.height = 800;
 const ink = drawing.getContext('2d');
 let runner = null, generation = 0, busy = false;
-let editorAssistance, promptAssistance;
+let editorAssistance;
 let historyIndex = 0, historyDraft = '';
 function message(text) {
   element('message').textContent = element('expanded-message').textContent = text;
@@ -39,12 +39,13 @@ function paintSource() {
   layer.scrollTop = editor.scrollTop; layer.scrollLeft = editor.scrollLeft;
 }
 function changed() { session.draft = editor.value; paintSource(); sourceStatus(); }
-function syncDraft() { editor.value = session.draft; paintSource(); sourceStatus(); editorAssistance?.hide(); promptAssistance?.hide(); }
+function syncDraft() { editor.value = session.draft; paintSource(); sourceStatus(); editorAssistance?.hide(); }
 editor.addEventListener('input', changed);
 editor.addEventListener('scroll', paintSource);
 function controls() {
   const locked = !!runner || busy;
   element('load').disabled = locked;
+  element('apply').disabled = locked;
   for (const id of ['reset', 'save', 'minimize']) element(id).disabled = busy;
   const execution = element('run');
   execution.disabled = busy;
@@ -55,7 +56,7 @@ function controls() {
     ? '<rect x="5" y="5" width="14" height="14" fill="currentColor" stroke="none"/>'
     : '<path d="M7 4 21 12 7 20Z" fill="currentColor" stroke="none"/>'}</svg>`;
   editor.readOnly = prompt.readOnly = locked;
-  if (locked) { editorAssistance?.hide(); promptAssistance?.hide(); }
+  if (locked) { editorAssistance?.hide(); }
   sourceStatus();
 }
 function render() {
@@ -107,7 +108,7 @@ function stop() {
 }
 function run() {
   if (runner || busy) return;
-  try { const program = session.apply(); sourceStatus(); promptAssistance?.hide(); start(program); }
+  try { const program = session.apply(); sourceStatus(); start(program); }
   catch (error) { failure(error); }
 }
 function openEditor(selection) {
@@ -117,6 +118,13 @@ function openEditor(selection) {
   if (selection) editor.setSelectionRange(selection.start, selection.end);
   paintSource();
 }
+element('apply').onclick = () => {
+  if (runner || busy) return;
+  try {
+    session.apply(); sourceStatus();
+    message('Program applied.');
+  } catch (error) { failure(error); }
+};
 element('minimize').onclick = () => overlay.close();
 overlay.addEventListener('close', () => { editorAssistance?.hide(); prompt.focus(); });
 element('run').onclick = () => { if (!busy) { if (runner) stop(); else run(); } };
@@ -203,9 +211,9 @@ element('reset').onclick = () => transaction(async () => {
   element('output').textContent = ''; element('output-limit').hidden = true;
   element('transcript').scrollTop = 0;
   if (overlay.open) overlay.close();
-  syncDraft(); editorAssistance.hide(); promptAssistance.hide();
+  syncDraft(); editorAssistance.hide();
   render(); message('Session reset.'); prompt.focus();
-  element('syntax-hint').textContent = element('prompt-hint').textContent = '';
+  element('syntax-hint').textContent = '';
 }, true);
 async function submit() {
   if (runner || busy || !prompt.value.trim()) return;
@@ -232,13 +240,19 @@ async function submit() {
     if (accepted) { openEditor(); message(''); }
     return;
   }
-  try { const program = session.command(source); prompt.value = ''; promptAssistance.hide(); start(program); }
+  try { const program = session.command(source); prompt.value = ''; start(program); }
   catch (error) { failure(error); }
 }
 editorAssistance = installAssistance(editor, element('completion-list'), element('syntax-hint'), changed);
-promptAssistance = installAssistance(prompt, element('prompt-completions'), element('prompt-hint'), () => {}, { prompt: true, vocabulary: () => session.activeVocabulary(), submit });
 prompt.addEventListener('keydown', event => {
-  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || prompt.readOnly || promptAssistance.open) return;
+  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || prompt.readOnly) return;
+  if (event.key === 'Enter' && !event.shiftKey) {
+    event.preventDefault();
+    submit();
+  }
+});
+prompt.addEventListener('keydown', event => {
+  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || prompt.readOnly) return;
   if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
   if (prompt.selectionStart !== prompt.selectionEnd) return;
   if (event.key === 'ArrowUp' && prompt.selectionStart !== 0) return;
@@ -248,7 +262,6 @@ prompt.addEventListener('keydown', event => {
   historyIndex = Math.max(0, Math.min(session.history.length, historyIndex + (event.key === 'ArrowUp' ? -1 : 1)));
   prompt.value = session.history[historyIndex] ?? historyDraft;
   prompt.setSelectionRange(event.key === 'ArrowUp' ? 0 : prompt.value.length, event.key === 'ArrowUp' ? 0 : prompt.value.length);
-  promptAssistance.hide();
 });
 const toolbar = document.querySelector('.toolbar');
 const toolbarToggle = element('toolbar-toggle');

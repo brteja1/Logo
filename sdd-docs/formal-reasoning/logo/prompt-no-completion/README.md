@@ -1,0 +1,9 @@
+# Prompt completion removal evidence
+
+Scope: USR-039 and NPC-001–002. LOGO-PROMPT-NO-COMPLETION-001 passed before dependent changes. Skills selected from /linuxdev/github/mathematical-abstractions/ai/skills/: spec-driven-development, sdd-validate-spec, sdd-design, sdd-plan, sdd-implement, sdd-test, sdd-review and sdd-maintain. Existing stage instructions from this session guide requirement validation, parser-independent input changes, browser testing and maintenance. No new mathematical interface or catalog claim is used; no catalog lookup or proof is needed.
+
+DEC-001: remove the prompt assistance instance rather than merely hide its popup. This prevents invisible completion acceptance and removes unused hints/ARIA. DEC-002: replace its Enter submission with direct guarded input handling; preserve native Shift+Enter and history. Editor assistance stays installed. Contract cases reject any prompt completion mutation, Enter during composition, missing Enter submission or loss of editor suggestions. Code exposure preceded test construction.
+
+Read consistency.md, ../../../architecture/prompt-no-completion.md, ../../../plans/prompt-no-completion.md and ../../../reviews/prompt-no-completion.md. browser-run.py and evidence retain the assertions and results. Seven new browser checks and ten retained Apply/icon checks pass; 66 automated tests and build pass. All nine dist assets match source. Same-agent review, finite Linux tests only. Windows, real mobile IME, broad accessibility and full historical acceptance remain open. New prose received direct review; full STE dictionary compliance remains unverified. Optional observability stays off. No commit or push requested.
+
+Use `rg -n 'NPC|keydown|composition' sdd-docs/architecture/prompt-no-completion.md sdd-docs/reviews/prompt-no-completion.md` to locate the mapping. Refresh affected evidence after input changes.

@@ -16,11 +16,11 @@
 <section class="terminal" aria-label="Logo prompt and output">
 <div class="terminal-content"><div class="terminal-heading"><p id="message" role="status" aria-live="polite">Ready. Enter a command.</p></div>
 <div id="transcript"><p id="output-limit" hidden>Older output was removed.</p><pre id="output" role="log" aria-label="Logo output" aria-live="polite"></pre></div>
-<div class="prompt-row"><label for="prompt">?</label><textarea id="prompt" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Logo command" aria-describedby="prompt-hint" aria-controls="prompt-completions" aria-autocomplete="list" placeholder="Enter a command · EDIT opens your program"></textarea></div>
-<div id="prompt-completions" class="completions" role="listbox" aria-label="Prompt completion suggestions"></div>
-<p id="prompt-hint" class="hint" role="status"></p><p id="position"></p></div><span id="pane-resize-help" class="sr-only">Use arrow keys to resize this edge. Home restores the compact pane.</span></section>
+<div class="prompt-row"><label for="prompt">?</label><textarea id="prompt" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Logo command" placeholder="Enter a command · EDIT opens your program"></textarea></div>
+
+<p id="position"></p></div><span id="pane-resize-help" class="sr-only">Use arrow keys to resize this edge. Home restores the compact pane.</span></section>
 <dialog id="expanded-program" aria-labelledby="expanded-title">
-<div class="expanded-header"><div><h2 id="expanded-title">Program</h2><p id="editor-state"></p></div><div class="editor-actions"><button id="minimize" title="Close program editor" aria-label="Close program editor"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div></div>
+<div class="expanded-header"><div><h2 id="expanded-title">Program</h2><p id="editor-state"></p></div><div class="editor-actions"><button id="apply" type="button" title="Apply program" aria-label="Apply program"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg></button><button id="minimize" title="Close program editor" aria-label="Close program editor"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div></div>
 <div class="expanded-body"><div class="expanded-editor"><label class="sr-only" for="expanded-source">Full program</label><div class="code-editor"><pre id="expanded-highlight" aria-hidden="true"></pre><textarea aria-describedby="syntax-hint editor-keys" aria-controls="completion-list" aria-autocomplete="list" id="expanded-source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">TO TIER :LEFT :RIGHT :TOP :BASE
 PU SETXY 0 :TOP PD
 SETXY :LEFT :BASE

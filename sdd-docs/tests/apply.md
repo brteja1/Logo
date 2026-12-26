@@ -1,0 +1,3 @@
+# Apply tests
+
+66 automated tests pass and the production build passes. Nine focused Linux Chrome checks pass through browser-run.py. Existing Session tests exercise compile-before-assignment and active/saved source distinctions. Browser assertions check the actual button, successful and invalid Apply, no top-level movement, retained procedure calls and execution/Save locks. Commands and raw results are in formal-reasoning/logo/apply/evidence. No test is removed; prior Close-only browser checks are historical for the superseded contract. Windows and native file-picker acceptance remain open. Finite tests do not prove universal conformance.

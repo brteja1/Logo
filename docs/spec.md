@@ -59,7 +59,7 @@ REPEAT, BACKWARD and unnumbered procedure lines are explicit browser-profile ext
 
 Integers range from -2147483647 through 2147483647. Decimal and E/N notation use finite host floating-point values. Arithmetic includes infix operators, unary minus and parenthesized expressions. Integer division truncates toward zero. Division by zero and integer overflow produce errors. RANDOM returns one digit from 0 through 9. SIN and COS use degrees. BOTH, EITHER and NOT require Boolean words. This profile does not reproduce PDP-11 precision.
 
-IF selects the remainder of a source line, with an optional THEN and ELSE. Parenthesized IF groups are supported. TEST stores a Boolean value in the current call frame. IFTRUE and IFFALSE read that value. Each call starts with FALSE; called procedures retain separate test state. REPEAT shares its enclosing call state. These are not bracket-block IF forms.
+IF selects the remainder of a source line, with an optional THEN and ELSE. Parenthesized IF groups are supported. TEST stores a Boolean value in the current call frame. IFTRUE and IFFALSE read that value. Each call starts with FALSE; called procedures retain separate test state. REPEAT shares its enclosing call state. The historical forms remain available. BIF-001–003 also permit IF condition [commands] as an explicit browser extension. Its single bracketed body runs only for TRUE. Commands after the bracket continue normally; STOP exits the current procedure.
 
 Requirement groups: CORE-001–003, SCOPE-002–005, REP-001–004, VAL-001–007, MTH-001–006 and CND-001–004.
 
@@ -109,9 +109,9 @@ Use bare EDIT/ED to open the only program editor. EDIT name or ED name selects a
 
 AIM-313 supports named EDIT/ED. Bare EDIT/ED, modal source selection, Apply and draft transactions are approved browser extensions. Full historical terminal editing and interactive numbered-line TO mode remain future work.
 
-The modal has slight transparency and backdrop blur. Text remains sharp. Opaque fallback applies when blur is unavailable or reduced transparency is requested. Native focus containment and Escape dismissal apply. Close retains the draft. Only the Close icon appears in its header. Main-toolbar Run applies and runs the draft. The source editor uses the full overlay width; there is no example selector.
+The modal has slight transparency and backdrop blur. Text remains sharp. Opaque fallback applies when blur is unavailable or reduced transparency is requested. Native focus containment and Escape dismissal apply. Close retains the draft. Apply and the Close icon appear in its header. Main-toolbar Run applies and runs the draft. The source editor uses the full overlay width; there is no example selector.
 
-The editor provides syntax colors, indentation, Tab/Shift+Tab, draft procedure/input completion and TO/REPEAT templates. Prompt completion instead uses implemented primitives and active procedures with their signatures. It excludes inactive draft names and procedure-local input references. EDIT/ED suggestions are prompt-only. Enter executes the prompt even with suggestions open. Tab accepts a suggestion, Ctrl+Space opens suggestions and arrow keys select. Escape dismisses completion before closing the editor. Composition and read-only states suppress assistance.
+The editor provides syntax colors, indentation, Tab/Shift+Tab, draft procedure/input completion and TO/REPEAT templates. The prompt has no completion suggestions or syntax hints under NPC-001. Native Enter executes, Shift+Enter inserts a newline, and Tab moves focus. Composition and read-only guards retain exact input. Editor completion and hints remain available.
 
 The transcript retains at most 100000 characters with a truncation notice. Internal scrolling and pane resizing expose older retained output. Prompt history retains at most 100 entries. Boundary Up/Down recalls history when suggestions are closed. Suggestions and output use safe text.
 
@@ -135,8 +135,10 @@ UIF-001–004 keep the prompt at one visible line plus a small buffer. Multiline
 
 PAN-001–004 add a translucent command pane with opaque preference fallbacks. The Output button is removed. Edge or corner dragging and keyboard controls change the pane size within the window. The initial message is `Ready. Enter a command.` Read [the pane contract](../sdd-docs/requirements/pane.md).
 
-The [compact toolbar contract](../sdd-docs/requirements/toolbar.md) replaces the earlier separate top-right controls. Busy source confirmations disable the shared button. Completion, Stop, errors and approved Reset restore Run. EDX-001 later removes the overlay execution controls; main-toolbar Run applies the draft.
+The [compact toolbar contract](../sdd-docs/requirements/toolbar.md) replaces the earlier separate top-right controls. Busy source confirmations disable the shared button. Completion, Stop, errors and approved Reset restore Run. APL-001 restores Apply beside Close. Overlay Run and Stop remain absent; main-toolbar Run applies and runs the draft.
 
 ## Current consolidation
 
 Read [the consolidation review](../sdd-docs/reviews/implementation-consolidation.md) for fresh Linux evidence. TBC-001–002 replace the earlier desktop inline toolbar rule. EDX-001–003 replace overlay execution buttons. Windows, real mobile, broad accessibility and complete historical acceptance remain open.
+
+The editor overlay has an Apply button. Apply validates and installs the draft without running it or closing the editor. It does not mark the draft as saved. Invalid source retains the previous active definitions and the editable draft. Apply is disabled during execution and source transactions.
