@@ -1,0 +1,28 @@
+{
+  "id": "LOGO-PROMPT-FOCUS-REQ",
+  "kind": "requirement",
+  "stage": "sdd-specify",
+  "artifact": "sdd-docs/requirements/prompt-focus.md",
+  "inputs": [
+    "sdd-docs/database/requirement-gates/LOGO-PROMPT-FOCUS-001.json",
+    "sdd-docs/formal-reasoning/logo/prompt-focus/consistency.json",
+    "sdd-docs/formal-reasoning/logo/prompt-focus/consistency.md",
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/requirements/prompt-focus.md"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": true,
+  "suppliedRequirements": [
+    "USR-029",
+    "FOC-001"
+  ],
+  "assumedRequirements": [],
+  "status": "complete",
+  "summary": "sdd-specify: command field outline removed with native caret retained; Linux increment complete, Windows acceptance open",
+  "gaps": [
+    "Windows, real mobile, broad accessibility and full historical core acceptance remain open",
+    "Finite Linux checks and same-agent review; no compiled software proof",
+    "Full ASD-STE100 dictionary compliance unverified"
+  ],
+  "next": "Next recorded stage"
+}

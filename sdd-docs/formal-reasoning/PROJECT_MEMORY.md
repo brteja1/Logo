@@ -65,3 +65,17 @@ Do not use record presence or freshness as acceptance proof.
 Windows, real mobile input, broad accessibility, full historical language coverage,
 and full STE dictionary compliance remain open. Review is by the same agent.
 For later changes, check the gate, declared input coverage and affected evidence first.
+
+UI fit: USR-027 and UIF-001–004; current gate LOGO-UI-FIT-001. Prompt height is one line plus padding; panels fit the viewport; overlay examples are removed. Read ../changes/ui-fit.md and ../reviews/ui-fit.md before reuse. Evidence: logo/ui-fit. Optional observability is off. Linux checks: 46 automated and 90 browser, build passed. Windows, real mobile, broad accessibility and full historical acceptance remain open. No commit/push authorized for this increment.
+
+## Visible window repair, 2026-12-26
+
+The user reported output and toolbar overflow. Gate LOGO-UI-FIT-001 and UIF-001–004 are unchanged. Read sdd-docs/changes/viewport-repair.md and sdd-docs/reviews/viewport-repair.md. Detailed evidence: logo/viewport-repair/. Narrow windows use a separate toolbar row. A flex column allocates bounded header and terminal space. Fresh evidence: 46 automated tests, build and 118 Linux Chrome checks. Old UI fit runtime evidence is superseded for the changed CSS. Windows, real mobile, broad accessibility and complete historical core remain open. Optional observability remains off. No commit or push authorized. Keep the loopback preview available.
+
+## Command pane increment
+
+Gate LOGO-PANE-001 validates USR-028 and PAN-001–004. The pane is translucent, supports edge and corner resizing, and has no Output button. Initial text: `Ready. Enter a command.` Read sdd-docs/changes/pane.md and sdd-docs/reviews/pane.md before reuse. Evidence: logo/pane/. Linux checks: 52 automated tests, 149 browser checks and build pass. Earlier UI evidence is historical for changed inputs. Windows, real mobile, broad accessibility and full historical acceptance remain open. Optional observability is off. No commit or push authorized. Keep the loopback preview available.
+
+## Command focus appearance
+
+Gate LOGO-PROMPT-FOCUS-001 validates USR-029 and FOC-001. The command textarea has no focus outline. Its caret and actual focus remain. Other control outlines remain. Read sdd-docs/changes/prompt-focus.md and sdd-docs/reviews/prompt-focus.md. Linux: 52 automated and 152 browser checks, build passed. Windows and earlier acceptance gaps remain open. No commit or push authorized. Optional observability remains off.

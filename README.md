@@ -22,8 +22,12 @@ Full historical line-by-line editing is not implemented.
 
 The prompt completes implemented commands and active procedures with their inputs.
 The editor completes its draft. Tab accepts a suggestion. Ctrl+Space opens suggestions.
-Escape dismisses suggestions before closing the editor. The editor also provides indentation,
-syntax colors and six examples. Source protection applies before example replacement.
+Escape dismisses suggestions before closing the editor. The editor also provides indentation
+and syntax colors. The editor uses the full overlay width.
+The prompt shows one text line and scrolls multiline commands inside it.
+The workspace fits the visible window. Long content scrolls inside its panel.
+The command pane is translucent. Drag an edge or corner to resize it.
+With an edge focused, use Arrow keys to resize or Home to restore its size.
 
 Load validates a local UTF-8 program before replacing the source and active definitions.
 It does not execute commands or clear the drawing. Save exports the exact draft under the loaded

@@ -1,0 +1,69 @@
+{
+  "log": [
+    {
+      "type": "pointermove",
+      "id": 1,
+      "target": "pane-resize pane-n",
+      "button": -1,
+      "buttons": 0,
+      "x": 640,
+      "y": 776
+    },
+    {
+      "type": "pointerdown",
+      "id": 1,
+      "target": "pane-resize pane-n",
+      "button": 0,
+      "buttons": 1,
+      "x": 640,
+      "y": 776
+    },
+    {
+      "afterDown": "terminal resizing",
+      "capture": [
+        true,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "type": "pointermove",
+      "id": 1,
+      "target": "pane-resize pane-n",
+      "button": -1,
+      "buttons": 1,
+      "x": 640,
+      "y": 596
+    },
+    {
+      "type": "pointerup",
+      "id": 1,
+      "target": "pane-resize pane-n",
+      "button": 0,
+      "buttons": 0,
+      "x": 640,
+      "y": 596
+    },
+    {
+      "type": "lostpointercapture",
+      "id": 1,
+      "target": "pane-resize pane-n",
+      "button": 0,
+      "buttons": 0,
+      "x": 640,
+      "y": 596
+    }
+  ],
+  "rect": {
+    "x": 18,
+    "y": 568,
+    "w": 1244,
+    "h": 320
+  },
+  "html": "e bottom left \u00b7 Arrow keys resize \u00b7 Home restores size\"></button><button type=\"button\" class=\"pane-resize pane-se\" data-edge=\"se\" aria-label=\"Resize command pane bottom right\" aria-describedby=\"pane-resize-help\" title=\"Resize bottom right \u00b7 Arrow keys resize \u00b7 Home restores size\"></button></section>"
+}

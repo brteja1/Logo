@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/logo.test.js && node tests/editor.test.js && node tests/values.test.js && node tests/session.test.js && node tests/build.test.js",
+    "test": "node tests/logo.test.js && node tests/editor.test.js && node tests/values.test.js && node tests/session.test.js && node tests/pane.test.js && node tests/build.test.js",
     "build": "node scripts/build.mjs"
   },
   "engines": { "node": ">=22" }

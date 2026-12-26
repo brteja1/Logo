@@ -1,0 +1,30 @@
+{
+  "id": "LOGO-UI-FIT-PLAN",
+  "kind": "plan",
+  "stage": "sdd-plan",
+  "artifact": "sdd-docs/plans/ui-fit.md",
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/formal-reasoning/logo/ui-fit/consistency.json",
+    "sdd-docs/formal-reasoning/logo/ui-fit/catalog-lookup-log.md"
+  ],
+  "dependsOn": [
+    "LOGO-UI-FIT-DESIGN"
+  ],
+  "dependencyComplete": true,
+  "suppliedRequirements": [
+    "USR-027",
+    "UIF-001",
+    "UIF-002",
+    "UIF-003",
+    "UIF-004"
+  ],
+  "assumedRequirements": [],
+  "status": "complete",
+  "summary": "UI fit sdd-plan outcome; no language changes",
+  "gaps": [
+    "Windows and full historical core acceptance remain open",
+    "Direct same-agent review; no compiled proof"
+  ],
+  "next": "Next recorded stage"
+}

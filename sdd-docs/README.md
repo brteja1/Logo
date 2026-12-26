@@ -26,3 +26,11 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
 - [Shared session design](architecture/session.md), [plan](plans/session.md), [implementation](implementation/session.md), [tests](tests/session.md) and [review](reviews/session.md): current continuous canvas, shared procedures, blurred editor and Reset. Earlier layout records are historical.
 
 - [Current state consolidation](changes/consolidation-session.md) and [review](reviews/consolidation-session.md): fresh Linux checks, current input hashes, retained historical records and local commit scope. Optional observability is off.
+
+- [UI fit design](architecture/ui-fit.md), [plan](plans/ui-fit.md), [implementation](implementation/ui-fit.md), [tests](tests/ui-fit.md), [review](reviews/ui-fit.md) and [maintenance](changes/ui-fit.md): current one-line prompt, bounded window layout and editor without examples. Gate LOGO-UI-FIT-001 replaces affected session UI rules.
+
+- [Visible window repair](changes/viewport-repair.md), [tests](tests/viewport-repair.md) and [review](reviews/viewport-repair.md): current toolbar and output allocation under unchanged UIF-002. Earlier UI fit evidence is historical for the changed CSS.
+
+- [Command pane](changes/pane.md), [tests](tests/pane.md) and [review](reviews/pane.md): current pane contract PAN-001–004. Earlier button and expansion evidence is historical.
+
+- [Command focus appearance](changes/prompt-focus.md): FOC-001 removes the command field highlight and retains its caret.

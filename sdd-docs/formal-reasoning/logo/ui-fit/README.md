@@ -1,0 +1,3 @@
+# UI fit evidence
+
+Task: USR-027 and UIF-001–004. Start with ../../../reviews/ui-fit.md. Read consistency.md for the complete-set argument and catalog-lookup-log.md for the partial state mapping. Run browser-run.py against the existing loopback app on port 8000. The evidence directory contains old/new browser results, screenshots, automated and build logs, current checks and input hashes. Stage record JSON files are inputs to scripts/sdd_store.py in the mathematical-abstractions checkout. Optional observability is off. This is finite same-agent Linux evidence; Windows and full historical core remain open.

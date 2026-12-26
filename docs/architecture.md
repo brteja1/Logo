@@ -12,7 +12,6 @@ The browser owns program text, execution state and drawing state. Node.js runs b
 flowchart LR
   Text[Prompt and single modal editor] --> App[Browser controller]
   Assist[Indentation and completion] --> Text
-  Examples[Static examples] --> App
   Files[Local program files] <--> App
   App --> Compiler[Logo compiler]
   Compiler --> Program[Command bodies and procedures]
@@ -33,7 +32,7 @@ flowchart LR
 | `src/logo.js` | Compilation, diagnostics, turtle state and execution generator |
 | `src/highlight.js` | Escaped source markup for syntax colors |
 | `src/assist.js` | Indentation edits, completion vocabulary, templates and keyboard interactions |
-| `src/examples.js` | Six static example programs and descriptions |
+| `src/examples.js` | Static example programs retained for regression checks |
 | `scripts/build.mjs` | Production directory creation and runtime asset copying |
 | `tests/` | Interpreter, editor/example and build checks |
 
@@ -120,3 +119,7 @@ Pending input must retain a Stop path. Display snapshots need explicit ownership
 ## Data and text output
 
 The parser now builds literal, reference and reporter expression nodes. Finite nested arrays represent lists. Strings and numeric values represent words. Reporter evaluation produces command inputs before effects. Text events go to the compact transcript over the canvas. It retains the last 100000 characters with a notice. See [the value design and Sequence mapping](../sdd-docs/architecture/values.md). This mapping is not a proof.
+
+The [UI fit design](../sdd-docs/architecture/ui-fit.md) maps UIF-001–004. A viewport flex column bounds the header and terminal. A separate toolbar row keeps icons visible on narrow windows. See the [window repair](../sdd-docs/changes/viewport-repair.md). The one-line prompt scrolls its text. The editor dialog has one source column and no example controls. The initial example text and execution state remain.
+
+The [pane design](../sdd-docs/architecture/pane.md) maps PAN-001–004. `src/pane.js` owns bounded rectangle transitions and pointer or keyboard controls. Manual resizing uses an absolute rectangle below the header. The initial compact pane retains the flex layout. Output expansion uses pane size.

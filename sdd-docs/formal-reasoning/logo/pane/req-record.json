@@ -1,0 +1,36 @@
+{
+  "id": "LOGO-PANE-REQ",
+  "kind": "requirement",
+  "stage": "sdd-specify",
+  "artifact": "sdd-docs/requirements/pane.md",
+  "inputs": [
+    "sdd-docs/database/requirement-gates/LOGO-PANE-001.json",
+    "sdd-docs/formal-reasoning/logo/pane/catalog-lookup-log.md",
+    "sdd-docs/formal-reasoning/logo/pane/consistency.json",
+    "sdd-docs/formal-reasoning/logo/pane/consistency.md",
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/requirements/pane.md"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": true,
+  "suppliedRequirements": [
+    "USR-028",
+    "PAN-001",
+    "PAN-002",
+    "PAN-003",
+    "PAN-004",
+    "UIF-001",
+    "UIF-002",
+    "UIF-003",
+    "UIF-004"
+  ],
+  "assumedRequirements": [],
+  "status": "complete",
+  "summary": "sdd-specify: translucent bounded pane with edge resize; Linux increment complete, Windows acceptance open",
+  "gaps": [
+    "Windows, real mobile, broad accessibility and full historical core acceptance remain open",
+    "Finite Linux checks and same-agent review; no compiled software proof",
+    "Full ASD-STE100 dictionary compliance unverified"
+  ],
+  "next": "Next recorded stage"
+}

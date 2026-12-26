@@ -1,0 +1,30 @@
+{
+  "id": "LOGO-UI-FIT-DESIGN",
+  "kind": "architecture",
+  "stage": "sdd-design",
+  "artifact": "sdd-docs/architecture/ui-fit.md",
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/formal-reasoning/logo/ui-fit/consistency.json",
+    "sdd-docs/formal-reasoning/logo/ui-fit/catalog-lookup-log.md"
+  ],
+  "dependsOn": [
+    "LOGO-UI-FIT-VALIDATION"
+  ],
+  "dependencyComplete": true,
+  "suppliedRequirements": [
+    "USR-027",
+    "UIF-001",
+    "UIF-002",
+    "UIF-003",
+    "UIF-004"
+  ],
+  "assumedRequirements": [],
+  "status": "complete",
+  "summary": "UI fit sdd-design outcome; no language changes",
+  "gaps": [
+    "Windows and full historical core acceptance remain open",
+    "Direct same-agent review; no compiled proof"
+  ],
+  "next": "Next recorded stage"
+}

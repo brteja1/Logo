@@ -3,7 +3,7 @@
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Logo</title><link rel="stylesheet" href="./style.css"></head>
 <body><main class="surface" aria-label="Logo workspace">
 <canvas id="screen" width="800" height="800" aria-label="Logo drawing canvas">Use the position status to read the turtle coordinates.</canvas>
-<header class="identity"><h1>LOGO <span>AIM-313 subset</span></h1><p id="filename">Untitled</p><p id="source-status" role="status"></p></header>
+<div class="workspace-header"><header class="identity"><h1>LOGO <span>AIM-313 subset</span></h1><p id="filename">Untitled</p><p id="source-status" role="status"></p></header>
 <nav class="toolbar" aria-label="Session controls">
 <button id="run" class="accent" title="Run program" aria-label="Run program">▶</button>
 <button id="stop" title="Stop execution" aria-label="Stop execution">■</button>
@@ -11,13 +11,13 @@
 <button id="save" title="Save program" aria-label="Save program">↧</button>
 <button id="edit" title="Edit program" aria-label="Edit program" aria-haspopup="dialog">✎</button>
 <button id="reset" title="Reset session" aria-label="Reset session">↺</button>
-<input id="file" type="file" accept=".logo,.txt,text/plain" hidden></nav>
+<input id="file" type="file" accept=".logo,.txt,text/plain" hidden></nav></div>
 <section class="terminal" aria-label="Logo prompt and output">
-<div class="terminal-heading"><p id="message" role="status" aria-live="polite">Ready. Enter a command or Run the example.</p><button id="expand-output" aria-expanded="false" aria-controls="transcript" title="Expand output">Output ↕</button></div>
+<div class="terminal-content"><div class="terminal-heading"><p id="message" role="status" aria-live="polite">Ready. Enter a command.</p></div>
 <div id="transcript"><p id="output-limit" hidden>Older output was removed.</p><pre id="output" role="log" aria-label="Logo output" aria-live="polite"></pre></div>
 <div class="prompt-row"><label for="prompt">?</label><textarea id="prompt" rows="1" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Logo command" aria-describedby="prompt-hint" aria-controls="prompt-completions" aria-autocomplete="list" placeholder="Enter a command · EDIT opens your program"></textarea></div>
 <div id="prompt-completions" class="completions" role="listbox" aria-label="Prompt completion suggestions"></div>
-<p id="prompt-hint" class="hint" role="status"></p><p id="position"></p></section>
+<p id="prompt-hint" class="hint" role="status"></p><p id="position"></p></div><span id="pane-resize-help" class="sr-only">Use arrow keys to resize this edge. Home restores the compact pane.</span></section>
 <dialog id="expanded-program" aria-labelledby="expanded-title">
 <div class="expanded-header"><div><h2 id="expanded-title">Program</h2><p id="editor-state"></p></div><div class="editor-actions"><button id="apply">Apply</button><button id="expanded-run">Run</button><button id="expanded-stop">Stop</button><button id="minimize" aria-label="Close program editor">Close</button></div></div>
 <div class="expanded-body"><div class="expanded-editor"><label class="sr-only" for="expanded-source">Full program</label><div class="code-editor"><pre id="expanded-highlight" aria-hidden="true"></pre><textarea aria-describedby="syntax-hint editor-keys" aria-controls="completion-list" aria-autocomplete="list" id="expanded-source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">TO TIER :LEFT :RIGHT :TOP :BASE
@@ -68,7 +68,7 @@ SETXY -96 -135 PD SETXY -66 -135 PU
 SETXY 78 -150 PD SETXY 78 -124 PU
 SETXY 65 -137 PD SETXY 91 -137 PU
 HT</textarea></div><div id="completion-list" class="completions" role="listbox" aria-label="Editor completion suggestions"></div><p id="syntax-hint" class="hint" role="status" aria-live="polite"></p><p id="editor-keys">Enter: indent · Tab: complete or indent · Ctrl+Space: suggestions · Esc: dismiss, then close</p></div>
-<aside class="examples"><h3>Examples</h3><label for="example-select">Choose a program</label><select id="example-select"></select><p id="example-description"></p><button id="use-example">Use Example</button><p>Replace the draft after the unsaved changes check. Apply installs its definitions. Run draws it.</p><details><summary>Current limits</summary><p>Movement uses integer inputs and NOWRAP bounds from −200 to 200. Words, lists, procedures, graphics and the REPEAT extension are available. Full historical core and terminal editing remain incomplete. No source is sent to a service.</p></details></aside></div><p id="expanded-message" role="status" aria-live="polite"></p></dialog>
+</div><p id="expanded-message" role="status" aria-live="polite"></p></dialog>
 <dialog id="unsaved"><form method="dialog"><h2>Unsaved program</h2><p>Save the program, discard changes, or cancel.</p><button value="save">Save</button><button value="discard">Discard</button><button value="cancel" autofocus>Cancel</button></form></dialog>
 <dialog id="retained"><form method="dialog"><h2>Check your saved file</h2><p>Confirm that you saved the exported file.</p><button value="yes">I saved the file</button><button value="cancel" autofocus>Cancel</button></form></dialog>
 </main><script type="module" src="./src/app.js"></script></body></html>

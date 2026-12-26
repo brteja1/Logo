@@ -101,11 +101,11 @@ Use Edit or bare EDIT/ED to open the only program editor. EDIT name or ED name s
 
 AIM-313 supports named EDIT/ED. Bare EDIT/ED, modal source selection, Apply and draft transactions are approved browser extensions. Full historical terminal editing and interactive numbered-line TO mode remain future work.
 
-The modal has slight transparency and backdrop blur. Text remains sharp. Opaque fallback applies when blur is unavailable or reduced transparency is requested. Native focus containment and Escape dismissal apply. Close retains the draft. Apply, Run, Stop, Close and six protected examples are available there.
+The modal has slight transparency and backdrop blur. Text remains sharp. Opaque fallback applies when blur is unavailable or reduced transparency is requested. Native focus containment and Escape dismissal apply. Close retains the draft. Apply, Run, Stop and Close are available there. The source editor uses the full overlay width; there is no example selector.
 
 The editor provides syntax colors, indentation, Tab/Shift+Tab, draft procedure/input completion and TO/REPEAT templates. Prompt completion instead uses implemented primitives and active procedures with their signatures. It excludes inactive draft names and procedure-local input references. EDIT/ED suggestions are prompt-only. Enter executes the prompt even with suggestions open. Tab accepts a suggestion, Ctrl+Space opens suggestions and arrow keys select. Escape dismisses completion before closing the editor. Composition and read-only states suppress assistance.
 
-The transcript retains at most 100000 characters with a truncation notice. Internal scrolling and expansion expose older retained output. Prompt history retains at most 100 entries. Boundary Up/Down recalls history when suggestions are closed. Suggestions and output use safe text.
+The transcript retains at most 100000 characters with a truncation notice. Internal scrolling and pane resizing expose older retained output. Prompt history retains at most 100 entries. Boundary Up/Down recalls history when suggestions are closed. Suggestions and output use safe text.
 
 Requirement groups: retained EDT-001,003,005–008 and SES-004–009.
 
@@ -122,3 +122,7 @@ See [the editor review](../sdd-docs/implementation/editor.md), [current architec
 ## Words and lists increment
 
 VAL-001–007 define the implemented data and output subset. Read [the review](../sdd-docs/implementation/values.md). Arithmetic, general variables and the complete historical grammar remain pending. Windows has not been checked because no Windows machine is available.
+
+UIF-001–004 keep the prompt at one visible line plus a small buffer. Multiline input scrolls inside it. The workspace and editor fit the visible window. Long output, messages, filenames and suggestions use bounded internal scrolling. Small windows retain control access through scrolling. Initial example source remains. See [UI fit design](../sdd-docs/architecture/ui-fit.md).
+
+PAN-001–004 add a translucent command pane with opaque preference fallbacks. The Output button is removed. Edge or corner dragging and keyboard controls change the pane size within the window. The initial message is `Ready. Enter a command.` Read [the pane contract](../sdd-docs/requirements/pane.md).

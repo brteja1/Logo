@@ -68,3 +68,15 @@ It does not authorize a push or publication. Optional observability is off for t
 
 Read [the current result](sdd-docs/changes/consolidation-session.md) and
 [the current review](sdd-docs/reviews/consolidation-session.md).
+
+## Prompt height and window fit
+
+USR-027 and UIF-001–004 passed gate LOGO-UI-FIT-001. The UI increment is implemented and checked on Linux. Read [UI fit review](sdd-docs/reviews/ui-fit.md) and [plan](sdd-docs/plans/ui-fit.md). Windows, real mobile, broad accessibility and full historical acceptance remain open. No commit or push requested.
+
+## Visible window repair
+
+The user reported output and toolbar overflow. UIF-002 is unchanged. The repair uses a separate narrow toolbar row and bounded output allocation. The 46 automated tests, build and 118 Linux browser checks pass. Read [the repair review](sdd-docs/reviews/viewport-repair.md). Windows remains open. No commit or push is authorized.
+
+## Command pane increment
+
+USR-028 and PAN-001–004 are implemented under validated gate LOGO-PANE-001. The pane is translucent and resizes at its edges. The Output button is removed. Linux checks pass: 52 automated tests, 149 browser checks and the build. Read [the review](sdd-docs/reviews/pane.md). Windows remains open. No commit or push is authorized.

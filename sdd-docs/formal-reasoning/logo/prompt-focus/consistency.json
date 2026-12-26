@@ -1,0 +1,14 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "5aa26d9cd6fd5742de820991cb60bee9bb8ecff7fc078034971c5b95f49b61b0"
+  },
+  "method": "Direct complete-set constructive review; same agent; no compiled proof",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/prompt-focus/consistency.md",
+    "sdd-docs/formal-reasoning/logo/pane/catalog-lookup-log.md",
+    "sdd-docs/formal-reasoning/logo/pane/evidence/lts.json"
+  ],
+  "blockingGaps": []
+}

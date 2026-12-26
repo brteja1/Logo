@@ -1,0 +1,14 @@
+{
+  "assets": {
+    "index.html": true,
+    "style.css": true,
+    "src/logo.js": true,
+    "src/highlight.js": true,
+    "src/examples.js": true,
+    "src/app.js": true,
+    "src/assist.js": true,
+    "src/session.js": true
+  },
+  "localLinksChecked": 112,
+  "brokenLinks": []
+}

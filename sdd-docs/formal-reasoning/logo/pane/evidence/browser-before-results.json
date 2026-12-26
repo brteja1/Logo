@@ -1,0 +1,518 @@
+{
+  "platform": "Linux headless Chrome",
+  "browser": "Google Chrome 159.0.8154.112",
+  "checks": [
+    {
+      "check": "PAN exact initial ready message",
+      "pass": false,
+      "observation": {
+        "message": "Ready. Enter a command or Run the example.",
+        "outputLength": 0,
+        "truncated": false,
+        "running": false,
+        "prompt": ""
+      }
+    },
+    {
+      "check": "PAN Output button removed",
+      "pass": false,
+      "observation": {
+        "message": "Ready. Enter a command or Run the example.",
+        "outputLength": 0,
+        "truncated": false,
+        "running": false,
+        "prompt": ""
+      }
+    },
+    {
+      "check": "PAN edge resize controls available",
+      "pass": false,
+      "observation": {
+        "message": "Ready. Enter a command or Run the example.",
+        "outputLength": 0,
+        "truncated": false,
+        "running": false,
+        "prompt": ""
+      }
+    },
+    {
+      "check": "initial definitions installed without executing main",
+      "pass": true
+    },
+    {
+      "check": "1280x900 continuous canvas and page width",
+      "pass": true
+    },
+    {
+      "check": "1280x900 named 40px controls reachable",
+      "pass": true
+    },
+    {
+      "check": "1280x900 prompt near lower edge",
+      "pass": true
+    },
+    {
+      "check": "640x480 continuous canvas and page width",
+      "pass": true
+    },
+    {
+      "check": "640x480 named 40px controls reachable",
+      "pass": true
+    },
+    {
+      "check": "640x480 prompt near lower edge",
+      "pass": true
+    },
+    {
+      "check": "360x640 continuous canvas and page width",
+      "pass": true
+    },
+    {
+      "check": "360x640 named 40px controls reachable",
+      "pass": true
+    },
+    {
+      "check": "360x640 prompt near lower edge",
+      "pass": true
+    },
+    {
+      "check": "Run draws existing example",
+      "pass": true
+    },
+    {
+      "check": "overlay is modal with blur and sharp text",
+      "pass": true
+    },
+    {
+      "check": "syntax layer has command colors",
+      "pass": true
+    },
+    {
+      "check": "reduced transparency gives opaque fallback",
+      "pass": true
+    },
+    {
+      "check": "prompt retains procedure and turtle without replaying main",
+      "pass": true
+    },
+    {
+      "check": "invalid Apply retains drawing and editable draft",
+      "pass": true
+    },
+    {
+      "check": "last valid procedure callable after invalid Apply",
+      "pass": true
+    },
+    {
+      "check": "EDIT selects same draft when active definition absent",
+      "pass": true
+    },
+    {
+      "check": "ED named selects existing header",
+      "pass": true
+    },
+    {
+      "check": "primitive EDIT fails without opening overlay",
+      "pass": true
+    },
+    {
+      "check": "prompt completion uses active signature",
+      "pass": true
+    },
+    {
+      "check": "inactive draft not offered at prompt",
+      "pass": true
+    },
+    {
+      "check": "local input not a top level suggestion",
+      "pass": true
+    },
+    {
+      "check": "overlay completion uses draft",
+      "pass": true
+    },
+    {
+      "check": "first Escape dismisses completion only",
+      "pass": true
+    },
+    {
+      "check": "second Escape retains draft and focuses prompt",
+      "pass": true
+    },
+    {
+      "check": "native Enter executes even with suggestion open",
+      "pass": true
+    },
+    {
+      "check": "native Shift Enter inserts newline without execution",
+      "pass": true
+    },
+    {
+      "check": "composition suppresses execution and suggestions",
+      "pass": true
+    },
+    {
+      "check": "boundary Up recalls prompt history",
+      "pass": true
+    },
+    {
+      "check": "TO led prompt opens uninstalled draft",
+      "pass": true
+    },
+    {
+      "check": "TO draft does not install procedure",
+      "pass": true
+    },
+    {
+      "check": "cancel TO replacement retains prior draft and prompt",
+      "pass": true
+    },
+    {
+      "check": "Load installs without running or clearing drawing",
+      "pass": true
+    },
+    {
+      "check": "invalid Load preserves source filename drawing and output prefix",
+      "pass": true
+    },
+    {
+      "check": "loaded procedure is active after failed Load",
+      "pass": true
+    },
+    {
+      "check": "cancel protected Load retains dirty draft and filename",
+      "pass": true
+    },
+    {
+      "check": "Save warns about unapplied draft",
+      "pass": true
+    },
+    {
+      "check": "download exports exact invalid draft under loaded filename",
+      "pass": true
+    },
+    {
+      "check": "confirmed Save changes only saved baseline",
+      "pass": true
+    },
+    {
+      "check": "Save does not replace active procedure",
+      "pass": true
+    },
+    {
+      "check": "running locks replacements with Stop and Reset present",
+      "pass": true
+    },
+    {
+      "check": "dirty running Reset asks before stopping",
+      "pass": true
+    },
+    {
+      "check": "cancel Reset leaves run and draft intact",
+      "pass": true
+    },
+    {
+      "check": "approved running Reset clears and invalidates pending ticks",
+      "pass": true
+    },
+    {
+      "check": "Reset removes old active definitions",
+      "pass": true
+    },
+    {
+      "check": "Reset clears command history",
+      "pass": true
+    },
+    {
+      "check": "Stop restores editable draft and retains source",
+      "pass": true
+    },
+    {
+      "check": "output treats markup as text",
+      "pass": true
+    },
+    {
+      "check": "output is bounded with truncation notice",
+      "pass": true
+    },
+    {
+      "check": "expanded output can scroll older text",
+      "pass": true
+    },
+    {
+      "check": "resize preserves interpreter position",
+      "pass": true
+    },
+    {
+      "check": "640x480 editor actions reachable",
+      "pass": true
+    },
+    {
+      "check": "UIF prompt is one text line plus a small buffer",
+      "pass": true
+    },
+    {
+      "check": "UIF multiline prompt scrolls internally",
+      "pass": true
+    },
+    {
+      "check": "UIF 1280x900 page and canvas fit",
+      "pass": true
+    },
+    {
+      "check": "UIF 1280x900 terminal and header fit",
+      "pass": true
+    },
+    {
+      "check": "UIF 1280x900 long expanded output stays bounded",
+      "pass": true
+    },
+    {
+      "check": "UIF 1280x900 prompt suggestions inside window",
+      "pass": true
+    },
+    {
+      "check": "UIF 1280x900 editor and controls contained",
+      "pass": true
+    },
+    {
+      "check": "UIF 1280x900 source uses editor width without examples",
+      "pass": true
+    },
+    {
+      "check": "UIF 1280x900 resize preserves draft and turtle",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x480 page and canvas fit",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x480 terminal and header fit",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x480 long expanded output stays bounded",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x480 prompt suggestions inside window",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x480 editor and controls contained",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x480 source uses editor width without examples",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x480 resize preserves draft and turtle",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x320 page and canvas fit",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x320 terminal and header fit",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x320 long expanded output stays bounded",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x320 prompt suggestions inside window",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x320 editor and controls contained",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x320 source uses editor width without examples",
+      "pass": true
+    },
+    {
+      "check": "UIF 640x320 resize preserves draft and turtle",
+      "pass": true
+    },
+    {
+      "check": "UIF 360x480 page and canvas fit",
+      "pass": true
+    },
+    {
+      "check": "UIF 360x480 terminal and header fit",
+      "pass": true
+    },
+    {
+      "check": "UIF 360x480 long expanded output stays bounded",
+      "pass": true
+    },
+    {
+      "check": "UIF 360x480 prompt suggestions inside window",
+      "pass": true
+    },
+    {
+      "check": "UIF 360x480 editor and controls contained",
+      "pass": true
+    },
+    {
+      "check": "UIF 360x480 source uses editor width without examples",
+      "pass": true
+    },
+    {
+      "check": "UIF 360x480 resize preserves draft and turtle",
+      "pass": true
+    },
+    {
+      "check": "UIF 320x240 page and canvas fit",
+      "pass": true
+    },
+    {
+      "check": "UIF 320x240 terminal and header fit",
+      "pass": true
+    },
+    {
+      "check": "UIF 320x240 long expanded output stays bounded",
+      "pass": true
+    },
+    {
+      "check": "UIF 320x240 prompt suggestions inside window",
+      "pass": true
+    },
+    {
+      "check": "UIF 320x240 editor and controls contained",
+      "pass": true
+    },
+    {
+      "check": "UIF 320x240 source uses editor width without examples",
+      "pass": true
+    },
+    {
+      "check": "UIF 320x240 resize preserves draft and turtle",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 1280x900 every toolbar icon visible without scrolling",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 1280x900 output panel and controls visible",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 1280x900 output scrolls inside transcript",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 1280x900 suggestions retain visible prompt and icons",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x480 every toolbar icon visible without scrolling",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x480 output panel and controls visible",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x480 output scrolls inside transcript",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x480 suggestions retain visible prompt and icons",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x320 every toolbar icon visible without scrolling",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x320 output panel and controls visible",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x320 output scrolls inside transcript",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x320 suggestions retain visible prompt and icons",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 360x480 every toolbar icon visible without scrolling",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 360x480 output panel and controls visible",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 360x480 output scrolls inside transcript",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 360x480 suggestions retain visible prompt and icons",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 320x240 every toolbar icon visible without scrolling",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 320x240 output panel and controls visible",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 320x240 output scrolls inside transcript",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 320x240 suggestions retain visible prompt and icons",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x200 every toolbar icon visible without scrolling",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x200 output panel and controls visible",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x200 output scrolls inside transcript",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 640x200 suggestions retain visible prompt and icons",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 320x200 every toolbar icon visible without scrolling",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 320x200 output panel and controls visible",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 320x200 output scrolls inside transcript",
+      "pass": true
+    },
+    {
+      "check": "REPAIR 320x200 suggestions retain visible prompt and icons",
+      "pass": true
+    }
+  ],
+  "passed": 118,
+  "failed": 3,
+  "limits": [
+    "Finite traces; same author and reviewer",
+    "Native Windows acceptance not run",
+    "No real mobile keyboard or assistive technology check"
+  ]
+}

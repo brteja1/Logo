@@ -1,7 +1,7 @@
+import { installPane } from './pane.js';
 import { createState, execute } from './logo.js';
 import { Session } from './session.js';
 import { highlight } from './highlight.js';
-import { examples } from './examples.js';
 import { installAssistance } from './assist.js';
 const element = id => document.getElementById(id);
 const editor = element('expanded-source');
@@ -44,7 +44,7 @@ editor.addEventListener('input', changed);
 editor.addEventListener('scroll', paintSource);
 function controls() {
   const locked = !!runner || busy;
-  for (const id of ['run', 'expanded-run', 'apply', 'load', 'use-example']) element(id).disabled = locked;
+  for (const id of ['run', 'expanded-run', 'apply', 'load']) element(id).disabled = locked;
   for (const id of ['stop', 'expanded-stop']) element(id).disabled = !runner || busy;
   for (const id of ['reset', 'save', 'edit', 'minimize']) element(id).disabled = busy;
   editor.readOnly = prompt.readOnly = locked;
@@ -184,24 +184,11 @@ element('reset').onclick = () => transaction(async () => {
   historyIndex = 0; historyDraft = '';
   element('output').textContent = ''; element('output-limit').hidden = true;
   element('transcript').scrollTop = 0;
-  element('expand-output').setAttribute('aria-expanded', 'false');
-  element('expand-output').closest('.terminal').classList.remove('expanded');
   if (overlay.open) overlay.close();
   syncDraft(); editorAssistance.hide(); promptAssistance.hide();
   render(); message('Session reset.'); prompt.focus();
   element('syntax-hint').textContent = element('prompt-hint').textContent = '';
 }, true);
-const select = element('example-select');
-for (const [index, example] of examples.entries()) {
-  const option = document.createElement('option'); option.value = index; option.textContent = example.name; select.append(option);
-}
-select.onchange = () => { element('example-description').textContent = examples[select.value].description; };
-select.onchange();
-element('use-example').onclick = () => transaction(async () => {
-  if (!await protect()) return;
-  const example = examples[select.value]; session.draft = example.source; syncDraft();
-  message(`Example: ${example.name}. Apply installs definitions; Run draws it.`);
-});
 async function submit() {
   if (runner || busy || !prompt.value.trim()) return;
   const source = prompt.value;
@@ -245,11 +232,7 @@ prompt.addEventListener('keydown', event => {
   prompt.setSelectionRange(event.key === 'ArrowUp' ? 0 : prompt.value.length, event.key === 'ArrowUp' ? 0 : prompt.value.length);
   promptAssistance.hide();
 });
-element('expand-output').onclick = () => {
-  const button = element('expand-output');
-  const expanded = button.getAttribute('aria-expanded') !== 'true';
-  button.setAttribute('aria-expanded', String(expanded)); button.closest('.terminal').classList.toggle('expanded', expanded);
-};
 window.addEventListener('beforeunload', event => { if (session.dirty) { event.preventDefault(); event.returnValue = ''; } });
 new ResizeObserver(render).observe(screen);
+installPane(document.querySelector('.terminal'), document.querySelector('.surface'), document.querySelector('.workspace-header'));
 syncDraft(); controls(); render(); prompt.focus();
