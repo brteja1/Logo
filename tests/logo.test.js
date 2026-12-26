@@ -546,3 +546,30 @@ CHECK 7`), createState(), event => lines.push(event.text));
   assert.equal(advance('CO').done, true);
   assert.deepEqual(lines, ['7\n', '! Line 1: No value for :MISSING.\n', '8\n']);
 });
+
+test('DEBUG pauses the failing call and retains its caller', () => {
+  const state = createState();
+  for (const _ of execute(compile('DEBUG'), state)) {}
+  const lines = [];
+  const program = compile(`TO INNER :X
+10 PRINT :MISSING PRINT "SKIP
+20 PRINT :X
+END
+TO OUTER
+INNER 4
+PRINT "DONE
+END
+OUTER`);
+  const runner = execute(program, state, event => lines.push(event.text));
+  function advance(response) {
+    let step = runner.next(response);
+    while (!step.done && !step.value?.input) step = runner.next();
+    return step;
+  }
+  assert.deepEqual(advance().value, { input: 'PAUSE' });
+  assert.deepEqual(advance('PRINT :X').value, { input: 'PAUSE' });
+  assert.equal(advance('CO').done, true);
+  assert.deepEqual(lines, ['! Line 2: No value for :MISSING.\n', '4\n', '4\n', 'DONE\n']);
+  for (const _ of execute(compile('DEBUG'), state)) {}
+  assert.throws(() => [...execute(program, state)], /No value for :MISSING/);
+});

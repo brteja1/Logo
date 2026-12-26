@@ -187,3 +187,7 @@ and ERASE STEP remove selections.
 PAUSE suspends a procedure. Commands at the paused prompt can read and
 change visible bindings. CONTINUE or CO resumes at the next procedure
 line. The Stop control cancels execution.
+
+DEBUG toggles runtime error pauses in procedures. The paused prompt
+shows the error and gives access to local values. CO resumes on the
+next source line. Reset turns DEBUG off.

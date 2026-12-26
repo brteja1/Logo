@@ -128,7 +128,7 @@ Commands and procedure names are case-insensitive.
 | Console input | `REQUEST`, `TYPEIN` |
 | Environment | `CLOCK`, `DATE`, `TIME`, `WAIT`, `LEVEL`, `HELLO`, `GOODBYE` |
 | Evaluate a list | `RUN` |
-| Diagnostics | `TRACE`, `STEP`, `ERASE TRACE`, `ERASE STEP`, `PAUSE`, `CONTINUE` (`CO`) |
+| Diagnostics | `TRACE`, `STEP`, `ERASE TRACE`, `ERASE STEP`, `PAUSE`, `CONTINUE` (`CO`), `DEBUG` |
 | Text output | `PRINT` (`PR`), `TYPE`, `FPRINT` |
 
 ### Drawing and language rules

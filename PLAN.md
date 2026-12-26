@@ -178,3 +178,6 @@ Trace and step: TRC-001–002 are implemented. See sdd-docs/reviews/trace.md.
 
 Pause and resume: PAU-001 and PAU-002 are implemented. See
 sdd-docs/reviews/pause.md. Error handling is the next debugging increment.
+
+DEBUG error pauses: DBG-001–003 are implemented. Each new language
+increment must include a runnable example. See sdd-docs/reviews/debug.md.

@@ -9,7 +9,7 @@ Other input counts, output flags, and numeric/operator rules require main-text v
 Restricted movement/procedure support does not imply complete historical grammar or numeric compatibility.
 REPEAT and BACKWARD are user-profile extensions, not additional manual coverage rows.
 
-The index contains 195 recorded command and subcommand rows. Of these, 99 have a restricted implementation. Remaining rows are pending, including scope-dependent device and system operations.
+The index contains 195 recorded command and subcommand rows. Of these, 100 have a restricted implementation. Remaining rows are pending, including scope-dependent device and system operations.
 
 | ID | Command | Abbreviation | Source row | Status |
 | --- | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ The index contains 195 recorded command and subcommand rows. Of these, 99 have a
 | CMD-023 | .CTYO | — | PDF 81 | Pending |
 | CMD-024 | CTYOWAIT | — | PDF 81 | Pending |
 | CMD-025 | .DATE | — | PDF 81 | Pending |
-| CMD-026 | DEBUG | — | PDF 81 | Pending |
+| CMD-026 | DEBUG | — | PDF 81 | Implemented in restricted profile |
 | CMD-027 | DEFINEARRAY | DEFAR | PDF 81 | Implemented in restricted profile |
 | CMD-028 | DIFFERENCE | — | PDF 81 | Implemented in restricted profile |
 | CMD-029 | DISPLAY | — | PDF 81 | Pending |

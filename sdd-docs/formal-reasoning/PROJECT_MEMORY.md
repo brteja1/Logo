@@ -215,3 +215,7 @@ passed. See logo/trace/. Pause and Windows acceptance remain open.
 
 Pause and resume: LOGO-PAUSE-001 passed. Linux suite, build and Chromium
 passed. See logo/pause/. Error handling and Windows acceptance remain open.
+
+DEBUG error pauses: LOGO-DEBUG-001 passed. Linux suite, build and
+Chromium passed. Include a runnable example with each new language
+increment. Error handlers and Windows acceptance remain open.

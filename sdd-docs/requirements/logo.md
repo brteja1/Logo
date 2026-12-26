@@ -1151,3 +1151,22 @@ and global names. A command error leaves the pause active. A standalone
 CONTINUE or CO resumes execution. These words report an error in
 ordinary execution. Stop cancels the suspended execution. This increment
 does not specify DEBUG or the manual's control key bindings.
+
+## Error pause
+
+DBG-001: AIM-313 PDF page 66, section 16.2, defines DEBUG as a command
+with no inputs. It toggles error pauses. The browser starts with this
+mode off and Reset turns it off. The mode applies to subsequent
+executions in the same session.
+
+DBG-002: With the mode on, a Logo runtime error in a procedure reports
+the error and opens the paused prompt at that call. CO resumes at
+the next direct source row of that procedure. The program skips the
+remainder of the failing row and retains completed effects. This
+browser profile uses normal error handling for compilation errors,
+top-level commands and commands submitted at a paused prompt.
+Stop cancels a debug pause. Error handlers and control keys have
+separate contracts.
+
+DBG-003: Supply a standalone browser example. Show an error pause,
+inspection of a local input and successful continuation.

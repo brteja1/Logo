@@ -18,7 +18,7 @@ Object.assign(arity, { MAKE: 2, LOCAL: 1, OUTPUT: 1, GO: 1, TOPLEVEL: 0, SETTURT
 Object.assign(reporters, { THING: 1, XCOR: 0, YCOR: 0, HEADING: 0, HERE: 0, PENP: 0, SNAP: 0 });
 Object.assign(arity, { DEFINEARRAY: 3, STORE: 3 });
 Object.assign(reporters, { GET: 2, ASIZE: 1, CONTENTS: 0, TEXT: 1, BURIED: 0, REQUEST: 0, TYPEIN: 0, CLOCK: 0, DATE: 0, TIME: 0, LEVEL: 0, RUN: 1 });
-Object.assign(arity, { PRINTOUT: 1, ERASE: 1, BURY: 1, POTS: 0, SETASIZE: 1, WAIT: 1, HELLO: 0, GOODBYE: 0, RUN: 1, TRACE: 1, STEP: 1, PAUSE: 0, CONTINUE: 0 });
+Object.assign(arity, { PRINTOUT: 1, ERASE: 1, BURY: 1, POTS: 0, SETASIZE: 1, WAIT: 1, HELLO: 0, GOODBYE: 0, RUN: 1, TRACE: 1, STEP: 1, PAUSE: 0, CONTINUE: 0, DEBUG: 0 });
 const workspaceCommands = new Set(['PRINTOUT', 'ERASE', 'BURY', 'POTS', 'TRACE', 'STEP']);
 const groupedArrays = { DEFINEARRAY: [3, 5], STORE: [3, 5], GET: [2, 4] };
 function checkArrayArity(name, count, line) {
@@ -513,7 +513,7 @@ function normalizeMotionStart(state) {
   if (Math.abs(state.x) > 200) state.x = wrappedCoordinate(state.x);
   if (Math.abs(state.y) > 200) state.y = wrappedCoordinate(state.y);
 }
-export function createState() { return { x: 0, y: 0, heading: 0, penDown: true, visible: true, wrap: false, bounded: false }; }
+export function createState() { return { x: 0, y: 0, heading: 0, penDown: true, visible: true, wrap: false, bounded: false, debug: false }; }
 export function setWrap(state, enabled) {
   const wasWrapped = state.wrap;
   state.wrap = enabled;
@@ -771,7 +771,26 @@ export function* execute(program, state = createState(), emit = () => {}) {
       }
     }
   }
+  function skipSourceRow(base) {
+    const call = frames[base];
+    const sourceLine = call.body[call.pc - 1].line;
+    frames.length = base + 1;
+    while (call.body[call.pc]?.line === sourceLine) call.pc++;
+  }
   function* run(base) {
+    for (;;) {
+      try {
+        return yield* runCommands(base);
+      } catch (error) {
+        if (!(error instanceof LogoError) || !state.debug || base === 0 ||
+            frames[base]?.kind !== 'call' || frames.some(frame => frame.kind === 'prompt')) throw error;
+        diagnostic(`! ${error.message}`);
+        skipSourceRow(base);
+        yield* pauseConsole(error.line);
+      }
+    }
+  }
+  function* runCommands(base) {
     while (frames.length > base) {
       const frame = frames.at(-1);
       if (frame.pc === frame.body.length) {
@@ -803,10 +822,10 @@ export function* execute(program, state = createState(), emit = () => {}) {
       } else if (name === 'PAUSE') {
         const call = frames[base];
         if (base === 0 || call.kind !== 'call') fail('PAUSE needs a procedure call.', line);
-        const sourceLine = call.body[call.pc - 1].line;
-        frames.length = base + 1;
-        while (call.body[call.pc]?.line === sourceLine) call.pc++;
+        skipSourceRow(base);
         yield* pauseConsole(line);
+      } else if (name === 'DEBUG') {
+        state.debug = !state.debug;
       } else if (name === 'CONTINUE') {
         fail('CONTINUE needs a paused prompt.', line);
       } else if (name === 'WAIT') {

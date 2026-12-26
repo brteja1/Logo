@@ -13,3 +13,8 @@ for each example. Read the printed results in the command pane.
 | [Math and logic](math-and-logic.logo) | Prefix and infix arithmetic, grouping, floating-point numbers, trigonometry, random digits, comparisons, and Boolean logic. | The first line shows 14 and 20. The last line shows a digit from 0 to 9. |
 | [Snapshot stamps](snapshot-stamps.logo) | `NEWSNAP`, `SNAP`, `DISPLAY`, `WIPE`, and `WC`. | Two copies of a triangle form a new picture. The program removes the original and its direct copies, clears the screen, and draws the saved pair again. |
 | [Christmas tree](christmas-tree.logo) | Several drawing procedures with inputs, pen moves, and loops. | The tree has ornaments, a star, and presents. |
+
+[Debug pause](debug-pause.logo) starts with DEBUG off. Run it once in a
+fresh workspace. The missing variable causes an error and opens the
+paused prompt. Enter `PRINT :READING` to see `42`. Enter `CO` to resume.
+The program prints `REACHED THE NEXT LINE` and turns DEBUG off.
