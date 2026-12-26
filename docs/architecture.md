@@ -2,7 +2,7 @@
 
 Status: architecture of the current browser implementation. The full manual target still needs later design increments.
 
-The [project specification](spec.md) defines scope and behavior. The [detailed requirements](sdd-docs/requirements/logo.md) retain authoritative IDs and change decisions. This document describes existing implementation choices. It does not settle unresolved historical semantics.
+The [project specification](spec.md) defines scope and behavior. The [detailed requirements](../sdd-docs/requirements/logo.md) retain authoritative IDs and change decisions. This document describes existing implementation choices. It does not settle unresolved historical semantics.
 
 ## System structure
 
@@ -10,7 +10,7 @@ The browser owns program text, execution state and drawing state. Node.js runs b
 
 ```mermaid
 flowchart LR
-  Text[Compact and expanded editors] --> App[Browser controller]
+  Text[Prompt and single modal editor] --> App[Browser controller]
   Assist[Indentation and completion] --> Text
   Examples[Static examples] --> App
   Files[Local program files] <--> App
@@ -28,7 +28,8 @@ flowchart LR
 | --- | --- |
 | `index.html` | Workspace, controls, textareas, overlay, status areas and protection dialogs |
 | `style.css` | Terminal appearance, viewport layout, source layers and overlay sizing |
-| `src/app.js` | Source synchronization, execution scheduling, drawing, dialogs and file operations |
+| `src/app.js` | Session actions, execution scheduling, drawing, dialogs and file operations |
+| `src/session.js` | Draft, active source, saved baseline, procedures, filename and bounded history |
 | `src/logo.js` | Compilation, diagnostics, turtle state and execution generator |
 | `src/highlight.js` | Escaped source markup for syntax colors |
 | `src/assist.js` | Indentation edits, completion vocabulary, templates and keyboard interactions |
@@ -38,7 +39,9 @@ flowchart LR
 
 ## Compiler boundary
 
-`compile(source)` returns `{ main, procedures }`. It normalizes line endings and parses supported source without drawing effects. Procedure discovery collects signatures before bodies are parsed. This permits calls to definitions that occur later in the source.
+`compile(source, active = new Map())` returns `{ main, procedures }`. It normalizes line endings and parses supported source without drawing effects. Procedure discovery collects signatures before bodies are parsed. This permits calls to definitions that occur later in the source.
+
+Prompt compilation copies active procedure records and retains their compiled bodies. It does not mutate the active table or replay program main commands. Whole-program Apply and Load compile with an empty initial table.
 
 The compiler retains source line locations. It creates command objects with a canonical name, arguments and line. REPEAT objects also contain a parsed body. Arguments represent integer literals, quoted words, nested list literals, input references, or reporter expressions. Procedure records contain input names and a command body.
 
@@ -58,7 +61,7 @@ Procedure calls push call frames. Body completion pops a frame. Repeat completio
 
 Movement computes and validates the destination before it emits a line or commits coordinates. Drawing callbacks receive `{ type: 'line', from, to }` or `{ type: 'clear' }`. Text output uses `{ type: 'text', text }`. The browser provides the callback used in production. Errors retain earlier completed effects.
 
-The existing [stack mapping](sdd-docs/formal-reasoning/logo/core/catalog-lookups.md) maps array-end push/pop to the catalog Stack operations through sequence reversal. Dynamic name lookup comes from the language contract. No compiled theorem witness or proof of full interpreter correctness is claimed.
+The existing [stack mapping](../sdd-docs/formal-reasoning/logo/core/catalog-lookups.md) maps array-end push/pop to the catalog Stack operations through sequence reversal. Dynamic name lookup comes from the language contract. No compiled theorem witness or proof of full interpreter correctness is claimed.
 
 ## Scheduling and cancellation
 
@@ -78,29 +81,23 @@ The backing store is raster data. This design does not retain a vector scene or 
 
 ## Source and editor state
 
-The compact textarea is the canonical program source. Overlay input copies its value to that textarea before both highlight layers are refreshed. The expanded view is synchronized with the canonical value. Selection transfers when opening or closing the overlay.
+Session owns the exact-text draft, active source, saved baseline, compiled program, filename and history. The modal textarea edits that draft. Apply compiles before assignment. Load first prepares a compiled candidate, then commits all source and definition fields after protection succeeds. Prompt compilation reads active procedures without installing definitions. History retains at most 100 entries.
 
-Each textarea has a matching noninteractive source layer. The highlighter escapes text before inserting markup. Native textareas retain keyboard editing and selection. Highlight markup is presentation data and is not compiled as HTML or executed as JavaScript.
+The highlighter escapes source markup. A transparent native textarea overlays the syntax layer. Assistance uses draft vocabulary in the editor and an explicit active-vocabulary provider at the prompt. Prompt Enter executes; editor Enter indents. Composition and read-only states suppress assistance. EDIT selects source in this same textarea; it does not create another procedure buffer.
 
-Assistance runs only in the overlay. Pure helpers calculate indentation and replacement ranges. Completion metadata includes supported command signatures and procedures/input names found in current source. Accepted edits use `setRangeText`, update canonical source and refresh both views. Read-only and composition guards prevent assistance from changing locked or incomplete input.
+A native modal covers the canvas with slight transparency and backdrop blur. CSS feature and reduced-transparency checks select an opaque fallback. The underlying drawing remains in its backing canvas. No pan or zoom is part of this increment.
 
-The native modal dialog contains the large editor and examples. Browser focus behavior supports modal navigation. Example insertion uses the same source protection transaction as destructive replacement. Examples do not execute on selection.
+## File and session transitions
 
-## Files, dialogs and dirty state
+Load validates UTF-8, text control characters and Logo compilation before protection and commit. Save exports the exact draft using a Blob and object URL. The filename is the loaded name or program.logo. A separate user confirmation changes the saved baseline; the browser does not prove disk completion. Save never applies definitions.
 
-A baseline string records the accepted source after initial load, file load or clear. Comparing canonical source with this baseline determines whether source is dirty. A normal export does not advance the baseline.
+The busy flag serializes confirmation and replacement. Native dialogs return Save, Discard or Cancel. Reset requests protection before it invalidates the execution generation. An approved reset clears session fields, turtle, ink, output and input state. Cancel does not stop execution. Stop invalidates the current generation and retains the other state.
 
-Load reads a selected file into memory, decodes UTF-8 with fatal errors and rejects disallowed control characters. It validates the container before prompting to replace source. Valid text is retained for editing even if Logo compilation fails.
-
-Save creates a UTF-8 Blob and object URL, starts a `program.logo` download and later revokes the URL. The application cannot confirm disk completion. Destructive Save therefore uses a separate retained-file confirmation.
-
-The `busy` flag serializes replacement transactions. Running state and busy state control edit locks and replacement controls. Native dialogs return Save, Discard or Cancel decisions. Before-unload protection requests a browser warning for dirty source. Browsers control the final warning and download behavior.
-
-Source and ink live in memory. The current design has no persistent workspace database, server account or program-upload path.
+Before-unload protection requests a browser warning for dirty source. Source and drawing remain in page memory. There is no persistent storage, account or upload path. Read [the session mapping](../sdd-docs/architecture/session.md) for requirement links and the state interpretation.
 
 ## Build and hosting
 
-The project uses native ES modules and Node.js 22 or later. `npm test` runs the interpreter, editor and build checks. `npm run build` recreates `dist/` and copies HTML, CSS and five runtime JavaScript modules. No package installation, bundler or TypeScript compilation is required by the current implementation.
+The project uses native ES modules and Node.js 22 or later. `npm test` runs the interpreter, editor, values, session and build checks. `npm run build` recreates `dist/` and copies HTML, CSS and six runtime JavaScript modules. No package installation, bundler or TypeScript compilation is required by the current implementation.
 
 Relative asset paths support a GitHub Pages repository path. Serve `dist/` over HTTP for local operation. Production publication and hosted acceptance remain pending. Observability tools and SDD evidence are development tools and are excluded from production assets.
 
@@ -112,14 +109,14 @@ Detailed records stay under `sdd-docs/`. The database stores declared stage inpu
 
 The local observability browser reads project task registrations, work records and document snapshots. Its snapshots require explicit refresh when documents change. Resolved navigation links do not complete the underlying work. Preserve earlier failures and uncertainty rather than replacing them with inferred success.
 
-The [value review](sdd-docs/implementation/values.md) records 38 automated tests and 54 focused Linux browser checks. Read the [consolidation record](sdd-docs/changes/consolidation.md) for current checks. Windows acceptance, broad accessibility and file recovery coverage, complete command coverage and historical numeric equivalence remain open.
+Read [the session review](../sdd-docs/reviews/session.md) for current checks and limits. Earlier value and consolidation results remain historical evidence. Windows acceptance, broad accessibility and file recovery coverage, complete command coverage and historical numeric equivalence remain open.
 
 ## Design work still required
 
-The [remaining command plan](sdd-docs/plans/all-commands.md) governs later increments. Resolve remaining historical expression, arithmetic and scope rules before extending compilation and evaluation. Arrays, procedure return values, console input, workspace operations, display snapshots and debugging need their own validated contracts and representation choices.
+The [remaining command plan](../sdd-docs/plans/all-commands.md) governs later increments. Resolve remaining historical expression, arithmetic and scope rules before extending compilation and evaluation. Arrays, procedure return values, console input, workspace operations, display snapshots and debugging need their own validated contracts and representation choices.
 
 Pending input must retain a Stop path. Display snapshots need explicit ownership and lifetime rules. New features must retain current file protection, layout and cancellation behavior. Their final APIs and representations are not selected here.
 
 ## Data and text output
 
-The parser now builds literal, reference and reporter expression nodes. Finite nested arrays represent lists. Strings and numeric values represent words. Reporter evaluation produces command inputs before effects. Text events go to a collapsed browser console. It retains the last 100000 characters with a notice. See [the value design and Sequence mapping](sdd-docs/architecture/values.md). This mapping is not a proof.
+The parser now builds literal, reference and reporter expression nodes. Finite nested arrays represent lists. Strings and numeric values represent words. Reporter evaluation produces command inputs before effects. Text events go to the compact transcript over the canvas. It retains the last 100000 characters with a notice. See [the value design and Sequence mapping](../sdd-docs/architecture/values.md). This mapping is not a proof.

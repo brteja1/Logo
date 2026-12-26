@@ -1,0 +1,124 @@
+# Logo project specification
+
+Status: current project summary. Full AIM-313 compatibility is incomplete.
+
+This document brings the approved requirements into one project view. The [detailed requirements](../sdd-docs/requirements/logo.md) retain the requirement IDs, historical revisions, source clauses and change decisions. This summary does not add requirements or change their precedence. Later approved scope clauses replace conflicting earlier clauses. Read the [source register](../sdd-docs/requirements/sources.md) when a historical rule is uncertain.
+
+## Purpose and baseline
+
+Build an interactive Logo programming environment for learning and drawing. Use the December 1974 MIT LOGO Manual, AIM-313, by L. E. Goodman as the historical baseline. The user supplied [the scanned manual](AIM-313.pdf).
+
+The original 1970–1971 target was replaced by this baseline. Modern Logo behavior must not fill historical gaps without evidence and an approved requirement change.
+
+The approved target includes the remaining language and graphics commands. Physical devices and PDP-11 file operations are excluded. Browser program Load and Save remain required. Excluded commands remain visible in the historical inventory so source coverage is preserved.
+
+Requirement groups: USR-004, USR-012–013, SCOPE-001–005 and ALL-001–003.
+
+## Platform and delivery
+
+The application is a static HTML, CSS and JavaScript site. The user prefers TypeScript or JavaScript and GitHub Pages deployment. The current implementation uses JavaScript ES modules. It does not need an application server to execute Logo.
+
+Build and browser operation must work on Windows and Linux. Production assets must use relative paths suitable for a GitHub Pages project URL. Document the required tools and supported platform choices. Browser versions and full platform acceptance remain open.
+
+The current build requires Node.js 22 or later. It uses no external packages. The production artifact is `dist/`. A local static server is needed to open the application through HTTP. Deployment has not been performed. Native installers and offline operation are not current guarantees.
+
+Requirement groups: USR-008–009, PLAT-001–006 and WEB-001–007.
+
+## Language contract
+
+Implement the manual through validated increments. Each affected group needs source-based semantics before design and implementation. Unsupported commands must produce an error. An empty implementation does not satisfy a command requirement.
+
+The target covers values and evaluation, procedure definitions and calls, names and dynamic scope, data operations and arrays, control flow, console input and output, workspace operations, graphics, debugging and error handling. The [remaining command plan](../sdd-docs/plans/all-commands.md) describes these groups.
+
+The [command inventory](../sdd-docs/requirements/manual-command-inventory.md) records 195 index rows, including subcommands and excluded operations. It is not a complete grammar. Its initial status counts predate later graphics additions. Do not use that count as current implementation coverage. Operators, special syntax and main-text definitions also need review.
+
+### Implemented profile
+
+| Area | Current support |
+| --- | --- |
+| Movement | FORWARD/FD, BACK/BK/BACKWARD, RIGHT/RT, LEFT/LT |
+| Pen and display clearing | PENUP/PU, PENDOWN/PD, CLEARSCREEN/CS, WIPECLEAN/WC |
+| Position and direction | HOME, SETX, SETY, SETXY, SETHEADING |
+| Visibility | HIDETURTLE/HT, SHOWTURTLE/ST |
+| Procedures | TO, END, word and list inputs, nested calls, dynamic input lookup, STOP |
+| Iteration | REPEAT with bracketed instruction lists and nested bodies |
+| Data | Word and list literals; COUNT, FIRST/F, LAST/L, BUTFIRST/BF, BUTLAST/BL, WORD, SENTENCE/SE, LIST, FPUT, LPUT, WORDP, LISTP, EMPTYP, EQUAL |
+| Text output | PRINT/PR, TYPE, FPRINT |
+
+Commands and names are case-insensitive in this profile. Inputs can be integer literals, quoted words, nested list literals, colon-prefixed procedure input references, or supported reporter expressions. Arithmetic, general variables and procedure return values remain pending. Numeric commands retain their integer checks. Procedure names and input names must match the supported name syntax. Duplicate procedure names, duplicate inputs and reserved command names are rejected.
+
+Procedure definitions occupy source lines. Optional procedure line numbers must increase. The whole source is compiled before execution. A syntax error therefore leaves the drawing unchanged. Runtime errors retain effects from commands that already finished. Diagnostics identify the source line.
+
+Input lookup searches the active frames from newest to oldest. A procedure has its own input map. STOP exits the nearest procedure or top-level call context, including its active REPEAT bodies. The application Stop control cancels the entire run.
+
+REPEAT counts are nonnegative safe integers. The count is evaluated once on entry. A body can span lines and contain nested loops or calls. Empty and very large loops remain cancellable during execution. Instruction-list nesting is limited to 128. Active execution frames are limited to 256.
+
+REPEAT, BACKWARD and unnumbered procedure lines are explicit browser-profile extensions. Their implementation does not establish AIM-313 equivalence.
+
+Requirement groups: CORE-001–003, SCOPE-002–005, REP-001–004 and VAL-001–007.
+
+### Drawing behavior
+
+The logical display is 400 by 400 units. The center is `(0, 0)`. Positive Y points up. Heading zero points up. Heading increases clockwise and is normalized to `[0, 360)`.
+
+The turtle starts at the center, visible, with the pen down. Movement draws when the pen is down. Hiding the turtle hides its marker and retains drawing behavior.
+
+The current profile uses NOWRAP. Coordinates must remain in `[-200, 200]`. Movement and setter inputs use the range `-32768` through `32767`. A failed movement or setter must not change position or add its line. Movement uses host floating-point trigonometry, with a small boundary tolerance. It does not reproduce PDP-11 numeric precision.
+
+HOME draws to the center when the pen is down, then sets heading to zero. SETX, SETY and SETXY draw to the new position when the pen is down. SETHEADING changes direction without drawing. CS clears the drawing and resets position and heading. WC clears the drawing and retains position and heading. These operations retain pen and visibility state.
+
+Wrapping, position reporters, complete numeric semantics and advanced display operations remain pending.
+
+Requirement groups: A74-016–017, HOM-001–002 and GFX-001–004.
+
+## Workspace and execution controls
+
+One continuous canvas fills the workspace. Compact Run, Stop, Load, Save, Edit and Reset controls occupy one corner. The filename and separate source-state labels occupy another corner. The lower `?` prompt and compact expandable transcript remain over the canvas. Controls have accessible names and hit areas of at least 40 CSS pixels. At 640 by 480, required controls remain reachable. Resize retains drawing and interpreter state.
+
+Enter executes the complete prompt against active procedures. Shift+Enter inserts a newline. Run first applies the draft, then executes its top-level commands. Neither action implicitly clears the drawing. Stop cancels execution and retains completed effects and procedures. Invalid compilation has no execution effects. Runtime errors retain earlier completed effects.
+
+The draft, active source and saved source are separate exact-text states. Apply validates the complete draft before replacing active definitions. Invalid Apply retains the draft and last valid definitions. Changes not applied and Unsaved changes are separate labels. Closing the editor retains its draft without Apply and focuses the prompt.
+
+Editing and new execution or replacement requests are blocked during execution. Stop and Reset remain available outside confirmation transactions. Reset protects dirty source first. After approval, it cancels execution and clears source, definitions, drawing, output, history and filename. It restores the initial visible turtle at the center with heading zero and pen down. Cancel leaves the session unchanged; a running program can progress while confirmation is open.
+
+At initial page load, the existing example is clean and its definitions are active without execution. Reset creates an empty clean session. No persistent workspace storage is added.
+
+Requirement groups: USR-026 and SES-001–003,007,010–012. Their explicit precedence replaces earlier layout and combined-control clauses.
+
+## Files and unsaved source
+
+Load decodes local UTF-8 plain text and validates its complete Logo source before replacement. It protects unsaved source with Save, Discard and Cancel. Success replaces draft, active definitions, loaded baseline and filename together. Load does not execute main commands or clear turtle state, drawing or output. Invalid or cancelled Load retains those values.
+
+Save exports the exact draft under the loaded filename or program.logo. Warn when the draft has unapplied changes. Export preparation is not proof that a file reached disk. An explicit saved-file confirmation changes the saved baseline. Saving does not Apply. Cancelling a later replacement retains source and definitions, even if Save was separately confirmed.
+
+Request browser exit protection for dirty source. Program content stays in the browser. Downloaded files are outside session Reset.
+
+Requirement groups: FILE-001–006 as replaced by SES-008.
+
+## Expanded program editor
+
+Use Edit or bare EDIT/ED to open the only program editor. EDIT name or ED name selects an active procedure in that same draft. Primitive names and unknown procedures fail. If the active procedure is absent from the draft, open that draft and report the missing definition. A TO-led prompt opens a protected definition draft for Apply; it does not install or execute it.
+
+AIM-313 supports named EDIT/ED. Bare EDIT/ED, modal source selection, Apply and draft transactions are approved browser extensions. Full historical terminal editing and interactive numbered-line TO mode remain future work.
+
+The modal has slight transparency and backdrop blur. Text remains sharp. Opaque fallback applies when blur is unavailable or reduced transparency is requested. Native focus containment and Escape dismissal apply. Close retains the draft. Apply, Run, Stop, Close and six protected examples are available there.
+
+The editor provides syntax colors, indentation, Tab/Shift+Tab, draft procedure/input completion and TO/REPEAT templates. Prompt completion instead uses implemented primitives and active procedures with their signatures. It excludes inactive draft names and procedure-local input references. EDIT/ED suggestions are prompt-only. Enter executes the prompt even with suggestions open. Tab accepts a suggestion, Ctrl+Space opens suggestions and arrow keys select. Escape dismisses completion before closing the editor. Composition and read-only states suppress assistance.
+
+The transcript retains at most 100000 characters with a truncation notice. Internal scrolling and expansion expose older retained output. Prompt history retains at most 100 entries. Boundary Up/Down recalls history when suggestions are closed. Suggestions and output use safe text.
+
+Requirement groups: retained EDT-001,003,005–008 and SES-004–009.
+
+## Verification and remaining work
+
+The [session review](../sdd-docs/reviews/session.md) gives the current test results, build hashes and review limits. Earlier value and consolidation checks remain historical evidence. These results cover selected behavior. They do not establish full historical or platform conformance.
+
+Pending work includes remaining manual commands, historical grammar and numeric decisions, Windows acceptance, broader browser/file/accessibility acceptance, full coverage reconciliation and review of stale SDD outcomes. Full ASD-STE100 dictionary compliance is also unverified. The requested external semantics download remains incomplete. That project is a reference and does not execute Logo.
+
+The proposed external observability skill verification update has not been applied. The user now requests SDD consolidation and a local commit of the current state. Read [the current review](../sdd-docs/reviews/consolidation-session.md). Optional observability is off for this task. Push and publication are not authorized.
+
+See [the editor review](../sdd-docs/implementation/editor.md), [current architecture](architecture.md), [project records](../sdd-docs/README.md) and [remaining command plan](../sdd-docs/plans/all-commands.md). A passed incremental gate does not establish full-language completion.
+
+## Words and lists increment
+
+VAL-001–007 define the implemented data and output subset. Read [the review](../sdd-docs/implementation/values.md). Arithmetic, general variables and the complete historical grammar remain pending. Windows has not been checked because no Windows machine is available.

@@ -1,0 +1,44 @@
+[
+  {
+    "source": "index.html",
+    "generated": "dist/index.html",
+    "sha256": "4842881a5b14cf4809498757304a3f5fee2f295de9f7d12058fe0e78382e40f3",
+    "bytes": 6765
+  },
+  {
+    "source": "style.css",
+    "generated": "dist/style.css",
+    "sha256": "9ebcae777fa0e12fda2ed267b783366d6b025b2fd74a1265410b591c6ed25997",
+    "bytes": 7995
+  },
+  {
+    "source": "src/app.js",
+    "generated": "dist/src/app.js",
+    "sha256": "cd77731c753cdaa0b5ab66f4c7a6ab54893ce1d06490d59fe7070ee64755aacc",
+    "bytes": 13349
+  },
+  {
+    "source": "src/assist.js",
+    "generated": "dist/src/assist.js",
+    "sha256": "b47c96a5259c3375dd67bd3845f55220603489c9bbb331937a7a3f82b5e82565",
+    "bytes": 10234
+  },
+  {
+    "source": "src/examples.js",
+    "generated": "dist/src/examples.js",
+    "sha256": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+    "bytes": 1998
+  },
+  {
+    "source": "src/highlight.js",
+    "generated": "dist/src/highlight.js",
+    "sha256": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+    "bytes": 1155
+  },
+  {
+    "source": "src/logo.js",
+    "generated": "dist/src/logo.js",
+    "sha256": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6",
+    "bytes": 13647
+  }
+]

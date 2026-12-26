@@ -37,3 +37,34 @@ Use the current requirements without adding behavior.
 Check the latest gate, correct the project summaries, run the existing tests, and build `dist/`.
 Record hashes, review traceability, refresh task navigation, and commit the checked files.
 See [the result](sdd-docs/changes/consolidation.md).
+
+## Responsive interface increment
+
+The user approved modern phone/desktop controls and canvas navigation. Gate LOGO-MOBILE-001 validated the changed contract before implementation. Read [the completed scoped plan](sdd-docs/plans/mobile.md) and [the review](sdd-docs/reviews/mobile.md). Windows and real Android acceptance remain open. No commit or publication is part of this increment.
+
+## Document location change
+
+Move the project summaries to docs/spec.md and docs/architecture.md. Update current links and navigation. Check local link targets and append current SDD fingerprints. Preserve historical evidence. See sdd-docs/changes/document-paths.md.
+
+## Layout rollback
+
+The user rejected the responsive layout. LOGO-LAYOUT-REVERT-001 restores the interface from 55a6fc2. The mobile plan is withdrawn. Keep the document move to docs/. Read sdd-docs/changes/layout-revert.md.
+
+## Shared session and continuous canvas
+
+The user approved USR-026 and SES-001–012. Gate LOGO-SESSION-001 passed before design and implementation. Follow the [session plan](sdd-docs/plans/session.md), [design](sdd-docs/architecture/session.md) and [review](sdd-docs/reviews/session.md). The continuous canvas, prompt, shared procedures, blurred editor and Reset replace the restored interface. Keep the docs/ move and earlier evidence. Save the build in dist/. This increment does not include a commit, push or publication. Windows and full historical acceptance remain open.
+
+## Current state consolidation, 2026-12-26
+
+The user now requests SDD consolidation and a local commit of the current work.
+This request authorizes a commit of the shared session and retained project records.
+It does not authorize a push or publication. Optional observability is off for this task.
+
+1. Check the database and current requirement gate. Preserve stale historical records.
+2. Run the existing automated tests, build, and focused Linux browser checks.
+3. Check source and build equality, document links, and review traceability.
+4. Record the maintenance and review outcomes with current input hashes.
+5. Save the generated assets and commit the checked state.
+
+Read [the current result](sdd-docs/changes/consolidation-session.md) and
+[the current review](sdd-docs/reviews/consolidation-session.md).

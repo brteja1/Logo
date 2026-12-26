@@ -45,8 +45,9 @@ export class LogoError extends Error {
 const fail = (message, line) => { throw new LogoError(message, line); };
 
 // Compilation is separate from execution so syntax errors have no drawing effects.
-export function compile(source) {
-  const procedures = new Map();
+export function compile(source, active = new Map()) {
+  // Copy records so prompt compilation cannot mutate the active program.
+  const procedures = new Map([...active].map(([name, procedure]) => [name, { ...procedure }]));
   const main = [];
   let current = null;
   let brackets = 0;
@@ -166,7 +167,9 @@ export function compile(source) {
     return body();
   }
 
-  for (const procedure of procedures.values()) procedure.body = commands(procedure.rows);
+  for (const procedure of procedures.values()) {
+    if (!active.has(procedure.name)) procedure.body = commands(procedure.rows);
+  }
   return { main: commands(main), procedures };
 }
 

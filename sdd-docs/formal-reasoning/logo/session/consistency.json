@@ -1,0 +1,14 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "776a6f50b5cdcf68a970d0266ff4ad8dfbd514e4165b402c18374db90c4cb644"
+  },
+  "method": "Direct whole-clause constructive state review, precedence reconciliation and required-input coverage; same-agent review, no compiled proof",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/session/consistency.md",
+    "sdd-docs/formal-reasoning/logo/session/catalog-lookup-log.md",
+    "sdd-docs/formal-reasoning/logo/session/evidence/lts.json"
+  ],
+  "blockingGaps": []
+}

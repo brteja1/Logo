@@ -1,0 +1,55 @@
+PASS 320x640 no horizontal page overflow
+PASS 320x640 Run reachable
+PASS 320x640 canvas has useful area
+PASS 360x800 no horizontal page overflow
+PASS 360x800 Run reachable
+PASS 360x800 canvas has useful area
+PASS 412x915 no horizontal page overflow
+PASS 412x915 Run reachable
+PASS 412x915 canvas has useful area
+PASS 800x360 no horizontal page overflow
+PASS 800x360 Run reachable
+PASS 800x360 canvas has useful area
+PASS 640x480 no horizontal page overflow
+PASS 640x480 Run reachable
+PASS 640x480 canvas has useful area
+PASS 1280x900 no horizontal page overflow
+PASS 1280x900 Run reachable
+PASS 1280x900 canvas has useful area
+PASS portrait only Draw panel visible
+PASS main code editor touch size
+PASS touch bracket inserts and syncs
+PASS touch completion opens
+PASS touch completion accepts template
+PASS main editor indentation
+PASS touch tools preserve composition
+PASS switches preserve long source selection and scroll
+PASS rotation preserves source
+PASS keyboard-sized viewport retains editor and Run
+PASS examples menu opens modal and focuses select
+PASS overlay sync preserves source
+PASS Run keeps Code selected
+PASS text output and unread indicator
+PASS Output clears unread indicator
+PASS zoom modifies presentation
+PASS zoom upper bound
+PASS zoom lower bound
+PASS keyboard pan preserves state
+PASS mouse drag pans
+PASS one-finger drag pans
+PASS touch action scoped to canvas
+PASS running program exposes Stop
+PASS running program locks editors and touch tools
+PASS Stop preserves pan and source
+PASS Reset view preserves turtle state
+PASS Clear protects unsaved source
+PASS Cancel retains source
+PASS theme changes safely
+PASS editor text size changes
+PASS visible phone targets at least 48 pixels
+PASS desktop split view
+PASS output remains text
+PASS Program menu exports exact source
+PASS Load asks before replacing dirty source
+PASS Load imports exact source into both editors
+PASS native Escape closes overlay

@@ -1,0 +1,404 @@
+{
+  "build": {
+    "index.html": {
+      "source": "d6a4eb7225eefaa52d2e480bc5c16c4ab0c6c559a351195d97acb23114f1cde4",
+      "generated": "d6a4eb7225eefaa52d2e480bc5c16c4ab0c6c559a351195d97acb23114f1cde4"
+    },
+    "style.css": {
+      "source": "33337d6dd606f90a96c4972d1dbd33646e3d43a275f2b43d385f04b02c618010",
+      "generated": "33337d6dd606f90a96c4972d1dbd33646e3d43a275f2b43d385f04b02c618010"
+    },
+    "src/app.js": {
+      "source": "6112c209284b95994654bd2d111d0572b47db8604bffee1ba3fd10bdf2466a37",
+      "generated": "6112c209284b95994654bd2d111d0572b47db8604bffee1ba3fd10bdf2466a37"
+    },
+    "src/assist.js": {
+      "source": "1a8469f484085cc1a3fed34fec0a32b5110b96a2b59e76de63b13440fe68188f",
+      "generated": "1a8469f484085cc1a3fed34fec0a32b5110b96a2b59e76de63b13440fe68188f"
+    },
+    "src/examples.js": {
+      "source": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+      "generated": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e"
+    },
+    "src/highlight.js": {
+      "source": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+      "generated": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86"
+    },
+    "src/logo.js": {
+      "source": "190c7c824928a7b8c7812ed28fb1940fb7fbed8e03e5e045de1b813ddb2370cf",
+      "generated": "190c7c824928a7b8c7812ed28fb1940fb7fbed8e03e5e045de1b813ddb2370cf"
+    },
+    "src/session.js": {
+      "source": "0b929aefe44770d15174ff3b437b0b763bb83a026f671b77cdd4daeeeffe75ea",
+      "generated": "0b929aefe44770d15174ff3b437b0b763bb83a026f671b77cdd4daeeeffe75ea"
+    }
+  },
+  "links": [
+    {
+      "document": "README.md",
+      "target": "docs/spec.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "docs/architecture.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "sdd-docs/reviews/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "sdd-docs/reviews/session.md",
+      "exists": true
+    },
+    {
+      "document": "README.md",
+      "target": "sdd-docs/plans/all-commands.md",
+      "exists": true
+    },
+    {
+      "document": "PLAN.md",
+      "target": "sdd-docs/plans/core.md",
+      "exists": true
+    },
+    {
+      "document": "PLAN.md",
+      "target": "sdd-docs/changes/consolidation.md",
+      "exists": true
+    },
+    {
+      "document": "PLAN.md",
+      "target": "sdd-docs/plans/mobile.md",
+      "exists": true
+    },
+    {
+      "document": "PLAN.md",
+      "target": "sdd-docs/reviews/mobile.md",
+      "exists": true
+    },
+    {
+      "document": "PLAN.md",
+      "target": "sdd-docs/plans/session.md",
+      "exists": true
+    },
+    {
+      "document": "PLAN.md",
+      "target": "sdd-docs/architecture/session.md",
+      "exists": true
+    },
+    {
+      "document": "PLAN.md",
+      "target": "sdd-docs/reviews/session.md",
+      "exists": true
+    },
+    {
+      "document": "PLAN.md",
+      "target": "sdd-docs/changes/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "document": "PLAN.md",
+      "target": "sdd-docs/reviews/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "../sdd-docs/requirements/logo.md",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "../sdd-docs/requirements/sources.md",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "AIM-313.pdf",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "../sdd-docs/plans/all-commands.md",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "../sdd-docs/requirements/manual-command-inventory.md",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "../sdd-docs/reviews/session.md",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "../sdd-docs/reviews/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "../sdd-docs/implementation/editor.md",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "architecture.md",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "../sdd-docs/README.md",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "../sdd-docs/plans/all-commands.md",
+      "exists": true
+    },
+    {
+      "document": "docs/spec.md",
+      "target": "../sdd-docs/implementation/values.md",
+      "exists": true
+    },
+    {
+      "document": "docs/architecture.md",
+      "target": "spec.md",
+      "exists": true
+    },
+    {
+      "document": "docs/architecture.md",
+      "target": "../sdd-docs/requirements/logo.md",
+      "exists": true
+    },
+    {
+      "document": "docs/architecture.md",
+      "target": "../sdd-docs/formal-reasoning/logo/core/catalog-lookups.md",
+      "exists": true
+    },
+    {
+      "document": "docs/architecture.md",
+      "target": "../sdd-docs/architecture/session.md",
+      "exists": true
+    },
+    {
+      "document": "docs/architecture.md",
+      "target": "../sdd-docs/reviews/session.md",
+      "exists": true
+    },
+    {
+      "document": "docs/architecture.md",
+      "target": "../sdd-docs/plans/all-commands.md",
+      "exists": true
+    },
+    {
+      "document": "docs/architecture.md",
+      "target": "../sdd-docs/architecture/values.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "requirements/logo.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "requirements/sources.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "plans/logo.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "reviews/logo.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "formal-reasoning/logo/aim313-review.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "reviews/document-language.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "database/technical-vocabulary.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "../docs/spec.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "../docs/architecture.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "changes/consolidation.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "reviews/consolidation.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "architecture/mobile.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "plans/mobile.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "implementation/mobile.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "reviews/mobile.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "changes/layout-revert.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "architecture/session.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "plans/session.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "implementation/session.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "tests/session.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "reviews/session.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "changes/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/README.md",
+      "target": "reviews/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/changes/consolidation-session.md",
+      "target": "../reviews/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/changes/consolidation-session.md",
+      "target": "../formal-reasoning/logo/consolidation-session/README.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/reviews/consolidation-session.md",
+      "target": "../formal-reasoning/logo/consolidation-session/catalog-lookup-log.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/reviews/consolidation-session.md",
+      "target": "../formal-reasoning/logo/consolidation-session/evidence/manifest.json",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "../../../changes/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "../../../reviews/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "evidence/npm-test.txt",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "evidence/build.txt",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "evidence/browser-results.json",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "evidence/checks.json",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "evidence/toolchain.json",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "evidence/manifest.json",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "evidence/lts.json",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "../session/consistency.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "../session/contract-cases.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "../../../tests/session.md",
+      "exists": true
+    },
+    {
+      "document": "sdd-docs/formal-reasoning/logo/consolidation-session/README.md",
+      "target": "catalog-lookup-log.md",
+      "exists": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,12 @@
+PASS local task navigation API check
+Task: /linuxdev/localgit/Logo/sdd-docs/formal-reasoning/logo/mobile
+Context: mobile-20261226
+Owner: nested interface task under logo; logo requires sources. Parent project plan retained.
+All project edge targets resolve. No project gaps.
+requirements: /linuxdev/localgit/Logo/sdd-docs/requirements/logo.md SHA256 3e198e5200c47db946f14ab69df2629e9aacdb4232563e050666fb2aa2886a99
+design: /linuxdev/localgit/Logo/sdd-docs/architecture/mobile.md SHA256 6540bf448bd0173eb64708d4c5ec240545ed61a03572115854a7b0703483996d
+mapping: /linuxdev/localgit/Logo/sdd-docs/implementation/mobile.md SHA256 648617e315e52fc69313f4bebe2ca4b93ddb598150cb1df4508193a95301934c
+requirements: /linuxdev/localgit/Logo/sdd-docs/requirements/logo.md SHA256 3e198e5200c47db946f14ab69df2629e9aacdb4232563e050666fb2aa2886a99
+design: /linuxdev/localgit/Logo/docs/architecture.md SHA256 35117807c8e391f27e78831311b665aeb9e203ae0b003ae80ebdf97019acd3f3
+mapping: /linuxdev/localgit/Logo/sdd-docs/implementation/mobile.md SHA256 648617e315e52fc69313f4bebe2ca4b93ddb598150cb1df4508193a95301934c
+Attachments match current files. Agent-declared navigation is not proof of execution or acceptance.

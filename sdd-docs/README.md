@@ -14,7 +14,15 @@ Use the external SDD store tool with --project /linuxdev/localgit/Logo.
 A current input hash does not prove correctness or historical compatibility.
 No lifecycle proof ledger is claimed.
 
-Project entry documents: [specification](../spec.md) and [architecture](../architecture.md). These summarize approved requirements and the current implementation. The detailed requirement IDs remain authoritative.
+Project entry documents: [specification](../docs/spec.md) and [architecture](../docs/architecture.md). These summarize approved requirements and the current implementation. The detailed requirement IDs remain authoritative.
 
 - [Development consolidation](changes/consolidation.md): current checks, saved build and evidence limits.
 - [Consolidation review](reviews/consolidation.md): requirement and implementation traceability.
+
+- [Responsive interface design](architecture/mobile.md), [plan](plans/mobile.md), [implementation](implementation/mobile.md) and [review](reviews/mobile.md): historical phone/desktop UI evidence; withdrawn by the layout rollback.
+
+- [Layout rollback](changes/layout-revert.md): historical restored interface and retained document move.
+
+- [Shared session design](architecture/session.md), [plan](plans/session.md), [implementation](implementation/session.md), [tests](tests/session.md) and [review](reviews/session.md): current continuous canvas, shared procedures, blurred editor and Reset. Earlier layout records are historical.
+
+- [Current state consolidation](changes/consolidation-session.md) and [review](reviews/consolidation-session.md): fresh Linux checks, current input hashes, retained historical records and local commit scope. Optional observability is off.

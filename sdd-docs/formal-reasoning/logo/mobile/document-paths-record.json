@@ -1,0 +1,36 @@
+{
+  "id": "LOGO-DOC-PATHS-001",
+  "kind": "change",
+  "stage": "sdd-maintain",
+  "artifact": "sdd-docs/changes/document-paths.md",
+  "inputs": [
+    "AGENTS.md",
+    "README.md",
+    "PLAN.md",
+    "docs/spec.md",
+    "docs/architecture.md",
+    "sdd-docs/README.md",
+    "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/formal-reasoning/logo/mobile/document-links.txt",
+    "sdd-docs/formal-reasoning/logo/mobile/navigation-check.txt"
+  ],
+  "dependsOn": [
+    "LOGO-MOBILE-001"
+  ],
+  "dependencyComplete": true,
+  "suppliedRequirements": [
+    "User requested moving spec.md and architecture.md to docs/"
+  ],
+  "assumedRequirements": [],
+  "decisions": [
+    "Document location and relative links only; no new behavioral requirement or semantic gate"
+  ],
+  "status": "complete",
+  "summary": "Project summaries moved to docs; local links and current navigation hashes checked; historical records preserved.",
+  "gaps": [
+    "Same-agent review",
+    "Existing Windows, real Android and language acceptance limits remain"
+  ],
+  "next": "Serve the saved app at user request; changes remain uncommitted"
+}

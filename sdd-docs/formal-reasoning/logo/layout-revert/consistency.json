@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "cbc2a731a182a8c6cf1c6834a478dd37d96e35057f8d55edc75e6ab4310d5af2"
+  },
+  "method": "Direct whole-clause review with explicit withdrawal precedence and retained scenario witnesses; staged rollback contract only",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/layout-revert/consistency.md"
+  ],
+  "blockingGaps": []
+}

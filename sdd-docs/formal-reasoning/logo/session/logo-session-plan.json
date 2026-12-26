@@ -1,0 +1,36 @@
+{
+  "id": "LOGO-SESSION-PLAN",
+  "kind": "plan",
+  "stage": "sdd-plan",
+  "artifact": "sdd-docs/plans/session.md",
+  "inputs": [
+    "sdd-docs/architecture/session.md",
+    "sdd-docs/requirements/logo.md"
+  ],
+  "dependsOn": [
+    "LOGO-SESSION-DESIGN"
+  ],
+  "dependencyComplete": true,
+  "suppliedRequirements": [
+    "USR-026",
+    "SES-001",
+    "SES-002",
+    "SES-003",
+    "SES-004",
+    "SES-005",
+    "SES-006",
+    "SES-007",
+    "SES-008",
+    "SES-009",
+    "SES-010",
+    "SES-011",
+    "SES-012"
+  ],
+  "assumedRequirements": [],
+  "status": "complete",
+  "summary": "Implementation and verification tasks cover SES-001\u2013012.",
+  "gaps": [
+    "Scoped browser extension; full historical and platform acceptance remains open"
+  ],
+  "next": "sdd-implement"
+}

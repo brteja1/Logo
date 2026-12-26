@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "3e198e5200c47db946f14ab69df2629e9aacdb4232563e050666fb2aa2886a99"
+  },
+  "method": "Direct whole-document clause-family review with explicit revision precedence, retained-guarantee impact and required-scenario witnesses. Staged contract only; unresolved historical semantics remain future obligations.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/mobile/consistency.md"
+  ],
+  "blockingGaps": []
+}

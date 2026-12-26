@@ -1,0 +1,37 @@
+{
+  "context": "session-20261226",
+  "attachmentsMatch": true,
+  "checks": [
+    {
+      "task": "sdd-docs/formal-reasoning/logo",
+      "document": "requirements",
+      "sha256": "776a6f50b5cdcf68a970d0266ff4ad8dfbd514e4165b402c18374db90c4cb644"
+    },
+    {
+      "task": "sdd-docs/formal-reasoning/logo",
+      "document": "design",
+      "sha256": "b2ca46a5f4b74aec148150180ebdba4e68c229388959c981a77cd5c47eac70c7"
+    },
+    {
+      "task": "sdd-docs/formal-reasoning/logo",
+      "document": "mapping",
+      "sha256": "d6636d272dcd5689fa350f4ca25b038387e76640f23f99f1a0101db9f232c35e"
+    },
+    {
+      "task": "sdd-docs/formal-reasoning/logo/session",
+      "document": "requirements",
+      "sha256": "776a6f50b5cdcf68a970d0266ff4ad8dfbd514e4165b402c18374db90c4cb644"
+    },
+    {
+      "task": "sdd-docs/formal-reasoning/logo/session",
+      "document": "design",
+      "sha256": "b2ca46a5f4b74aec148150180ebdba4e68c229388959c981a77cd5c47eac70c7"
+    },
+    {
+      "task": "sdd-docs/formal-reasoning/logo/session",
+      "document": "mapping",
+      "sha256": "d6636d272dcd5689fa350f4ca25b038387e76640f23f99f1a0101db9f232c35e"
+    }
+  ],
+  "limit": "Static local validation only; final loopback API not checked because host access is blocked."
+}

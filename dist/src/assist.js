@@ -70,9 +70,10 @@ export function indentEdit(source, start, end, outdent = false) {
   const leading = outdent ? Math.min(2, (block.match(/^ */) ?? [''])[0].length) : -2;
   return { start: first, end: last, text, selectStart: Math.max(first, start - leading), selectEnd: Math.max(first, end - removed) };
 }
-export function installAssistance(input, list, hint, onChange) {
+export function installAssistance(input, list, hint, onChange, options = {}) {
   let candidates = [], selected = 0, dismissed = true, composing = false, forced = false;
-  const help = 'Enter: indent · Tab: complete or indent · Shift+Tab: unindent · Ctrl+Space: suggestions · Esc: dismiss';
+  const allItems = () => options.vocabulary ? options.vocabulary() : vocabulary(input.value);
+  const help = (options.prompt ? 'Enter: execute · Shift+Enter: new line' : 'Enter: indent') + ' · Tab: complete or indent · Shift+Tab: unindent · Ctrl+Space: suggestions · Esc: dismiss';
   function hide() { dismissed = true; forced = false; list.replaceChildren(); input.removeAttribute('aria-activedescendant'); }
   function apply(edit) {
     input.setRangeText(edit.text, edit.start, edit.end, 'end');
@@ -101,14 +102,15 @@ export function installAssistance(input, list, hint, onChange) {
   function refresh(explicit = false) {
     if (input.readOnly || composing || input.ownerDocument.activeElement !== input) { hide(); return; }
     if (explicit) forced = true;
-    candidates = suggestions(input.value, input.selectionStart, forced);
+    const { prefix } = tokenAt(input.value, input.selectionStart);
+    candidates = prefix || forced ? allItems().filter(item => item.name.startsWith(prefix.toUpperCase())) : [];
     selected = Math.min(selected, Math.max(0, candidates.length - 1));
     list.replaceChildren();
     if (!dismissed && candidates.length) {
       // Keep the active candidate visible while allowing the full vocabulary to scroll.
       candidates.forEach((item, index) => {
         const button = document.createElement('button'); button.type = 'button'; button.tabIndex = -1;
-        button.id = `completion-${index}`; button.setAttribute('role', 'option'); button.setAttribute('aria-selected', String(index === selected));
+        button.id = `${list.id}-${index}`; button.setAttribute('role', 'option'); button.setAttribute('aria-selected', String(index === selected));
         button.textContent = item.signature;
         button.onmousedown = event => { event.preventDefault(); accept(index); };
         list.append(button);
@@ -120,7 +122,7 @@ export function installAssistance(input, list, hint, onChange) {
       input.removeAttribute('aria-activedescendant');
       const word = tokenAt(input.value, input.selectionStart).token.toUpperCase();
       const line = input.value.slice(input.value.lastIndexOf('\n', input.selectionStart - 1) + 1, input.selectionStart);
-      const all = vocabulary(input.value);
+      const all = allItems();
       const item = all.find(item => item.name === word) ?? line.toUpperCase().split(/\s+/).reverse().map(token => all.find(item => item.name === token)).find(Boolean);
       hint.textContent = item ? `${item.signature} — ${item.hint}` : help;
     }
@@ -129,6 +131,7 @@ export function installAssistance(input, list, hint, onChange) {
   input.addEventListener('compositionend', () => { composing = false; onChange(); refresh(); });
   input.addEventListener('input', () => {
     if (input.readOnly || composing) return;
+    if (options.prompt) { selected = 0; dismissed = false; refresh(); return; }
     const position = input.selectionStart, first = input.value.lastIndexOf('\n', position - 1) + 1;
     const line = input.value.slice(first, input.value.indexOf('\n', first) < 0 ? undefined : input.value.indexOf('\n', first));
     if (/^\s*(END|\])\s*$/i.test(line)) {
@@ -153,11 +156,13 @@ export function installAssistance(input, list, hint, onChange) {
       if (open && !event.shiftKey) accept(selected);
       else { apply(indentEdit(input.value, input.selectionStart, input.selectionEnd, event.shiftKey)); hide(); }
     } else if (event.key === 'Enter' && !event.ctrlKey && !event.metaKey && !event.altKey) {
-      event.preventDefault(); apply(newlineEdit(input.value, input.selectionStart, input.selectionEnd)); hide();
+      if (options.prompt) {
+        if (!event.shiftKey) { event.preventDefault(); hide(); options.submit?.(); }
+      } else { event.preventDefault(); apply(newlineEdit(input.value, input.selectionStart, input.selectionEnd)); hide(); }
     }
   });
   for (const type of ['click', 'keyup', 'focus']) input.addEventListener(type, () => refresh());
   input.addEventListener('blur', hide);
   hint.textContent = help;
-  return { refresh, hide };
+  return { refresh, hide, get open() { return list.childElementCount > 0; } };
 }

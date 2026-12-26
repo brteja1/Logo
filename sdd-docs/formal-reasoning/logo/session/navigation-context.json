@@ -1,0 +1,39 @@
+{
+  "specification": [
+    {
+      "id": "session",
+      "title": "Approved shared session",
+      "explanation": "USR-026 and SES-001\u2013012 define the canvas, prompt, shared procedures, blurred editor and Reset. LOGO-SESSION-001 is validated.",
+      "source": "sdd-docs/requirements/logo.md"
+    }
+  ],
+  "review": [
+    {
+      "id": "user",
+      "title": "User approved requirements",
+      "explanation": "The user approved the UI and reset rules and asked for implementation.",
+      "status": "resolved",
+      "decision": "Implement within the validated SES contract."
+    }
+  ],
+  "implemented": [
+    {
+      "id": "linux",
+      "title": "Saved implementation and Linux evidence",
+      "explanation": "Source and eight generated assets are saved. 46 automated tests and 54 focused Linux Chrome checks pass. Same-agent review.",
+      "source": "sdd-docs/implementation/session.md; sdd-docs/tests/session.md"
+    }
+  ],
+  "pending": [
+    {
+      "id": "platform",
+      "title": "Remaining acceptance",
+      "explanation": "Windows, real mobile input, broad accessibility and full historical language compatibility remain open."
+    },
+    {
+      "id": "host",
+      "title": "Host delivery checks",
+      "explanation": "Final host Git and app checks were blocked by automatic review request size. The local requirement gate check passed."
+    }
+  ]
+}

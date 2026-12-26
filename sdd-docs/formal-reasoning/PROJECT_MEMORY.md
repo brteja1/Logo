@@ -30,3 +30,38 @@ Editor extension: USR-022–023, EDT-001–008. Gates LOGO-EDITOR-001 and LOGO-A
 Values increment: LOGO-VALUES-003 passed. Read ../../implementation/values.md and ../../architecture/values.md. 38 automated tests and 54 focused Linux browser checks pass. Windows is unavailable, as confirmed by the user. Quote punctuation, smaller parenthesized arities and full numeric semantics remain incomplete. No full historical compatibility claim. Source and browser fingerprints are retained under logo/values/. Failed gate002 remains historical.
 
 Consolidation: read ../changes/consolidation.md and ../reviews/consolidation.md. Current requirement gate: LOGO-VALUES-003. The earlier integer-only summaries are corrected. The user authorized a local commit and optional task navigation with event logging. Generated code is saved in dist/. Historical stage results keep their original scope. Full core and Windows acceptance remain open.
+
+## Responsive interface, 2026-12-26
+
+Gate LOGO-MOBILE-001 is validated. MOB-001–004 and NAV-001–002 explicitly replace earlier layout and overlay-only clauses. Main and overlay assistance, narrow Draw/Code/Output views, larger split view, themes, touch tools and presentation pan/zoom are implemented. Interpreter behavior is retained. Current evidence: 38 automated tests, production build and 55 focused Linux Chrome checks. Read implementation/mobile.md and reviews/mobile.md from sdd-docs. Real Android keyboard/files/TalkBack and Windows acceptance remain open. No full accessibility, historical compatibility or STE compliance claim is made. Task navigation and agent-declared event logging are enabled by the user for this task. Changes remain uncommitted.
+
+## Document paths, 2026-12-26
+
+The user moved the project summaries to docs/spec.md and docs/architecture.md. README and current navigation links use those paths. Historical records retain their original paths and hashes. This move changes document location and relative links only.
+
+## Layout rollback, 2026-12-26
+
+The user rejected the responsive UI. Validated gate LOGO-LAYOUT-REVERT-001 withdraws USR-024 and MOB/NAV requirements and restores earlier layout/overlay assistance/output. Runtime interface files match 55a6fc2. Mobile evidence is historical and does not describe the current app. Project summaries remain in docs/spec.md and docs/architecture.md. App on local port 8000 remains running at the user request.
+
+## Shared session, 2026-12-26
+
+USR-026 and SES-001–012 now define the interface. Gate LOGO-SESSION-001 passed before design and code. Read sdd-docs/architecture/session.md, implementation/session.md, tests/session.md and reviews/session.md from the repository root. Continuous canvas, shared active procedures, prompt EDIT/TO, draft versus active versus saved source, blurred editor, protected file actions and Reset are implemented. The new Session module is part of the saved dist build. Evidence: 46 automated tests and 54 focused Linux Chrome checks. Frozen gate evidence remains under logo/session/; later checks are separate. Same-agent review; no compiled proof, Windows acceptance, real mobile input or broad accessibility claim. Remaining historical language work is unchanged. User consent for optional navigation and agent-declared event recording continues. No commit or push is authorized for this increment. Keep the requested app on loopback port 8000 available.
+
+## Current state consolidation, 2026-12-26
+
+The current user request authorizes SDD consolidation and a local commit of the pending work.
+It replaces the earlier task's no-commit limit for this snapshot. Push remains unauthorized.
+Optional observability is off for this task. Earlier records remain unchanged.
+Read sdd-docs/changes/consolidation-session.md and sdd-docs/reviews/consolidation-session.md.
+The evidence index is sdd-docs/formal-reasoning/logo/consolidation-session/README.md.
+Gate LOGO-SESSION-001 remains validated. No behavior requirement or runtime source changed here.
+Fresh evidence: 46 automated tests, production build and 54 focused Linux Chrome checks pass.
+The initial sandbox socket failure was resolved with permitted loopback access.
+Keep the local app on 127.0.0.1:8000 available.
+The database inventory covers only README.md, AGENTS.md and PLAN.md.
+Current records declare relevant runtime and evidence inputs directly.
+Historical stale records remain stale after the new baseline.
+Do not use record presence or freshness as acceptance proof.
+Windows, real mobile input, broad accessibility, full historical language coverage,
+and full STE dictionary compliance remain open. Review is by the same agent.
+For later changes, check the gate, declared input coverage and affected evidence first.

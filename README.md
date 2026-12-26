@@ -1,15 +1,39 @@
 # Logo
 
-A browser implementation of the AIM-313 Logo core, developed in increments.
+A browser implementation of the December 1974 AIM-313 Logo core, developed in increments.
 Physical devices and PDP-11 file operations are outside scope.
 The complete original core is not implemented yet.
 
-Read the [project specification](spec.md) and [project architecture](architecture.md).
+Read the [project specification](docs/spec.md) and [project architecture](docs/architecture.md).
 
-The first increment includes movement, pen controls, TO/END procedures with integer inputs, nested calls, dynamic input lookup, and STOP.
-The screen has a drawing canvas, a program editor, and two button columns to its right.
-The first column has Run/Stop and Clear Prg. The second has Load and Save.
-Load and Save use local UTF-8 program files. Program content stays in the browser.
+The workspace has one continuous drawing canvas and a lower `?` prompt.
+Corner controls provide Run, Stop, Load, Save, Edit and Reset session.
+The other corner shows the filename and source status.
+
+Enter executes a prompt command using the active procedures and current turtle state.
+Shift+Enter inserts a newline. Run applies the program draft, then executes its top-level commands.
+Stop retains completed drawing and procedures. Use CS to clear the drawing.
+
+Use Edit or enter `EDIT` to open the transparent, blurred program editor.
+`EDIT name` selects an active procedure in the same draft. Apply installs valid definitions together.
+Invalid edits retain the previous active program. Close retains the draft without applying it.
+Bare EDIT, the modal editor and Apply are browser extensions.
+Full historical line-by-line editing is not implemented.
+
+The prompt completes implemented commands and active procedures with their inputs.
+The editor completes its draft. Tab accepts a suggestion. Ctrl+Space opens suggestions.
+Escape dismisses suggestions before closing the editor. The editor also provides indentation,
+syntax colors and six examples. Source protection applies before example replacement.
+
+Load validates a local UTF-8 program before replacing the source and active definitions.
+It does not execute commands or clear the drawing. Save exports the exact draft under the loaded
+filename, or program.logo. Confirm that the file was saved to change the saved-source baseline.
+Saving does not Apply. Unsaved changes and Changes not applied are separate states.
+Program content stays in the browser.
+
+Reset session stops execution and clears procedures, source, drawing, output and history.
+It restores the initial turtle. Unsaved source has Save, Discard and Cancel protection.
+Cancelling Reset leaves execution unchanged. Reset does not delete downloaded files.
 
 Use Node.js 22 or later to build and check the project. No package installation is needed.
 
@@ -18,14 +42,14 @@ npm test
 npm run build
 ```
 
-Serve the static files in `dist/` with a local web server. For example, if Python is installed:
+Generated production code is saved in `dist/`. Serve it with a local static server:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
 Open `http://127.0.0.1:8000/`. On Windows, use `python` if `python3` is unavailable.
-The `dist/` directory is the GitHub Pages publication artifact. Publication has not been performed.
+The paths also support GitHub Pages project hosting. Publication has not been performed.
 
 ```text
 TO SIDE :SIZE
@@ -36,35 +60,19 @@ CS
 REPEAT 4 [SIDE 80]
 ```
 
-Commands: FD/FORWARD, BK/BACK/BACKWARD, RT/RIGHT, LT/LEFT, PU/PENUP, PD/PENDOWN, CS/CLEARSCREEN, WC/WIPECLEAN, TO, END, STOP, REPEAT, HOME, SETX, SETY, SETXY, SETHEADING, HIDETURTLE/HT, SHOWTURTLE/ST.
-BACKWARD and unnumbered procedure body lines are browser profile extensions.
-The first increment accepts integer movement inputs only. It uses NOWRAP and reports movement outside the display boundary.
-Words, lists, supported reporter expressions and text output are available in the current increment. Arithmetic, general variables, procedure return values, arrays and further control operations remain future core work.
-Historical numeric precision and complete grammar remain open. This is not a full compatibility release.
+The implemented subset includes movement, pen controls, position setters, visibility,
+TO/END procedures, nested calls, dynamic input lookup, STOP, REPEAT, words, nested lists,
+supported reporters and text output. For example, `PRINT FIRST [HELLO WORLD]` prints `HELLO`.
+Movement inputs remain integers from -32768 through 32767. NOWRAP bounds are -200 through 200.
+REPEAT counts are nonnegative safe integers. Instruction-list nesting is limited to 128;
+execution frames are limited to 256. Output retains the latest 100000 characters with a notice.
+Prompt history retains 100 commands.
 
-Interpreter tests and the static build ran on Linux. Focused Linux browser checks passed for the wider layout, Run/Stop control, and canvas resize. Windows checks and full browser acceptance remain pending.
-See the [requirements](sdd-docs/requirements/logo.md), [core plan](sdd-docs/plans/core.md), and [implementation review](sdd-docs/implementation/core.md).
+REPEAT, BACKWARD and unnumbered procedure lines are browser profile extensions.
+Arithmetic, general variables, procedure return values, arrays and further commands remain pending.
+Historical numeric precision and complete grammar remain open.
 
-REPEAT is a user-requested extension. Use `REPEAT 4 [FD 80 RT 90]` to draw a square.
-Counts can be nonnegative safe integer literals, procedure input references, or supported reporter results.
-Bodies can span lines and contain nested loops or procedure calls.
-STOP exits the current procedure. The Stop button cancels the entire run.
-Instruction-list nesting is limited to 128 levels. Execution frames are limited to 256.
-
-The editor uses the available width beside the buttons. Its height matches the button columns. Use its scrollbars to view longer programs.
-
-The canvas, editor, and controls share the browser height. The canvas uses the space above the compact editor and buttons. At supported window sizes, the workspace fits with command help collapsed.
-
-HOME returns to the center and faces up. It draws the return line when the pen is down. Use PU HOME to return without drawing.
-
-SETX, SETY and SETXY draw to the new position when the pen is down. SETHEADING sets an absolute direction. HT hides the turtle. ST shows it again. A hidden turtle still draws. These commands retain the current integer-input limits.
-
-The expanded target and remaining work are in [the command plan](sdd-docs/plans/all-commands.md). The primitive inventory is an initial coverage snapshot. See [the latest graphics review](sdd-docs/implementation/gfx.md) for later additions.
-
-Use Expand beside Program to open the larger editor. Minimize closes it and retains edits. Both views show syntax colors. The overlay provides six examples and protects unsaved source before inserting one.
-
-In the overlay, Enter indents procedures and instruction lists. Tab accepts a suggestion or inserts two spaces. Shift+Tab removes indentation. Ctrl+Space opens completions. Arrow keys select a suggestion. Escape dismisses suggestions, then closes the overlay on the next press. Syntax hints explain supported commands and procedure inputs. TO and REPEAT completions insert editable templates.
-
-Words, lists and text output are now available. For example, `PRINT FIRST [HELLO WORLD]` prints `HELLO`. Open Program output to read the text. Read [the value increment review](sdd-docs/implementation/values.md) for supported commands and limits.
-
-The [consolidation record](sdd-docs/changes/consolidation.md) links current checks, build hashes and open limits. Generated production code is saved in `dist/`.
+The [current consolidation review](sdd-docs/reviews/consolidation-session.md) records fresh Linux checks and limits.
+The [session review](sdd-docs/reviews/session.md) retains the interface increment evidence.
+Windows acceptance and broader browser, file and accessibility checks remain open.
+The [remaining command plan](sdd-docs/plans/all-commands.md) covers later core work.

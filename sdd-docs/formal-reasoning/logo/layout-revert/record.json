@@ -1,0 +1,47 @@
+{
+  "id": "LOGO-LAYOUT-REVERT-001",
+  "kind": "change",
+  "stage": "sdd-maintain",
+  "artifact": "sdd-docs/changes/layout-revert.md",
+  "inputs": [
+    "README.md",
+    "PLAN.md",
+    "docs/spec.md",
+    "docs/architecture.md",
+    "sdd-docs/README.md",
+    "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+    "sdd-docs/requirements/logo.md",
+    "index.html",
+    "style.css",
+    "src/app.js",
+    "src/assist.js",
+    "src/logo.js",
+    "src/highlight.js",
+    "src/examples.js",
+    "sdd-docs/formal-reasoning/logo/layout-revert/consistency.md",
+    "sdd-docs/formal-reasoning/logo/layout-revert/consistency.json",
+    "sdd-docs/formal-reasoning/logo/layout-revert/tests.txt",
+    "sdd-docs/formal-reasoning/logo/layout-revert/build.txt",
+    "dist/index.html",
+    "dist/style.css",
+    "dist/src/app.js",
+    "dist/src/assist.js",
+    "dist/src/logo.js",
+    "dist/src/highlight.js",
+    "dist/src/examples.js"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": true,
+  "suppliedRequirements": [
+    "USR-025"
+  ],
+  "assumedRequirements": [],
+  "status": "complete",
+  "summary": "Restored committed interface and summary text, retained docs move; 38 tests and build pass. Prior mobile records are historical.",
+  "gaps": [
+    "Same-agent review",
+    "No new browser acceptance run",
+    "Windows and broader historical/accessibility acceptance remain open"
+  ],
+  "next": "Refresh the running local app; changes remain uncommitted"
+}
