@@ -150,3 +150,9 @@ USR-041 and SAV-001–003 remove the #retained completion dialog. Native complet
 Viewport Wrap setting: implemented USR-042. See sdd-docs/reviews/viewport-wrap.md for checks and limits. Windows acceptance remains open.
 
 Names and scope, 2026-12-27: BND-001–006 implemented. Read sdd-docs/reviews/bindings.md. Automated tests and build pass. Browser and Windows remain open. Procedure results, control and graphics are still requested and incomplete.
+
+## Procedure results, control and turtle language commands
+
+RES-001–007 and TUR-001–004 cover the new commands. See the results and
+graphics-commands plans and reviews under sdd-docs. Drawing snapshots and
+display-device commands remain separate work. Windows acceptance remains open.

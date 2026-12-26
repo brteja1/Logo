@@ -178,3 +178,11 @@ USR-041 and SAV-001–003 remove the #retained completion dialog. Native complet
 Viewport wrap: see requirements/logo.md USR-042 and formal-reasoning/logo/viewport-wrap. Mode transitions require renewed edge tests. Windows acceptance remains open.
 
 Names and scope, 2026-12-27: BND-001–006 implemented. Read sdd-docs/reviews/bindings.md. Automated tests and build pass. Browser and Windows remain open. Procedure results, control and graphics are still requested and incomplete.
+
+## Procedure results, control and turtle language commands
+
+LOGO-RESULTS-002 and LOGO-GRAPHICS-CMDS-001 passed before implementation.
+See logo/results and logo/graphics-commands for evidence. A74-010 and
+A74-016–017 supply the historical basis. The program uses browser diagnostics
+for unsupported operations. The exact manual diagnostics remain open.
+Drawing snapshots and Windows acceptance remain open.

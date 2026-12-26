@@ -1,7 +1,7 @@
 const aliases = {
   FD: 'FORWARD', BK: 'BACK', BACKWARD: 'BACK', RT: 'RIGHT', LT: 'LEFT',
   PU: 'PENUP', PD: 'PENDOWN', CS: 'CLEARSCREEN', WC: 'WIPECLEAN', HT: 'HIDETURTLE', ST: 'SHOWTURTLE', PR: 'PRINT', F: 'FIRST', L: 'LAST', BF: 'BUTFIRST', BL: 'BUTLAST', SE: 'SENTENCE',
-  IFT: 'IFTRUE', IFF: 'IFFALSE'
+  IFT: 'IFTRUE', IFF: 'IFFALSE', SETT: 'SETTURTLE'
 };
 const arity = { FORWARD: 1, BACK: 1, RIGHT: 1, LEFT: 1,
   PENUP: 0, PENDOWN: 0, CLEARSCREEN: 0, WIPECLEAN: 0, STOP: 0, REPEAT: 1, HOME: 0, SETX: 1, SETY: 1, SETXY: 2, SETHEADING: 1,
@@ -13,8 +13,8 @@ const reporters = { COUNT: 1, FIRST: 1, LAST: 1, BUTFIRST: 1, BUTLAST: 1,
 Object.assign(arity, { PRINT: 1, TYPE: 1, FPRINT: 1 });
 const variable = new Set(['WORD', 'SENTENCE', 'LIST', 'FPUT', 'LPUT', 'PRINT', 'TYPE', 'SUM', 'PRODUCT']);
 const oneOrMore = new Set(['SUM', 'PRODUCT']);
-Object.assign(arity, { MAKE: 2, LOCAL: 1 });
-Object.assign(reporters, { THING: 1 });
+Object.assign(arity, { MAKE: 2, LOCAL: 1, OUTPUT: 1, GO: 1, TOPLEVEL: 0, SETTURTLE: 1, WRAP: 0, NOWRAP: 0 });
+Object.assign(reporters, { THING: 1, XCOR: 0, YCOR: 0, HEADING: 0, HERE: 0, PENP: 0 });
 const UNASSIGNED = Symbol('unassigned local');
 const MAX_INT = 2147483647;
 const word = value => !Array.isArray(value);
@@ -167,17 +167,19 @@ export function compile(source, active = new Map()) {
       current = null;
       continue;
     }
+    let label;
     if (current) {
       const numbered = /^(\d+)\s+(.*)$/.exec(text);
       if (numbered) {
         const number = Number(numbered[1]);
         if (!Number.isSafeInteger(number) || number <= current.lastNumber) fail('Procedure line numbers must increase.', line);
         current.lastNumber = number;
+        if (!brackets) label = number;
         text = numbered[2];
       }
     }
     brackets += (text.match(/\[/g) ?? []).length - (text.match(/\]/g) ?? []).length;
-    (current ? current.rows : main).push({ text, line });
+    (current ? current.rows : main).push({ text, line, label });
   }
   if (current) fail(`Missing END for ${current.name}.`, current.line);
   function commands(rows) {
@@ -239,6 +241,10 @@ export function compile(source, active = new Map()) {
         return result;
       }
       const name = aliases[value] ?? value;
+      if (procedures.has(name)) {
+        const count = procedures.get(name).inputs.length;
+        return { call: name, line, args: Array.from({ length: count }, () => expression(depth + 1)) };
+      }
       if (!own(reporters, name)) fail(`Expected a value, got ${value}.`, line);
       return { reporter: name, args: Array.from({ length: reporters[name] }, () => expression(depth + 1)) };
     }
@@ -354,20 +360,37 @@ export function compile(source, active = new Map()) {
   }
 
   for (const procedure of procedures.values()) {
-    if (!active.has(procedure.name)) procedure.body = commands(procedure.rows);
+    if (active.has(procedure.name)) continue;
+    procedure.body = commands(procedure.rows);
+    const labels = new Map(procedure.rows.filter(row => row.label !== undefined).map(row => [row.line, row.label]));
+    procedure.targets = new Map();
+    procedure.body.forEach((command, index) => {
+      const label = labels.get(command.line);
+      if (label !== undefined && !procedure.targets.has(label)) procedure.targets.set(label, index);
+    });
   }
   return { main: commands(main), procedures };
 }
 
-export function createState() { return { x: 0, y: 0, heading: 0, penDown: true, visible: true, wrap: false }; }
+export function createState() { return { x: 0, y: 0, heading: 0, penDown: true, visible: true, wrap: false, bounded: false }; }
 export function setWrap(state, enabled) {
+  const wasWrapped = state.wrap;
   state.wrap = enabled;
-  if (enabled) {
+  state.bounded = false;
+  if (enabled && !wasWrapped) {
     state.x = ((state.x + 200) % 400 + 400) % 400 - 200;
     state.y = ((state.y + 200) % 400 + 400) % 400 - 200;
   }
 }
-function moveTo(state, x, y, emit) {
+function moveTo(state, x, y, emit, sourceLine) {
+  if (state.bounded) {
+    const tolerance = 1e-9;
+    if (Math.abs(x) > 200 + tolerance || Math.abs(y) > 200 + tolerance) {
+      fail('NOWRAP: movement exceeds the display boundary.', sourceLine);
+    }
+    x = Math.max(-200, Math.min(200, x));
+    y = Math.max(-200, Math.min(200, y));
+  }
   let dx = x - state.x, dy = y - state.y;
   const line = (a, b) => { if (state.penDown) emit({ type: 'line', from: a, to: b }); };
   if (!state.wrap) {
@@ -413,102 +436,164 @@ export function* execute(program, state = createState(), emit = () => {}) {
     if (u === 'FALSE') return false;
     fail(`${name} input must be TRUE or FALSE.`, line);
   };
-  const valueOf = (arg, line) => {
+  const noResult = Symbol('no result');
+  const exit = Symbol('TOPLEVEL');
+  function* inputsOf(args, line) {
+    const values = [];
+    for (const arg of args) values.push(yield* valueOf(arg, line));
+    return values;
+  }
+  function* invoke(name, args, line, needsValue) {
+    if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
+    const proc = program.procedures.get(name);
+    const base = frames.length;
+    frames.push({
+      body: proc.body, targets: proc.targets, pc: 0,
+      inputs: new Map(proc.inputs.map((key, index) => [key, args[index]])),
+      kind: 'call', testBox: false
+    });
+    yield { ...state };
+    const result = yield* run(base);
+    if (needsValue && result === noResult) fail(`${name} did not output a value.`, line);
+    if (!needsValue && result !== noResult) fail(`Unused output from ${name}.`, line);
+    return result;
+  }
+  function* valueOf(arg, line) {
     if ('number' in arg) return arg.number;
     if ('literal' in arg) return arg.literal;
+    if ('call' in arg) {
+      const values = yield* inputsOf(arg.args, arg.line);
+      return yield* invoke(arg.call, values, arg.line, true);
+    }
     if ('reporter' in arg) {
-      const values = arg.args.map(a => valueOf(a, line));
+      const values = yield* inputsOf(arg.args, line);
       if (arg.reporter === 'THING') return readBinding(bindingName(values[0], line), line);
-      return report(arg.reporter, values, line);
+      const turtleNumber = n => Number.isInteger(n) && Math.abs(n) <= MAX_INT ? n : formatFloat(n, line);
+      switch (arg.reporter) {
+        case 'XCOR': return turtleNumber(state.x);
+        case 'YCOR': return turtleNumber(state.y);
+        case 'HEADING': return turtleNumber(state.heading);
+        case 'HERE': return [state.x, state.y, state.heading].map(turtleNumber);
+        case 'PENP': return state.penDown ? 'TRUE' : 'FALSE';
+        default: return report(arg.reporter, values, line);
+      }
     }
     return readBinding(arg.ref, line);
-  };
-  while (frames.length) {
-    const frame = frames.at(-1);
-    if (frame.pc === frame.body.length) {
-      if (frame.kind === 'repeat' && --frame.remaining > 0) frame.pc = 0;
-      else frames.pop();
+  }
+  function* run(base) {
+    while (frames.length > base) {
+      const frame = frames.at(-1);
+      if (frame.pc === frame.body.length) {
+        if (frame.kind === 'repeat' && --frame.remaining > 0) frame.pc = 0;
+        else frames.pop();
+        yield { ...state };
+        continue;
+      }
+      const command = frame.body[frame.pc++];
+      const { name, line } = command;
+      if (name === 'OUTPUT' && base === 0) fail('OUTPUT needs a procedure call.', line);
+      if (name === 'TOPLEVEL') throw exit;
+      let args = yield* inputsOf(command.args, line);
+      if (['FORWARD','BACK','RIGHT','LEFT','SETX','SETY','SETXY','SETHEADING','REPEAT'].includes(name)) {
+        args = args.map(value => {
+          if (Array.isArray(value) || !/^[+-]?\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))) fail('Numeric commands require integer inputs.', line);
+          return Number(value);
+        });
+      }
+      if (name === 'MAKE') {
+        const key = bindingName(args[0], line);
+        bindingMap(key).set(key, args[1]);
+      } else if (name === 'LOCAL') {
+        const key = bindingName(args[0], line);
+        const call = currentCall();
+        if (call === frames[0]) fail('LOCAL needs a procedure call.', line);
+        call.inputs.set(key, UNASSIGNED);
+      } else if (name === 'REPEAT') {
+        const count = args[0];
+        if (!Number.isSafeInteger(count) || count < 0) fail('REPEAT count must be a nonnegative safe integer.', line);
+        if (count > 0) {
+          if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
+          frames.push({ body: command.body, pc: 0, inputs: new Map(), kind: 'repeat', remaining: count });
+        }
+      } else if (program.procedures.has(name)) {
+        yield* invoke(name, args, line, false);
+      } else if (name === 'IF') {
+        const branch = evalBool(args[0], 'IF', line) ? command.thenBody : command.elseBody;
+        if (branch.length > 0) {
+          if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
+          frames.push({ body: branch, pc: 0, inputs: new Map(), kind: 'branch' });
+        }
+      } else if (name === 'TEST') {
+        currentCall().testBox = evalBool(args[0], 'TEST', line);
+      } else if (name === 'IFTRUE' || name === 'IFFALSE') {
+        const box = currentCall().testBox;
+        if ((name === 'IFTRUE' ? box : !box) && command.body.length > 0) {
+          if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
+          frames.push({ body: command.body, pc: 0, inputs: new Map(), kind: 'branch' });
+        }
+      } else if (name === 'STOP' || name === 'OUTPUT') {
+        frames.length = base;
+        return name === 'OUTPUT' ? args[0] : noResult;
+      } else if (name === 'GO') {
+        const target = parseLogoNumber(args[0]);
+        const call = frames[base];
+        const next = target && !target.isFloat ? call.targets?.get(target.value) : undefined;
+        if (next === undefined) fail('GO needs an existing numbered line in the current procedure.', line);
+        frames.length = base + 1;
+        call.pc = next;
+      } else if (['PRINT', 'TYPE', 'FPRINT'].includes(name)) {
+        emit({ type: 'text', text: args.map(value => format(value, name === 'FPRINT')).join(' ') + (name === 'TYPE' ? '' : '\n') });
+      } else if (name === 'WRAP') setWrap(state, true);
+      else if (name === 'NOWRAP') {
+        setWrap(state, false);
+        state.bounded = true;
+      } else if (name === 'SETTURTLE') {
+        const pose = args[0];
+        if (!Array.isArray(pose) || pose.length !== 3) fail('SETTURTLE needs a list of three numbers.', line);
+        const values = pose.map(parseLogoNumber);
+        if (values.some(n => !n)) fail('SETTURTLE needs a list of three numbers.', line);
+        if (values.some(n => n.value < -32768 || n.value > 32767)) fail('SETTURTLE inputs must be between -32768 and 32767.', line);
+        const [x, y, heading] = values.map(n => n.value);
+        moveTo(state, x, y, emit, line);
+        state.heading = ((heading % 360) + 360) % 360;
+      } else if (name === 'PENUP') state.penDown = false;
+      else if (name === 'PENDOWN') state.penDown = true;
+      else if (name === 'HIDETURTLE') state.visible = false;
+      else if (name === 'SHOWTURTLE') state.visible = true;
+      else if (['SETX', 'SETY', 'SETXY', 'SETHEADING'].includes(name)) {
+        if (args.some(value => value < -32768 || value > 32767)) fail(`${name} input must be between -32768 and 32767.`, line);
+        if (name === 'SETHEADING') state.heading = ((args[0] % 360) + 360) % 360;
+        else {
+          const x = name === 'SETY' ? state.x : args[0];
+          const y = name === 'SETX' ? state.y : name === 'SETY' ? args[0] : args[1];
+          moveTo(state, x, y, emit, line);
+        }
+      } else if (name === 'HOME') {
+        if (state.penDown) emit({ type: 'line', from: [state.x, state.y], to: [0, 0] });
+        Object.assign(state, { x: 0, y: 0, heading: 0 });
+      } else if (name === 'CLEARSCREEN' || name === 'WIPECLEAN') {
+        if (name === 'CLEARSCREEN') Object.assign(state, { x: 0, y: 0, heading: 0 });
+        emit({ type: 'clear' });
+      } else {
+        const amount = args[0];
+        if (amount < -32768 || amount > 32767) fail(`${name} input must be between -32768 and 32767.`, line);
+        if (name === 'RIGHT' || name === 'LEFT') state.heading = ((state.heading + (name === 'RIGHT' ? amount : -amount)) % 360 + 360) % 360;
+        else {
+          const distance = name === 'BACK' ? -amount : amount;
+          const angle = state.heading * Math.PI / 180;
+          let x = state.x + distance * Math.sin(angle);
+          let y = state.y + distance * Math.cos(angle);
+          moveTo(state, x, y, emit, line);
+        }
+      }
       yield { ...state };
-      continue;
     }
-    const command = frame.body[frame.pc++];
-    const { name, line } = command;
-    let args = command.args.map(arg => valueOf(arg, line));
-    if (['FORWARD','BACK','RIGHT','LEFT','SETX','SETY','SETXY','SETHEADING','REPEAT'].includes(name)) {
-      args = args.map(value => {
-        if (Array.isArray(value) || !/^[+-]?\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))) fail('Numeric commands require integer inputs.', line);
-        return Number(value);
-      });
-    }
-    if (name === 'MAKE') {
-      const key = bindingName(args[0], line);
-      bindingMap(key).set(key, args[1]);
-    } else if (name === 'LOCAL') {
-      const key = bindingName(args[0], line);
-      const call = currentCall();
-      if (call === frames[0]) fail('LOCAL needs a procedure call.', line);
-      call.inputs.set(key, UNASSIGNED);
-    } else if (name === 'REPEAT') {
-      const count = args[0];
-      if (!Number.isSafeInteger(count) || count < 0) fail('REPEAT count must be a nonnegative safe integer.', line);
-      if (count > 0) {
-        if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
-        frames.push({ body: command.body, pc: 0, inputs: new Map(), kind: 'repeat', remaining: count });
-      }
-    } else if (program.procedures.has(name)) {
-      if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
-      const proc = program.procedures.get(name);
-      frames.push({ body: proc.body, pc: 0, inputs: new Map(proc.inputs.map((key, n) => [key, args[n]])), kind: 'call', testBox: false });
-    } else if (name === 'IF') {
-      const branch = evalBool(args[0], 'IF', line) ? command.thenBody : command.elseBody;
-      if (branch.length > 0) {
-        if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
-        frames.push({ body: branch, pc: 0, inputs: new Map(), kind: 'branch' });
-      }
-    } else if (name === 'TEST') {
-      currentCall().testBox = evalBool(args[0], 'TEST', line);
-    } else if (name === 'IFTRUE' || name === 'IFFALSE') {
-      const box = currentCall().testBox;
-      if ((name === 'IFTRUE' ? box : !box) && command.body.length > 0) {
-        if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
-        frames.push({ body: command.body, pc: 0, inputs: new Map(), kind: 'branch' });
-      }
-    } else if (name === 'STOP') {
-      while (frames.at(-1) && frames.at(-1).kind !== 'call') frames.pop();
-      frames.pop();
-    } else if (['PRINT', 'TYPE', 'FPRINT'].includes(name)) {
-      emit({ type: 'text', text: args.map(value => format(value, name === 'FPRINT')).join(' ') + (name === 'TYPE' ? '' : '\n') });
-    } else if (name === 'PENUP') state.penDown = false;
-    else if (name === 'PENDOWN') state.penDown = true;
-    else if (name === 'HIDETURTLE') state.visible = false;
-    else if (name === 'SHOWTURTLE') state.visible = true;
-    else if (['SETX', 'SETY', 'SETXY', 'SETHEADING'].includes(name)) {
-      if (args.some(value => value < -32768 || value > 32767)) fail(`${name} input must be between -32768 and 32767.`, line);
-      if (name === 'SETHEADING') state.heading = ((args[0] % 360) + 360) % 360;
-      else {
-        const x = name === 'SETY' ? state.x : args[0];
-        const y = name === 'SETX' ? state.y : name === 'SETY' ? args[0] : args[1];
-        moveTo(state, x, y, emit);
-      }
-    } else if (name === 'HOME') {
-      if (state.penDown) emit({ type: 'line', from: [state.x, state.y], to: [0, 0] });
-      Object.assign(state, { x: 0, y: 0, heading: 0 });
-    } else if (name === 'CLEARSCREEN' || name === 'WIPECLEAN') {
-      if (name === 'CLEARSCREEN') Object.assign(state, { x: 0, y: 0, heading: 0 });
-      emit({ type: 'clear' });
-    } else {
-      const amount = args[0];
-      if (amount < -32768 || amount > 32767) fail(`${name} input must be between -32768 and 32767.`, line);
-      if (name === 'RIGHT' || name === 'LEFT') state.heading = ((state.heading + (name === 'RIGHT' ? amount : -amount)) % 360 + 360) % 360;
-      else {
-        const distance = name === 'BACK' ? -amount : amount;
-        const angle = state.heading * Math.PI / 180;
-        let x = state.x + distance * Math.sin(angle);
-        let y = state.y + distance * Math.cos(angle);
-        moveTo(state, x, y, emit);
-      }
-    }
-    yield { ...state };
+    return noResult;
+  }
+  try {
+    yield* run(0);
+  } catch (error) {
+    if (error !== exit) throw error;
   }
   return state;
 }

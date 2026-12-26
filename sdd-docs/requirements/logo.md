@@ -874,3 +874,86 @@ BND-006: Global bindings persist between commands in the shared browser session.
 Reset clears them. A failed command retains changes from earlier commands.
 Retain procedure cancellation and execution limits. This increment does not
 implement workspace inspection or change the existing source save format.
+
+## Procedure results and control increment, 2026-12-27
+
+USR-044: Continue the authorized procedure results and control implementation.
+Source: user request. Historical basis: A74-010, AIM-313 pp.29–30.
+
+RES-001: OUTPUT takes one value. It ends the current procedure call immediately
+and returns that value to its caller. Calls used as expressions must produce a
+value. STOP and END end a procedure without a value. Report an error when a
+value is required but the call ends without one. Do not substitute commands
+for value-producing operations. Retain dynamic scope and BND-001–006.
+
+RES-002: TOPLEVEL ends the current execution and returns control to the browser
+prompt. It unwinds all active calls, loops and expression evaluation. Retain
+completed state changes and global bindings. Discard exited local bindings.
+Execution must still yield between commands, including commands in calls used
+as expressions, so Stop can cancel recursive or looping value computation.
+
+RES-003: GO takes a line number and changes the next executed line of the
+current procedure. Preserve numbered line identity during compilation. A GO
+inside a conditional or loop leaves those nested frames and resumes at the
+specified procedure line. Resolve missing targets, invalid inputs and console
+use before implementing GO. Do not invent those historical error rules.
+
+RES-004: OUTPUT at console level, an unused procedure result and the accepted
+GO input domain need source checks before affected implementation. These gaps
+do not block independent RES-001 procedure call and result propagation work.
+Retain all active file, interface, graphics, scope and platform requirements.
+The earlier values increment's OUTPUT exclusion does not prohibit this later
+increment. Full core compatibility and Windows acceptance remain open.
+
+### Supported results and control inputs
+
+RES-005: Support GO within a procedure when its input evaluates to an integer
+that identifies a numbered source line in that procedure. A transfer starts
+at the first instruction on that line. An unsupported input or context reports
+a browser diagnostic and does not transfer control. This restriction does not
+claim historical error behavior.
+
+RES-006: A command-position procedure call must finish without a value.
+A value-position call must finish with a value. Report a browser diagnostic for
+a mismatch. Reject OUTPUT at the console before evaluating its input. These
+diagnostics define the supported browser subset and leave exact historical
+error behavior open. RES-005–006 resolve the implementation boundary in
+RES-003–004. Keep the remaining historical questions open for later research.
+
+RES-007: A call evaluates inputs from left to right in its caller before it
+creates its own local bindings. A procedure result can supply an input to a
+command, reporter or other procedure. Preserve the 256-frame execution limit
+and command-level yields across command and value calls. A failed evaluation
+retains effects from completed commands.
+
+## Turtle language commands, 2026-12-27
+
+USR-045: Implement the graphics language commands from the current request.
+This increment covers turtle state and boundary modes in A74-016–017.
+Retain drawing snapshots and display-device operations as separate work.
+
+TUR-001: XCOR, YCOR and HEADING return the current coordinates and heading.
+HERE returns a list with those three values in that order. PENP returns TRUE
+when the pen is down and FALSE when it is up. Reporters have no inputs and
+do not change turtle state. Use the existing browser number formats.
+
+TUR-002: SETTURTLE and SETT take one list of three numbers: x, y and heading.
+Use the current setter input range for each value. Accept supported float
+syntax. Check the complete list before motion or heading changes. Follow the
+active boundary mode for the position change. Draw only with the pen down.
+Normalize the heading modulo 360. Retain pen and visibility.
+
+TUR-003: WRAP selects VWP-003. NOWRAP selects bounded motion. A destination
+outside the square fails before the command changes the turtle or draws.
+Allow an endpoint at an edge within the existing numerical tolerance. A
+turtle outside the square when NOWRAP is selected can move to an inside
+destination. Selecting NOWRAP does not relocate it or draw. These last two
+rules apply to the browser extension for offscreen motion.
+
+TUR-004: Selecting or clearing the Wrap checkbox selects wrap or offscreen
+motion respectively and cancels bounded motion. After a language command,
+the checkbox shows whether wrap is active. Reset retains the checkbox choice
+and clears the NOWRAP override. CS and WC retain the active motion mode.
+The checkbox default remains offscreen motion. These are browser integration
+rules. VWP-001–004 still define the two checkbox choices. TUR-003 replaces
+the earlier restriction against language WRAP and NOWRAP.

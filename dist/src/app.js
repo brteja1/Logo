@@ -62,6 +62,7 @@ function controls() {
   sourceStatus();
 }
 function render() {
+  element('wrap').checked = state.wrap;
   const { width, height } = screen.getBoundingClientRect();
   const ratio = window.devicePixelRatio || 1;
   const pixelWidth = Math.max(1, Math.round(width * ratio));

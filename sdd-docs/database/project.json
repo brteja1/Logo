@@ -19352,6 +19352,702 @@
         "BND-001",
         "BND-002"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "119c68aefcfe1a9bd3cda37baf225441215b61a3b06e1f082785bc18774b5fa4",
+        "sdd-docs/requirements/results.md": "df60d062f7e41cba4615dfa82e2ffb08293e8403ad85e4b5b28ac9cc63afec24",
+        "src/logo.js": "9503c70fd455aa698fa5fe1bf815c01f2b984b32a5173aff439a4233b62f2827",
+        "tests/logo.test.js": "0bc644992b5b234482d1e2bda0a060a8ed9d4eb09a082b8409a9a9f208e67f8a"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "RES-001\u2013007 define procedure results and control. Gate LOGO-RESULTS-002 passed before implementation. See formal-reasoning/logo/results/consistency.md.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/abstractions/results.md": "5527fd89a267a3b4ab55838b90f2a1ea94d9651cc5d9d1c6db79209c9159642d",
+        "sdd-docs/requirements/logo.md": "119c68aefcfe1a9bd3cda37baf225441215b61a3b06e1f082785bc18774b5fa4",
+        "src/logo.js": "9503c70fd455aa698fa5fe1bf815c01f2b984b32a5173aff439a4233b62f2827",
+        "tests/logo.test.js": "0bc644992b5b234482d1e2bda0a060a8ed9d4eb09a082b8409a9a9f208e67f8a"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-002",
+      "inputs": [
+        "sdd-docs/abstractions/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "TransitionSystem maps interpreter state, labeled jumps and generator continuations. See formal-reasoning/logo/results/catalog.json and consistency.md.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/architecture/results.md": "65b85144db6da214ccf423aafb9d7d7811f3a7897bf397f7825754c9d97b3017",
+        "sdd-docs/requirements/logo.md": "119c68aefcfe1a9bd3cda37baf225441215b61a3b06e1f082785bc18774b5fa4",
+        "src/logo.js": "9503c70fd455aa698fa5fe1bf815c01f2b984b32a5173aff439a4233b62f2827",
+        "tests/logo.test.js": "0bc644992b5b234482d1e2bda0a060a8ed9d4eb09a082b8409a9a9f208e67f8a"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-003",
+      "inputs": [
+        "sdd-docs/architecture/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "transfer loop and a recursive value call remain cancellable.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/plans/results.md": "c3fade0c3f3eba58c1ce36a9f21e68073e304c9e86c3972b1b8796c26496ec71",
+        "sdd-docs/requirements/logo.md": "119c68aefcfe1a9bd3cda37baf225441215b61a3b06e1f082785bc18774b5fa4",
+        "src/logo.js": "9503c70fd455aa698fa5fe1bf815c01f2b984b32a5173aff439a4233b62f2827",
+        "tests/logo.test.js": "0bc644992b5b234482d1e2bda0a060a8ed9d4eb09a082b8409a9a9f208e67f8a"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-004",
+      "inputs": [
+        "sdd-docs/plans/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "from nested bodies, console exit and cancellation. Run the suite and build.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/implementation/results.md": "59e7b34d0eaaee3d8af90187639faac979df610bd713dd9628e8584368deacb4",
+        "sdd-docs/requirements/logo.md": "119c68aefcfe1a9bd3cda37baf225441215b61a3b06e1f082785bc18774b5fa4",
+        "src/logo.js": "9503c70fd455aa698fa5fe1bf815c01f2b984b32a5173aff439a4233b62f2827",
+        "tests/logo.test.js": "0bc644992b5b234482d1e2bda0a060a8ed9d4eb09a082b8409a9a9f208e67f8a"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-005",
+      "inputs": [
+        "sdd-docs/implementation/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "src/logo.js compiles procedure calls as expressions, indexes numbered lines and shares call frames between command and value execution. OUTPUT, GO and TOPLEVEL act within that execution model.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "119c68aefcfe1a9bd3cda37baf225441215b61a3b06e1f082785bc18774b5fa4",
+        "sdd-docs/tests/results.md": "d22d15d323a86ded2c623f67b54642dda37c4f02fe3d7607a656edcac4bad7ca",
+        "src/logo.js": "9503c70fd455aa698fa5fe1bf815c01f2b984b32a5173aff439a4233b62f2827",
+        "tests/logo.test.js": "0bc644992b5b234482d1e2bda0a060a8ed9d4eb09a082b8409a9a9f208e67f8a"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-006",
+      "inputs": [
+        "sdd-docs/tests/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "npm test and npm run build passed on Linux. New checks cover recursion, scope, results, GO, exit and cancellation. See formal-reasoning/logo/results/test.log.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "119c68aefcfe1a9bd3cda37baf225441215b61a3b06e1f082785bc18774b5fa4",
+        "sdd-docs/reviews/results.md": "b06bf13530dc5b105ff5366f9c0590dc2bada169a0a8d9beeb20332ab733f4b8",
+        "src/logo.js": "9503c70fd455aa698fa5fe1bf815c01f2b984b32a5173aff439a4233b62f2827",
+        "tests/logo.test.js": "0bc644992b5b234482d1e2bda0a060a8ed9d4eb09a082b8409a9a9f208e67f8a"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-007",
+      "inputs": [
+        "sdd-docs/reviews/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Procedure results and control pass the Linux suite. Historical diagnostic details and Windows checks remain open. Browser diagnostics cover unsupported inputs. The primary scan could not be reopened.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "sdd-docs/requirements/results.md": "df60d062f7e41cba4615dfa82e2ffb08293e8403ad85e4b5b28ac9cc63afec24",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 2,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "RES-001\u2013007 define procedure results and control. Gate LOGO-RESULTS-002 passed before implementation. See formal-reasoning/logo/results/consistency.md.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/abstractions/results.md": "5527fd89a267a3b4ab55838b90f2a1ea94d9651cc5d9d1c6db79209c9159642d",
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-002",
+      "inputs": [
+        "sdd-docs/abstractions/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 2,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "TransitionSystem maps interpreter state, labeled jumps and generator continuations. See formal-reasoning/logo/results/catalog.json and consistency.md.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/architecture/results.md": "65b85144db6da214ccf423aafb9d7d7811f3a7897bf397f7825754c9d97b3017",
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-003",
+      "inputs": [
+        "sdd-docs/architecture/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 2,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "transfer loop and a recursive value call remain cancellable.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/plans/results.md": "c3fade0c3f3eba58c1ce36a9f21e68073e304c9e86c3972b1b8796c26496ec71",
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-004",
+      "inputs": [
+        "sdd-docs/plans/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 2,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "from nested bodies, console exit and cancellation. Run the suite and build.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/implementation/results.md": "59e7b34d0eaaee3d8af90187639faac979df610bd713dd9628e8584368deacb4",
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-005",
+      "inputs": [
+        "sdd-docs/implementation/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 2,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "src/logo.js compiles procedure calls as expressions, indexes numbered lines and shares call frames between command and value execution. OUTPUT, GO and TOPLEVEL act within that execution model.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "sdd-docs/tests/results.md": "d22d15d323a86ded2c623f67b54642dda37c4f02fe3d7607a656edcac4bad7ca",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-006",
+      "inputs": [
+        "sdd-docs/tests/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 2,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "npm test and npm run build passed on Linux. New checks cover recursion, scope, results, GO, exit and cancellation. See formal-reasoning/logo/results/test.log.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "sdd-docs/reviews/results.md": "b06bf13530dc5b105ff5366f9c0590dc2bada169a0a8d9beeb20332ab733f4b8",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-RESULTS-STAGE-007",
+      "inputs": [
+        "sdd-docs/reviews/results.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 2,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Procedure results and control pass the Linux suite. Historical diagnostic details and Windows checks remain open. Browser diagnostics cover unsupported inputs. The primary scan could not be reopened.",
+      "suppliedRequirements": [
+        "USR-044"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/graphics-commands.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/graphics-commands.md": "c23f5a56fa027ca9e576483e400f3caffb6c0b948058d218831d13f49eff4ac1",
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-GRAPHICS-COMMANDS-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/graphics-commands.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "TUR-001\u2013004 specify turtle reporters, pose changes and three motion modes. Gate LOGO-GRAPHICS-CMDS-001 passed before implementation. See formal-reasoning/logo/graphics-commands/consistency.md.",
+      "suppliedRequirements": [
+        "USR-045"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/graphics-commands.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/abstractions/graphics-commands.md": "b1a95253c39cffcd5ff949fe8f0369f642ccc422926c42dfeebac9a6a1b12d08",
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-GRAPHICS-COMMANDS-STAGE-002",
+      "inputs": [
+        "sdd-docs/abstractions/graphics-commands.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "Catalog lookup used python3 /linuxdev/github/mathematical-abstractions/scripts/catalog.py get TransitionSystem --sections operations. The result in formal-reasoning/logo/graphics-commands/catalog.json maps to the motion transitions and state observations in TUR-001\u2013004. No mathematical claim or proof is used.",
+      "suppliedRequirements": [
+        "USR-045"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/graphics-commands.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/architecture/graphics-commands.md": "d4f470faf3195e2381dbe9dca529ebcf3b527bc4f0c23a9dfc35b86c575246eb",
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-GRAPHICS-COMMANDS-STAGE-003",
+      "inputs": [
+        "sdd-docs/architecture/graphics-commands.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "calling movement. Update the checkbox from interpreter state during rendering.",
+      "suppliedRequirements": [
+        "USR-045"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/graphics-commands.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/plans/graphics-commands.md": "933288fc78b33105a827d2b7cd211bff0b4ed55d82bf1269439ad6dc7000c21d",
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-GRAPHICS-COMMANDS-STAGE-004",
+      "inputs": [
+        "sdd-docs/plans/graphics-commands.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "browser check if available.",
+      "suppliedRequirements": [
+        "USR-045"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/graphics-commands.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/implementation/graphics-commands.md": "f3445220e5fc6db5a563fea776c97a661f6aca4b617226122c827c20d2dddaad",
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-GRAPHICS-COMMANDS-STAGE-005",
+      "inputs": [
+        "sdd-docs/implementation/graphics-commands.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "src/logo.js reads turtle state, checks the full SETTURTLE input and checks bounded motion before drawing. src/app.js displays the active wrap state and clears the bounded override on Reset.",
+      "suppliedRequirements": [
+        "USR-045"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/graphics-commands.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "sdd-docs/tests/graphics-commands.md": "5d70a11c730219b1a2ddefacf34640891ae9e54188e2441440c48503489dee43",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-GRAPHICS-COMMANDS-STAGE-006",
+      "inputs": [
+        "sdd-docs/tests/graphics-commands.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "Linux Node.js passed 80 automated tests and the build. Chromium passed the loopback check of editor installation, results, wrapping, bounded rejection and pose updates. See formal-reasoning/logo/graphics-commands/test.log and browser.log.",
+      "suppliedRequirements": [
+        "USR-045"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/graphics-commands.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "571bc775ff0757d0969a537e7f8ef466a78df206eb1efa22c137784b712d549f",
+        "sdd-docs/reviews/graphics-commands.md": "a0a052defd28fe67b728df75d6a0bcd33804eca84aa93f58682a24d11c317b88",
+        "src/logo.js": "508689d8b83e5434b6bce4b98453ac55a20d82aae485f7a4d8fa02917f0bc750",
+        "tests/logo.test.js": "c5aec4b6bdc02f3e7165504555a97b88698eb661b5a8854450ad5e77329cb4c4"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-GRAPHICS-COMMANDS-STAGE-007",
+      "inputs": [
+        "sdd-docs/reviews/graphics-commands.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "The initial browser check timed out because it attempted to install a definition in the prompt. The corrected check uses the editor and passed. The sandbox required permission to bind the loopback server. Windows acceptance is open. Snapshot identity, drawing removal and replay interactions require a separate historical contract.",
+      "suppliedRequirements": [
+        "USR-045"
+      ]
     }
   ],
   "schemaVersion": 1

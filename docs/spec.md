@@ -38,20 +38,22 @@ The [command inventory](../sdd-docs/requirements/manual-command-inventory.md) re
 | --- | --- |
 | Movement | FORWARD/FD, BACK/BK/BACKWARD, RIGHT/RT, LEFT/LT |
 | Pen and display clearing | PENUP/PU, PENDOWN/PD, CLEARSCREEN/CS, WIPECLEAN/WC |
-| Position and direction | HOME, SETX, SETY, SETXY, SETHEADING |
+| Position and direction | HOME, SETX, SETY, SETXY, SETHEADING, SETTURTLE/SETT, XCOR, YCOR, HEADING, HERE |
+| Pen state and boundary modes | PENP, WRAP, NOWRAP |
+| Names and scope | MAKE, THING, colon references, LOCAL |
 | Visibility | HIDETURTLE/HT, SHOWTURTLE/ST |
-| Procedures | TO, END, word and list inputs, nested calls, dynamic input lookup, STOP |
+| Procedures | TO, END, word and list inputs, nested calls, dynamic lookup, STOP, OUTPUT, GO, TOPLEVEL |
 | Iteration | REPEAT with bracketed instruction lists and nested bodies |
 | Data | Word and list literals; COUNT, FIRST/F, LAST/L, BUTFIRST/BF, BUTLAST/BL, WORD, SENTENCE/SE, LIST, FPUT, LPUT, WORDP, LISTP, EMPTYP, EQUAL |
 | Text output | PRINT/PR, TYPE, FPRINT |
 | Arithmetic and logic | SUM/+, DIFFERENCE/-, PRODUCT/*, QUOTIENT, REMAINDER, INTEGER, RANDOM, SIN, COS, GREATER/>, LESS/<, NUMBERP, BOTH, EITHER, NOT |
 | Conditionals | IF, THEN, ELSE, TEST, IFTRUE/IFT, IFFALSE/IFF |
 
-Commands and names are case-insensitive in this profile. Inputs can be integer literals, quoted words, nested list literals, colon-prefixed procedure input references, or supported reporter expressions. Arithmetic expressions and numeric comparisons are supported. General variables and procedure return values remain pending. Movement and setter commands retain their integer checks. Procedure names and input names must match the supported name syntax. Duplicate procedure names, duplicate inputs and reserved command names are rejected.
+Commands and names are case-insensitive in this profile. Inputs can be integer literals, quoted words, nested list literals, colon-prefixed name references, reporter expressions, or calls that return a value. Arithmetic expressions and numeric comparisons are supported. Movement and individual setter commands retain their integer checks. SETTURTLE accepts fractions. Procedure names and input names must match the supported name syntax. Duplicate procedure names, duplicate inputs and reserved command names are rejected.
 
 Procedure definitions occupy source lines. Optional procedure line numbers must increase. The whole source is compiled before execution. A syntax error therefore leaves the drawing unchanged. Runtime errors retain effects from commands that already finished. Diagnostics identify the source line.
 
-Input lookup searches the active frames from newest to oldest. A procedure has its own input map. STOP exits the nearest procedure or top-level call context, including its active REPEAT bodies. The application Stop control cancels the entire run.
+Name lookup searches the active calls from newest to oldest, then the global bindings. Each call has its own inputs and local bindings. The newest LOCAL declaration shadows any visible binding with the same name. MAKE updates the visible binding or creates a global binding. Global bindings persist until Reset. STOP exits the nearest procedure or top-level call context, including its active REPEAT bodies. OUTPUT ends the current procedure and supplies a value to an expression. GO transfers to an existing numbered line in the current procedure. TOPLEVEL and the application Stop control end the run.
 
 REPEAT counts are nonnegative safe integers. The count is evaluated once on entry. A body can span lines and contain nested loops or calls. Empty and very large loops remain cancellable during execution. Instruction-list nesting is limited to 128. Active execution frames are limited to 256.
 
@@ -69,7 +71,7 @@ The logical display is 400 by 400 units. The center is `(0, 0)`. Positive Y poin
 
 The turtle starts at the center, visible, with the pen down. Movement draws when the pen is down. Hiding the turtle hides its marker and retains drawing behavior.
 
-The Wrap checkbox defaults to off. Off permits coordinates beyond the viewport and clips the drawing presentation. On splits crossing lines at the edges of `[-200, 200]` and continues at the opposite edge. Enabling Wrap normalizes coordinates modulo 400 without drawing. This browser off mode is not historical NOWRAP. Movement and setter inputs use the range `-32768` through `32767`. A failed movement or setter must not change position or add its line. Movement uses host floating-point trigonometry. It does not reproduce PDP-11 numeric precision.
+The Wrap checkbox defaults to off. Off permits coordinates beyond the viewport and clips the drawing presentation. On splits crossing lines at the edges of `[-200, 200]` and continues at the opposite edge. Enabling Wrap normalizes coordinates modulo 400 without drawing. The language command NOWRAP rejects movement to a destination outside the square. WRAP selects wrap mode. A change to the checkbox ends the NOWRAP override. Movement and setter inputs use the range `-32768` through `32767`. A failed movement or setter must not change position or add its line. Movement uses host floating-point trigonometry. It does not reproduce PDP-11 numeric precision.
 
 HOME draws to the center when the pen is down, then sets heading to zero. SETX, SETY and SETXY draw to the new position when the pen is down. SETHEADING changes direction without drawing. CS clears the drawing and resets position and heading. WC clears the drawing and retains position and heading. These operations retain pen and visibility state.
 

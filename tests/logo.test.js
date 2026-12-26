@@ -204,3 +204,91 @@ test('locals disappear after STOP and unbound MAKE in a call creates a global', 
   assert.equal(run('TO P\nLOCAL "N MAKE "N 3 MAKE "OTHER 5 STOP\nEND\nP FD :OTHER').state.y, 5);
   assert.throws(() => run('TO P\nLOCAL "N MAKE "N 3 STOP\nEND\nP PRINT :N'), /No value/);
 });
+
+test('recursive OUTPUT supplies a value and keeps caller scope', () => {
+  const { state, events } = run(`TO TOTAL :N
+IF :N = 0 [OUTPUT :SEED]
+OUTPUT SUM :N TOTAL (:N - 1)
+END
+TO DRAW :SEED
+FD TOTAL 3
+END
+DRAW 4`);
+  assert.equal(state.y, 10);
+  assert.equal(events.length, 1);
+});
+
+test('procedure results require a matching use', () => {
+  assert.throws(() => run('TO P\nSTOP\nEND\nFD P'), /did not output/);
+  assert.throws(() => run('TO P\nEND\nFD P'), /did not output/);
+  assert.throws(() => run('TO P\nOUTPUT 5\nEND\nP'), /Unused output/);
+  assert.throws(() => run('OUTPUT THING "X'), /needs a procedure/);
+});
+
+test('GO jumps out of a loop to the first instruction on a numbered line', () => {
+  const { state } = run(`TO P
+10 REPEAT 2 [FD 1 GO 30 FD 100]
+20 FD 100
+30 FD 2 FD 3
+END
+P`);
+  assert.equal(state.y, 6);
+  assert.throws(() => run('TO P\n10 GO 20\nEND\nP'), /existing numbered line/);
+  assert.throws(() => run('GO 10'), /existing numbered line/);
+});
+
+test('TOPLEVEL unwinds a value call and preserves completed effects', () => {
+  const { state, events } = run(`TO P
+MAKE "SAVED 9
+FD 1
+TOPLEVEL
+OUTPUT 2
+END
+FD P
+FD 100`);
+  assert.equal(state.y, 1);
+  assert.equal(state.globals.get('SAVED'), 9);
+  assert.equal(events.length, 1);
+});
+
+test('recursive value calls yield and obey the shared frame limit', () => {
+  const program = compile('TO P\nOUTPUT P\nEND\nPRINT P');
+  const iterator = execute(program);
+  for (let step = 0; step < 20; step++) assert.equal(iterator.next().done, false);
+  iterator.return();
+  assert.throws(() => [...execute(program)], /depth limit/);
+});
+
+test('turtle reporters read fractional pose and pen state', () => {
+  const { state, events } = run('PU HT SETT [10.5 -20 450] FPRINT HERE PRINT PENP PRINT XCOR PRINT YCOR PRINT HEADING');
+  assert.deepEqual(events.map(event => event.text), ['[10.5 -20 90]\n', 'FALSE\n', '10.5\n', '-20\n', '90\n']);
+  assert.equal(state.visible, false);
+  assert.equal(state.penDown, false);
+});
+
+test('SETTURTLE rejects invalid lists and bounded targets before drawing', () => {
+  for (const [input, message] of [['SETT [5 6 X]', /three numbers/], ['NOWRAP SETT [5 201 90]', /NOWRAP/]]) {
+    const state = createState(), events = [];
+    assert.throws(() => [...execute(compile(input), state, event => events.push(event))], message);
+    assert.deepEqual([state.x, state.y, state.heading, events.length], [0, 0, 0, 0]);
+  }
+  const { state, events } = run('SETT [5 6 90]');
+  assert.deepEqual([state.x, state.y, state.heading], [5, 6, 90]);
+  assert.deepEqual(events, [{ type: 'line', from: [0, 0], to: [5, 6] }]);
+});
+
+test('language boundary modes switch between wrap and atomic rejection', () => {
+  const state = createState(), events = [];
+  const exec = source => [...execute(compile(source), state, event => events.push(event))];
+  exec('FD 210 NOWRAP');
+  assert.equal(state.y, 210);
+  assert.throws(() => exec('FD 1'), /NOWRAP/);
+  assert.equal(events.length, 1);
+  exec('SETY 200');
+  assert.equal(state.y, 200);
+  exec('WRAP CS FD 200 WRAP');
+  assert.equal(state.y, 200);
+  exec('FD 10');
+  assert.equal(state.y, -190);
+  assert.equal(state.wrap, true);
+});

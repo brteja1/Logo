@@ -7,7 +7,7 @@ All execution happens locally in JavaScript with no server-side runtime.
 [Open Logo](https://brteja1.github.io/Logo/).
 
 This environment implements a subset of the December 1974 MIT AIM-313 Logo manual.
-General variables, procedure return values (`OUTPUT`), arrays, and some commands are not implemented yet.
+Arrays, drawing snapshots, and other commands remain open.
 Read the [AIM-313 manual at MIT](https://dspace.mit.edu/entities/publication/b3a67090-ad15-42da-98f4-df0a568c559b).
 The PDF is not included in this repository.
 
@@ -108,9 +108,11 @@ Commands and procedure names are case-insensitive.
 | --- | --- |
 | Movement | `FORWARD` (`FD`), `BACK` (`BK`, `BACKWARD`), `RIGHT` (`RT`), `LEFT` (`LT`) |
 | Pen and screen | `PENUP` (`PU`), `PENDOWN` (`PD`), `CLEARSCREEN` (`CS`), `WIPECLEAN` (`WC`) |
-| Position and heading | `HOME`, `SETX`, `SETY`, `SETXY`, `SETHEADING` |
+| Position and heading | `HOME`, `SETX`, `SETY`, `SETXY`, `SETHEADING`, `SETTURTLE` (`SETT`), `XCOR`, `YCOR`, `HEADING`, `HERE` |
+| Pen state and boundary modes | `PENP`, `WRAP`, `NOWRAP` |
+| Names and scope | `MAKE`, `THING`, `:NAME`, `LOCAL` |
 | Turtle visibility | `HIDETURTLE` (`HT`), `SHOWTURTLE` (`ST`) |
-| Procedures, loops, and conditionals | `TO ... END`, `STOP`, `REPEAT`, `IF`, `THEN`, `ELSE`, `TEST`, `IFTRUE` (`IFT`), `IFFALSE` (`IFF`) |
+| Procedures, loops, and conditionals | `TO ... END`, `STOP`, `OUTPUT`, `GO`, `TOPLEVEL`, `REPEAT`, `IF`, `THEN`, `ELSE`, `TEST`, `IFTRUE` (`IFT`), `IFFALSE` (`IFF`) |
 | Words and lists | `COUNT`, `FIRST` (`F`), `LAST` (`L`), `BUTFIRST` (`BF`), `BUTLAST` (`BL`), `WORD`, `SENTENCE` (`SE`), `LIST`, `FPUT`, `LPUT`, `WORDP`, `LISTP`, `EMPTYP`, `EQUAL` |
 | Arithmetic and math | `SUM` (`+`), `DIFFERENCE` (`-`), `PRODUCT` (`*`), `QUOTIENT` (`/`), `REMAINDER` (`\`), `INTEGER`, `RANDOM`, `SIN`, `COS`, `NUMBERP` |
 | Comparisons and logic | `GREATER` (`>`), `LESS` (`<`), `EQUAL` (`=`), `BOTH`, `EITHER`, `NOT` |
@@ -119,8 +121,8 @@ Commands and procedure names are case-insensitive.
 ### Drawing and language rules
 
 - **Canvas coordinates**: the drawing area is 400 by 400 units (`-200` to `200` on X and Y). The center is `(0, 0)`, and heading `0` points up.
-- **Wrap**: open Session controls to change the Wrap checkbox. Off is the default: movement continues beyond the viewport. On crosses each edge to the opposite edge of the 400-unit square. The setting stays selected during Reset.
-- **Numeric inputs**: movement and setter commands accept integers from `-32768` through `32767`. `REPEAT` counts must be nonnegative safe integers.
+- **Wrap**: open Session controls to change the Wrap checkbox. Off is the default: movement continues beyond the viewport. On crosses each edge to the opposite edge of the 400-unit square. The setting stays selected during Reset. Use `NOWRAP` in a program to reject motion past an edge. Use `WRAP` to cross to the opposite edge.
+- **Numeric inputs**: movement and individual setter commands accept integers from `-32768` through `32767`. `SETTURTLE` accepts three numbers in that range, including fractions. `REPEAT` counts must be nonnegative safe integers.
 - **Limits**: instruction-list nesting is limited to 128, execution frames to 256, and output to the latest 100000 characters.
 - **Browser extensions**: `REPEAT`, bracketed `IF`, `BACKWARD`, unnumbered procedure lines, and `EDIT` / `ED` modal editing are browser extensions beyond the December 1974 AIM-313 manual. Physical devices and PDP-11 file operations are outside scope.
 
