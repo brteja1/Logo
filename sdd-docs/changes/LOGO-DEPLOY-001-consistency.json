@@ -1,0 +1,17 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/deploy.md": "4aac20b4fa9e577320fe54a9e3c9a728adafc4ae1f205d41aadf47367124960a"
+  },
+  "method": "Same-agent deployment contract review and complete enumeration of its eight Boolean permission inputs; historical language completeness is outside this independent increment.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/deploy/catalog-lookup-log.md",
+    "sdd-docs/formal-reasoning/logo/deploy/check-contract.py",
+    "sdd-docs/formal-reasoning/logo/deploy/consistency.md",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/contract.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/propositional-logic.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/status-before.json"
+  ],
+  "blockingGaps": []
+}

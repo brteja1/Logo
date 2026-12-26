@@ -1,0 +1,29 @@
+{
+  "id": "LOGO-DEPLOY-VALIDATION",
+  "kind": "outcome",
+  "stage": "sdd-validate-spec",
+  "artifact": "sdd-docs/requirements/deploy.md",
+  "summary": "Review the deployment contract and enumerate its permission inputs.",
+  "suppliedRequirements": [
+    "DEP-001",
+    "DEP-002",
+    "DEP-003",
+    "DEP-004",
+    "DEP-005"
+  ],
+  "assumedRequirements": [
+    "A-DEP-001",
+    "A-DEP-002",
+    "A-DEP-003"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/deploy.md"
+  ],
+  "dependsOn": [
+    "LOGO-DEPLOY-REQ"
+  ],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [],
+  "next": "Execute and inspect GitHub delivery."
+}

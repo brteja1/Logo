@@ -1,0 +1,8 @@
+{
+  "gitBaseline": "3309599ba9045a0ee6764e33ac27f9e611fa4fa5",
+  "node": "v22.22.1",
+  "npm": "9.2.0",
+  "python": "Python 3.13.9",
+  "chrome": "Google Chrome 159.0.8154.112",
+  "playwright": "1.66.1"
+}

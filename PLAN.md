@@ -1,5 +1,14 @@
 # Logo task plan
 
+## Pages delivery, 2026-12-26
+
+The user authorized a new Logo repository, a commit, push, and Pages deployment.
+Gate LOGO-DEPLOY-001 validates this independent deployment increment.
+Read [the delivery plan](sdd-docs/plans/deploy.md) and
+[the delivery review](sdd-docs/reviews/deploy.md) for current results.
+Earlier task-specific no-publication limits are historical.
+Optional observability remains disabled. Full historical acceptance remains open.
+
 Created before research and specification work, 2026-12-25.
 Scope: prepare the complete development plan and a detailed specification. Do not implement the interpreter in this task.
 Initial baseline: MIT turtle Logo, circa 1970–1971. The user later replaced it with AIM-313, December 1974.

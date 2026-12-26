@@ -1,5 +1,9 @@
 # SDD records
 
+- [Pages requirements](requirements/deploy.md), [design](architecture/deploy.md),
+  [plan](plans/deploy.md), and [review](reviews/deploy.md): repository and site delivery.
+  Detailed checks are in [the evidence index](formal-reasoning/logo/deploy/README.md).
+
 - [Requirements](requirements/logo.md): retained revision 1, current AIM-313 clauses, language rules, and platform requirements.
 - [Sources](requirements/sources.md): source locations and access results.
 - [Plan](plans/logo.md): future tasks and acceptance checks.

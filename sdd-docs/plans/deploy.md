@@ -1,0 +1,16 @@
+# Pages deployment plan
+
+Gate: LOGO-DEPLOY-001. Reviewed before implementation.
+
+| Task | Requirements | Prerequisite | Check |
+| --- | --- | --- | --- |
+| DEP-T1: Add platform and project-path browser checks | DEP-003–004 | Validated gate and design | Local tests, build, browser run; remote matrix |
+| DEP-T2: Add ordered Pages workflow | DEP-002, DEP-004 | DEP-T1 | Workflow review, main guard, actual Actions run |
+| DEP-T3: Save stage results and commit | DEP-005 | DEP-T2 | Gate check, diff check, database records |
+| DEP-T4: Create repository, push and enable Pages | DEP-001–002 | DEP-T3 | Repository API, remote commit comparison |
+| DEP-T5: Inspect publication and hosted checks | DEP-004–005 | DEP-T4 | Actions jobs, Pages URL, browser result on both platforms |
+
+Each task maps to the supplied contract. All DEP obligations have planned checks.
+The app source and current language behavior are retained. Existing tests rerun.
+Earlier stale records remain historical. Optional observability remains disabled.
+Publication records must identify actual results, including failures.

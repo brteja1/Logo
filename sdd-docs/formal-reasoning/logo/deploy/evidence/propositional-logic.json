@@ -1,0 +1,59 @@
+{
+  "id": "urn:csabs:concept/PropositionalLogic",
+  "type": "Concept",
+  "shortForm": "PropositionalLogic",
+  "fullName": "Propositional Logic",
+  "category": [
+    "urn:csabs:category/logic"
+  ],
+  "kind": "urn:csabs:kind/semantic-model",
+  "definition": "Classical two-valued formulas built from atomic propositions and Boolean connectives, interpreted under valuations.",
+  "notation": "v:Atoms→{false,true}; v(¬p)=¬v(p)",
+  "coverageStatus": "basis-reviewed",
+  "verificationObligation": [
+    "Instantiate carrier, equality, and stated semantic conventions before using this entry.",
+    "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+  ],
+  "axiomBasis": "Selected presentation: Classical two-valued formulas built from atomic propositions and Boolean connectives, interpreted under valuations. Governing rules: Boolean valuations interpret connectives by classical truth functions. Semantic consequence quantifies over all valuations.",
+  "basisKind": "defined-structure",
+  "basisScope": "Classical two-valued semantics of finite formulas. Primitive ⊥, ¬, ∧ use PropositionalFormula; ⊤, ∨, ⇒, ↔ are its macros. Atom set may be empty. Raw syntax equality and all-valuations equivalence are different. Infinite premise sets are permitted; truth-table algorithms below require finite total atom support.",
+  "reviewStatus": "Editorial source and mathematical interface review; no compiled proof witness asserted.",
+  "relatedConcept": [
+    "urn:csabs:concept/ModalLogic",
+    "urn:csabs:concept/LinearTemporalLogic",
+    "urn:csabs:concept/PropositionalNaturalDeduction"
+  ],
+  "sourceLocator": "§§1.1–1.6: syntax, valuations and semantic notions",
+  "sourceNote": "Verified against the cited definitions. Existing stable ID and classical semantics retained; derived results follow from the explicitly linked premises.",
+  "provenanceKind": "adapted",
+  "formulationScope": "model",
+  "leanModelLimitations": "Selected Bool evaluation on primitive atom/bottom/neg/conj syntax; other connectives expand as graph macros. Semantic-query predicates and normal-form/truth-table algorithms have no wrapper or registered proof witness.",
+  "mathematicalFormulation": "For v:AP→Bool, ⟦atom(p)⟧_v=v(p), ⟦⊥⟧_v=false, ⟦¬φ⟧_v=not(⟦φ⟧_v), and ⟦φ∧ψ⟧_v=⟦φ⟧_v∧⟦ψ⟧_v. The semantics is classical two-valued evaluation of the selected syntax.",
+  "synonyms": [
+    "Propositional calculus"
+  ],
+  "operations": [
+    {
+      "id": "urn:csabs:operation/PropositionalLogic-basis-evaluate",
+      "type": "Operation",
+      "name": "evaluate",
+      "signature": "eval : Formula×Valuation→Bool",
+      "description": "Recursively evaluates a formula under a Boolean assignment.",
+      "concept": "urn:csabs:concept/PropositionalLogic",
+      "precondition": "A finite well-formed formula and a total Boolean valuation on its atoms.",
+      "totality": "Total; recursive evaluation on finite syntax.",
+      "outcome": "A Boolean truth value."
+    },
+    {
+      "id": "urn:csabs:operation/PropositionalLogic-semantic-queries",
+      "type": "Operation",
+      "name": "semantic-queries",
+      "signature": "valid:Form→Prop; sat:𝒫(Form)→Prop; entails:𝒫(Form)×Form→Prop; equivalent:Form²→Prop",
+      "description": "Defines semantic predicates; these signatures do not assert an algorithm for arbitrary premise sets.",
+      "concept": "urn:csabs:concept/PropositionalLogic",
+      "precondition": "Inputs belong to the indicated carriers.",
+      "totality": "Total on the stated domain.",
+      "outcome": "Defines semantic predicates; these signatures do not assert an algorithm for arbitrary premise sets."
+    }
+  ]
+}

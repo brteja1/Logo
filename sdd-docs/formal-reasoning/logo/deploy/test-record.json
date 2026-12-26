@@ -1,0 +1,48 @@
+{
+  "id": "LOGO-DEPLOY-TEST",
+  "kind": "test",
+  "stage": "sdd-test",
+  "artifact": "sdd-docs/tests/deploy.md",
+  "summary": "Local 66 tests, build and browser check pass; remote checks pending.",
+  "suppliedRequirements": [
+    "DEP-001",
+    "DEP-002",
+    "DEP-003",
+    "DEP-004",
+    "DEP-005"
+  ],
+  "assumedRequirements": [
+    "A-DEP-001",
+    "A-DEP-002",
+    "A-DEP-003"
+  ],
+  "inputs": [
+    ".github/workflows/pages.yml",
+    "index.html",
+    "package.json",
+    "scripts/build.mjs",
+    "sdd-docs/architecture/deploy.md",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json",
+    "sdd-docs/plans/deploy.md",
+    "sdd-docs/requirements/deploy.md",
+    "src/app.js",
+    "src/assist.js",
+    "src/examples.js",
+    "src/highlight.js",
+    "src/logo.js",
+    "src/pane.js",
+    "src/session.js",
+    "style.css",
+    "tests/pages-smoke.mjs"
+  ],
+  "dependsOn": [
+    "LOGO-DEPLOY-IMPL"
+  ],
+  "dependencyComplete": false,
+  "status": "blocked",
+  "gaps": [
+    "Remote delivery and Windows/hosted checks pending."
+  ],
+  "next": "Execute and inspect GitHub delivery.",
+  "evidenceKind": "test"
+}

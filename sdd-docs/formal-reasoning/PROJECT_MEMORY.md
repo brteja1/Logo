@@ -1,5 +1,15 @@
 # Task navigation
 
+## Pages delivery, 2026-12-26
+
+The current request authorizes repository creation, commit, push, and publication.
+Read logo/deploy/README.md and sdd-docs/reviews/deploy.md before reuse.
+Gate LOGO-DEPLOY-001 covers DEP-001–005. The workflow checks Linux and Windows,
+publishes dist from main, and checks the actual deployed URL on both platforms.
+Refresh results if the workflow, build, browser checker, or app changes.
+Optional observability remains disabled. Earlier no-publication notes are historical.
+The deployment does not establish full historical or platform acceptance.
+
 The user authorized core language implementation in increments.
 Physical devices and PDP-11 file operations are excluded. Browser Load and Save remain required.
 Baseline: AIM-313, December 1974. Direction: JavaScript static site for GitHub Pages.

@@ -1,0 +1,53 @@
+{
+  "result": "pass",
+  "valuations": [
+    {
+      "main": false,
+      "linux": false,
+      "windows": false,
+      "deploy": false
+    },
+    {
+      "main": false,
+      "linux": false,
+      "windows": true,
+      "deploy": false
+    },
+    {
+      "main": false,
+      "linux": true,
+      "windows": false,
+      "deploy": false
+    },
+    {
+      "main": false,
+      "linux": true,
+      "windows": true,
+      "deploy": false
+    },
+    {
+      "main": true,
+      "linux": false,
+      "windows": false,
+      "deploy": false
+    },
+    {
+      "main": true,
+      "linux": false,
+      "windows": true,
+      "deploy": false
+    },
+    {
+      "main": true,
+      "linux": true,
+      "windows": false,
+      "deploy": false
+    },
+    {
+      "main": true,
+      "linux": true,
+      "windows": true,
+      "deploy": true
+    }
+  ]
+}

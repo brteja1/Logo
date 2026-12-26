@@ -1,0 +1,31 @@
+{
+  "id": "LOGO-DEPLOY-DESIGN",
+  "kind": "outcome",
+  "stage": "sdd-design",
+  "artifact": "sdd-docs/architecture/deploy.md",
+  "summary": "Map platform checks, Pages jobs, trusted APIs and repository delivery.",
+  "suppliedRequirements": [
+    "DEP-001",
+    "DEP-002",
+    "DEP-003",
+    "DEP-004",
+    "DEP-005"
+  ],
+  "assumedRequirements": [
+    "A-DEP-001",
+    "A-DEP-002",
+    "A-DEP-003"
+  ],
+  "inputs": [
+    "sdd-docs/architecture/deploy.md",
+    "sdd-docs/plans/deploy.md",
+    "sdd-docs/requirements/deploy.md"
+  ],
+  "dependsOn": [
+    "LOGO-DEPLOY-VALIDATION"
+  ],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [],
+  "next": "Execute and inspect GitHub delivery."
+}
