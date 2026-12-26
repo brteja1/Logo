@@ -1,0 +1,59 @@
+{
+  "id": "LOGO-EDITOR-HINT-REVIEW",
+  "kind": "outcome",
+  "stage": "sdd-review",
+  "artifact": "sdd-docs/reviews/editor-hint.md",
+  "summary": "Remove duplicate smaller editor hint; retain live help and assistance.",
+  "suppliedRequirements": [
+    "USR-040",
+    "HNT-001"
+  ],
+  "assumedRequirements": [],
+  "inputs": [
+    "PLAN.md",
+    "dist/index.html",
+    "dist/src/app.js",
+    "dist/src/assist.js",
+    "dist/src/examples.js",
+    "dist/src/highlight.js",
+    "dist/src/logo.js",
+    "dist/src/pane.js",
+    "dist/src/session.js",
+    "dist/style.css",
+    "index.html",
+    "package.json",
+    "scripts/build.mjs",
+    "sdd-docs/README.md",
+    "sdd-docs/changes/editor-hint.md",
+    "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+    "sdd-docs/formal-reasoning/logo/editor-hint/README.md",
+    "sdd-docs/formal-reasoning/logo/editor-hint/browser-run.py",
+    "sdd-docs/formal-reasoning/logo/editor-hint/consistency.md",
+    "sdd-docs/formal-reasoning/logo/editor-hint/evidence/browser-log.txt",
+    "sdd-docs/formal-reasoning/logo/editor-hint/evidence/browser-results.json",
+    "sdd-docs/formal-reasoning/logo/editor-hint/evidence/build.txt",
+    "sdd-docs/implementation/editor-hint.md",
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/reviews/editor-hint.md",
+    "sdd-docs/tests/editor-hint.md",
+    "src/app.js",
+    "src/assist.js",
+    "src/examples.js",
+    "src/highlight.js",
+    "src/logo.js",
+    "src/pane.js",
+    "src/session.js",
+    "style.css",
+    "sdd-docs/formal-reasoning/logo/editor-hint/evidence/manifest.json"
+  ],
+  "dependsOn": [
+    "LOGO-EDITOR-HINT-TEST"
+  ],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Windows and broader acceptance remain open."
+  ],
+  "next": "Refresh affected evidence after changes.",
+  "evidenceKind": "review"
+}

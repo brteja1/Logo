@@ -59,3 +59,7 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
 - [Apply icon sizing](reviews/apply-icon.md): check-mark Apply matched to Close under API-001.
 
 - [Prompt completion removal](reviews/prompt-no-completion.md): NPC-001–002 retain editor assistance and native prompt input.
+
+- [Duplicate editor hint removed](reviews/editor-hint.md): HNT-001 retains the live hint and removes the smaller static copy.
+
+- [Save status](reviews/save-status.md): SAV-001–003 remove completion confirmation and retain truthful top-left status.

@@ -807,3 +807,19 @@ NPC-001: Remove completion suggestions, completion acceptance and completion hin
 NPC-002: Check no prompt suggestions for typed prefixes or Ctrl+Space, Enter execution, Shift+Enter newline, history, composition protection and retained editor completion in Linux Chrome. Run automated tests and build. Windows acceptance remains required and open.
 
 Precedence: NPC-001 replaces prompt completion and prompt syntax-hint provisions in SES-006 and their later retained checks. It does not remove editor assistance or change Logo semantics. Retain all other active requirements, files and scope exclusions.
+
+
+## Remove duplicate editor hint
+
+USR-040: Remove the smaller-font duplicate hint at the end of the editor overlay.
+HNT-001: Remove the static #editor-keys keyboard-help paragraph and its textarea description reference. Retain #syntax-hint, its keyboard-help fallback and context-sensitive syntax hints. Retain editor completion, indentation, keyboard actions and all source/control behavior. Remove styling used only by #editor-keys. Check the single retained hint, valid description reference and editor assistance in Linux Chrome; build the static assets. Windows acceptance remains open. This changes duplicate help presentation only and retains all other active requirements.
+
+
+## Save status without completion confirmation
+
+USR-041: Remove the Save completion confirmation dialog and show Save status at the left corner.
+SAV-001: Remove #retained and its confirmation step. Keep the native save picker and fallback filename dialog as destination selection. After a successful native write and close, update the saved source and filename and show Saved <filename>. in a live status at the top-left header. Retain unapplied-state indication separately. Cancellation and write failure must not mark source saved. Clear stale Save status when source changes or the session is replaced/reset.
+SAV-002: For browser downloads, initiate the exact draft download without a completion confirmation and show Download started: <filename>. at the same location. Do not claim disk completion or clear the unsaved baseline for an unconfirmed download. If Save was requested before destructive replacement, retain the current source when only a download could be initiated. The user can later choose Discard explicitly. Retain source protection and the native-picker cancellation/error rules.
+SAV-003: Check native success/cancel/failure, fallback without completion confirmation, exact source, top-left status, stale-status clearing and protected replacement in Linux Chrome. Run automated tests and build. Windows acceptance remains open.
+
+Precedence: SAV-001–003 replace the #retained completion-confirmation provisions in SES-008, EDX-002, TBR-003 and SCOPE-005. They retain FILE-005's distinction between export preparation and confirmed storage and all other active language, interface, file and scope requirements.

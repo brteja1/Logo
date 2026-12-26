@@ -77,7 +77,7 @@ Open the menu button in the top-right corner to use four session controls. The m
 
 - **Run / Stop** (play or stop icon): applies the draft and runs top-level commands, or stops execution while running.
 - **Import** (folder icon): loads a local UTF-8 `.logo` or `.txt` file into the editor and active workspace. It does not run commands or clear the canvas.
-- **Export** (disk icon): opens a file browser (when supported by your browser) to choose a folder and filename to save your current draft, or downloads the file as `program.logo` with a save confirmation.
+- **Export** (disk icon): opens a file browser (when supported by your browser) to choose a folder and filename to save your current draft, or starts a download after filename selection. Save status appears at the top left; no completion confirmation is shown.
 - **Reset** (circular arrow icon): stops execution and clears the program, canvas, output, and command history. It restores the turtle to the center. If you have unsaved changes, it asks you to save, discard, or cancel.
 
 Your program content stays in the browser.
@@ -130,3 +130,5 @@ IF :SIZE < 5 [FORWARD :SIZE BACK :SIZE STOP]
 The bracketed body runs only for TRUE. Commands after its closing bracket continue normally. STOP inside it exits the current procedure. The AIM-313 line and parenthesized conditional forms remain available.
 
 The editor overlay has an Apply button. Apply validates and installs the draft without running it or closing the editor. It does not mark the draft as saved. Invalid source retains the previous active definitions and the editable draft. Apply is disabled during execution and source transactions.
+
+A completed file-picker write shows Saved with the filename. A browser download shows Download started because disk completion is unavailable. Download initiation keeps unsaved-source protection active; use Discard explicitly if you later choose to replace that source.

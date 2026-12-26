@@ -130,3 +130,13 @@ USR-038 and API-001 use an icon-only Apply button matching Close: 32-pixel boxes
 ## Prompt completion removed
 
 USR-039 and NPC-001–002 remove suggestions and hints from the ? prompt. Gate LOGO-PROMPT-NO-COMPLETION-001 passed. Direct guarded Enter handling retains execution, native Shift+Enter, history and composition safety. Editor assistance remains. Read sdd-docs/reviews/prompt-no-completion.md and sdd-docs/formal-reasoning/logo/prompt-no-completion/README.md from the root. 66 automated tests, build and 17 Linux browser checks pass. Windows remains open. Optional observability stays off. No commit or push requested.
+
+
+## Duplicate editor hint removed
+
+USR-040 and HNT-001 remove the smaller static #editor-keys help paragraph and retain #syntax-hint and editor assistance. Gate LOGO-EDITOR-HINT-001 passed. Build and 18 Linux Chrome checks pass. Read sdd-docs/reviews/editor-hint.md and sdd-docs/formal-reasoning/logo/editor-hint/README.md from the root before reuse. Windows remains open. No commit or push requested.
+
+
+## Save status
+
+USR-041 and SAV-001–003 remove the #retained completion dialog. Native completed writes show Saved at the top left; fallback downloads show Download started and retain dirty source protection. Gate LOGO-SAVE-STATUS-001 passed. 66 automated tests, build and ten Linux browser checks pass. Read sdd-docs/reviews/save-status.md and sdd-docs/formal-reasoning/logo/save-status/README.md from the root. Windows remains open. No commit or push requested.

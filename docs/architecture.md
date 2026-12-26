@@ -88,7 +88,7 @@ A native modal covers the canvas with slight transparency and backdrop blur. CSS
 
 ## File and session transitions
 
-Load validates UTF-8, text control characters and Logo compilation before protection and commit. Save writes the exact draft through showSaveFilePicker when available. A completed write and close updates the filename and saved baseline. AbortError cancels the operation. Without that API, Save exports the exact draft using a Blob and object URL. The filename is the loaded name or program.logo. For the download path, a separate user confirmation changes the saved baseline; export preparation does not prove disk completion. Save never applies definitions.
+Load validates UTF-8, text control characters and Logo compilation before protection and commit. Save writes the exact draft through showSaveFilePicker when available. A completed write and close updates the filename and saved baseline. AbortError cancels the operation. Without that API, Save exports the exact draft using a Blob and object URL. The filename is the loaded name or program.logo. For the download path, initiation retains the saved baseline and blocks pending protected replacement; no completion-confirmation dialog is shown. Save never applies definitions.
 
 The busy flag serializes confirmation and replacement. Native dialogs return Save, Discard or Cancel. Reset requests protection before it invalidates the execution generation. An approved reset clears session fields, turtle, ink, output and input state. Cancel does not stop execution. Stop invalidates the current generation and retains the other state.
 
@@ -145,3 +145,5 @@ Bracketed IF uses the existing instruction-list parser for thenBody and an empty
 APL-001 restores #apply beside Close. Its guarded handler calls Session.apply, refreshes source labels and hides stale prompt suggestions. It does not start execution. controls disables Apply when runner or busy is active. See [the Apply design](../sdd-docs/architecture/apply.md).
 
 NPC-001 removes prompt suggestion/hint markup and all prompt assistance calls. Editor assistance and Session APIs remain unchanged.
+
+SAV-001–003 use #save-status in the top-left identity header. A source-associated notice clears after edits or session replacement. Native completed writes show Saved; fallback initiation shows Download started without saved-baseline mutation.

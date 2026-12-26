@@ -1,0 +1,3 @@
+# Save status design
+
+SAV-001 maps native write/close to Session.confirmSaved and a #save-status live paragraph in .identity. Track a notice with its exact draft source; sourceStatus displays it only while that source is current. Clear it on Load/Reset and at Save start. SAV-002 removes #retained. Fallback keeps filename selection, downloads exact source and records Download started without changing saved source. Return false to a pending protect transaction so source replacement cannot follow unconfirmed storage. SAV-003 maps to browser checks and retained Session tests. Existing Save/Discard/Cancel and interpreter semantics remain. No new mathematical abstraction or proof is introduced.

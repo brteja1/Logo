@@ -95,11 +95,11 @@ Requirement groups: USR-026 and SES-001–003,007,010–012. Their explicit prec
 
 Load decodes local UTF-8 plain text and validates its complete Logo source before replacement. It protects unsaved source with Save, Discard and Cancel. Success replaces draft, active definitions, loaded baseline and filename together. Load does not execute main commands or clear turtle state, drawing or output. Invalid or cancelled Load retains those values.
 
-Save exports the exact draft under the loaded filename or program.logo. Warn when the draft has unapplied changes. Export preparation is not proof that a file reached disk. For a download, explicit saved-file confirmation changes the saved baseline. Saving does not Apply. Cancelling a later replacement retains source and definitions, even if Save was separately confirmed.
+Save exports the exact draft under the loaded filename or program.logo. Warn when the draft has unapplied changes. Export preparation is not proof that a file reached disk. Download initiation retains the saved baseline and shows Download started at the top left. Saving does not Apply. Cancelling a later replacement retains source and definitions, even if Save was separately confirmed.
 
 Request browser exit protection for dirty source. Program content stays in the browser. Downloaded files are outside session Reset.
 
-When available, showSaveFilePicker lets the user select the save name and folder. Successful writing and closing confirm the saved baseline and filename. Cancellation retains the source. Other browsers use a named download and explicit saved-file confirmation.
+When available, showSaveFilePicker lets the user select the save name and folder. Successful writing and closing confirm the saved baseline and filename. Cancellation retains the source. Other browsers use a named download without completion confirmation. The top-left status distinguishes Saved from Download started. Unconfirmed downloads cannot authorize source replacement.
 
 Requirement groups: FILE-001–006 as replaced by SES-008 and EDX-002.
 

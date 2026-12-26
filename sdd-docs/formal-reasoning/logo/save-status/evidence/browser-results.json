@@ -1,0 +1,57 @@
+{
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "check": "Native success shows Saved at top-left without confirmation",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Native writes exact draft without applying it",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Editing clears stale Saved status",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Cancellation retains dirty source without saved status",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Write failure retains source and reports failure",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Fallback keeps destination selection",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Fallback starts download without confirmation and retains dirty baseline",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Fallback blob contains exact draft",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Unconfirmed download before Reset retains current source",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Explicit Discard resets and clears Save status",
+      "pass": true,
+      "value": true
+    }
+  ]
+}

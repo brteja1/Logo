@@ -16,6 +16,7 @@ drawing.width = drawing.height = 800;
 const ink = drawing.getContext('2d');
 let runner = null, generation = 0, busy = false;
 let editorAssistance;
+let saveNotice = null;
 let historyIndex = 0, historyDraft = '';
 function message(text) {
   element('message').textContent = element('expanded-message').textContent = text;
@@ -32,6 +33,7 @@ function sourceStatus() {
   const labels = [session.dirty ? 'Unsaved changes' : '', session.unapplied ? 'Changes not applied' : ''].filter(Boolean).join(' · ');
   element('source-status').textContent = element('editor-state').textContent = labels || 'Saved source · Applied';
   element('filename').textContent = session.filename || 'Untitled';
+  element('save-status').textContent = saveNotice?.source === session.draft ? saveNotice.text : '';
 }
 function paintSource() {
   const layer = element('expanded-highlight');
@@ -137,6 +139,7 @@ function ask(id) {
 }
 async function save() {
   const source = session.draft;
+  saveNotice = null; sourceStatus();
   let url;
   try {
     if (typeof window.showSaveFilePicker === 'function') {
@@ -149,6 +152,7 @@ async function save() {
       await writable.close();
       session.confirmSaved(source);
       if (handle.name) session.filename = handle.name;
+      saveNotice = { source, text: `Saved ${handle.name || session.filename || 'program.logo'}.` };
       sourceStatus();
       message(session.unapplied ? `Saved ${handle.name || 'program'} with unapplied edits.` : `Saved ${handle.name || 'program'}.`);
       return true;
@@ -160,10 +164,10 @@ async function save() {
     const link = document.createElement('a');
     link.href = url; link.download = chosen; document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
-    element('retained').querySelector('p').textContent = session.unapplied ? 'This export contains changes not applied to the interpreter. Confirm that you saved the file.' : 'Confirm that you saved the exported file.';
-    message(session.unapplied ? 'Export prepared with unapplied edits. Check the saved file.' : 'Export prepared. Check the saved file.');
-    if (await ask('retained') !== 'yes') return false;
-    session.confirmSaved(source); session.filename = chosen; sourceStatus(); return true;
+    saveNotice = { source, text: `Download started: ${chosen}.` };
+    sourceStatus();
+    message('Download started. Source retained until storage is confirmed or changes are discarded.');
+    return false;
   } catch (error) {
     if (url) URL.revokeObjectURL(url);
     if (error?.name === 'AbortError') return false;
@@ -197,12 +201,12 @@ element('file').onchange = () => transaction(async () => {
     candidate = session.prepareLoad(source, file.name);
   } catch (error) { failure(new Error(`Load failed: ${error.message}`)); return; }
   if (!await protect()) return;
-  session.commitLoad(candidate); syncDraft(); message(`Loaded ${file.name}. Use Run to execute it.`);
+  saveNotice = null; session.commitLoad(candidate); syncDraft(); message(`Loaded ${file.name}. Use Run to execute it.`);
 });
 element('reset').onclick = () => transaction(async () => {
   if (!await protect()) return;
   generation++; runner?.return(); runner = null;
-  session.reset(); Object.assign(state, createState());
+  saveNotice = null; session.reset(); Object.assign(state, createState());
   ink.clearRect(0, 0, 800, 800);
   prompt.value = ''; editor.value = ''; editor.setSelectionRange(0, 0);
   editor.scrollTop = editor.scrollLeft = 0;

@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "253313166d833d99b6609816ca48ab8a9e4ce572b1852deaaee8bfdd27b5825e"
+  },
+  "method": "Whole-set documentary retained-guarantee and nonvacuity review",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/editor-hint/consistency.md"
+  ],
+  "blockingGaps": []
+}
