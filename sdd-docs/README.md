@@ -34,3 +34,9 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
 - [Command pane](changes/pane.md), [tests](tests/pane.md) and [review](reviews/pane.md): current pane contract PAN-001–004. Earlier button and expansion evidence is historical.
 
 - [Command focus appearance](changes/prompt-focus.md): FOC-001 removes the command field highlight and retains its caret.
+
+- [Compact toolbar](requirements/toolbar.md), [design](architecture/toolbar.md), [plan](plans/toolbar.md), [implementation](implementation/toolbar.md), [tests](tests/toolbar.md), [review](reviews/toolbar.md) and [change](changes/toolbar.md): current four-button toolbar under LOGO-TOOLBAR-001. Earlier six-button evidence is historical for the replaced controls.
+
+- [Header title and collapsible toolbar](reviews/header.md): `USR-031` and `HDR-001`–`HDR-003` under `LOGO-HEADER-001`, keeping `LOGO` visible at the top left and collapsing toolbar buttons into `#toolbar-toggle` at `<= 480px`.
+
+- [Arithmetic, math, and logic](reviews/math.md): `USR-032` and `MTH-001`–`MTH-006` under `LOGO-MATH-001`.

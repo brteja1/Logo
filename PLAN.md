@@ -80,3 +80,7 @@ The user reported output and toolbar overflow. UIF-002 is unchanged. The repair 
 ## Command pane increment
 
 USR-028 and PAN-001–004 are implemented under validated gate LOGO-PANE-001. The pane is translucent and resizes at its edges. The Output button is removed. Linux checks pass: 52 automated tests, 149 browser checks and the build. Read [the review](sdd-docs/reviews/pane.md). Windows remains open. No commit or push is authorized.
+
+## Compact toolbar, 2026-12-26
+
+Commit c36488e saves the completed pane and focus work. The next increment implements USR-030 and TBR-001–004. Gate LOGO-TOOLBAR-001 passed. Read [the toolbar plan](sdd-docs/plans/toolbar.md). Four smaller controls replace the earlier six: Run/Stop, import, export and Reset. The user selected folder and disk icons. EDIT/ED retains editor access. The stage results and limits are in [the review](sdd-docs/reviews/toolbar.md). No new commit or push is requested.

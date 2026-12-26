@@ -34,7 +34,7 @@ test('completion filters commands and discovers procedures and inputs', () => {
   assert.equal(suggestions('', 0).length, 0); assert.ok(suggestions('', 0, true).length > 10);
   assert.deepEqual(tokenAt('FORWARD', 3), {start:0,end:7,prefix:'FOR',token:'FORWARD'});
   for (const name of ['TO', 'REPEAT']) assert.ok(suggestions(name, name.length).find(item => item.name === name).template);
-  assert.equal(suggestions('RANDOM', 6).length, 0);
+  assert.equal(suggestions('UNIMPLEMENTED', 13).length, 0);
 });
 test('all six examples compile and finish within NOWRAP bounds', () => {
   assert.equal(examples.length, 6);

@@ -79,3 +79,11 @@ Gate LOGO-PANE-001 validates USR-028 and PAN-001–004. The pane is translucent,
 ## Command focus appearance
 
 Gate LOGO-PROMPT-FOCUS-001 validates USR-029 and FOC-001. The command textarea has no focus outline. Its caret and actual focus remain. Other control outlines remain. Read sdd-docs/changes/prompt-focus.md and sdd-docs/reviews/prompt-focus.md. Linux: 52 automated and 152 browser checks, build passed. Windows and earlier acceptance gaps remain open. No commit or push authorized. Optional observability remains off.
+
+## Header title and collapsible toolbar
+
+Gate LOGO-HEADER-001 validates USR-031 and HDR-001–003. The `LOGO` title at the top left stays visible across narrow and short viewports. At `<= 480px`, the four toolbar buttons collapse behind `#toolbar-toggle` and expand on demand. Read `sdd-docs/reviews/header.md` and `sdd-docs/formal-reasoning/logo/header/consistency.md`. Linux: 52 automated tests, build, and 18 focused Chrome checks pass. Windows and earlier acceptance gaps remain open. No commit or push authorized.
+
+## Arithmetic, math, and logic
+
+Gate LOGO-MATH-001 validates USR-032 and MTH-001–006. Implements AIM-313 integers/floats (`E`/`N` notation), infix precedence, unary `-`, `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, `REMAINDER`, `INTEGER`, `RANDOM`, `SIN`, `COS`, `GREATER`, `LESS`, `NUMBERP`, `BOTH`, `EITHER`, and `NOT`. Read `sdd-docs/reviews/math.md` and `sdd-docs/formal-reasoning/logo/math/consistency.md`. Linux: 57 automated tests and build pass. Windows acceptance remains open. No commit or push authorized.

@@ -5,12 +5,13 @@
 <canvas id="screen" width="800" height="800" aria-label="Logo drawing canvas">Use the position status to read the turtle coordinates.</canvas>
 <div class="workspace-header"><header class="identity"><h1>LOGO <span>AIM-313 subset</span></h1><p id="filename">Untitled</p><p id="source-status" role="status"></p></header>
 <nav class="toolbar" aria-label="Session controls">
-<button id="run" class="accent" title="Run program" aria-label="Run program">▶</button>
-<button id="stop" title="Stop execution" aria-label="Stop execution">■</button>
-<button id="load" title="Load program" aria-label="Load program">↥</button>
-<button id="save" title="Save program" aria-label="Save program">↧</button>
-<button id="edit" title="Edit program" aria-label="Edit program" aria-haspopup="dialog">✎</button>
-<button id="reset" title="Reset session" aria-label="Reset session">↺</button>
+<button id="toolbar-toggle" type="button" aria-expanded="false" aria-controls="toolbar-actions" title="Session controls" aria-label="Session controls"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+<div id="toolbar-actions" class="toolbar-actions">
+<button id="run" class="accent" data-action="run" title="Run program" aria-label="Run program"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4 21 12 7 20Z" fill="currentColor" stroke="none"/></svg></button>
+<button id="load" title="Import program" aria-label="Import program"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10V5h6l2 2h10v3M3 10h19l-4 10H3Z"/></svg></button>
+<button id="save" title="Export program" aria-label="Export program"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h14l3 3v15H3V3Z"/><path d="M8 3v6h8V3M7 21v-8h10v8"/></svg></button>
+<button id="reset" title="Reset session" aria-label="Reset session"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11a8 8 0 1 1 1.6 6M4 4v7h7"/></svg></button>
+</div>
 <input id="file" type="file" accept=".logo,.txt,text/plain" hidden></nav></div>
 <section class="terminal" aria-label="Logo prompt and output">
 <div class="terminal-content"><div class="terminal-heading"><p id="message" role="status" aria-live="polite">Ready. Enter a command.</p></div>

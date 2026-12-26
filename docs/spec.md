@@ -73,7 +73,7 @@ Requirement groups: A74-016–017, HOM-001–002 and GFX-001–004.
 
 ## Workspace and execution controls
 
-One continuous canvas fills the workspace. Compact Run, Stop, Load, Save, Edit and Reset controls occupy one corner. The filename and separate source-state labels occupy another corner. The lower `?` prompt and compact expandable transcript remain over the canvas. Controls have accessible names and hit areas of at least 40 CSS pixels. At 640 by 480, required controls remain reachable. Resize retains drawing and interpreter state.
+One continuous canvas fills the workspace. Four compact controls occupy one corner: one Run/Stop button, import, export and Reset. The shared button shows Run while idle and Stop during execution. Import uses a folder icon and export uses a disk icon. The filename and separate source-state labels occupy another corner. The lower `?` prompt and compact expandable transcript remain over the canvas. Controls have accessible names. Toolbar buttons have 32 CSS pixel hit areas and 18 CSS pixel glyphs. Other controls retain their earlier sizes. At 640 by 480, required controls remain reachable. Resize retains drawing and interpreter state.
 
 Enter executes the complete prompt against active procedures. Shift+Enter inserts a newline. Run first applies the draft, then executes its top-level commands. Neither action implicitly clears the drawing. Stop cancels execution and retains completed effects and procedures. Invalid compilation has no execution effects. Runtime errors retain earlier completed effects.
 
@@ -97,7 +97,7 @@ Requirement groups: FILE-001–006 as replaced by SES-008.
 
 ## Expanded program editor
 
-Use Edit or bare EDIT/ED to open the only program editor. EDIT name or ED name selects an active procedure in that same draft. Primitive names and unknown procedures fail. If the active procedure is absent from the draft, open that draft and report the missing definition. A TO-led prompt opens a protected definition draft for Apply; it does not install or execute it.
+Use bare EDIT/ED to open the only program editor. EDIT name or ED name selects an active procedure in that same draft. Primitive names and unknown procedures fail. If the active procedure is absent from the draft, open that draft and report the missing definition. A TO-led prompt opens a protected definition draft for Apply; it does not install or execute it.
 
 AIM-313 supports named EDIT/ED. Bare EDIT/ED, modal source selection, Apply and draft transactions are approved browser extensions. Full historical terminal editing and interactive numbered-line TO mode remain future work.
 
@@ -107,7 +107,7 @@ The editor provides syntax colors, indentation, Tab/Shift+Tab, draft procedure/i
 
 The transcript retains at most 100000 characters with a truncation notice. Internal scrolling and pane resizing expose older retained output. Prompt history retains at most 100 entries. Boundary Up/Down recalls history when suggestions are closed. Suggestions and output use safe text.
 
-Requirement groups: retained EDT-001,003,005–008 and SES-004–009.
+Requirement groups: retained EDT-001,003,005–008 and SES-004–009, as replaced in part by TBR-001–004.
 
 ## Verification and remaining work
 
@@ -126,3 +126,5 @@ VAL-001–007 define the implemented data and output subset. Read [the review](.
 UIF-001–004 keep the prompt at one visible line plus a small buffer. Multiline input scrolls inside it. The workspace and editor fit the visible window. Long output, messages, filenames and suggestions use bounded internal scrolling. Small windows retain control access through scrolling. Initial example source remains. See [UI fit design](../sdd-docs/architecture/ui-fit.md).
 
 PAN-001–004 add a translucent command pane with opaque preference fallbacks. The Output button is removed. Edge or corner dragging and keyboard controls change the pane size within the window. The initial message is `Ready. Enter a command.` Read [the pane contract](../sdd-docs/requirements/pane.md).
+
+The [compact toolbar contract](../sdd-docs/requirements/toolbar.md) replaces the earlier separate top-right controls. Busy source confirmations disable the shared button. Completion, Stop, errors and approved Reset restore Run. The editor retains its separate Run and Stop controls.

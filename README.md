@@ -1,82 +1,125 @@
 # Logo
 
-A browser implementation of the December 1974 AIM-313 Logo core, developed in increments.
-Physical devices and PDP-11 file operations are outside scope.
-The complete original core is not implemented yet.
+An interactive Logo programming environment that runs in your web browser.
+Write Logo commands, define procedures, and draw with the turtle on a continuous canvas.
+All execution happens locally in JavaScript with no server-side runtime.
 
-Read the [project specification](docs/spec.md) and [project architecture](docs/architecture.md).
+This environment implements a subset of the December 1974 MIT AIM-313 Logo manual.
+General variables, conditionals (`IF`), procedure return values (`OUTPUT`), arrays, and some commands are not implemented yet.
 
-The workspace has one continuous drawing canvas and a lower `?` prompt.
-Corner controls provide Run, Stop, Load, Save, Edit and Reset session.
-The other corner shows the filename and source status.
+## Run in your browser
 
-Enter executes a prompt command using the active procedures and current turtle state.
-Shift+Enter inserts a newline. Run applies the program draft, then executes its top-level commands.
-Stop retains completed drawing and procedures. Use CS to clear the drawing.
+You need Node.js 22 or later and Python 3 (for a local static server). No external package installation is needed.
 
-Use Edit or enter `EDIT` to open the transparent, blurred program editor.
-`EDIT name` selects an active procedure in the same draft. Apply installs valid definitions together.
-Invalid edits retain the previous active program. Close retains the draft without applying it.
-Bare EDIT, the modal editor and Apply are browser extensions.
-Full historical line-by-line editing is not implemented.
-
-The prompt completes implemented commands and active procedures with their inputs.
-The editor completes its draft. Tab accepts a suggestion. Ctrl+Space opens suggestions.
-Escape dismisses suggestions before closing the editor. The editor also provides indentation
-and syntax colors. The editor uses the full overlay width.
-The prompt shows one text line and scrolls multiline commands inside it.
-The workspace fits the visible window. Long content scrolls inside its panel.
-The command pane is translucent. Drag an edge or corner to resize it.
-With an edge focused, use Arrow keys to resize or Home to restore its size.
-
-Load validates a local UTF-8 program before replacing the source and active definitions.
-It does not execute commands or clear the drawing. Save exports the exact draft under the loaded
-filename, or program.logo. Confirm that the file was saved to change the saved-source baseline.
-Saving does not Apply. Unsaved changes and Changes not applied are separate states.
-Program content stays in the browser.
-
-Reset session stops execution and clears procedures, source, drawing, output and history.
-It restores the initial turtle. Unsaved source has Save, Discard and Cancel protection.
-Cancelling Reset leaves execution unchanged. Reset does not delete downloaded files.
-
-Use Node.js 22 or later to build and check the project. No package installation is needed.
+1. Build the site into `dist/`:
 
 ```sh
-npm test
 npm run build
 ```
 
-Generated production code is saved in `dist/`. Serve it with a local static server:
+2. Start a local static server:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
 ```
 
-Open `http://127.0.0.1:8000/`. On Windows, use `python` if `python3` is unavailable.
-The paths also support GitHub Pages project hosting. Publication has not been performed.
+On Windows, use `python` if `python3` is unavailable.
+
+3. Open `http://127.0.0.1:8000/` in your browser.
+
+The build uses relative paths, so you can also host `dist/` on GitHub Pages.
+
+## Your first drawing
+
+When you open the page, a starter program is already loaded.
+Click the **Run** button in the top-right corner to draw it, or type commands directly at the `?` prompt at the bottom.
+
+Try defining a procedure and drawing a square:
 
 ```text
-TO SIDE :SIZE
-10 FORWARD :SIZE
-20 RIGHT 90
+TO SQUARE :SIZE
+REPEAT 4 [FORWARD :SIZE RIGHT 90]
 END
 CS
-REPEAT 4 [SIDE 80]
+SQUARE 80
 ```
 
-The implemented subset includes movement, pen controls, position setters, visibility,
-TO/END procedures, nested calls, dynamic input lookup, STOP, REPEAT, words, nested lists,
-supported reporters and text output. For example, `PRINT FIRST [HELLO WORLD]` prints `HELLO`.
-Movement inputs remain integers from -32768 through 32767. NOWRAP bounds are -200 through 200.
-REPEAT counts are nonnegative safe integers. Instruction-list nesting is limited to 128;
-execution frames are limited to 256. Output retains the latest 100000 characters with a notice.
-Prompt history retains 100 commands.
+You can also work with words and lists and print text output:
 
-REPEAT, BACKWARD and unnumbered procedure lines are browser profile extensions.
-Arithmetic, general variables, procedure return values, arrays and further commands remain pending.
-Historical numeric precision and complete grammar remain open.
+```text
+PRINT FIRST [HELLO WORLD]
+```
 
-The [current consolidation review](sdd-docs/reviews/consolidation-session.md) records fresh Linux checks and limits.
-The [session review](sdd-docs/reviews/session.md) retains the interface increment evidence.
-Windows acceptance and broader browser, file and accessibility checks remain open.
-The [remaining command plan](sdd-docs/plans/all-commands.md) covers later core work.
+## Using the workspace
+
+The workspace shows the drawing canvas, a header with your filename and status, four corner buttons, and a translucent command pane.
+
+### Command prompt (`?`)
+
+- Press **Enter** to run the command using your active procedures and current turtle state.
+- Press **Shift+Enter** to insert a new line.
+- Press **Up** or **Down** at the boundary of the prompt to recall previous commands (up to 100 entries).
+- Press **Ctrl+Space** to open completion suggestions, **Tab** to accept a suggestion, and **Esc** to close suggestions.
+- Drag any edge or corner of the command pane to resize it. With an edge focused, use **Arrow** keys to resize or **Home** to restore its compact size.
+
+### Program editor (`EDIT` or `ED`)
+
+Type `EDIT` or `ED` at the prompt to open the full-program editor overlay.
+Type `EDIT name` or `ED name` to open the editor at an active procedure.
+
+- **Apply**: validates and installs your procedure definitions without running top-level commands. If there is an error, your previous active program stays intact.
+- **Run**: applies your draft and executes its top-level commands.
+- **Stop**: stops a running program and keeps any drawing and output completed so far.
+- **Close** (or **Esc**): closes the editor and keeps your unapplied draft.
+
+The editor provides syntax colors, automatic indentation, **Tab** / **Shift+Tab** indentation, and completion (**Ctrl+Space**).
+
+### Import, export, and reset
+
+Four buttons in the top-right corner manage your session (on narrow screens, they collapse into a menu button in the top-right corner):
+
+- **Run / Stop** (play or stop icon): applies the draft and runs top-level commands, or stops execution while running.
+- **Import** (folder icon): loads a local UTF-8 `.logo` or `.txt` file into the editor and active workspace. It does not run commands or clear the canvas.
+- **Export** (disk icon): downloads your current draft under the loaded filename, or `program.logo`. Confirming the save updates your saved baseline.
+- **Reset** (circular arrow icon): stops execution and clears the program, canvas, output, and command history. It restores the turtle to the center. If you have unsaved changes, it asks you to save, discard, or cancel.
+
+Your program content stays in the browser.
+
+## Supported Logo commands
+
+Commands and procedure names are case-insensitive.
+
+| Category | Commands and aliases |
+| --- | --- |
+| Movement | `FORWARD` (`FD`), `BACK` (`BK`, `BACKWARD`), `RIGHT` (`RT`), `LEFT` (`LT`) |
+| Pen and screen | `PENUP` (`PU`), `PENDOWN` (`PD`), `CLEARSCREEN` (`CS`), `WIPECLEAN` (`WC`) |
+| Position and heading | `HOME`, `SETX`, `SETY`, `SETXY`, `SETHEADING` |
+| Turtle visibility | `HIDETURTLE` (`HT`), `SHOWTURTLE` (`ST`) |
+| Procedures and loops | `TO ... END`, `STOP`, `REPEAT` |
+| Words and lists | `COUNT`, `FIRST` (`F`), `LAST` (`L`), `BUTFIRST` (`BF`), `BUTLAST` (`BL`), `WORD`, `SENTENCE` (`SE`), `LIST`, `FPUT`, `LPUT`, `WORDP`, `LISTP`, `EMPTYP`, `EQUAL` |
+| Arithmetic and math | `SUM` (`+`), `DIFFERENCE` (`-`), `PRODUCT` (`*`), `QUOTIENT` (`/`), `REMAINDER` (`\`), `INTEGER`, `RANDOM`, `SIN`, `COS`, `NUMBERP` |
+| Comparisons and logic | `GREATER` (`>`), `LESS` (`<`), `EQUAL` (`=`), `BOTH`, `EITHER`, `NOT` |
+| Text output | `PRINT` (`PR`), `TYPE`, `FPRINT` |
+
+### Drawing and language rules
+
+- **Canvas coordinates**: the drawing area is 400 by 400 units (`-200` to `200` on X and Y). The center is `(0, 0)`, and heading `0` points up.
+- **Boundaries**: the turtle uses `NOWRAP` mode. A move outside `-200` to `200` stops with an error without changing position.
+- **Numeric inputs**: movement and setter commands accept integers from `-32768` through `32767`. `REPEAT` counts must be nonnegative safe integers.
+- **Limits**: instruction-list nesting is limited to 128, execution frames to 256, and output to the latest 100000 characters.
+- **Browser extensions**: `REPEAT`, `BACKWARD`, unnumbered procedure lines, and `EDIT` / `ED` modal editing are browser extensions beyond the December 1974 AIM-313 manual. Physical devices and PDP-11 file operations are outside scope.
+
+## Tests and project documentation
+
+Run the automated test suite with Node.js 22 or later:
+
+```sh
+npm test
+```
+
+For specification, architecture, and development records, read:
+
+- [Project specification](docs/spec.md)
+- [Project architecture](docs/architecture.md)
+- [SDD records](sdd-docs/README.md)
+- [Remaining command plan](sdd-docs/plans/all-commands.md)

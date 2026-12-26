@@ -96,7 +96,7 @@ Before-unload protection requests a browser warning for dirty source. Source and
 
 ## Build and hosting
 
-The project uses native ES modules and Node.js 22 or later. `npm test` runs the interpreter, editor, values, session and build checks. `npm run build` recreates `dist/` and copies HTML, CSS and six runtime JavaScript modules. No package installation, bundler or TypeScript compilation is required by the current implementation.
+The project uses native ES modules and Node.js 22 or later. `npm test` runs the interpreter, editor, values, session and build checks. `npm run build` recreates `dist/` and copies HTML, CSS and seven runtime JavaScript modules. No package installation, bundler or TypeScript compilation is required by the current implementation.
 
 Relative asset paths support a GitHub Pages repository path. Serve `dist/` over HTTP for local operation. Production publication and hosted acceptance remain pending. Observability tools and SDD evidence are development tools and are excluded from production assets.
 
@@ -123,3 +123,5 @@ The parser now builds literal, reference and reporter expression nodes. Finite n
 The [UI fit design](../sdd-docs/architecture/ui-fit.md) maps UIF-001–004. A viewport flex column bounds the header and terminal. A separate toolbar row keeps icons visible on narrow windows. See the [window repair](../sdd-docs/changes/viewport-repair.md). The one-line prompt scrolls its text. The editor dialog has one source column and no example controls. The initial example text and execution state remain.
 
 The [pane design](../sdd-docs/architecture/pane.md) maps PAN-001–004. `src/pane.js` owns bounded rectangle transitions and pointer or keyboard controls. Manual resizing uses an absolute rectangle below the header. The initial compact pane retains the flex layout. Output expansion uses pane size.
+
+The [compact toolbar design](../sdd-docs/architecture/toolbar.md) maps TBR-001–004. controls() derives the shared execution button action, glyph, label and disabled state from runner and busy. Its click handler invokes the existing Run or Stop action. Editor access uses EDIT/ED or definition entry. The four 32-pixel buttons use 18-pixel SVG glyphs, including the selected folder and disk drawings.

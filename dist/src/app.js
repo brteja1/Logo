@@ -44,9 +44,17 @@ editor.addEventListener('input', changed);
 editor.addEventListener('scroll', paintSource);
 function controls() {
   const locked = !!runner || busy;
-  for (const id of ['run', 'expanded-run', 'apply', 'load']) element(id).disabled = locked;
-  for (const id of ['stop', 'expanded-stop']) element(id).disabled = !runner || busy;
-  for (const id of ['reset', 'save', 'edit', 'minimize']) element(id).disabled = busy;
+  for (const id of ['expanded-run', 'apply', 'load']) element(id).disabled = locked;
+  for (const id of ['expanded-stop']) element(id).disabled = !runner || busy;
+  for (const id of ['reset', 'save', 'minimize']) element(id).disabled = busy;
+  const execution = element('run');
+  execution.disabled = busy;
+  execution.dataset.action = runner ? 'stop' : 'run';
+  execution.title = runner ? 'Stop execution' : 'Run program';
+  execution.setAttribute('aria-label', execution.title);
+  execution.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${runner
+    ? '<rect x="5" y="5" width="14" height="14" fill="currentColor" stroke="none"/>'
+    : '<path d="M7 4 21 12 7 20Z" fill="currentColor" stroke="none"/>'}</svg>`;
   editor.readOnly = prompt.readOnly = locked;
   if (locked) { editorAssistance?.hide(); promptAssistance?.hide(); }
   sourceStatus();
@@ -110,7 +118,6 @@ function openEditor(selection) {
   if (selection) editor.setSelectionRange(selection.start, selection.end);
   paintSource();
 }
-element('edit').onclick = () => openEditor();
 element('minimize').onclick = () => overlay.close();
 overlay.addEventListener('close', () => { editorAssistance?.hide(); prompt.focus(); });
 element('apply').onclick = () => {
@@ -118,8 +125,9 @@ element('apply').onclick = () => {
   try { session.apply(); sourceStatus(); promptAssistance.hide(); message('Changes applied.'); }
   catch (error) { failure(error); }
 };
-element('run').onclick = element('expanded-run').onclick = run;
-element('stop').onclick = element('expanded-stop').onclick = stop;
+element('run').onclick = () => { if (!busy) { if (runner) stop(); else run(); } };
+element('expanded-run').onclick = run;
+element('expanded-stop').onclick = stop;
 function ask(id) {
   const dialog = element(id);
   return new Promise(resolve => {
@@ -231,6 +239,26 @@ prompt.addEventListener('keydown', event => {
   prompt.value = session.history[historyIndex] ?? historyDraft;
   prompt.setSelectionRange(event.key === 'ArrowUp' ? 0 : prompt.value.length, event.key === 'ArrowUp' ? 0 : prompt.value.length);
   promptAssistance.hide();
+});
+const toolbar = document.querySelector('.toolbar');
+const toolbarToggle = element('toolbar-toggle');
+function setToolbarExpanded(open) {
+  toolbar.classList.toggle('expanded', open);
+  toolbarToggle.setAttribute('aria-expanded', String(open));
+}
+toolbarToggle.onclick = () => setToolbarExpanded(!toolbar.classList.contains('expanded'));
+document.addEventListener('pointerdown', event => {
+  if (toolbar.classList.contains('expanded') && !toolbar.contains(event.target)) setToolbarExpanded(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && toolbar.classList.contains('expanded') && !overlay.open) {
+    event.preventDefault();
+    setToolbarExpanded(false);
+    toolbarToggle.focus();
+  }
+});
+window.matchMedia('(max-width: 480px)').addEventListener('change', event => {
+  if (!event.matches) setToolbarExpanded(false);
 });
 window.addEventListener('beforeunload', event => { if (session.dirty) { event.preventDefault(); event.returnValue = ''; } });
 new ResizeObserver(render).observe(screen);

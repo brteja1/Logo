@@ -21,6 +21,11 @@ add('REPEAT', ' count [instructions]', 'Repeat an instruction list. Count must b
 add('COUNT FIRST F LAST L BUTFIRST BF BUTLAST BL WORDP LISTP EMPTYP', ' value', 'Inspect a word or list. Selectors require a nonempty input.');
 add('WORD SENTENCE SE LIST EQUAL', ' first second', 'Combine or compare Logo values. Parentheses enable multiple inputs for constructors.');
 add('FPUT LPUT', ' value list', 'Insert values at the front or end of a list.');
+add('SUM PRODUCT', ' first second', 'Add or multiply numbers. Parentheses allow one or more inputs.');
+add('DIFFERENCE QUOTIENT REMAINDER GREATER LESS', ' first second', 'Subtract, divide, take remainder, or compare two numbers.');
+add('INTEGER NUMBERP NOT SIN COS', ' value', 'Convert to integer, test for number, negate logic, or compute trig in degrees.');
+add('BOTH EITHER', ' first second', 'Combine two TRUE or FALSE values.');
+add('RANDOM', '', 'Output a single-digit random integer from 0 to 9.');
 add('PRINT PR TYPE FPRINT', ' value', 'Write to Output. FPRINT retains list brackets; TYPE omits the newline.');
 export function tokenAt(source, position) {
   const left = source.slice(0, position).match(/[A-Za-z0-9_:]*$/)[0];

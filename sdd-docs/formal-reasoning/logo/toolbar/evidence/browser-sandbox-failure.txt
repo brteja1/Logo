@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/linuxdev/localgit/Logo/sdd-docs/formal-reasoning/logo/toolbar/browser-run.py", line 15, in <module>
+    else: raise RuntimeError('Chrome loopback access failed')
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: Chrome loopback access failed

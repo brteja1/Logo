@@ -1,0 +1,97 @@
+{
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "results": [
+    {
+      "check": "1280x900: LOGO title visible at top left without toolbar overlap",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "1280x900: toggle hidden and 4 buttons inline >=32px",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x480: LOGO title visible at top left without toolbar overlap",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x480: toggle hidden and 4 buttons inline >=32px",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "480x480: LOGO title visible at top left",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "480x480: toggle visible and actions collapsed",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: LOGO title visible at top left",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: toggle visible and actions collapsed",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "320x240: LOGO title visible at top left",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "320x240: toggle visible and actions collapsed",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: click toggle expands toolbar actions inside viewport",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: LOGO still visible when toolbar expanded",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: Escape collapses toolbar and focuses toggle",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: outside click collapses toolbar",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: Run from expanded toolbar executes program",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x480 after narrow: expanded state cleared and inline toolbar shown",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x320: LOGO title visible at top left",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x200: LOGO title visible at top left",
+      "pass": true,
+      "value": true
+    }
+  ]
+}

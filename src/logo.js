@@ -6,20 +6,110 @@ const arity = { FORWARD: 1, BACK: 1, RIGHT: 1, LEFT: 1,
   PENUP: 0, PENDOWN: 0, CLEARSCREEN: 0, WIPECLEAN: 0, STOP: 0, REPEAT: 1, HOME: 0, SETX: 1, SETY: 1, SETXY: 2, SETHEADING: 1,
   HIDETURTLE: 0, SHOWTURTLE: 0 };
 const reporters = { COUNT: 1, FIRST: 1, LAST: 1, BUTFIRST: 1, BUTLAST: 1,
-  WORD: 2, SENTENCE: 2, LIST: 2, FPUT: 2, LPUT: 2, WORDP: 1, LISTP: 1, EMPTYP: 1, EQUAL: 2 };
+  WORD: 2, SENTENCE: 2, LIST: 2, FPUT: 2, LPUT: 2, WORDP: 1, LISTP: 1, EMPTYP: 1, EQUAL: 2,
+  SUM: 2, DIFFERENCE: 2, PRODUCT: 2, QUOTIENT: 2, REMAINDER: 2, GREATER: 2, LESS: 2,
+  RANDOM: 0, INTEGER: 1, NUMBERP: 1, BOTH: 2, EITHER: 2, NOT: 1, SIN: 1, COS: 1 };
 Object.assign(arity, { PRINT: 1, TYPE: 1, FPRINT: 1 });
-const variable = new Set(['WORD', 'SENTENCE', 'LIST', 'FPUT', 'LPUT', 'PRINT', 'TYPE']);
+const variable = new Set(['WORD', 'SENTENCE', 'LIST', 'FPUT', 'LPUT', 'PRINT', 'TYPE', 'SUM', 'PRODUCT']);
+const oneOrMore = new Set(['SUM', 'PRODUCT']);
+const MAX_INT = 2147483647;
 const word = value => !Array.isArray(value);
 const textOf = value => String(value);
-const equal = (a, b) => Array.isArray(a) ? Array.isArray(b) && a.length === b.length && a.every((v, i) => equal(v, b[i])) : word(b) && textOf(a) === textOf(b);
+function parseLogoNumber(value) {
+  if (typeof value === 'number') return Number.isInteger(value) && Math.abs(value) <= MAX_INT ? { value, isFloat: false } : null;
+  if (!word(value)) return null;
+  const s = textOf(value);
+  if (/^[+-]?\d+$/.test(s)) {
+    const n = Number(s);
+    return Number.isSafeInteger(n) && Math.abs(n) <= MAX_INT ? { value: n, isFloat: false } : null;
+  }
+  if (/^[+-]?(?:\d+\.\d*|\.\d+)(?:[EN]\d+)?$/i.test(s) || /^[+-]?\d+[EN]\d+$/i.test(s)) {
+    const n = Number(s.toUpperCase().replace('N', 'e-').replace('E', 'e+'));
+    return Number.isFinite(n) ? { value: n, isFloat: true } : null;
+  }
+  return null;
+}
+function formatFloat(n, line) {
+  if (!Number.isFinite(n)) fail('Floating-point result is out of range.', line);
+  if (n === 0) return '0.';
+  const clean = Number(n.toPrecision(12));
+  if (Number.isInteger(clean)) return `${clean}.`;
+  return String(clean).toUpperCase().replace('E-', 'N').replace('E+', 'E');
+}
+function requireIntegerResult(n, line) {
+  if (!Number.isSafeInteger(n) || Math.abs(n) > MAX_INT) fail(`Integer result must be between -${MAX_INT} and ${MAX_INT}.`, line);
+  return n === 0 ? 0 : n;
+}
+const equal = (a, b) => {
+  if (Array.isArray(a)) return Array.isArray(b) && a.length === b.length && a.every((v, i) => equal(v, b[i]));
+  if (!word(b)) return false;
+  const na = parseLogoNumber(a), nb = parseLogoNumber(b);
+  if (na && nb) return na.value === nb.value;
+  return textOf(a) === textOf(b);
+};
 const format = (value, full = false) => Array.isArray(value) ? (full ? '[' : '') + value.map(v => format(v, true)).join(' ') + (full ? ']' : '') : textOf(value).replaceAll('%', ' ');
 function report(name, args, line) {
   const first = args[0], seq = word(first) ? textOf(first) : first;
   const truth = value => value ? 'TRUE' : 'FALSE';
+  const num = (v, op = name) => {
+    const parsed = parseLogoNumber(v);
+    if (!parsed) fail(`${op} requires numeric inputs.`, line);
+    return parsed;
+  };
+  const bool = v => {
+    if (!word(v)) fail(`${name} inputs must be TRUE or FALSE.`, line);
+    const u = textOf(v).toUpperCase();
+    if (u === 'TRUE') return true;
+    if (u === 'FALSE') return false;
+    fail(`${name} inputs must be TRUE or FALSE.`, line);
+  };
   if (name === 'WORDP') return truth(word(first));
   if (name === 'LISTP') return truth(!word(first));
+  if (name === 'NUMBERP') return truth(parseLogoNumber(first) !== null);
   if (name === 'EMPTYP') return truth(seq.length === 0);
   if (name === 'EQUAL') return truth(equal(first, args[1]));
+  if (name === 'GREATER' || name === 'LESS') {
+    const a = num(first), b = num(args[1]);
+    return truth(name === 'GREATER' ? a.value > b.value : a.value < b.value);
+  }
+  if (name === 'BOTH') return truth(bool(first) && bool(args[1]));
+  if (name === 'EITHER') return truth(bool(first) || bool(args[1]));
+  if (name === 'NOT') return truth(!bool(first));
+  if (name === 'RANDOM') return Math.floor(Math.random() * 10);
+  if (name === 'INTEGER') return requireIntegerResult(Math.trunc(num(first).value), line);
+  if (name === 'SIN' || name === 'COS') {
+    const deg = num(first).value;
+    const mod = ((deg % 360) + 360) % 360;
+    if (name === 'SIN') {
+      if (mod === 0 || mod === 180) return '0.';
+      if (mod === 90) return '1.';
+      if (mod === 270) return '-1.';
+      return formatFloat(Math.sin(deg * Math.PI / 180), line);
+    }
+    if (mod === 90 || mod === 270) return '0.';
+    if (mod === 0) return '1.';
+    if (mod === 180) return '-1.';
+    return formatFloat(Math.cos(deg * Math.PI / 180), line);
+  }
+  if (name === 'SUM' || name === 'PRODUCT') {
+    const nums = args.map(v => num(v));
+    const isFloat = nums.some(n => n.isFloat);
+    const total = name === 'SUM' ? nums.reduce((acc, n) => acc + n.value, 0) : nums.reduce((acc, n) => acc * n.value, 1);
+    return isFloat ? formatFloat(total, line) : requireIntegerResult(total, line);
+  }
+  if (name === 'DIFFERENCE' || name === 'QUOTIENT' || name === 'REMAINDER') {
+    const a = num(first), b = num(args[1]);
+    if (name === 'DIFFERENCE') {
+      const diff = a.value - b.value;
+      return a.isFloat || b.isFloat ? formatFloat(diff, line) : requireIntegerResult(diff, line);
+    }
+    if (b.value === 0) fail('Cannot divide by zero.', line);
+    if (name === 'REMAINDER') {
+      if (a.isFloat || b.isFloat) fail('REMAINDER requires integer inputs.', line);
+      return requireIntegerResult(a.value % b.value, line);
+    }
+    return a.isFloat || b.isFloat ? formatFloat(a.value / b.value, line) : requireIntegerResult(Math.trunc(a.value / b.value), line);
+  }
   if (name === 'COUNT') return seq.length;
   if (['FIRST', 'LAST', 'BUTFIRST', 'BUTLAST'].includes(name)) {
     if (!seq.length) fail(`${name} needs a nonempty word or list.`, line);
@@ -86,9 +176,17 @@ export function compile(source, active = new Map()) {
   if (current) fail(`Missing END for ${current.name}.`, current.line);
   function commands(rows) {
     const tokens = rows.flatMap(({ text, line }) =>
-      [...text.matchAll(/\"[^\s\[\]]*|[\[\]()]|[^\s\[\]()]+/g)].map(m => ({ text: m[0], line, start: m.index, end: m.index + m[0].length })));
+      [...text.matchAll(/\"[^\s\[\]()]*|[\[\]()+\-*/\\=<>]|[^\s\[\]()+\-*/\\=<>]+/g)].map(m => ({ text: m[0], line, start: m.index, end: m.index + m[0].length })));
     let cursor = 0;
-    function expression(depth = 0) {
+    const isNumericToken = tok => !!tok && (/^\d+$/.test(tok.text) || /^(?:\d+\.\d*|\.\d+)(?:[EN]\d+)?$/i.test(tok.text) || /^\d+[EN]\d+$/i.test(tok.text));
+    const canBinarySign = () => {
+      const op = tokens[cursor], prev = tokens[cursor - 1], next = tokens[cursor + 1];
+      if (!op || !['+', '-'].includes(op.text)) return false;
+      const spaceBefore = !prev || prev.line !== op.line || prev.end < op.start;
+      const tightAfter = next && next.line === op.line && op.end === next.start;
+      return !(spaceBefore && tightAfter && isNumericToken(next));
+    };
+    function primary(depth = 0) {
       const token = tokens[cursor++];
       const line = token?.line ?? tokens.at(-1)?.line ?? 1;
       if (depth >= 128) fail('Host expression nesting limit reached (128).', line);
@@ -96,7 +194,11 @@ export function compile(source, active = new Map()) {
       const value = token.text;
       if (value.startsWith('"')) return { literal: value.slice(1) };
       if (/^:[A-Z][A-Z0-9_]*$/.test(value)) return { ref: value.slice(1) };
-      if (/^[+-]?\d+$/.test(value) && Number.isSafeInteger(Number(value))) return { number: Number(value) };
+      if (/^\d+$/.test(value)) {
+        const n = Number(value);
+        return Number.isSafeInteger(n) && n <= MAX_INT ? { number: n } : { literal: value };
+      }
+      if (/^(?:\d+\.\d*|\.\d+)(?:[EN]\d+)?$/i.test(value) || /^\d+[EN]\d+$/i.test(value)) return { literal: value };
       if (value === '[') {
         function literalList(n) {
           if (n > 128) fail('Host list nesting limit reached (128).', line);
@@ -123,7 +225,8 @@ export function compile(source, active = new Map()) {
           cursor++;
           const args = [];
           while (cursor < tokens.length && tokens[cursor].text !== ')') args.push(expression(depth + 1));
-          if (args.length < 2) fail(`${next} currently needs at least two inputs.`, line);
+          const min = oneOrMore.has(next) ? 1 : 2;
+          if (args.length < min) fail(`${next} currently needs at least ${min === 1 ? 'one input' : 'two inputs'}.`, line);
           result = { reporter: next, args };
         } else result = expression(depth + 1);
         if (tokens[cursor++]?.text !== ')') fail('Missing closing parenthesis.', line);
@@ -132,6 +235,44 @@ export function compile(source, active = new Map()) {
       const name = aliases[value] ?? value;
       if (!own(reporters, name)) fail(`Expected a value, got ${value}.`, line);
       return { reporter: name, args: Array.from({ length: reporters[name] }, () => expression(depth + 1)) };
+    }
+    function unary(depth = 0) {
+      if (tokens[cursor]?.text === '-') {
+        cursor++;
+        return { reporter: 'DIFFERENCE', args: [{ number: 0 }, unary(depth + 1)] };
+      }
+      if (tokens[cursor]?.text === '+') {
+        cursor++;
+        return unary(depth + 1);
+      }
+      return primary(depth);
+    }
+    function multiplicative(depth = 0) {
+      let left = unary(depth);
+      const ops = { '*': 'PRODUCT', '/': 'QUOTIENT', '\\': 'REMAINDER' };
+      while (own(ops, tokens[cursor]?.text)) {
+        const op = ops[tokens[cursor++].text];
+        left = { reporter: op, args: [left, unary(depth + 1)] };
+      }
+      return left;
+    }
+    function additive(depth = 0) {
+      let left = multiplicative(depth);
+      const ops = { '+': 'SUM', '-': 'DIFFERENCE' };
+      while (canBinarySign()) {
+        const op = ops[tokens[cursor++].text];
+        left = { reporter: op, args: [left, multiplicative(depth + 1)] };
+      }
+      return left;
+    }
+    function expression(depth = 0) {
+      let left = additive(depth);
+      const ops = { '<': 'LESS', '>': 'GREATER', '=': 'EQUAL' };
+      while (own(ops, tokens[cursor]?.text)) {
+        const op = ops[tokens[cursor++].text];
+        left = { reporter: op, args: [left, additive(depth + 1)] };
+      }
+      return left;
     }
     function body(depth = 0, openingLine = 1) {
       const result = [];
@@ -152,7 +293,7 @@ export function compile(source, active = new Map()) {
           while (cursor < tokens.length && tokens[cursor].text !== ')') args.push(expression());
           if (!args.length || tokens[cursor++]?.text !== ')') fail('Missing command input or closing parenthesis.', line);
         } else for (let n = 0; n < count; n++) args.push(expression());
-        if ((name === 'REPEAT' || ['FORWARD','BACK','RIGHT','LEFT','SETX','SETY','SETXY','SETHEADING'].includes(name)) && args.some(a => 'literal' in a && (Array.isArray(a.literal) || !/^[+-]?\d+$/.test(a.literal)))) fail('Numeric commands require integer inputs.', line);
+        if ((name === 'REPEAT' || ['FORWARD','BACK','RIGHT','LEFT','SETX','SETY','SETXY','SETHEADING'].includes(name)) && args.some(a => 'literal' in a && (Array.isArray(a.literal) || !/^[+-]?\d+$/.test(a.literal) || !Number.isSafeInteger(Number(a.literal))))) fail('Numeric commands require integer inputs.', line);
         const command = { name, args, line };
         if (name === 'REPEAT') {
           if (tokens[cursor++]?.text !== '[') fail('REPEAT needs a bracketed instruction list.', line);

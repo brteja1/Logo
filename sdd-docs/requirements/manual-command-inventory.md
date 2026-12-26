@@ -9,7 +9,7 @@ Other input counts, output flags, and numeric/operator rules require main-text v
 Restricted movement/procedure support does not imply complete historical grammar or numeric compatibility.
 REPEAT and BACKWARD are user-profile extensions, not additional manual coverage rows.
 
-The index contains 195 recorded command and subcommand rows. Of these, 35 have a restricted implementation. Remaining rows are pending, including scope-dependent device and system operations.
+The index contains 195 recorded command and subcommand rows. Of these, 50 have a restricted implementation. Remaining rows are pending, including scope-dependent device and system operations.
 
 | ID | Command | Abbreviation | Source row | Status |
 | --- | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ The index contains 195 recorded command and subcommand rows. Of these, 35 have a
 | CMD-002 | ASIZE | — | PDF 81 | Pending |
 | CMD-003 | BACK | BK | PDF 81 | Implemented in restricted profile |
 | CMD-004 | BELL | — | PDF 81 | Pending |
-| CMD-005 | BOTH | — | PDF 81 | Pending |
+| CMD-005 | BOTH | — | PDF 81 | Implemented in restricted profile |
 | CMD-006 | BTOUCH | — | PDF 81 | Pending |
 | CMD-007 | BURY | — | PDF 81 | Pending |
 | CMD-008 | BURY ALL | — | PDF 81 | Pending |
@@ -31,7 +31,7 @@ The index contains 195 recorded command and subcommand rows. Of these, 35 have a
 | CMD-016 | CNTRL | — | PDF 81 | Pending |
 | CMD-017 | CONTENTS | — | PDF 81 | Pending |
 | CMD-018 | CONTINUE | CO | PDF 81 | Pending |
-| CMD-019 | COS | — | PDF 81 | Pending |
+| CMD-019 | COS | — | PDF 81 | Implemented in restricted profile |
 | CMD-020 | COUNT | — | PDF 81 | Implemented in restricted profile |
 | CMD-021 | CRINDEX | — | PDF 81 | Pending |
 | CMD-022 | .CTYI | — | PDF 81 | Pending |
@@ -40,13 +40,13 @@ The index contains 195 recorded command and subcommand rows. Of these, 35 have a
 | CMD-025 | .DATE | — | PDF 81 | Pending |
 | CMD-026 | DEBUG | — | PDF 81 | Pending |
 | CMD-027 | DEFINEARRAY | DEFAR | PDF 81 | Pending |
-| CMD-028 | DIFFERENCE | — | PDF 81 | Pending |
+| CMD-028 | DIFFERENCE | — | PDF 81 | Implemented in restricted profile |
 | CMD-029 | DISPLAY | — | PDF 81 | Pending |
 | CMD-030 | .ECHOSW | — | PDF 81 | Pending |
 | CMD-031 | EDIT | ED | PDF 81 | Pending |
 | CMD-032 | EDIT LINE | EDL | PDF 81 | Pending |
 | CMD-033 | EDIT TITLE | EDT | PDF 81 | Pending |
-| CMD-034 | EITHER | — | PDF 81 | Pending |
+| CMD-034 | EITHER | — | PDF 81 | Implemented in restricted profile |
 | CMD-035 | ELSE | — | PDF 81 | Pending |
 | CMD-036 | EMPTYP | — | PDF 81 | Implemented in restricted profile |
 | CMD-037 | END | — | PDF 81 | Implemented in restricted profile |
@@ -86,7 +86,7 @@ The index contains 195 recorded command and subcommand rows. Of these, 35 have a
 | CMD-071 | GET | — | PDF 82 | Pending |
 | CMD-072 | GO | — | PDF 82 | Pending |
 | CMD-073 | GOODBYE | — | PDF 82 | Pending |
-| CMD-074 | GREATER | — | PDF 82 | Pending |
+| CMD-074 | GREATER | — | PDF 82 | Implemented in restricted profile |
 | CMD-075 | .GUN | — | PDF 82 | Pending |
 | CMD-076 | HEADING | — | PDF 82 | Pending |
 | CMD-077 | HELLO | — | PDF 82 | Pending |
@@ -97,12 +97,12 @@ The index contains 195 recorded command and subcommand rows. Of these, 35 have a
 | CMD-082 | IFFALSE | IFF | PDF 82 | Pending |
 | CMD-083 | IFTRUE | IFT | PDF 82 | Pending |
 | CMD-084 | ILINE | — | PDF 82 | Pending |
-| CMD-085 | INTEGER | — | PDF 82 | Pending |
+| CMD-085 | INTEGER | — | PDF 82 | Implemented in restricted profile |
 | CMD-086 | LAMPOFF | — | PDF 82 | Pending |
 | CMD-087 | LAMPON | — | PDF 82 | Pending |
 | CMD-088 | LAST | L | PDF 82 | Implemented in restricted profile |
 | CMD-089 | LEFT | LT | PDF 82 | Implemented in restricted profile |
-| CMD-090 | LESS | — | PDF 82 | Pending |
+| CMD-090 | LESS | — | PDF 82 | Implemented in restricted profile |
 | CMD-091 | LEVEL | — | PDF 82 | Pending |
 | CMD-092 | LIGHT | — | PDF 82 | Pending |
 | CMD-093 | LIST | — | PDF 82 | Implemented in restricted profile |
@@ -121,11 +121,11 @@ The index contains 195 recorded command and subcommand rows. Of these, 35 have a
 | CMD-106 | NODISPLAY | — | PDF 83 | Pending |
 | CMD-107 | NOMUSIC | — | PDF 83 | Pending |
 | CMD-108 | NOPLOTTER | — | PDF 83 | Pending |
-| CMD-109 | NOT | — | PDF 83 | Pending |
+| CMD-109 | NOT | — | PDF 83 | Implemented in restricted profile |
 | CMD-110 | NOTE | — | PDF 83 | Pending |
 | CMD-111 | NOTURTLE | — | PDF 83 | Pending |
 | CMD-112 | NOWRAP | — | PDF 83 | Pending |
-| CMD-113 | NUMBERP | — | PDF 83 | Pending |
+| CMD-113 | NUMBERP | — | PDF 83 | Implemented in restricted profile |
 | CMD-114 | NVOICES | — | PDF 83 | Pending |
 | CMD-115 | .OPENA | — | PDF 83 | Pending |
 | CMD-116 | .OPENR | — | PDF 83 | Pending |
@@ -151,12 +151,12 @@ The index contains 195 recorded command and subcommand rows. Of these, 35 have a
 | CMD-136 | PRINTOUT TITLE | POT | PDF 83 | Pending |
 | CMD-137 | PRINTOUT TITLES | POTS | PDF 83 | Pending |
 | CMD-138 | PRINTOUT TREE | — | PDF 83 | Pending |
-| CMD-139 | PRODUCT | — | PDF 83 | Pending |
-| CMD-140 | QUOTIENT | — | PDF 83 | Pending |
-| CMD-141 | RANDOM | — | PDF 83 | Pending |
+| CMD-139 | PRODUCT | — | PDF 83 | Implemented in restricted profile |
+| CMD-140 | QUOTIENT | — | PDF 83 | Implemented in restricted profile |
+| CMD-141 | RANDOM | — | PDF 83 | Implemented in restricted profile |
 | CMD-142 | READ | — | PDF 83 | Pending |
 | CMD-143 | READPTR | — | PDF 83 | Pending |
-| CMD-144 | REMAINDER | — | PDF 83 | Pending |
+| CMD-144 | REMAINDER | — | PDF 83 | Implemented in restricted profile |
 | CMD-145 | REQUEST | — | PDF 83 | Pending |
 | CMD-146 | RIGHT | RT | PDF 83 | Implemented in restricted profile |
 | CMD-147 | RTOUCH | — | PDF 83 | Pending |
@@ -171,14 +171,14 @@ The index contains 195 recorded command and subcommand rows. Of these, 35 have a
 | CMD-156 | SETXY | — | PDF 84 | Implemented in restricted profile |
 | CMD-157 | SETY | — | PDF 84 | Implemented in restricted profile |
 | CMD-158 | SHOWTURTLE | ST | PDF 84 | Implemented in restricted profile |
-| CMD-159 | SIN | — | PDF 84 | Pending |
+| CMD-159 | SIN | — | PDF 84 | Implemented in restricted profile |
 | CMD-160 | SNAP | — | PDF 84 | Pending |
 | CMD-161 | STARTDISPLAY | — | PDF 84 | Pending |
 | CMD-162 | STEP | — | PDF 84 | Pending |
 | CMD-163 | STEP ALL | — | PDF 84 | Pending |
 | CMD-164 | STOP | — | PDF 84 | Implemented in restricted profile |
 | CMD-165 | STORE | — | PDF 84 | Pending |
-| CMD-166 | SUM | — | PDF 84 | Pending |
+| CMD-166 | SUM | — | PDF 84 | Implemented in restricted profile |
 | CMD-167 | SYSPR | — | PDF 84 | Pending |
 | CMD-168 | TEST | — | PDF 84 | Pending |
 | CMD-169 | TEXT | — | PDF 84 | Pending |

@@ -1,0 +1,13 @@
+# Complete revised contract review
+
+Scope: all active requirements in logo.md, including USR-030 and TBR-001–004. The direct construction in ../pane/consistency.md and the specific focus exception in ../prompt-focus/consistency.md remain. The SDD database at entry uses baseline LOGO-PROMPT-FOCUS-001, with no current-stage drift. This receipt is for the new full specification hash.
+
+The retained exact state includes procedures, draft, active source, saved source, filename, execution, dialogs, command, history, output, turtle and drawing. The toolbar is a view of execution and transaction state. Idle maps to Run and running maps to Stop. Busy confirmation disables the button; completion or failure maps back to Run. These cases cover all boolean running and busy combinations. Button actions reuse existing Run and Stop operations. The overlay controls remain separate. Thus no active case requires simultaneous Run and Stop glyphs in the one toolbar button.
+
+EDIT and ED already open the editor. Definition entry also opens it. Removing the Edit icon removes one path without removing required editor operations. The explicit precedence replaces earlier separate-control placement and the toolbar 40-pixel minimum. Four buttons with at least 32-pixel targets fit 640 by 480. Smaller windows retain the existing bounded layout and internal scrolling. Focus, accessible names and keyboard activation remain possible. The command focus exception is unchanged.
+
+Import/export alternatives differ only in paths drawn inside their buttons. Load and Save operations, exact text, validation, source confirmation, cancellation and all existing file cases remain. Selection of a drawing does not require a new file format or action. The pending decorative choice does not block this consistency check.
+
+Retained groups: historical A74 and ALL goals, scope exclusions, implemented language subsets, PLAT/WEB static deployment, FILE and SES transactions, EDT assistance/modal behavior, withdrawn MOB/NAV, UIF viewport fit, PAN resizing/transparency and FOC appearance. The historical gaps remain open. No new dialect or unknown behavior is selected. The direct witnesses above supply allowed outcomes for idle, running, busy, valid/invalid source, file cancel, editor commands and window resizing.
+
+Mapping: retain LQ-PAN-001 and its unchanged catalog snapshot. Exact equality on session observations separates presentation from execution actions. No new mathematical abstraction is needed. This is editorial reasoning, not a compiled software proof. Review is by the same agent. Result: the complete revised set is consistent under explicit precedence. Windows and earlier acceptance gaps remain open.

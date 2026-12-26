@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "d95ec2e6e5c52deb97bf8b6a077cbfda1c98e9be69e6f99714982263bb3b1873"
+  },
+  "method": "Manual requirement consistency, precedence, and nonvacuity review across viewport breakpoints and toolbar states",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/header/consistency.md"
+  ],
+  "blockingGaps": []
+}
