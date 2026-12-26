@@ -1,0 +1,15 @@
+# Logo examples
+
+Download a `.logo` file. In the Logo browser workspace, open **Session controls**.
+Select **Import** and open the file. Then select **Run**. Use a fresh workspace
+for each example. Read the printed results in the command pane.
+
+| Program | What it shows | What to look for |
+| --- | --- | --- |
+| [Turtle paths](turtle-paths.logo) | Movement, turns, pen control, position and heading setters and reporters, turtle visibility, and boundary modes. | The pen draws a dashed line and a square. The turtle then crosses the right edge and prints `AFTER WRAP: -175 90`. |
+| [Recursive squares](recursive-squares.logo) | Procedure inputs, recursion, `REPEAT`, bracketed `IF`, and `STOP`. | Six squares turn by 20 degrees and get smaller. |
+| [Scope and control](scope-and-control.logo) | `MAKE`, `LOCAL`, `THING`, `:NAME`, `OUTPUT`, dynamic scope, numbered lines, `GO`, `TEST`, `IFTRUE`, `IFFALSE`, line and parenthesized `IF`, `STOP`, and `TOPLEVEL`. | The helper adds 5 to its caller's local score. The result is 15 and the global score is still 100. The reports print `EXACT`, `ABOVE TARGET`, `KEEP TRYING`, and `DONE`. |
+| [Words and lists](words-and-lists.logo) | Quoted words, nested lists, selectors, constructors, predicates, `PRINT`, and `FPRINT`. | The output shows which operations keep nested brackets and which join list items. |
+| [Math and logic](math-and-logic.logo) | Prefix and infix arithmetic, grouping, floating-point numbers, trigonometry, random digits, comparisons, and Boolean logic. | The first line shows 14 and 20. The last line shows a digit from 0 to 9. |
+| [Snapshot stamps](snapshot-stamps.logo) | `NEWSNAP`, `SNAP`, `DISPLAY`, `WIPE`, and `WC`. | Two copies of a triangle form a new picture. The program removes the original and its direct copies, clears the screen, and draws the saved pair again. |
+| [Christmas tree](christmas-tree.logo) | Several drawing procedures with inputs, pen moves, and loops. | The tree has ornaments, a star, and presents. |

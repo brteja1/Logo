@@ -6,6 +6,7 @@ import { installAssistance } from './assist.js';
 const element = id => document.getElementById(id);
 const editor = element('expanded-source');
 const prompt = element('prompt');
+const promptMarker = document.querySelector('label[for="prompt"]');
 const overlay = element('expanded-program');
 const session = new Session(editor.value);
 let state = createState();
@@ -13,7 +14,8 @@ element('wrap').addEventListener('change', event => { setWrap(state, event.targe
 const screen = element('screen');
 const ctx = screen.getContext('2d');
 const lines = new Set();
-let runner = null, generation = 0, busy = false;
+let waitTimer;
+let runner = null, generation = 0, busy = false, waitingForInput = false;
 let editorAssistance;
 let saveNotice = null;
 let historyIndex = 0, historyDraft = '';
@@ -57,7 +59,11 @@ function controls() {
   execution.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${runner
     ? '<rect x="5" y="5" width="14" height="14" fill="currentColor" stroke="none"/>'
     : '<path d="M7 4 21 12 7 20Z" fill="currentColor" stroke="none"/>'}</svg>`;
-  editor.readOnly = prompt.readOnly = locked;
+  editor.readOnly = locked;
+  prompt.readOnly = busy || (!!runner && !waitingForInput);
+  promptMarker.textContent = waitingForInput ? '>' : '?';
+  prompt.setAttribute('aria-label', waitingForInput ? 'Logo input' : 'Logo command');
+  prompt.placeholder = waitingForInput ? 'Enter a response' : 'Enter a command · EDIT opens your program';
   if (locked) { editorAssistance?.hide(); }
   sourceStatus();
 }
@@ -100,13 +106,31 @@ function emit(event) {
   lines.add(event);
 }
 
-function finish(text) { runner = null; controls(); render(); message(text); }
-function tick(id) {
+function finish(text) {
+  runner = null; waitingForInput = false;
+  controls(); render(); message(text);
+}
+function tick(id, response) {
   if (id !== generation || !runner) return;
   try {
     const started = performance.now();
     for (let count = 0; count < 100 && performance.now() - started < 8; count++) {
-      if (runner.next().done) { finish('Finished.'); return; }
+      const step = runner.next(response);
+      response = undefined;
+      if (step.done) { finish('Finished.'); return; }
+      if (step.value?.waitMs !== undefined) {
+        render();
+        waitTimer = setTimeout(() => tick(id), Math.ceil(step.value.waitMs));
+        return;
+      }
+      if (step.value?.input) {
+        waitingForInput = true;
+        prompt.value = '';
+        controls(); render();
+        message(`Waiting for ${step.value.input}.`);
+        prompt.focus();
+        return;
+      }
     }
     render(); setTimeout(() => tick(id), 0);
   } catch (error) { finish(error.message); failure(error); }
@@ -115,8 +139,10 @@ function start(program) {
   runner = execute(program, state, emit); controls(); message('Running…'); tick(++generation);
 }
 function stop() {
+  clearTimeout(waitTimer);
   generation++;
   runner?.return();
+  if (waitingForInput) prompt.value = '';
   finish('Stopped. Completed effects and procedures are retained.');
 }
 function run() {
@@ -216,7 +242,8 @@ element('file').onchange = () => transaction(async () => {
 });
 element('reset').onclick = () => transaction(async () => {
   if (!await protect()) return;
-  generation++; runner?.return(); runner = null;
+  clearTimeout(waitTimer);
+  generation++; runner?.return(); runner = null; waitingForInput = false;
   saveNotice = null; session.reset(); state = { ...createState(), wrap: state.wrap };
   lines.clear();
   prompt.value = ''; editor.value = ''; editor.setSelectionRange(0, 0);
@@ -231,6 +258,15 @@ element('reset').onclick = () => transaction(async () => {
   element('syntax-hint').textContent = '';
 }, true);
 async function submit() {
+  if (waitingForInput && !busy) {
+    const response = prompt.value;
+    transcript(`> ${response}\n`);
+    prompt.value = '';
+    waitingForInput = false;
+    controls(); message('Running…');
+    tick(generation, response);
+    return;
+  }
   if (runner || busy || !prompt.value.trim()) return;
   const source = prompt.value;
   session.remember(source); historyIndex = session.history.length; historyDraft = '';
@@ -255,20 +291,25 @@ async function submit() {
     if (accepted) { openEditor(); message(''); }
     return;
   }
-  try { const program = session.command(source); prompt.value = ''; start(program); }
+  try {
+    const program = session.command(source);
+    session.program.procedures = program.procedures;
+    prompt.value = '';
+    start(program);
+  }
   catch (error) { failure(error); }
 }
 editorAssistance = installAssistance(editor, element('completion-list'), element('syntax-hint'), changed);
 prompt.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || prompt.readOnly) return;
-  if (event.key === 'Enter' && !event.shiftKey) {
+  if (event.key === 'Enter' && (!event.shiftKey || waitingForInput)) {
     event.preventDefault();
     submit();
   }
 });
 prompt.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || prompt.readOnly) return;
-  if (!['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+  if (waitingForInput || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
   if (prompt.selectionStart !== prompt.selectionEnd) return;
   if (event.key === 'ArrowUp' && prompt.selectionStart !== 0) return;
   if (event.key === 'ArrowDown' && prompt.selectionEnd !== prompt.value.length) return;

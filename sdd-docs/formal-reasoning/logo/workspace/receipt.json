@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "210594a2620915a1e8b66c7fd01f4211307b409c0c87bfcd70d6ccdd545c02ee"
+  },
+  "method": "Whole specification clause review with workspace transition examples",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/workspace/consistency.md"
+  ],
+  "blockingGaps": []
+}

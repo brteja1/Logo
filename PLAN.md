@@ -160,3 +160,21 @@ display-device commands remain separate work. Windows acceptance remains open.
 Drawing snapshots: implemented SNP-001–005 after gate LOGO-SNAPSHOTS-001.
 See sdd-docs/plans/snapshots.md and sdd-docs/reviews/snapshots.md.
 Linux tests, build, and the local Chromium check passed.
+
+Array data: ARR-001–005 are implemented. See sdd-docs/reviews/arrays.md.
+Continue with workspace commands. AIM-313 PDF pages 34–36 describe the
+workspace. SETASIZE also requires a workspace reinitialization contract.
+
+Workspace commands: WSP-001–006 are implemented. See
+sdd-docs/reviews/workspace.md. Continue with console input and debugging.
+
+Console input: INP-001–003 are implemented. See sdd-docs/reviews/input.md.
+
+Environment operations: ENV-001–003 are implemented. See sdd-docs/reviews/environment.md.
+
+Evaluate a list: RUN-001–002 are implemented. See sdd-docs/reviews/run.md.
+
+Trace and step: TRC-001–002 are implemented. See sdd-docs/reviews/trace.md.
+
+Pause and resume: PAU-001 and PAU-002 are implemented. See
+sdd-docs/reviews/pause.md. Error handling is the next debugging increment.

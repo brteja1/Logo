@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "576a829f3d60b729cab402be7dcb4605a2ae3cce658bf892cb91ca07988aa244"
+  },
+  "method": "Clause review and array transition example",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/arrays/consistency.md"
+  ],
+  "blockingGaps": []
+}

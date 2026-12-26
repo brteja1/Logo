@@ -993,3 +993,161 @@ If the next motion uses WRAP, normalize the start point before applying
 that motion. Capture only the part of each line inside the display.
 Reset clears drawing, snapshot origin, and bindings. Reject non-snapshot
 inputs to DISPLAY and WIPE before either command changes the drawing.
+
+## Array data
+
+Change LOGO-ARRAYS-001. AIM-313 PDF pages 21–24, chapter 6, refine A74-008.
+The copy in Downloads matches the SHA-256 in SRC-10. SETASIZE changes
+workspace allocation and reinitializes the workspace. It does not change
+the shape of an existing array. This correction also applies to the backlog.
+
+- ARR-001. DEFINEARRAY (DEFAR) takes a name, one to three dimensions,
+  and a type code. Code 0 is integer, 1 is floating point, and 2 is pointer.
+  Each cell initially contains zero. Use parentheses for two or three
+  dimensions. STORE takes the name, coordinates, then the value. GET
+  takes the name and coordinates and returns the cell value. Use parentheses
+  for GET and STORE with more than one coordinate.
+- ARR-002. The number of coordinates must match the rank. A coordinate is
+  an integer from zero through one less than the dimension length.
+  STORE checks all inputs before it changes a cell.
+- ARR-003. ASIZE takes an array name and returns its dimensions. This
+  increment uses a list in dimension order for all ranks. The manual
+  describes the result as dimensions but gives no ASIZE output example.
+- ARR-004. Browser limits and type rules for this increment: use the
+  existing name syntax and integer range. Use positive integer dimensions
+  and allow at most 2600 cell words per session. A pointer cell uses one
+  word and a numeric cell uses two. This budget omits historical descriptor
+  overhead. Reject an existing array name instead of replacing its contents.
+  Integer cells accept integer values. Floating cells accept numeric
+  values and use the existing floating result format. Pointer cells accept
+  Logo values, including lists and references. A rejected definition
+  leaves existing arrays intact.
+- ARR-005. Array names are separate from variable names. Retain arrays
+  between executions in a browser session. Reset removes them. Import,
+  Apply and Save operate on source text and do not serialize array cells.
+  SETASIZE, ERASE ARRAY, ERASE ARRAYS, and printing array descriptors
+  stay open for the workspace increment.
+
+## Workspace commands
+
+Change LOGO-WORKSPACE-001. AIM-313 PDF pages 34–36, chapter 10, correct
+the locator and refine A74-012. PDF pages 21–24 cover arrays and allocation.
+
+- WSP-001. CONTENTS returns a list of visible procedure names. TEXT
+  uses a literal procedure name and returns the numbered or unnumbered
+  body lines as sublists, without TO or END. The exact list presentation
+  is a browser choice. Direct lookup can find a buried procedure.
+- WSP-002. PRINTOUT (PO) with a procedure name prints its definition.
+  TITLES (also POTS) prints visible titles. PROCEDURES prints visible
+  definitions. NAMES prints global names and values. ALL prints the
+  NAMES and PROCEDURES results. ARRAY and ARRAYS print descriptors in
+  the form NAME SIZE dimensions TYPE type. They do not print cells.
+- WSP-003. ERASE (ER) with a procedure name deletes that definition.
+  PROCEDURES erases visible definitions. NAMES erases global names.
+  ALL combines these two operations. NAME takes a quoted name input.
+  ARRAY takes an array name input. ARRAYS deletes all arrays.
+  An explicit reference to an absent object gives an error.
+- WSP-004. BURY accepts a procedure name or ALL. ERASE BURY accepts
+  a name or ALL and removes burial. BURIED returns buried procedure
+  names. Burial protects against bulk listing and erasure. It does not
+  block direct calls, inspection or deletion. Procedure replacement by
+  Apply or Load starts with visible procedures.
+- WSP-005. Workspace changes affect active definitions, globals, and
+  arrays. They leave the editor draft, saved source, and drawing intact.
+  Existing frames finish from their loaded body. A later call to an
+  erased procedure fails. Run applies the draft as specified by SES.
+- WSP-006. SETASIZE takes an integer word limit from 1 to 11000.
+  It clears procedures, globals and arrays, sets the limit, then
+  exits to the prompt. Validate the input before clearing anything.
+  Reset restores the default limit of 2600. The exact bounds and
+  retained browser state are browser choices. This replaces the
+  fixed budget and workspace deferrals in ARR-004–005.
+
+## Console input
+
+Change LOGO-INPUT-001. AIM-313 PDF pages 13–15, chapter 4, refine
+A74-005. FPRINT means Full Print and retains list brackets. These pages
+give no separate format directives.
+
+- INP-001. REQUEST waits for one line and returns a list. The outer
+  list needs no brackets. TYPEIN returns FIRST of that list. Blank
+  REQUEST returns an empty list. Blank TYPEIN gives the FIRST error.
+- INP-002. The browser uses the existing prompt with a > marker while
+  it waits. Enter submits the response, including an empty line. The
+  response is data and does not become a command or a history entry.
+  Recognize whitespace between words and brackets for nested lists.
+  Use the browser profile's uppercase conversion. An unmatched
+  bracket or more than one line gives an error. The profile allows
+  up to 100000 characters and 128 levels of list nesting.
+- INP-003. The runner suspends without polling until it receives the
+  line. Stop and Reset can cancel the wait. The next run starts with
+  no pending response. Preserve interpreter effects completed before
+  cancellation, subject to the existing Reset rules.
+
+## Environment operations
+
+ENV-001: CLOCK reports elapsed 60 Hz ticks from application startup. DATE
+reports [month day year] in local time with the full year. TIME reports
+[hour minute second] in local time with hours in the range 0 through 23.
+LEVEL reports the number of active procedure calls. Console level is zero.
+
+ENV-002: WAIT takes an integer from 0 through 32767 in units of 1/30 second.
+Execution yields until the interval elapses. Stop and Reset cancel the wait.
+Reject invalid input before scheduling any wait.
+
+ENV-003: HELLO and GOODBYE use the SETASIZE workspace restart transition
+with the default array capacity. Keep the editor draft and graphics.
+End the current run. These commands do not reload the browser.
+
+Source: AIM-313 PDF page 75, section 19.1. The clock origin, local calendar
+formats, WAIT input bounds and browser restart policy are profile choices.
+Physical console and inter-user commands remain outside this increment.
+
+## Evaluate a list
+
+RUN-001: RUN takes one list. Evaluate its content as Logo source at
+execution time. Preserve quotes and nested lists. Resolve procedure
+names against the current workspace. Share the current bindings,
+turtle, output, and input. In command position execute commands. In
+value position evaluate one expression and return its value.
+
+RUN-002: Reject non-lists, snapshots, invalid source, and source longer
+than 100000 characters. Retain the execution depth and cancellation
+limits. Command lists share the enclosing procedure's STOP, OUTPUT,
+and GO behavior. TOPLEVEL exits the run. Dynamic definitions and
+edits are a separate increment.
+
+Source: AIM-313 PDF pages 72–74, chapter 18. Explicit parser position,
+limits, and sharing of enclosing control are browser profile rules.
+
+## Procedure trace and step
+
+TRC-001: TRACE takes a literal procedure name or ALL. Report entry with
+inputs and report values from OUTPUT for selected calls. STEP selects
+the same trace reports and prints each procedure source line before it
+runs. Enter releases that line. Stop cancels the run. A GO transfer
+opens a new step at its target, including a jump to the same line.
+
+TRC-002: ALL selects the procedures in the active workspace at the
+time of the command. ERASE TRACE and ERASE STEP take a procedure
+name or ALL and remove the corresponding selection. Keep selections
+with active procedure records. Abort and return behavior is unchanged.
+Reset and workspace restart discard the selections.
+
+Source: AIM-313 PDF pages 66–67, sections 16.3–16.4. Output spelling,
+selection lifetime, and use of the browser input prompt are browser
+profile choices. Pause and error recovery are separate increments.
+
+## Pause console
+
+PAU-001: AIM-313 pages 65–67 describe PAUSE and CONTINUE/CO.
+PAUSE in a procedure suspends it and skips the rest of its current
+source line. CONTINUE or CO resumes at the next procedure source
+line. PAUSE at the top level reports an error.
+
+PAU-002: The browser uses its existing prompt and Stop control.
+A paused prompt accepts Logo commands with access to current local
+and global names. A command error leaves the pause active. A standalone
+CONTINUE or CO resumes execution. These words report an error in
+ordinary execution. Stop cancels the suspended execution. This increment
+does not specify DEBUG or the manual's control key bindings.

@@ -1,0 +1,44 @@
+{
+  "id": "urn:csabs:concept/CartesianProduct",
+  "type": "Concept",
+  "shortForm": "CartesianProduct",
+  "fullName": "Cartesian product",
+  "category": [
+    "urn:csabs:category/foundations"
+  ],
+  "kind": "urn:csabs:kind/construction",
+  "definition": "The set of ordered pairs whose first and second components come from the respective factor sets.",
+  "notation": "A × B = {(a,b) | a∈A ∧ b∈B}.",
+  "coverageStatus": "basis-reviewed",
+  "verificationObligation": [
+    "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+  ],
+  "axiomBasis": "Selected presentation: The set of ordered pairs whose first and second components come from the respective factor sets. Governing rules: Ordered pairs are equal exactly when both components agree. The product contains exactly the pairs of elements of the two factors. Projections recover the two components.",
+  "basisKind": "defined-structure",
+  "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
+  "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
+  "formulationScope": "model",
+  "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+  "mathematicalFormulation": "A×B={(a,b) | a∈A,b∈B}; π₁(a,b)=a and π₂(a,b)=b. (a,b)=(a′,b′) ⇔ a=a′∧b=b′. Either empty factor makes the product empty.",
+  "synonyms": [
+    "Set-theoretic product"
+  ],
+  "operations": [
+    {
+      "id": "urn:csabs:operation/product-projection-first",
+      "type": "Operation",
+      "name": "first projection",
+      "signature": "π₁ : A×B → A",
+      "description": "Returns the first component of an ordered pair.",
+      "concept": "urn:csabs:concept/CartesianProduct"
+    },
+    {
+      "id": "urn:csabs:operation/product-projection-second",
+      "type": "Operation",
+      "name": "second projection",
+      "signature": "π₂ : A×B → B",
+      "description": "Returns the second component of an ordered pair.",
+      "concept": "urn:csabs:concept/CartesianProduct"
+    }
+  ]
+}

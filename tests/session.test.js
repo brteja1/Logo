@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Session } from '../src/session.js';
 import { createState, execute } from '../src/logo.js';
-const initial = 'TO STEP :N\nFD :N\nEND\nRT 90';
+const initial = 'TO ADVANCE :N\nFD :N\nEND\nRT 90';
 function run(program, state = createState()) {
   const events = [];
   for (const _ of execute(program, state, event => events.push(event))) { /* finish */ }
@@ -11,8 +11,8 @@ function run(program, state = createState()) {
 test('prompt calls retain procedures and turtle without replaying main', () => {
   const session = new Session(initial);
   const state = createState();
-  run(session.command('STEP 10'), state);
-  run(session.command('STEP 20'), state);
+  run(session.command('ADVANCE 10'), state);
+  run(session.command('ADVANCE 20'), state);
   assert.equal(state.y, 30); assert.equal(state.heading, 0);
   assert.equal(session.program.procedures.size, 1);
 });
@@ -21,20 +21,20 @@ test('invalid Apply retains active definitions and saved state; valid Apply repl
   session.draft = 'TO BROKEN\nFD';
   assert.throws(() => session.apply(), /Missing END/);
   assert.equal(session.program, before); assert.equal(session.saved, initial);
-  assert.equal(run(session.command('STEP 15')).state.y, 15);
+  assert.equal(run(session.command('ADVANCE 15')).state.y, 15);
   session.draft = 'TO OTHER\nRT 40\nEND'; session.apply();
-  assert.throws(() => session.command('STEP 1'), /Unknown command/);
+  assert.throws(() => session.command('ADVANCE 1'), /Unknown command/);
   assert.equal(run(session.command('OTHER')).state.heading, 40);
 });
 test('prompt compilation cannot mutate active bodies on success or failure', () => {
-  const session = new Session(initial), procedure = session.program.procedures.get('STEP');
+  const session = new Session(initial), procedure = session.program.procedures.get('ADVANCE');
   const body = procedure.body;
-  session.command('STEP 2');
+  session.command('ADVANCE 2');
   assert.throws(() => session.command('FD 4 MISSING'), /Unknown command/);
-  assert.throws(() => session.command('TO STEP :X\nRT :X\nEND'), /Duplicate/);
+  assert.throws(() => session.command('TO ADVANCE :X\nRT :X\nEND'), /Duplicate/);
   assert.throws(() => session.command('TO NEW\nRT 1\nEND'), /Use TO/);
   assert.equal(procedure.body, body);
-  assert.equal(run(session.command('STEP 7')).state.y, 7);
+  assert.equal(run(session.command('ADVANCE 7')).state.y, 7);
 });
 test('Load validation precedes atomic commit and leaves existing state on failure', () => {
   const session = new Session(initial);
@@ -62,19 +62,19 @@ test('prompt vocabulary uses active names and signatures without local reference
   const session = new Session(initial);
   session.draft = 'TO DRAFT :LOCAL\nFD :LOCAL\nEND';
   let items = session.activeVocabulary();
-  assert.equal(items.find(i => i.name === 'STEP').signature, 'STEP :N');
+  assert.equal(items.find(i => i.name === 'ADVANCE').signature, 'ADVANCE :N');
   assert.ok(!items.some(i => i.name === 'DRAFT' || i.name.startsWith(':')));
   session.apply(); items = session.activeVocabulary();
-  assert.ok(items.some(i => i.name === 'DRAFT')); assert.ok(!items.some(i => i.name === 'STEP'));
+  assert.ok(items.some(i => i.name === 'DRAFT')); assert.ok(!items.some(i => i.name === 'ADVANCE'));
   assert.ok(items.some(i => i.name === 'EDIT'));
 });
 test('named EDIT selects the same draft and reports absent or invalid names', () => {
   const session = new Session(initial);
-  const selection = session.editSelection('STEP');
-  assert.match(session.draft.slice(selection.start, selection.end), /TO STEP :N/);
+  const selection = session.editSelection('ADVANCE');
+  assert.match(session.draft.slice(selection.start, selection.end), /TO ADVANCE :N/);
   assert.throws(() => session.editSelection('FD'), /No active procedure/);
   session.draft = '';
-  assert.equal(session.editSelection('STEP'), null);
+  assert.equal(session.editSelection('ADVANCE'), null);
   assert.equal(session.program.procedures.size, 1);
 });
 test('history is bounded; Reset produces an empty clean session', () => {
@@ -85,5 +85,5 @@ test('history is bounded; Reset produces an empty clean session', () => {
   assert.deepEqual([session.draft, session.activeSource, session.saved, session.filename], ['', '', '', '']);
   assert.equal(session.program.procedures.size, 0); assert.deepEqual(session.history, []);
   assert.equal(session.dirty, false); assert.equal(session.unapplied, false);
-  assert.throws(() => session.command('STEP 1'), /Unknown command/);
+  assert.throws(() => session.command('ADVANCE 1'), /Unknown command/);
 });

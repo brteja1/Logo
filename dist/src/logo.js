@@ -1,7 +1,8 @@
+const clockOrigin = performance.now();
 const aliases = {
   FD: 'FORWARD', BK: 'BACK', BACKWARD: 'BACK', RT: 'RIGHT', LT: 'LEFT',
   PU: 'PENUP', PD: 'PENDOWN', CS: 'CLEARSCREEN', WC: 'WIPECLEAN', HT: 'HIDETURTLE', ST: 'SHOWTURTLE', PR: 'PRINT', F: 'FIRST', L: 'LAST', BF: 'BUTFIRST', BL: 'BUTLAST', SE: 'SENTENCE',
-  IFT: 'IFTRUE', IFF: 'IFFALSE', SETT: 'SETTURTLE'
+  IFT: 'IFTRUE', IFF: 'IFFALSE', SETT: 'SETTURTLE', DEFAR: 'DEFINEARRAY', PO: 'PRINTOUT', ER: 'ERASE', CO: 'CONTINUE'
 };
 const arity = { FORWARD: 1, BACK: 1, RIGHT: 1, LEFT: 1,
   PENUP: 0, PENDOWN: 0, CLEARSCREEN: 0, WIPECLEAN: 0, STOP: 0, REPEAT: 1, HOME: 0, SETX: 1, SETY: 1, SETXY: 2, SETHEADING: 1,
@@ -15,6 +16,15 @@ const variable = new Set(['WORD', 'SENTENCE', 'LIST', 'FPUT', 'LPUT', 'PRINT', '
 const oneOrMore = new Set(['SUM', 'PRODUCT']);
 Object.assign(arity, { MAKE: 2, LOCAL: 1, OUTPUT: 1, GO: 1, TOPLEVEL: 0, SETTURTLE: 1, WRAP: 0, NOWRAP: 0, DISPLAY: 1, WIPE: 1, NEWSNAP: 0 });
 Object.assign(reporters, { THING: 1, XCOR: 0, YCOR: 0, HEADING: 0, HERE: 0, PENP: 0, SNAP: 0 });
+Object.assign(arity, { DEFINEARRAY: 3, STORE: 3 });
+Object.assign(reporters, { GET: 2, ASIZE: 1, CONTENTS: 0, TEXT: 1, BURIED: 0, REQUEST: 0, TYPEIN: 0, CLOCK: 0, DATE: 0, TIME: 0, LEVEL: 0, RUN: 1 });
+Object.assign(arity, { PRINTOUT: 1, ERASE: 1, BURY: 1, POTS: 0, SETASIZE: 1, WAIT: 1, HELLO: 0, GOODBYE: 0, RUN: 1, TRACE: 1, STEP: 1, PAUSE: 0, CONTINUE: 0 });
+const workspaceCommands = new Set(['PRINTOUT', 'ERASE', 'BURY', 'POTS', 'TRACE', 'STEP']);
+const groupedArrays = { DEFINEARRAY: [3, 5], STORE: [3, 5], GET: [2, 4] };
+function checkArrayArity(name, count, line) {
+  const [min, max] = groupedArrays[name];
+  if (count < min || count > max) fail(`${name} needs ${min} to ${max} inputs.`, line);
+}
 const UNASSIGNED = Symbol('unassigned local');
 const MAX_INT = 2147483647;
 class Snapshot {
@@ -47,8 +57,9 @@ function formatFloat(n, line) {
   if (!Number.isFinite(n)) fail('Floating-point result is out of range.', line);
   if (n === 0) return '0.';
   const clean = Number(n.toPrecision(12));
-  if (Number.isInteger(clean)) return `${clean}.`;
-  return String(clean).toUpperCase().replace('E-', 'N').replace('E+', 'E');
+  const text = String(clean).toUpperCase();
+  if (text.includes('E')) return text.replace('E-', 'N').replace('E+', 'E');
+  return Number.isInteger(clean) ? `${text}.` : text;
 }
 function requireIntegerResult(n, line) {
   if (!Number.isSafeInteger(n) || Math.abs(n) > MAX_INT) fail(`Integer result must be between -${MAX_INT} and ${MAX_INT}.`, line);
@@ -156,14 +167,14 @@ export class LogoError extends Error {
 const fail = (message, line) => { throw new LogoError(message, line); };
 
 // Compilation is separate from execution so syntax errors have no drawing effects.
-export function compile(source, active = new Map()) {
+export function compile(source, active = new Map(), runMode) {
   // Copy records so prompt compilation cannot mutate the active program.
-  const procedures = new Map([...active].map(([name, procedure]) => [name, { ...procedure }]));
+  const procedures = runMode ? active : new Map([...active].map(([name, procedure]) => [name, { ...procedure }]));
   const main = [];
   let current = null;
   let brackets = 0;
   const lines = source.replace(/\r\n?/g, '\n').split('\n');
-  for (let index = 0; index < lines.length; index++) {
+  for (let index = 0; !runMode && index < lines.length; index++) {
     let text = lines[index].trim().toUpperCase();
     const line = index + 1;
     if (!text) continue;
@@ -209,6 +220,12 @@ export function compile(source, active = new Map()) {
       const tightAfter = next && next.line === op.line && op.end === next.start;
       return !(spaceBefore && tightAfter && isNumericToken(next));
     };
+    function procedureSelector(line) {
+      const token = tokens[cursor++];
+      const name = token?.text.replace(/^"/, '');
+      if (!name || token.line !== line || !namePattern.test(name)) fail('Expected a literal workspace name.', line);
+      return { literal: name };
+    }
     function primary(depth = 0) {
       const token = tokens[cursor++];
       const line = token?.line ?? tokens.at(-1)?.line ?? 1;
@@ -244,12 +261,13 @@ export function compile(source, active = new Map()) {
       if (value === '(') {
         const next = aliases[tokens[cursor]?.text] ?? tokens[cursor]?.text;
         let result;
-        if (variable.has(next) && own(reporters, next)) {
+        if ((variable.has(next) || next === 'GET') && own(reporters, next)) {
           cursor++;
           const args = [];
           while (cursor < tokens.length && tokens[cursor].text !== ')') args.push(expression(depth + 1));
           const min = oneOrMore.has(next) ? 1 : 2;
-          if (args.length < min) fail(`${next} currently needs at least ${min === 1 ? 'one input' : 'two inputs'}.`, line);
+          if (next === 'GET') checkArrayArity(next, args.length, line);
+          else if (args.length < min) fail(`${next} currently needs at least ${min === 1 ? 'one input' : 'two inputs'}.`, line);
           result = { reporter: next, args };
         } else result = expression(depth + 1);
         if (tokens[cursor++]?.text !== ')') fail('Missing closing parenthesis.', line);
@@ -260,6 +278,7 @@ export function compile(source, active = new Map()) {
         const count = procedures.get(name).inputs.length;
         return { call: name, line, args: Array.from({ length: count }, () => expression(depth + 1)) };
       }
+      if (name === 'TEXT') return { reporter: name, args: [procedureSelector(line)] };
       if (!own(reporters, name)) fail(`Expected a value, got ${value}.`, line);
       return { reporter: name, args: Array.from({ length: reporters[name] }, () => expression(depth + 1)) };
     }
@@ -326,9 +345,17 @@ export function compile(source, active = new Map()) {
           if (name === 'IF') {
             args.push(expression());
           } else {
-            if (!['PRINT', 'TYPE'].includes(name)) fail('Only PRINT, TYPE, and IF support command grouping in this increment.', line);
+            if (!['PRINT', 'TYPE'].includes(name) && !own(groupedArrays, name)) fail(`${name} does not support command grouping.`, line);
             while (cursor < tokens.length && tokens[cursor].text !== ')') args.push(expression());
             if (!args.length || tokens[cursor++]?.text !== ')') fail('Missing command input or closing parenthesis.', line);
+            if (own(groupedArrays, name)) checkArrayArity(name, args.length, line);
+          }
+        } else if (workspaceCommands.has(name) && name !== 'POTS') {
+          args.push(procedureSelector(line));
+          const selector = args[0].literal;
+          if (name === 'ERASE' && ['BURY', 'TRACE', 'STEP'].includes(selector)) args.push(procedureSelector(line));
+          if ((name === 'ERASE' && selector === 'NAME') || (name !== 'BURY' && selector === 'ARRAY')) {
+            args.push(expression());
           }
         } else for (let n = 0; n < count; n++) args.push(expression());
         if ((name === 'REPEAT' || ['FORWARD','BACK','RIGHT','LEFT','SETX','SETY','SETXY','SETHEADING'].includes(name)) && args.some(a => 'literal' in a && (Array.isArray(a.literal) || !/^[+-]?\d+$/.test(a.literal) || !Number.isSafeInteger(Number(a.literal))))) fail('Numeric commands require integer inputs.', line);
@@ -371,9 +398,15 @@ export function compile(source, active = new Map()) {
       if (depth && !stop.line && !stop.onElse && !stop.onParen) fail('Missing closing bracket.', openingLine);
       return result;
     }
+    if (runMode === 'value') {
+      const result = expression();
+      if (cursor !== tokens.length) fail('RUN needs one complete value expression.', tokens[cursor].line);
+      return result;
+    }
     return body();
   }
 
+  if (runMode) return commands([{ text: source.toUpperCase(), line: 1 }]);
   for (const procedure of procedures.values()) {
     if (active.has(procedure.name)) continue;
     procedure.body = commands(procedure.rows);
@@ -388,6 +421,73 @@ export function compile(source, active = new Map()) {
 }
 
 const drawings = new WeakMap();
+const arrayRegistries = new WeakMap();
+const ARRAY_WORD_LIMIT = 2600;
+
+function runSource(value, line) {
+  if (!Array.isArray(value)) fail('RUN needs a list.', line);
+  const parts = [];
+  let length = 0;
+  function append(text) {
+    length += text.length;
+    if (length > 100000) fail('RUN source limit reached (100000 characters).', line);
+    parts.push(text);
+  }
+  function writeList(list, depth) {
+    if (depth > 128) fail('RUN list nesting limit reached (128).', line);
+    for (let index = 0; index < list.length; index++) {
+      if (index) append(' ');
+      const item = list[index];
+      if (Array.isArray(item)) {
+        append('[');
+        writeList(item, depth + 1);
+        append(']');
+      } else {
+        if (item instanceof Snapshot) fail('RUN cannot evaluate a snapshot.', line);
+        append(String(item));
+      }
+    }
+  }
+  writeList(value, 0);
+  return parts.join('');
+}
+
+function parseResponse(text, line) {
+  if (typeof text !== 'string') fail('Console input needs a response line.', line);
+  if (text.length > 100000 || /[\r\n]/.test(text)) fail('Console input needs one line of at most 100000 characters.', line);
+  const lists = [[]];
+  for (const token of text.toUpperCase().matchAll(/\[|\]|[^\s\[\]]+/g)) {
+    const word = token[0];
+    if (word === '[') {
+      if (lists.length > 128) fail('Console input list nesting limit reached (128).', line);
+      const list = [];
+      lists.at(-1).push(list);
+      lists.push(list);
+    } else if (word === ']') {
+      if (lists.length === 1) fail('Unexpected closing bracket in console input.', line);
+      lists.pop();
+    } else {
+      lists.at(-1).push(word);
+    }
+  }
+  if (lists.length !== 1) fail('Missing closing bracket in console input.', line);
+  return lists[0];
+}
+
+function arrayInteger(value, message, line) {
+  const number = parseLogoNumber(value);
+  if (!number || number.isFloat) fail(message, line);
+  return number.value;
+}
+
+function cellOffset(array, coordinates, line) {
+  if (coordinates.length !== array.dimensions.length) fail('Coordinate count must match array rank.', line);
+  return array.dimensions.reduce((offset, length, axis) => {
+    const coordinate = arrayInteger(coordinates[axis], 'Array coordinates must be integers.', line);
+    if (coordinate < 0 || coordinate >= length) fail('Array coordinate is out of bounds.', line);
+    return offset * length + coordinate;
+  }, 0);
+}
 
 // Intersect a line segment with both axis intervals of the viewport.
 function clipSegment({ from, to }) {
@@ -474,6 +574,77 @@ export function* execute(program, state = createState(), emit = () => {}) {
     if (!word(value) || !namePattern.test(String(value).toUpperCase())) fail('Name must be an identifier word.', line);
     return String(value).toUpperCase();
   };
+  if (!arrayRegistries.has(state)) arrayRegistries.set(state, { arrays: new Map(), limit: ARRAY_WORD_LIMIT });
+  const registry = arrayRegistries.get(state);
+  const { arrays } = registry;
+  const { procedures } = program;
+  const namedArray = (value, line) => {
+    const key = bindingName(value, line);
+    const array = arrays.get(key);
+    if (!array) fail(`No array named ${key}.`, line);
+    return array;
+  };
+  const namedProcedure = (key, line) => {
+    const procedure = procedures.get(key);
+    if (!procedure) fail(`No procedure named ${key}.`, line);
+    return procedure;
+  };
+  const selectedProcedures = (buried = false) =>
+    [...procedures.values()].filter(procedure => Boolean(procedure.buried) === buried);
+  const titleOf = procedure => ['TO', procedure.name, ...procedure.inputs.map(key => ':' + key)].join(' ');
+  const rowsOf = procedure => procedure.rows.map(row =>
+    row.label === undefined ? row.text : `${row.label} ${row.text}`);
+  const definitionOf = procedure => [titleOf(procedure), ...rowsOf(procedure), 'END'].join('\n');
+  const arrayDescriptor = ([key, array]) =>
+    `${key} SIZE ${array.dimensions.join(' ')} TYPE ${['INTEGER', 'FLOATING POINT', 'POINTER'][array.type]}`;
+  const printWorkspace = (selector, input, line) => {
+    let lines = [];
+    if (selector === 'ARRAY') {
+      lines.push(arrayDescriptor([bindingName(input, line), namedArray(input, line)]));
+    } else if (selector === 'ARRAYS') {
+      lines = [...arrays].map(arrayDescriptor);
+    } else if (selector === 'TITLES') {
+      lines = selectedProcedures().map(titleOf);
+    } else if (selector === 'ALL' || selector === 'NAMES' || selector === 'PROCEDURES') {
+      if (selector !== 'PROCEDURES') {
+        for (const [key, value] of state.globals) {
+          lines.push(`${key} ${containsSnapshot(value) ? '<SNAPSHOT>' : format(value, true)}`);
+        }
+      }
+      if (selector !== 'NAMES') lines.push(...selectedProcedures().map(definitionOf));
+    } else {
+      lines.push(definitionOf(namedProcedure(selector, line)));
+    }
+    if (lines.length) emit({ type: 'text', text: lines.join('\n') + '\n' });
+  };
+  const eraseWorkspace = (selector, input, line) => {
+    switch (selector) {
+      case 'ALL':
+      case 'PROCEDURES':
+        for (const procedure of selectedProcedures()) procedures.delete(procedure.name);
+        if (selector === 'ALL') state.globals.clear();
+        break;
+      case 'NAMES': state.globals.clear(); break;
+      case 'NAME': {
+        const key = bindingName(input, line);
+        if (!state.globals.delete(key)) fail(`No global name ${key}.`, line);
+        break;
+      }
+      case 'ARRAYS': arrays.clear(); break;
+      case 'ARRAY':
+        namedArray(input, line);
+        arrays.delete(bindingName(input, line));
+        break;
+      case 'BURY':
+        if (input === 'ALL') {
+          for (const procedure of selectedProcedures(true)) procedure.buried = false;
+        } else namedProcedure(input, line).buried = false;
+        break;
+      default:
+        namedProcedure(selector, line);
+        procedures.delete(selector);
+    }
+  };
   const bindingMap = name => {
     for (let n = frames.length - 1; n >= 0; n--) if (frames[n].inputs.has(name)) return frames[n].inputs;
     return state.globals;
@@ -494,8 +665,15 @@ export function* execute(program, state = createState(), emit = () => {}) {
     if (u === 'FALSE') return false;
     fail(`${name} input must be TRUE or FALSE.`, line);
   };
+  const traceValue = value => containsSnapshot(value) ? '<SNAPSHOT>' : format(value, true);
+  const diagnostic = text => emit({ type: 'text', text: text + '\n' });
+  function selectDiagnostic(mode, target, enabled, line) {
+    const selected = target === 'ALL' ? procedures.values() : [namedProcedure(target, line)];
+    for (const procedure of selected) procedure[mode.toLowerCase()] = enabled;
+  }
   const noResult = Symbol('no result');
   const exit = Symbol('TOPLEVEL');
+  let runValueDepth = 0;
   function* inputsOf(args, line) {
     const values = [];
     for (const arg of args) values.push(yield* valueOf(arg, line));
@@ -503,15 +681,19 @@ export function* execute(program, state = createState(), emit = () => {}) {
   }
   function* invoke(name, args, line, needsValue) {
     if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
-    const proc = program.procedures.get(name);
+    const proc = namedProcedure(name, line);
     const base = frames.length;
+    const traced = proc.trace || proc.step;
+    if (traced) diagnostic(['TRACE', name, ...args.map(traceValue)].join(' '));
     frames.push({
       body: proc.body, targets: proc.targets, pc: 0,
+      stepRows: proc.step ? new Map(rowsOf(proc).map((text, index) => [proc.rows[index].line, text])) : null,
       inputs: new Map(proc.inputs.map((key, index) => [key, args[index]])),
       kind: 'call', testBox: false
     });
     yield { ...state };
     const result = yield* run(base);
+    if (traced && result !== noResult) diagnostic(`TRACE ${name} OUTPUT ${traceValue(result)}`);
     if (needsValue && result === noResult) fail(`${name} did not output a value.`, line);
     if (!needsValue && result !== noResult) fail(`Unused output from ${name}.`, line);
     return result;
@@ -528,16 +710,66 @@ export function* execute(program, state = createState(), emit = () => {}) {
       if (arg.reporter === 'THING') return readBinding(bindingName(values[0], line), line);
       const turtleNumber = n => Number.isInteger(n) && Math.abs(n) <= MAX_INT ? n : formatFloat(n, line);
       switch (arg.reporter) {
+        case 'RUN': {
+          if (frames.length + runValueDepth >= 256) fail('Host execution depth limit reached (256).', line);
+          const expression = compile(runSource(values[0], line), procedures, 'value');
+          runValueDepth++;
+          try { return yield* valueOf(expression, line); }
+          finally { runValueDepth--; }
+        }
+        case 'CLOCK': return Math.floor((performance.now() - clockOrigin) * 60 / 1000);
+        case 'DATE': {
+          const date = new Date();
+          return [date.getMonth() + 1, date.getDate(), date.getFullYear()];
+        }
+        case 'TIME': {
+          const date = new Date();
+          return [date.getHours(), date.getMinutes(), date.getSeconds()];
+        }
+        case 'LEVEL': return frames.filter(frame => frame.kind === 'call').length - 1;
         case 'XCOR': return turtleNumber(state.x);
         case 'YCOR': return turtleNumber(state.y);
         case 'HEADING': return turtleNumber(state.heading);
         case 'HERE': return [state.x, state.y, state.heading].map(turtleNumber);
         case 'SNAP': return capture();
+        case 'REQUEST':
+        case 'TYPEIN': {
+          const text = yield { input: arg.reporter };
+          const list = parseResponse(text, line);
+          return arg.reporter === 'REQUEST' ? list : report('FIRST', [list], line);
+        }
+        case 'CONTENTS': return selectedProcedures().map(procedure => procedure.name);
+        case 'BURIED': return selectedProcedures(true).map(procedure => procedure.name);
+        case 'TEXT': return rowsOf(namedProcedure(values[0], line)).map(row => row.split(/\s+/));
+        case 'ASIZE': return namedArray(values[0], line).dimensions.slice();
+        case 'GET': {
+          const array = namedArray(values[0], line);
+          const value = array.cells[cellOffset(array, values.slice(1), line)];
+          return array.type === 1 ? formatFloat(value, line) : value;
+        }
         case 'PENP': return state.penDown ? 'TRUE' : 'FALSE';
         default: return report(arg.reporter, values, line);
       }
     }
     return readBinding(arg.ref, line);
+  }
+  function* pauseConsole(line) {
+    const base = frames.length;
+    for (;;) {
+      const source = yield { input: 'PAUSE' };
+      if (/^\s*(?:CONTINUE|CO)\s*$/i.test(source ?? '')) return;
+      if (!source?.trim()) continue;
+      try {
+        if (base >= 256) fail('Host execution depth limit reached (256).', line);
+        const body = compile(source, procedures, 'command');
+        frames.push({ body, pc: 0, inputs: new Map(), kind: 'prompt' });
+        yield* run(base);
+      } catch (error) {
+        if (!(error instanceof LogoError)) throw error;
+        frames.length = base;
+        diagnostic(`! ${error.message}`);
+      }
+    }
   }
   function* run(base) {
     while (frames.length > base) {
@@ -550,7 +782,12 @@ export function* execute(program, state = createState(), emit = () => {}) {
       }
       const command = frame.body[frame.pc++];
       const { name, line } = command;
-      if (name === 'OUTPUT' && base === 0) fail('OUTPUT needs a procedure call.', line);
+      if (frame.stepRows && frame.stepLine !== line) {
+        frame.stepLine = line;
+        diagnostic(frame.stepRows.get(line));
+        yield { input: 'STEP' };
+      }
+      if (name === 'OUTPUT' && (base === 0 || frames[base].kind !== 'call')) fail('OUTPUT needs a procedure call.', line);
       if (name === 'TOPLEVEL') throw exit;
       let args = yield* inputsOf(command.args, line);
       if (['FORWARD','BACK','RIGHT','LEFT','SETX','SETY','SETXY','SETHEADING','REPEAT'].includes(name)) {
@@ -559,7 +796,71 @@ export function* execute(program, state = createState(), emit = () => {}) {
           return Number(value);
         });
       }
-      if (name === 'MAKE') {
+      if (name === 'RUN') {
+        if (frames.length + runValueDepth >= 256) fail('Host execution depth limit reached (256).', line);
+        const body = compile(runSource(args[0], line), procedures, 'command');
+        frames.push({ body, pc: 0, inputs: new Map(), kind: 'run' });
+      } else if (name === 'PAUSE') {
+        const call = frames[base];
+        if (base === 0 || call.kind !== 'call') fail('PAUSE needs a procedure call.', line);
+        const sourceLine = call.body[call.pc - 1].line;
+        frames.length = base + 1;
+        while (call.body[call.pc]?.line === sourceLine) call.pc++;
+        yield* pauseConsole(line);
+      } else if (name === 'CONTINUE') {
+        fail('CONTINUE needs a paused prompt.', line);
+      } else if (name === 'WAIT') {
+        const intervals = arrayInteger(args[0], 'WAIT needs an integer count.', line);
+        if (intervals < 0 || intervals > 32767) fail('WAIT count must be between 0 and 32767.', line);
+        yield { waitMs: intervals * 1000 / 30 };
+      } else if (name === 'SETASIZE' || name === 'HELLO' || name === 'GOODBYE') {
+        const limit = name === 'SETASIZE'
+          ? arrayInteger(args[0], 'SETASIZE needs an integer word limit.', line)
+          : ARRAY_WORD_LIMIT;
+        if (limit < 1 || limit > 11000) fail('SETASIZE limit must be between 1 and 11000.', line);
+        procedures.clear();
+        state.globals.clear();
+        arrays.clear();
+        registry.limit = limit;
+        throw exit;
+      } else if (name === 'TRACE' || name === 'STEP') {
+        selectDiagnostic(name, args[0], true, line);
+      } else if (name === 'ERASE') {
+        if (['TRACE', 'STEP'].includes(args[0])) selectDiagnostic(args[0], args[1], false, line);
+        else eraseWorkspace(args[0], args[1], line);
+      } else if (name === 'PRINTOUT' || name === 'POTS') {
+        printWorkspace(name === 'POTS' ? 'TITLES' : args[0], args[1], line);
+      } else if (name === 'BURY') {
+        const targets = args[0] === 'ALL' ? selectedProcedures() : [namedProcedure(args[0], line)];
+        for (const procedure of targets) procedure.buried = true;
+      } else if (name === 'DEFINEARRAY') {
+        const key = bindingName(args[0], line);
+        if (arrays.has(key)) fail(`Array ${key} already exists.`, line);
+        const type = arrayInteger(args.at(-1), 'Array type must be 0, 1, or 2.', line);
+        if (type < 0 || type > 2) fail('Array type must be 0, 1, or 2.', line);
+        const dimensions = args.slice(1, -1).map(value => {
+          const length = arrayInteger(value, 'Array dimensions must be positive integers.', line);
+          if (length < 1) fail('Array dimensions must be positive integers.', line);
+          return length;
+        });
+        const count = dimensions.reduce((product, length) => product * length, 1);
+        const words = count * (type === 2 ? 1 : 2);
+        let used = 0;
+        for (const array of arrays.values()) used += array.words;
+        if (words + used > registry.limit) fail(`Array workspace limit reached (${registry.limit} words).`, line);
+        arrays.set(key, { dimensions, type, cells: Array(count).fill(0), words });
+      } else if (name === 'STORE') {
+        const array = namedArray(args[0], line);
+        const offset = cellOffset(array, args.slice(1, -1), line);
+        let value = args.at(-1);
+        if (array.type === 0) value = arrayInteger(value, 'Integer array cells require integers.', line);
+        if (array.type === 1) {
+          const number = parseLogoNumber(value);
+          if (!number) fail('Floating array cells require numbers.', line);
+          value = number.value;
+        }
+        array.cells[offset] = value;
+      } else if (name === 'MAKE') {
         const key = bindingName(args[0], line);
         bindingMap(key).set(key, args[1]);
       } else if (name === 'LOCAL') {
@@ -574,7 +875,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
           if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
           frames.push({ body: command.body, pc: 0, inputs: new Map(), kind: 'repeat', remaining: count });
         }
-      } else if (program.procedures.has(name)) {
+      } else if (!own(arity, name)) {
         yield* invoke(name, args, line, false);
       } else if (name === 'IF') {
         const branch = evalBool(args[0], 'IF', line) ? command.thenBody : command.elseBody;
@@ -600,6 +901,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
         if (next === undefined) fail('GO needs an existing numbered line in the current procedure.', line);
         frames.length = base + 1;
         call.pc = next;
+        call.stepLine = undefined;
       } else if (['PRINT', 'TYPE', 'FPRINT'].includes(name)) {
         if (args.some(containsSnapshot)) fail(`${name} cannot print a snapshot.`, line);
         emit({ type: 'text', text: args.map(value => format(value, name === 'FPRINT')).join(' ') + (name === 'TYPE' ? '' : '\n') });

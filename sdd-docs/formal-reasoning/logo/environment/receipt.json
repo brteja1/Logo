@@ -1,0 +1,1 @@
+{"result": "consistent", "scope": "complete-revised-set", "specHashes": {"sdd-docs/requirements/logo.md": "4268bc48ed437f822aa3839812f027c420a2ab90716ee3cfe828d31fd5f4cb45"}, "method": "Clause review and transition witnesses", "evidence": ["sdd-docs/formal-reasoning/logo/environment/consistency.md"], "blockingGaps": []}

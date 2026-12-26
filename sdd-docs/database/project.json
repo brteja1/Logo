@@ -20308,6 +20308,1983 @@
         "SNP-004",
         "SNP-005"
       ]
+    },
+    {
+      "artifact": "sdd-docs/changes/repo-examples.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "README.md": "9628719daa11f553621dbeb1175087c24c6ef2e58b92be93406b7bd271aabc11",
+        "examples/README.md": "bc4af139a18c133e2c82027ab42f2111b3767fc67b91a71fa5298d240eddb055",
+        "examples/christmas-tree.logo": "35d8824c37fa8342115944a3e9b900454047f786ce0d7daff16c74d165a7688e",
+        "examples/math-and-logic.logo": "2b7b518ea84ad106eaa567073c56c7700dd603a4190f75deb704ca6c91a2b212",
+        "examples/recursive-squares.logo": "9288c4d4899af95e6fb9044ac8596e1c6a20e42c1a77c4aac65fb752e64300df",
+        "examples/scope-and-control.logo": "ec59bfc0f33971f75a585cf98885d448039b171975a4ac2449ba4201b5604d82",
+        "examples/snapshot-stamps.logo": "66902db9e702dae1ccf3181496a374b95cff443a58c487496c86027fdf4104a2",
+        "examples/turtle-paths.logo": "57d2948c44b5066d983c8499ac7cd0175a72e4522ccfda79ed5b60a965c574a9",
+        "examples/words-and-lists.logo": "9627ac8503e196804a962f2466cfeca530fe6de5ff83bb521e30cac3c40f714e",
+        "sdd-docs/changes/repo-examples.md": "6be13d66c421777926ed62c77518d404162c0b071972aa60bc6a593dc09818ed",
+        "sdd-docs/formal-reasoning/logo/repo-examples/browser-check.mjs": "43fa9925cae477958ef5dc10b945204511affcc51d6c9ff2c1c7df955483e5b6",
+        "sdd-docs/requirements/logo.md": "e722906baca75a0b523e63195e2d08f7b9aa8ddf136ac0c5960100616e8c4574",
+        "src/app.js": "2f973c88470abab0200763e2cae4aef46c90f66e9cab2cb5d7963fef3d16bf0a",
+        "src/logo.js": "8029da69bc88476459e054fce94316bbdb5b7c24b104f6cf53f3f9f6e23c43e2"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-REPO-EXAMPLES-001",
+      "inputs": [
+        "sdd-docs/changes/repo-examples.md",
+        "README.md",
+        "examples/README.md",
+        "examples/christmas-tree.logo",
+        "examples/math-and-logic.logo",
+        "examples/recursive-squares.logo",
+        "examples/scope-and-control.logo",
+        "examples/snapshot-stamps.logo",
+        "examples/turtle-paths.logo",
+        "examples/words-and-lists.logo",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "sdd-docs/formal-reasoning/logo/repo-examples/browser-check.mjs"
+      ],
+      "kind": "change",
+      "next": "Rerun checks when example inputs change.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Add and check repository examples for supported Logo constructs.",
+      "suppliedRequirements": [
+        "EDT-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/arrays/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/arrays/consistency.md": "2c718d620db28e0291b92daa750aefa2199a90fde07c1a16074ea95e445e516f",
+        "sdd-docs/requirements/logo.md": "576a829f3d60b729cab402be7dcb4605a2ae3cce658bf892cb91ca07988aa244",
+        "src/logo.js": "86bea1501f07606020bf6f5232bab0bb3b17b0d8977db2222a7c8f145a6fa038",
+        "tests/logo.test.js": "1478a252616d85afde070d30c6af205fe6170e133d8a5c939f7b8ecf2a4fc3fc"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ARRAYS-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Workspace commands after source review",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "Array specification review",
+      "suppliedRequirements": [
+        "ARR-001",
+        "ARR-002",
+        "ARR-003",
+        "ARR-004",
+        "ARR-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/arrays.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ARRAYS-STAGE-001": 1
+      },
+      "dependsOn": [
+        "LOGO-ARRAYS-STAGE-001"
+      ],
+      "fingerprints": {
+        "sdd-docs/abstractions/arrays.md": "0945e681569c32fb7120401976d13328463100f586c5567493f603577f26c425",
+        "sdd-docs/requirements/logo.md": "576a829f3d60b729cab402be7dcb4605a2ae3cce658bf892cb91ca07988aa244",
+        "src/logo.js": "86bea1501f07606020bf6f5232bab0bb3b17b0d8977db2222a7c8f145a6fa038",
+        "tests/logo.test.js": "1478a252616d85afde070d30c6af205fe6170e133d8a5c939f7b8ecf2a4fc3fc"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ARRAYS-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Workspace commands after source review",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "Array coordinate model",
+      "suppliedRequirements": [
+        "ARR-001",
+        "ARR-002",
+        "ARR-003",
+        "ARR-004",
+        "ARR-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/arrays.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ARRAYS-STAGE-002": 1
+      },
+      "dependsOn": [
+        "LOGO-ARRAYS-STAGE-002"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/arrays.md": "045bc6ec27c4d999a792deaac1eecc0f1765a453416f484b1994b58da21385e1",
+        "sdd-docs/requirements/logo.md": "576a829f3d60b729cab402be7dcb4605a2ae3cce658bf892cb91ca07988aa244",
+        "src/logo.js": "86bea1501f07606020bf6f5232bab0bb3b17b0d8977db2222a7c8f145a6fa038",
+        "tests/logo.test.js": "1478a252616d85afde070d30c6af205fe6170e133d8a5c939f7b8ecf2a4fc3fc"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ARRAYS-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Workspace commands after source review",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "Array design",
+      "suppliedRequirements": [
+        "ARR-001",
+        "ARR-002",
+        "ARR-003",
+        "ARR-004",
+        "ARR-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/arrays.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ARRAYS-STAGE-003": 1
+      },
+      "dependsOn": [
+        "LOGO-ARRAYS-STAGE-003"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/arrays.md": "6ed0feab43a85a43e97bec807eb13568db6050a6b81dadad12779fec7837a1ef",
+        "sdd-docs/requirements/logo.md": "576a829f3d60b729cab402be7dcb4605a2ae3cce658bf892cb91ca07988aa244",
+        "src/logo.js": "86bea1501f07606020bf6f5232bab0bb3b17b0d8977db2222a7c8f145a6fa038",
+        "tests/logo.test.js": "1478a252616d85afde070d30c6af205fe6170e133d8a5c939f7b8ecf2a4fc3fc"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ARRAYS-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Workspace commands after source review",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "Array implementation plan",
+      "suppliedRequirements": [
+        "ARR-001",
+        "ARR-002",
+        "ARR-003",
+        "ARR-004",
+        "ARR-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/arrays.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ARRAYS-STAGE-004": 1
+      },
+      "dependsOn": [
+        "LOGO-ARRAYS-STAGE-004"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/arrays.md": "1400e4dea4db7fe960ba1a00ccf0a532559d6b40940c248b327a372913da3cac",
+        "sdd-docs/requirements/logo.md": "576a829f3d60b729cab402be7dcb4605a2ae3cce658bf892cb91ca07988aa244",
+        "src/logo.js": "86bea1501f07606020bf6f5232bab0bb3b17b0d8977db2222a7c8f145a6fa038",
+        "tests/logo.test.js": "1478a252616d85afde070d30c6af205fe6170e133d8a5c939f7b8ecf2a4fc3fc"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ARRAYS-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Workspace commands after source review",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "Array implementation",
+      "suppliedRequirements": [
+        "ARR-001",
+        "ARR-002",
+        "ARR-003",
+        "ARR-004",
+        "ARR-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/arrays.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ARRAYS-STAGE-005": 1
+      },
+      "dependsOn": [
+        "LOGO-ARRAYS-STAGE-005"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/arrays/browser-check.mjs": "8736f98003e05ea701240aed24e788f6edd28e3f49917c7f474901ac7c39bb3b",
+        "sdd-docs/formal-reasoning/logo/arrays/browser.log": "dad6e6c2057c96fe4506aa169af89225893bcf55726e6cae984530f71f11434a",
+        "sdd-docs/formal-reasoning/logo/arrays/test.log": "385e0b0d6cce807ffeb96fc4de7e6295df948d3ca02e1b8170335c6c7184d21a",
+        "sdd-docs/requirements/logo.md": "576a829f3d60b729cab402be7dcb4605a2ae3cce658bf892cb91ca07988aa244",
+        "sdd-docs/tests/arrays.md": "0628d5c8f1f6cd4f35bff0159096eb7e939789ac9185b3c4d14a2f7883fcc82a",
+        "src/logo.js": "86bea1501f07606020bf6f5232bab0bb3b17b0d8977db2222a7c8f145a6fa038",
+        "tests/logo.test.js": "1478a252616d85afde070d30c6af205fe6170e133d8a5c939f7b8ecf2a4fc3fc"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ARRAYS-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/arrays/test.log",
+        "sdd-docs/formal-reasoning/logo/arrays/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/arrays/browser.log"
+      ],
+      "kind": "outcome",
+      "next": "Workspace commands after source review",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "Array checks",
+      "suppliedRequirements": [
+        "ARR-001",
+        "ARR-002",
+        "ARR-003",
+        "ARR-004",
+        "ARR-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/arrays.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ARRAYS-STAGE-006": 1
+      },
+      "dependsOn": [
+        "LOGO-ARRAYS-STAGE-006"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "576a829f3d60b729cab402be7dcb4605a2ae3cce658bf892cb91ca07988aa244",
+        "sdd-docs/reviews/arrays.md": "b9e6a4b5a483723396aa1099a9b377680be97c5181ad22f35bc8c746bfa137f1",
+        "src/logo.js": "86bea1501f07606020bf6f5232bab0bb3b17b0d8977db2222a7c8f145a6fa038",
+        "tests/logo.test.js": "1478a252616d85afde070d30c6af205fe6170e133d8a5c939f7b8ecf2a4fc3fc"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ARRAYS-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Workspace commands after source review",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Array review",
+      "suppliedRequirements": [
+        "ARR-001",
+        "ARR-002",
+        "ARR-003",
+        "ARR-004",
+        "ARR-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/workspace/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/workspace/consistency.md": "c66461b0b5e9d651fde935ebcf9ee8ad28107b8f1063426a0988d3379a99e6b8",
+        "sdd-docs/requirements/logo.md": "210594a2620915a1e8b66c7fd01f4211307b409c0c87bfcd70d6ccdd545c02ee",
+        "src/app.js": "21f6b8bedf1e6c9dc56d21822ceaeebc6c8c903543851cfeb1b21c57c73d82e3",
+        "src/logo.js": "4ce2f43a8bf39e30ace59452b8930ea9146fcb17267588401de799048d8aeb6f",
+        "tests/logo.test.js": "d37afed69560ca2090e274a27491c2ad61d8904531f723b332a72af9e3126080"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-WORKSPACE-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "Workspace specification review",
+      "suppliedRequirements": [
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "WSP-005",
+        "WSP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/workspace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WORKSPACE-STAGE-001": 1
+      },
+      "dependsOn": [
+        "LOGO-WORKSPACE-STAGE-001"
+      ],
+      "fingerprints": {
+        "sdd-docs/abstractions/workspace.md": "b2a9538acfe1b9b910169dd46bb291d5dda7e7946ef7961cb4564016c34a21f5",
+        "sdd-docs/requirements/logo.md": "210594a2620915a1e8b66c7fd01f4211307b409c0c87bfcd70d6ccdd545c02ee",
+        "src/app.js": "21f6b8bedf1e6c9dc56d21822ceaeebc6c8c903543851cfeb1b21c57c73d82e3",
+        "src/logo.js": "4ce2f43a8bf39e30ace59452b8930ea9146fcb17267588401de799048d8aeb6f",
+        "tests/logo.test.js": "d37afed69560ca2090e274a27491c2ad61d8904531f723b332a72af9e3126080"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-WORKSPACE-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "Workspace transition model",
+      "suppliedRequirements": [
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "WSP-005",
+        "WSP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/workspace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WORKSPACE-STAGE-002": 1
+      },
+      "dependsOn": [
+        "LOGO-WORKSPACE-STAGE-002"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/workspace.md": "6ec01730aed9032f17659b632300bd207c946e52d2f083f5386b219923894c08",
+        "sdd-docs/requirements/logo.md": "210594a2620915a1e8b66c7fd01f4211307b409c0c87bfcd70d6ccdd545c02ee",
+        "src/app.js": "21f6b8bedf1e6c9dc56d21822ceaeebc6c8c903543851cfeb1b21c57c73d82e3",
+        "src/logo.js": "4ce2f43a8bf39e30ace59452b8930ea9146fcb17267588401de799048d8aeb6f",
+        "tests/logo.test.js": "d37afed69560ca2090e274a27491c2ad61d8904531f723b332a72af9e3126080"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-WORKSPACE-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "Workspace design",
+      "suppliedRequirements": [
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "WSP-005",
+        "WSP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/workspace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WORKSPACE-STAGE-003": 1
+      },
+      "dependsOn": [
+        "LOGO-WORKSPACE-STAGE-003"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/workspace.md": "ab05dc752effc3b08a003dbeb3ec279c940606876a030c34952ad06c483a2678",
+        "sdd-docs/requirements/logo.md": "210594a2620915a1e8b66c7fd01f4211307b409c0c87bfcd70d6ccdd545c02ee",
+        "src/app.js": "21f6b8bedf1e6c9dc56d21822ceaeebc6c8c903543851cfeb1b21c57c73d82e3",
+        "src/logo.js": "4ce2f43a8bf39e30ace59452b8930ea9146fcb17267588401de799048d8aeb6f",
+        "tests/logo.test.js": "d37afed69560ca2090e274a27491c2ad61d8904531f723b332a72af9e3126080"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-WORKSPACE-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "Workspace plan",
+      "suppliedRequirements": [
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "WSP-005",
+        "WSP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/workspace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WORKSPACE-STAGE-004": 1
+      },
+      "dependsOn": [
+        "LOGO-WORKSPACE-STAGE-004"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/workspace.md": "5ac621e29320b320cb9a499d621836682e78f9f9b3f224eb98b89fb1beebac59",
+        "sdd-docs/requirements/logo.md": "210594a2620915a1e8b66c7fd01f4211307b409c0c87bfcd70d6ccdd545c02ee",
+        "src/app.js": "21f6b8bedf1e6c9dc56d21822ceaeebc6c8c903543851cfeb1b21c57c73d82e3",
+        "src/logo.js": "4ce2f43a8bf39e30ace59452b8930ea9146fcb17267588401de799048d8aeb6f",
+        "tests/logo.test.js": "d37afed69560ca2090e274a27491c2ad61d8904531f723b332a72af9e3126080"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-WORKSPACE-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "Workspace implementation",
+      "suppliedRequirements": [
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "WSP-005",
+        "WSP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/workspace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WORKSPACE-STAGE-005": 1
+      },
+      "dependsOn": [
+        "LOGO-WORKSPACE-STAGE-005"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/workspace/browser-check.mjs": "b0c70e85cd0f397bf63119aae3907e1e1b8a58a2eaea2ef15b58cf5648386104",
+        "sdd-docs/formal-reasoning/logo/workspace/browser.log": "f094271a602d2bd9beaac433d29c65b17bfbd26d5de4c7dfd336485996bb489e",
+        "sdd-docs/formal-reasoning/logo/workspace/test.log": "73d1616fdd1727e5a89751342cd6126f6e2349a1449f1dc5aad754739b413fa9",
+        "sdd-docs/requirements/logo.md": "210594a2620915a1e8b66c7fd01f4211307b409c0c87bfcd70d6ccdd545c02ee",
+        "sdd-docs/tests/workspace.md": "23a817878f9bec6ebf0c7586ca37b1fd46d4f97687f165ea3a45191e894a5aaa",
+        "src/app.js": "21f6b8bedf1e6c9dc56d21822ceaeebc6c8c903543851cfeb1b21c57c73d82e3",
+        "src/logo.js": "4ce2f43a8bf39e30ace59452b8930ea9146fcb17267588401de799048d8aeb6f",
+        "tests/logo.test.js": "d37afed69560ca2090e274a27491c2ad61d8904531f723b332a72af9e3126080"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-WORKSPACE-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/workspace/test.log",
+        "sdd-docs/formal-reasoning/logo/workspace/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/workspace/browser.log"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "Workspace tests",
+      "suppliedRequirements": [
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "WSP-005",
+        "WSP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/workspace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WORKSPACE-STAGE-006": 1
+      },
+      "dependsOn": [
+        "LOGO-WORKSPACE-STAGE-006"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "210594a2620915a1e8b66c7fd01f4211307b409c0c87bfcd70d6ccdd545c02ee",
+        "sdd-docs/reviews/workspace.md": "3c5325de949a03828bcf86be5c6b5ef4c3091851d588547ba4e14a6e885d22e8",
+        "src/app.js": "21f6b8bedf1e6c9dc56d21822ceaeebc6c8c903543851cfeb1b21c57c73d82e3",
+        "src/logo.js": "4ce2f43a8bf39e30ace59452b8930ea9146fcb17267588401de799048d8aeb6f",
+        "tests/logo.test.js": "d37afed69560ca2090e274a27491c2ad61d8904531f723b332a72af9e3126080"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-WORKSPACE-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Workspace review",
+      "suppliedRequirements": [
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "WSP-005",
+        "WSP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/input/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/input/consistency.md": "b05e7f0b16460268d59642129b6e97738763a645f464a622e931e932bc3fb15b",
+        "sdd-docs/requirements/logo.md": "78ee20242a8102a8d4ad9716c390bac024d6f3d8e95a17323c178f10df211f21",
+        "src/app.js": "ab7ee25779fc24179841cb185c50ab1fa47629eb1236fbea595f0b4139e1f90d",
+        "src/logo.js": "e6fd3273b8dd188f93b1b2359413aab181436b83269ca1c9a0e64acc3244f9a5",
+        "tests/logo.test.js": "7ede105895317b2e19646aafdcb384b203526cc2508748729c4307822e686695"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-INPUT-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "Console input specification review",
+      "suppliedRequirements": [
+        "INP-001",
+        "INP-002",
+        "INP-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/input.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INPUT-STAGE-001": 1
+      },
+      "dependsOn": [
+        "LOGO-INPUT-STAGE-001"
+      ],
+      "fingerprints": {
+        "sdd-docs/abstractions/input.md": "af3c5c06dd65c6524c077b4d14d864def8001a1dcd3b0a9d087945ad9828399a",
+        "sdd-docs/requirements/logo.md": "78ee20242a8102a8d4ad9716c390bac024d6f3d8e95a17323c178f10df211f21",
+        "src/app.js": "ab7ee25779fc24179841cb185c50ab1fa47629eb1236fbea595f0b4139e1f90d",
+        "src/logo.js": "e6fd3273b8dd188f93b1b2359413aab181436b83269ca1c9a0e64acc3244f9a5",
+        "tests/logo.test.js": "7ede105895317b2e19646aafdcb384b203526cc2508748729c4307822e686695"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-INPUT-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "Input transition model",
+      "suppliedRequirements": [
+        "INP-001",
+        "INP-002",
+        "INP-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/input.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INPUT-STAGE-002": 1
+      },
+      "dependsOn": [
+        "LOGO-INPUT-STAGE-002"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/input.md": "746053d2dee82f3be04cc1e1ecb761dcfc172be35440d070f442f2ad3c8893b4",
+        "sdd-docs/requirements/logo.md": "78ee20242a8102a8d4ad9716c390bac024d6f3d8e95a17323c178f10df211f21",
+        "src/app.js": "ab7ee25779fc24179841cb185c50ab1fa47629eb1236fbea595f0b4139e1f90d",
+        "src/logo.js": "e6fd3273b8dd188f93b1b2359413aab181436b83269ca1c9a0e64acc3244f9a5",
+        "tests/logo.test.js": "7ede105895317b2e19646aafdcb384b203526cc2508748729c4307822e686695"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-INPUT-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "Console input design",
+      "suppliedRequirements": [
+        "INP-001",
+        "INP-002",
+        "INP-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/input.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INPUT-STAGE-003": 1
+      },
+      "dependsOn": [
+        "LOGO-INPUT-STAGE-003"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/input.md": "7f523abfbee9fb489788225dfb987e5b4c6d175dfb8df3c8da9064f3fc0b2368",
+        "sdd-docs/requirements/logo.md": "78ee20242a8102a8d4ad9716c390bac024d6f3d8e95a17323c178f10df211f21",
+        "src/app.js": "ab7ee25779fc24179841cb185c50ab1fa47629eb1236fbea595f0b4139e1f90d",
+        "src/logo.js": "e6fd3273b8dd188f93b1b2359413aab181436b83269ca1c9a0e64acc3244f9a5",
+        "tests/logo.test.js": "7ede105895317b2e19646aafdcb384b203526cc2508748729c4307822e686695"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-INPUT-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "Console input plan",
+      "suppliedRequirements": [
+        "INP-001",
+        "INP-002",
+        "INP-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/input.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INPUT-STAGE-004": 1
+      },
+      "dependsOn": [
+        "LOGO-INPUT-STAGE-004"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/input.md": "9ddad9d3610bef7395385492ef7962b228217ddb355436ae28ce2e4b6e57ed03",
+        "sdd-docs/requirements/logo.md": "78ee20242a8102a8d4ad9716c390bac024d6f3d8e95a17323c178f10df211f21",
+        "src/app.js": "ab7ee25779fc24179841cb185c50ab1fa47629eb1236fbea595f0b4139e1f90d",
+        "src/logo.js": "e6fd3273b8dd188f93b1b2359413aab181436b83269ca1c9a0e64acc3244f9a5",
+        "tests/logo.test.js": "7ede105895317b2e19646aafdcb384b203526cc2508748729c4307822e686695"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-INPUT-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "Console input implementation",
+      "suppliedRequirements": [
+        "INP-001",
+        "INP-002",
+        "INP-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/input.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INPUT-STAGE-005": 1
+      },
+      "dependsOn": [
+        "LOGO-INPUT-STAGE-005"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/input/browser-check.mjs": "f31cb6581c69bdec7e552be30d43d429a2d0211f34610edc31f85f13c6c30668",
+        "sdd-docs/formal-reasoning/logo/input/browser.log": "07c9ef897f472d0dbf56b853ac8be7f911c787adb6831537641eadcd2465b33b",
+        "sdd-docs/formal-reasoning/logo/input/test.log": "4531b780d6a9a41de4095e5841eefde23915d48150774be8d9eee684a18c3743",
+        "sdd-docs/requirements/logo.md": "78ee20242a8102a8d4ad9716c390bac024d6f3d8e95a17323c178f10df211f21",
+        "sdd-docs/tests/input.md": "08da14b946110c9209b062525fdf6cbea7f31fbe2521f08853498aa93742f75c",
+        "src/app.js": "ab7ee25779fc24179841cb185c50ab1fa47629eb1236fbea595f0b4139e1f90d",
+        "src/logo.js": "e6fd3273b8dd188f93b1b2359413aab181436b83269ca1c9a0e64acc3244f9a5",
+        "tests/logo.test.js": "7ede105895317b2e19646aafdcb384b203526cc2508748729c4307822e686695"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-INPUT-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/input/test.log",
+        "sdd-docs/formal-reasoning/logo/input/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/input/browser.log"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "Console input checks",
+      "suppliedRequirements": [
+        "INP-001",
+        "INP-002",
+        "INP-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/input.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INPUT-STAGE-006": 1
+      },
+      "dependsOn": [
+        "LOGO-INPUT-STAGE-006"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "78ee20242a8102a8d4ad9716c390bac024d6f3d8e95a17323c178f10df211f21",
+        "sdd-docs/reviews/input.md": "0773dba44b7d1f065855d10b0e8d046ca2404b5bd463dc628faf2ba4addf2efb",
+        "src/app.js": "ab7ee25779fc24179841cb185c50ab1fa47629eb1236fbea595f0b4139e1f90d",
+        "src/logo.js": "e6fd3273b8dd188f93b1b2359413aab181436b83269ca1c9a0e64acc3244f9a5",
+        "tests/logo.test.js": "7ede105895317b2e19646aafdcb384b203526cc2508748729c4307822e686695"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-INPUT-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Console input review",
+      "suppliedRequirements": [
+        "INP-001",
+        "INP-002",
+        "INP-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/environment/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/environment/consistency.md": "bc41c8a479982f6d834f646f2f3d99aec618cce6ced21d9cedbf8e35285e92ff",
+        "sdd-docs/requirements/logo.md": "4268bc48ed437f822aa3839812f027c420a2ab90716ee3cfe828d31fd5f4cb45",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "18add2cc6a696ff418fc88ac8bbd3b3b1036d4537609c4edc9dc693f9039becb",
+        "tests/logo.test.js": "d60f06075c7f071e71ae1610dce9dcc37687a2fad93faac90931015f55479fa7"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ENVIRONMENT-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "Environment consistency",
+      "suppliedRequirements": [
+        "ENV-001",
+        "ENV-002",
+        "ENV-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/environment.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ENVIRONMENT-STAGE-001": 1
+      },
+      "dependsOn": [
+        "LOGO-ENVIRONMENT-STAGE-001"
+      ],
+      "fingerprints": {
+        "sdd-docs/abstractions/environment.md": "e08030e990e2168dff482d6feb3334b07f29cfef8cfa5e3f09f2988b04e44459",
+        "sdd-docs/requirements/logo.md": "4268bc48ed437f822aa3839812f027c420a2ab90716ee3cfe828d31fd5f4cb45",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "18add2cc6a696ff418fc88ac8bbd3b3b1036d4537609c4edc9dc693f9039becb",
+        "tests/logo.test.js": "d60f06075c7f071e71ae1610dce9dcc37687a2fad93faac90931015f55479fa7"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ENVIRONMENT-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "Environment transition model",
+      "suppliedRequirements": [
+        "ENV-001",
+        "ENV-002",
+        "ENV-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/environment.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ENVIRONMENT-STAGE-002": 1
+      },
+      "dependsOn": [
+        "LOGO-ENVIRONMENT-STAGE-002"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/environment.md": "73b9b692f9b578b6b7c2f2e0197e4a9e7bf875ba1038ba3a19131ae46be6df16",
+        "sdd-docs/requirements/logo.md": "4268bc48ed437f822aa3839812f027c420a2ab90716ee3cfe828d31fd5f4cb45",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "18add2cc6a696ff418fc88ac8bbd3b3b1036d4537609c4edc9dc693f9039becb",
+        "tests/logo.test.js": "d60f06075c7f071e71ae1610dce9dcc37687a2fad93faac90931015f55479fa7"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ENVIRONMENT-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "Environment design",
+      "suppliedRequirements": [
+        "ENV-001",
+        "ENV-002",
+        "ENV-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/environment.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ENVIRONMENT-STAGE-003": 1
+      },
+      "dependsOn": [
+        "LOGO-ENVIRONMENT-STAGE-003"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/environment.md": "083fc3e4689a94f89b689d2fe6434f5d0bfafbdad56eba5f6a0d61bfe7bbf06f",
+        "sdd-docs/requirements/logo.md": "4268bc48ed437f822aa3839812f027c420a2ab90716ee3cfe828d31fd5f4cb45",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "18add2cc6a696ff418fc88ac8bbd3b3b1036d4537609c4edc9dc693f9039becb",
+        "tests/logo.test.js": "d60f06075c7f071e71ae1610dce9dcc37687a2fad93faac90931015f55479fa7"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ENVIRONMENT-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "Environment plan",
+      "suppliedRequirements": [
+        "ENV-001",
+        "ENV-002",
+        "ENV-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/environment.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ENVIRONMENT-STAGE-004": 1
+      },
+      "dependsOn": [
+        "LOGO-ENVIRONMENT-STAGE-004"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/environment.md": "3c1b105790f9a2fe0ff5f62b61450312c2795d98542aee96bffebc2e94fcadbe",
+        "sdd-docs/requirements/logo.md": "4268bc48ed437f822aa3839812f027c420a2ab90716ee3cfe828d31fd5f4cb45",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "18add2cc6a696ff418fc88ac8bbd3b3b1036d4537609c4edc9dc693f9039becb",
+        "tests/logo.test.js": "d60f06075c7f071e71ae1610dce9dcc37687a2fad93faac90931015f55479fa7"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ENVIRONMENT-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "Environment implementation",
+      "suppliedRequirements": [
+        "ENV-001",
+        "ENV-002",
+        "ENV-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/environment.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ENVIRONMENT-STAGE-005": 1
+      },
+      "dependsOn": [
+        "LOGO-ENVIRONMENT-STAGE-005"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/environment/browser-check.mjs": "05bdb5bde03747bb064302b46fb231c573140576db3e9f4d9508289833569898",
+        "sdd-docs/formal-reasoning/logo/environment/browser.log": "58b09b8a5b22793762b2de7431a412fcbd58300157c804517cd6f0c250529907",
+        "sdd-docs/formal-reasoning/logo/environment/test.log": "3c17fde2b4bb929cb3518175195d9371add024ff53b2d3bb7070e54031e126ac",
+        "sdd-docs/requirements/logo.md": "4268bc48ed437f822aa3839812f027c420a2ab90716ee3cfe828d31fd5f4cb45",
+        "sdd-docs/tests/environment.md": "6a8c6f62908ead5c9aa45f76aea77ca78f7dee7f592552756dd1665d6c033499",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "18add2cc6a696ff418fc88ac8bbd3b3b1036d4537609c4edc9dc693f9039becb",
+        "tests/logo.test.js": "d60f06075c7f071e71ae1610dce9dcc37687a2fad93faac90931015f55479fa7"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ENVIRONMENT-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/environment/test.log",
+        "sdd-docs/formal-reasoning/logo/environment/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/environment/browser.log"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "Environment checks",
+      "suppliedRequirements": [
+        "ENV-001",
+        "ENV-002",
+        "ENV-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/environment.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ENVIRONMENT-STAGE-006": 1
+      },
+      "dependsOn": [
+        "LOGO-ENVIRONMENT-STAGE-006"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "4268bc48ed437f822aa3839812f027c420a2ab90716ee3cfe828d31fd5f4cb45",
+        "sdd-docs/reviews/environment.md": "29bcefb75483532ebdceeb42b8deca0866875102c5d464cac510415bd857d3cf",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "18add2cc6a696ff418fc88ac8bbd3b3b1036d4537609c4edc9dc693f9039becb",
+        "tests/logo.test.js": "d60f06075c7f071e71ae1610dce9dcc37687a2fad93faac90931015f55479fa7"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ENVIRONMENT-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Environment review",
+      "suppliedRequirements": [
+        "ENV-001",
+        "ENV-002",
+        "ENV-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/run/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/run/consistency.md": "36bf5365b109eac6c506abd26ba9a880d80db55cc7c84d2e4d3d12726a87eb0d",
+        "sdd-docs/requirements/logo.md": "5b7e7e04cc374fb7e558909b7ac850d5ea651eed492374e8b72f0f496ab3670a",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a64699e5a71d531ef5279670c376f8826f3ff83fef46c10a0fc737b121023068",
+        "tests/logo.test.js": "72661640382492249754b1aa62feb26ad01c0969dd6b62e8585d321e51215029"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-RUN-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "RUN consistency",
+      "suppliedRequirements": [
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/run.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-RUN-STAGE-001": 1
+      },
+      "dependsOn": [
+        "LOGO-RUN-STAGE-001"
+      ],
+      "fingerprints": {
+        "sdd-docs/abstractions/run.md": "d83d1c21883716a9ed3cfa3ddbeb79295661467e14fe638e36c0c5ab3fa5324b",
+        "sdd-docs/requirements/logo.md": "5b7e7e04cc374fb7e558909b7ac850d5ea651eed492374e8b72f0f496ab3670a",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a64699e5a71d531ef5279670c376f8826f3ff83fef46c10a0fc737b121023068",
+        "tests/logo.test.js": "72661640382492249754b1aa62feb26ad01c0969dd6b62e8585d321e51215029"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-RUN-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "RUN transition model",
+      "suppliedRequirements": [
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/run.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-RUN-STAGE-002": 1
+      },
+      "dependsOn": [
+        "LOGO-RUN-STAGE-002"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/run.md": "e3231bb007995edc1ecc3fa258364d307ea538adb15320db28011fceb9d3789c",
+        "sdd-docs/requirements/logo.md": "5b7e7e04cc374fb7e558909b7ac850d5ea651eed492374e8b72f0f496ab3670a",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a64699e5a71d531ef5279670c376f8826f3ff83fef46c10a0fc737b121023068",
+        "tests/logo.test.js": "72661640382492249754b1aa62feb26ad01c0969dd6b62e8585d321e51215029"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-RUN-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "RUN design",
+      "suppliedRequirements": [
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/run.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-RUN-STAGE-003": 1
+      },
+      "dependsOn": [
+        "LOGO-RUN-STAGE-003"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/run.md": "e8e2657424c643e16f5b88e3da7df432cff5b11113c6f778cef7929d4b9eab54",
+        "sdd-docs/requirements/logo.md": "5b7e7e04cc374fb7e558909b7ac850d5ea651eed492374e8b72f0f496ab3670a",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a64699e5a71d531ef5279670c376f8826f3ff83fef46c10a0fc737b121023068",
+        "tests/logo.test.js": "72661640382492249754b1aa62feb26ad01c0969dd6b62e8585d321e51215029"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-RUN-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "RUN plan",
+      "suppliedRequirements": [
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/run.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-RUN-STAGE-004": 1
+      },
+      "dependsOn": [
+        "LOGO-RUN-STAGE-004"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/run.md": "c768d837a13d71e2eb60fa8b4b5e7f2cd34f8e342badccdf2a2e78da480b2d48",
+        "sdd-docs/requirements/logo.md": "5b7e7e04cc374fb7e558909b7ac850d5ea651eed492374e8b72f0f496ab3670a",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a64699e5a71d531ef5279670c376f8826f3ff83fef46c10a0fc737b121023068",
+        "tests/logo.test.js": "72661640382492249754b1aa62feb26ad01c0969dd6b62e8585d321e51215029"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-RUN-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "RUN implementation",
+      "suppliedRequirements": [
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/run.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-RUN-STAGE-005": 1
+      },
+      "dependsOn": [
+        "LOGO-RUN-STAGE-005"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/run/browser-check.mjs": "c14db035dc76097acffb5584605f11bc7d5461489ca0f18af086c4f271c5ae8e",
+        "sdd-docs/formal-reasoning/logo/run/browser.log": "cb8c65b0482238330744a0de5c1b53a0c337ecc6b8d0181da8bf344093b8c622",
+        "sdd-docs/formal-reasoning/logo/run/test.log": "aac62244c0e4fe9698e78afe941c8b573443c2def7107bf82944e1f53effb064",
+        "sdd-docs/requirements/logo.md": "5b7e7e04cc374fb7e558909b7ac850d5ea651eed492374e8b72f0f496ab3670a",
+        "sdd-docs/tests/run.md": "7370b4145944381f3cd21a201fc4a2ad02553b2f763b6262c9160b58b1fd07b2",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a64699e5a71d531ef5279670c376f8826f3ff83fef46c10a0fc737b121023068",
+        "tests/logo.test.js": "72661640382492249754b1aa62feb26ad01c0969dd6b62e8585d321e51215029"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-RUN-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/run/test.log",
+        "sdd-docs/formal-reasoning/logo/run/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/run/browser.log"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "RUN checks",
+      "suppliedRequirements": [
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/run.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-RUN-STAGE-006": 1
+      },
+      "dependsOn": [
+        "LOGO-RUN-STAGE-006"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "5b7e7e04cc374fb7e558909b7ac850d5ea651eed492374e8b72f0f496ab3670a",
+        "sdd-docs/reviews/run.md": "97af1897fcc5479e3bd1c6588d18c8629b2864437aa416ef7c58813beb3bbb84",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a64699e5a71d531ef5279670c376f8826f3ff83fef46c10a0fc737b121023068",
+        "tests/logo.test.js": "72661640382492249754b1aa62feb26ad01c0969dd6b62e8585d321e51215029"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-RUN-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "RUN review",
+      "suppliedRequirements": [
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/trace/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/trace/consistency.md": "c1d9887d38046f4fb73d722d0f4a9b87bdb0428d45d73df46ea5ee1f8825812b",
+        "sdd-docs/requirements/logo.md": "12e52a220404f99db3cbf2b8f5e8dc073b2cbcf8b109a99114a411b6cc33384d",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "7fcd6dfa3031c3f54df24ba137daaa940ac0b4d112479548bf0f01e4c1c0ce78",
+        "tests/logo.test.js": "23d05be562f619af900f6120e29958ad4929f661f7b01e8626a8481088a66347"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-TRACE-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "Trace consistency",
+      "suppliedRequirements": [
+        "TRC-001",
+        "TRC-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/trace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-TRACE-STAGE-001": 1
+      },
+      "dependsOn": [
+        "LOGO-TRACE-STAGE-001"
+      ],
+      "fingerprints": {
+        "sdd-docs/abstractions/trace.md": "9f8d7a0bb13d76ef7a952abb2d29d1d069307a10100fc042da31a27cdb612724",
+        "sdd-docs/requirements/logo.md": "12e52a220404f99db3cbf2b8f5e8dc073b2cbcf8b109a99114a411b6cc33384d",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "7fcd6dfa3031c3f54df24ba137daaa940ac0b4d112479548bf0f01e4c1c0ce78",
+        "tests/logo.test.js": "23d05be562f619af900f6120e29958ad4929f661f7b01e8626a8481088a66347"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-TRACE-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "Trace transition model",
+      "suppliedRequirements": [
+        "TRC-001",
+        "TRC-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/trace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-TRACE-STAGE-002": 1
+      },
+      "dependsOn": [
+        "LOGO-TRACE-STAGE-002"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/trace.md": "cf6d53862606f54e0c70c474d32f8c2959577719cd97720044ff9cc1a8aeaab2",
+        "sdd-docs/requirements/logo.md": "12e52a220404f99db3cbf2b8f5e8dc073b2cbcf8b109a99114a411b6cc33384d",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "7fcd6dfa3031c3f54df24ba137daaa940ac0b4d112479548bf0f01e4c1c0ce78",
+        "tests/logo.test.js": "23d05be562f619af900f6120e29958ad4929f661f7b01e8626a8481088a66347"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-TRACE-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "Trace design",
+      "suppliedRequirements": [
+        "TRC-001",
+        "TRC-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/trace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-TRACE-STAGE-003": 1
+      },
+      "dependsOn": [
+        "LOGO-TRACE-STAGE-003"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/trace.md": "6cd795856a7aa482e4adc835def2be0fa20c36e9806bfeda24ac93754dfbcbcc",
+        "sdd-docs/requirements/logo.md": "12e52a220404f99db3cbf2b8f5e8dc073b2cbcf8b109a99114a411b6cc33384d",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "7fcd6dfa3031c3f54df24ba137daaa940ac0b4d112479548bf0f01e4c1c0ce78",
+        "tests/logo.test.js": "23d05be562f619af900f6120e29958ad4929f661f7b01e8626a8481088a66347"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-TRACE-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "Trace plan",
+      "suppliedRequirements": [
+        "TRC-001",
+        "TRC-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/trace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-TRACE-STAGE-004": 1
+      },
+      "dependsOn": [
+        "LOGO-TRACE-STAGE-004"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/trace.md": "33608ef680b4c42a2aec3793811f795332314ad597d8f8dd564313b905bd3520",
+        "sdd-docs/requirements/logo.md": "12e52a220404f99db3cbf2b8f5e8dc073b2cbcf8b109a99114a411b6cc33384d",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "7fcd6dfa3031c3f54df24ba137daaa940ac0b4d112479548bf0f01e4c1c0ce78",
+        "tests/logo.test.js": "23d05be562f619af900f6120e29958ad4929f661f7b01e8626a8481088a66347"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-TRACE-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "Trace implementation",
+      "suppliedRequirements": [
+        "TRC-001",
+        "TRC-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/trace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-TRACE-STAGE-005": 1
+      },
+      "dependsOn": [
+        "LOGO-TRACE-STAGE-005"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/trace/browser-check.mjs": "2644f208a0644c31ee743ba20ec36ce04479e56009ed58b3ab692e1a66d2d452",
+        "sdd-docs/formal-reasoning/logo/trace/browser.log": "7782f75dd023b70a2d022bce332daa5d9a9c7735711892a8a1a63fbccd379d00",
+        "sdd-docs/formal-reasoning/logo/trace/test.log": "eaf7534071f0d1f17939d8e8b122f4ff1e7734b338d3ecfd3f95c3476669fb46",
+        "sdd-docs/requirements/logo.md": "12e52a220404f99db3cbf2b8f5e8dc073b2cbcf8b109a99114a411b6cc33384d",
+        "sdd-docs/tests/trace.md": "c570f92993da3bbe39fde006be2964db92ed4a08330fb7eb30a4607e92828a6a",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "7fcd6dfa3031c3f54df24ba137daaa940ac0b4d112479548bf0f01e4c1c0ce78",
+        "tests/logo.test.js": "23d05be562f619af900f6120e29958ad4929f661f7b01e8626a8481088a66347"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-TRACE-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/trace/test.log",
+        "sdd-docs/formal-reasoning/logo/trace/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/trace/browser.log"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "Trace checks",
+      "suppliedRequirements": [
+        "TRC-001",
+        "TRC-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/trace.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-TRACE-STAGE-006": 1
+      },
+      "dependsOn": [
+        "LOGO-TRACE-STAGE-006"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "12e52a220404f99db3cbf2b8f5e8dc073b2cbcf8b109a99114a411b6cc33384d",
+        "sdd-docs/reviews/trace.md": "ccadd62ac291e3cbbd1bd7545179c06fae50aa8e58e956179f862bfed9fa5342",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "7fcd6dfa3031c3f54df24ba137daaa940ac0b4d112479548bf0f01e4c1c0ce78",
+        "tests/logo.test.js": "23d05be562f619af900f6120e29958ad4929f661f7b01e8626a8481088a66347"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-TRACE-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Trace review",
+      "suppliedRequirements": [
+        "TRC-001",
+        "TRC-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/pause/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/pause/consistency.md": "e1e655f7182179946aba9cff703e878d52fe3049a84fb62fb56e97b5d126fb2f",
+        "sdd-docs/requirements/logo.md": "c1a3475255e3ebf0c7e2429c0e5af962a61f5e0a636a48934fb2cfd73b5236ad",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "20397c5eb44bdb6be237b5239164b55d5cec61a435bf59989c180888b127f4a7",
+        "tests/logo.test.js": "4c467e5bceffa11d910acbc0f6a1d17520ef7741aedc44dcf3cbdab1c8de0c9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PAUSE-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "Pause consistency",
+      "suppliedRequirements": [
+        "PAU-001",
+        "PAU-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/pause.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PAUSE-STAGE-001": 1
+      },
+      "dependsOn": [
+        "LOGO-PAUSE-STAGE-001"
+      ],
+      "fingerprints": {
+        "sdd-docs/abstractions/pause.md": "3c08a6e33935203ebc96c5d29bd88cceb7ae051dda71ee4dceb8e0a315312d5f",
+        "sdd-docs/requirements/logo.md": "c1a3475255e3ebf0c7e2429c0e5af962a61f5e0a636a48934fb2cfd73b5236ad",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "20397c5eb44bdb6be237b5239164b55d5cec61a435bf59989c180888b127f4a7",
+        "tests/logo.test.js": "4c467e5bceffa11d910acbc0f6a1d17520ef7741aedc44dcf3cbdab1c8de0c9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PAUSE-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "Pause transition model",
+      "suppliedRequirements": [
+        "PAU-001",
+        "PAU-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/pause.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PAUSE-STAGE-002": 1
+      },
+      "dependsOn": [
+        "LOGO-PAUSE-STAGE-002"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/pause.md": "ff37a3195c65ee053f5d743a8cd5c18c929325f363e3da33880309194d83e5d7",
+        "sdd-docs/requirements/logo.md": "c1a3475255e3ebf0c7e2429c0e5af962a61f5e0a636a48934fb2cfd73b5236ad",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "20397c5eb44bdb6be237b5239164b55d5cec61a435bf59989c180888b127f4a7",
+        "tests/logo.test.js": "4c467e5bceffa11d910acbc0f6a1d17520ef7741aedc44dcf3cbdab1c8de0c9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PAUSE-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "Pause design",
+      "suppliedRequirements": [
+        "PAU-001",
+        "PAU-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/pause.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PAUSE-STAGE-003": 1
+      },
+      "dependsOn": [
+        "LOGO-PAUSE-STAGE-003"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/pause.md": "4eb22700a75cb3ebec0954ea21a9ea1f29a0ce4fd85da0e663a3e7b75c63a3bf",
+        "sdd-docs/requirements/logo.md": "c1a3475255e3ebf0c7e2429c0e5af962a61f5e0a636a48934fb2cfd73b5236ad",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "20397c5eb44bdb6be237b5239164b55d5cec61a435bf59989c180888b127f4a7",
+        "tests/logo.test.js": "4c467e5bceffa11d910acbc0f6a1d17520ef7741aedc44dcf3cbdab1c8de0c9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PAUSE-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "Pause plan",
+      "suppliedRequirements": [
+        "PAU-001",
+        "PAU-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/pause.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PAUSE-STAGE-004": 1
+      },
+      "dependsOn": [
+        "LOGO-PAUSE-STAGE-004"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/pause.md": "ecd211613fc658d51fcf5a6953338aae51624d3b340a8560cfd6bfa4742f269d",
+        "sdd-docs/requirements/logo.md": "c1a3475255e3ebf0c7e2429c0e5af962a61f5e0a636a48934fb2cfd73b5236ad",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "20397c5eb44bdb6be237b5239164b55d5cec61a435bf59989c180888b127f4a7",
+        "tests/logo.test.js": "4c467e5bceffa11d910acbc0f6a1d17520ef7741aedc44dcf3cbdab1c8de0c9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PAUSE-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "Pause implementation",
+      "suppliedRequirements": [
+        "PAU-001",
+        "PAU-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/pause.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PAUSE-STAGE-005": 1
+      },
+      "dependsOn": [
+        "LOGO-PAUSE-STAGE-005"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/pause/browser-check.mjs": "d86265dccc295fdb390836e25652a8531f88d903f5eb1352a2d8c16e275fb964",
+        "sdd-docs/formal-reasoning/logo/pause/browser.log": "1374599f388380a78c53c2178e49bbf39f03262925772f0ae9e593dad9006521",
+        "sdd-docs/formal-reasoning/logo/pause/test.log": "8c280b0194776673c1466ef9fee5650ab6f277281c7e8c0e06a23fff843f6e06",
+        "sdd-docs/requirements/logo.md": "c1a3475255e3ebf0c7e2429c0e5af962a61f5e0a636a48934fb2cfd73b5236ad",
+        "sdd-docs/tests/pause.md": "8e44fee10f3b74f12836e31098882d7135cad9f79249ef83ac9b12b6792bda22",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "20397c5eb44bdb6be237b5239164b55d5cec61a435bf59989c180888b127f4a7",
+        "tests/logo.test.js": "4c467e5bceffa11d910acbc0f6a1d17520ef7741aedc44dcf3cbdab1c8de0c9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PAUSE-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/pause/test.log",
+        "sdd-docs/formal-reasoning/logo/pause/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/pause/browser.log"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "Pause checks",
+      "suppliedRequirements": [
+        "PAU-001",
+        "PAU-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/pause.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PAUSE-STAGE-006": 1
+      },
+      "dependsOn": [
+        "LOGO-PAUSE-STAGE-006"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "c1a3475255e3ebf0c7e2429c0e5af962a61f5e0a636a48934fb2cfd73b5236ad",
+        "sdd-docs/reviews/pause.md": "9e9fd557f36ad04d1cb956487ed3fde49204e9f526fd62ef773a0c68eda67808",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "20397c5eb44bdb6be237b5239164b55d5cec61a435bf59989c180888b127f4a7",
+        "tests/logo.test.js": "4c467e5bceffa11d910acbc0f6a1d17520ef7741aedc44dcf3cbdab1c8de0c9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PAUSE-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Pause review",
+      "suppliedRequirements": [
+        "PAU-001",
+        "PAU-002"
+      ]
     }
   ],
   "schemaVersion": 1

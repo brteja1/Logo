@@ -153,3 +153,37 @@ movement mode. `WIPE` removes the captured marks and direct copies. A
 separate snapshot keeps its captured picture. `NEWSNAP` starts a new
 capture at the current position. `CS` resets the capture origin to the
 center. `WC` keeps the origin.
+
+Arrays have one to three dimensions. Coordinates start at zero.
+Use type 0 for integers, 1 for floating point, and 2 for Logo values.
+For example, `(DEFAR "GRID 3 4 0)` creates twelve cells initialized to
+zero. `(STORE "GRID 2 3 42)` writes one cell. `PRINT (GET "GRID 2 3)`
+prints 42. `FPRINT ASIZE "GRID` prints `[3 4]`.
+Array contents stay in the session until erasure or reinitialization.
+The initial limit is 2600 cell words. Numeric cells use two words and other cells use one.
+
+Workspace commands act on the active procedures. BURY protects a
+procedure from bulk listings and erasure. The procedure remains callable.
+SETASIZE changes the array word limit and clears the active procedures,
+global names and arrays. It then returns to the prompt. Run can install
+the editor draft again. Workspace commands preserve editor and saved text.
+
+REQUEST waits for a line at the > prompt and returns it as a list.
+TYPEIN returns the first item of that list. Use square brackets for
+nested lists. Enter submits the response. Stop cancels a pending read.
+
+CLOCK reports 60 Hz ticks. WAIT takes a count in units of 1/30 second.
+DATE and TIME report local date and time lists. LEVEL reports procedure
+depth. HELLO and GOODBYE clear the active workspace and end execution.
+
+RUN evaluates a list as Logo instructions or as one expression. Quote
+characters in the list become part of the source. RUN uses the current
+workspace and can wait for console input.
+
+TRACE reports calls and outputs for a named procedure or ALL. STEP also
+waits for Enter before each source line. Stop ends execution. ERASE TRACE
+and ERASE STEP remove selections.
+
+PAUSE suspends a procedure. Commands at the paused prompt can read and
+change visible bindings. CONTINUE or CO resumes at the next procedure
+line. The Stop control cancels execution.

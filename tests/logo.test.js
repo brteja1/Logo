@@ -63,7 +63,7 @@ test('REPEAT draws a square and accepts adjacent brackets', () => {
   near(state.x, 0); near(state.y, 0); assert.equal(state.heading, 0); assert.equal(events.length, 4);
 });
 test('nested multiline loops use dynamic procedure inputs', () => {
-  const source = 'TO STEP\nFD :N\nEND\nTO WALK :COUNT :N\n10 REPEAT :COUNT [\n20 REPEAT 2 [STEP]\n30 ]\nEND\nWALK 3 5';
+  const source = 'TO ADVANCE\nFD :N\nEND\nTO WALK :COUNT :N\n10 REPEAT :COUNT [\n20 REPEAT 2 [ADVANCE]\n30 ]\nEND\nWALK 3 5';
   assert.equal(run(source).state.y, 30);
   assert.equal(run('REPEAT 0 [FD :MISSING] FD 1').state.y, 1);
 });
@@ -340,4 +340,209 @@ test('snapshot references keep their type and fail text conversion', () => {
     assert.throws(() => run(source), /needs a snapshot/);
   }
   assert.throws(() => run('MAKE "A SNAP PRINT LIST "PICTURE :A'), /cannot print a snapshot/);
+});
+
+test('arrays retain independent cells for all ranks and types', () => {
+  const { events } = run(`
+    DEFAR "A 2 0
+    (DEFAR "B 2 3 1)
+    (DEFINEARRAY "C 2 2 3 2)
+    MAKE "A 8
+    STORE "A 1 :A
+    (STORE "B 1 2 2.5)
+    (STORE "C 1 0 2 [DOG CAT])
+    PRINT GET "A 0
+    PRINT GET "A 1
+    PRINT (GET "B 1 2)
+    FPRINT (GET "C 1 0 2)
+    PRINT (GET "C 1 1 2)
+    FPRINT ASIZE "C
+    (STORE "B 0 1 1E25)
+    PRINT NUMBERP (GET "B 0 1)
+  `);
+  assert.deepEqual(events.map(event => event.text),
+    ['0\n', '8\n', '2.5\n', '[DOG CAT]\n', '0\n', '[2 2 3]\n', 'TRUE\n']);
+});
+
+test('array errors preserve cells and budget across executions', () => {
+  const state = createState(), events = [];
+  const exec = source => [...execute(compile(source), state, event => events.push(event))];
+  exec('DEFAR "A 1300 0 STORE "A 1 12');
+  assert.throws(() => exec('STORE "A 1 2.5'), /require integers/);
+  assert.throws(() => exec('STORE "A 1300 2'), /out of bounds/);
+  assert.throws(() => exec('(STORE "A 1 0 2)'), /match array rank/);
+  assert.throws(() => exec('DEFAR "A 1 2'), /already exists/);
+  assert.throws(() => exec('DEFAR "B 1 2'), /workspace limit/);
+  assert.throws(() => exec('PRINT GET "B 0'), /No array named B/);
+  exec('PRINT GET "A 1');
+  assert.deepEqual(events.map(event => event.text), ['12\n']);
+  assert.throws(() => run('PRINT GET "A 1'), /No array named A/);
+});
+
+test('workspace inspection and erase respect burial and named access', () => {
+  const { events } = run(`
+    TO OPEN
+    10 PRINT "OPEN
+    END
+    TO HIDDEN
+    10 PRINT "HIDDEN
+    END
+    MAKE "N 6
+    BURY HIDDEN
+    FPRINT CONTENTS
+    FPRINT BURIED
+    FPRINT TEXT HIDDEN
+    PO HIDDEN
+    POTS
+    ERASE ALL
+    HIDDEN
+    ER BURY HIDDEN
+    FPRINT CONTENTS
+  `);
+  assert.deepEqual(events.map(event => event.text), [
+    '[OPEN]\n', '[HIDDEN]\n', '[[10 PRINT "HIDDEN]]\n',
+    'TO HIDDEN\n10 PRINT "HIDDEN\nEND\n', 'TO OPEN\n', 'HIDDEN\n', '[HIDDEN]\n'
+  ]);
+  assert.throws(() => run('TO A\nER A\nA\nEND\nA'), /No procedure named A/);
+  assert.throws(() => run('TO A\nOUTPUT 3\nEND\nER A PRINT A'), /No procedure named A/);
+});
+
+test('SETASIZE clears the workspace after validation and stops the run', () => {
+  const state = createState(), events = [];
+  const program = compile(`
+    TO A
+    PRINT "A
+    END
+    MAKE "N 1
+    DEFAR "DATA 2 2
+    PO ARRAY "DATA
+    SETASIZE 4000
+    PRINT "UNREACHABLE
+  `);
+  [...execute(program, state, event => events.push(event))];
+  assert.equal(program.procedures.size, 0);
+  const exec = source => [...execute(compile(source), state, event => events.push(event))];
+  assert.throws(() => exec('PRINT :N'), /No value for/);
+  assert.throws(() => exec('PRINT ASIZE "DATA'), /No array named DATA/);
+  exec('DEFAR "DATA 3500 2 STORE "DATA 3499 7');
+  assert.throws(() => exec('SETASIZE 11001'), /between 1 and 11000/);
+  exec('PRINT GET "DATA 3499 ER ARRAY "DATA DEFAR "MORE 4000 2 ERASE ARRAYS');
+  assert.throws(() => exec('PRINT ASIZE "MORE'), /No array named MORE/);
+  assert.deepEqual(events.map(event => event.text), ['DATA SIZE 2 TYPE POINTER\n', '7\n']);
+});
+
+test('console input suspends nested evaluation and consumes data without execution', () => {
+  const events = [];
+  const runner = execute(compile('FPRINT LIST REQUEST TYPEIN'), createState(),
+    event => events.push(event));
+  assert.deepEqual(runner.next().value, { input: 'REQUEST' });
+  assert.deepEqual(runner.next('FD 30 [mixed Case]').value, { input: 'TYPEIN' });
+  assert.equal(runner.next('dog cat').done, false);
+  for (const _ of runner) {}
+  assert.deepEqual(events.map(event => event.text), ['[[FD 30 [MIXED CASE]] DOG]\n']);
+});
+
+test('console input handles blank lines, malformed data and cancellation', () => {
+  const events = [];
+  const read = source => execute(compile(source), createState(), event => events.push(event));
+  const blank = read('FPRINT REQUEST');
+  blank.next();
+  blank.next('');
+  assert.equal(events[0].text, '[]\n');
+  const typein = read('PRINT TYPEIN');
+  typein.next();
+  assert.throws(() => typein.next(''), /FIRST needs a nonempty/);
+  const invalid = read('FPRINT REQUEST');
+  invalid.next();
+  assert.throws(() => invalid.next('[BAD'), /Missing closing bracket/);
+  const cancelled = read('FPRINT REQUEST');
+  cancelled.next();
+  assert.equal(cancelled.return().done, true);
+  assert.equal(cancelled.next('LATE').done, true);
+  assert.equal(events.length, 1);
+});
+
+test('environment commands report call depth and signal a cancellable wait', () => {
+  const text = [];
+  const runner = execute(compile('TO N\nREPEAT 1 [PRINT LEVEL WAIT 30]\nEND\nN\nPRINT LEVEL'),
+    createState(), event => text.push(event.text));
+  let step;
+  do { step = runner.next(); } while (!step.done && step.value?.waitMs === undefined);
+  assert.deepEqual(step.value, { waitMs: 1000 });
+  assert.deepEqual(text, ['1\n']);
+  for (const _ of runner) {}
+  assert.deepEqual(text, ['1\n', '0\n']);
+  assert.throws(() => [...execute(compile('WAIT -1'))], /WAIT count/);
+});
+
+test('HELLO and GOODBYE clear the active workspace and exit', () => {
+  for (const restart of ['HELLO', 'GOODBYE']) {
+    const program = compile(`TO N\nPRINT 9\nEND\nMAKE "X 12\n${restart}\nFD 50`);
+    const state = createState();
+    for (const _ of execute(program, state)) {}
+    assert.equal(program.procedures.size, 0);
+    assert.equal(state.globals.size, 0);
+    assert.equal(state.y, 0);
+  }
+});
+
+test('RUN evaluates computed code, preserves quotes and shares procedure control', () => {
+  const lines = [];
+  const state = createState();
+  const program = compile(`TO N :SIZE
+RUN [REPEAT 2 [FD :SIZE]]
+RUN [STOP]
+FD 100
+END
+N 10
+RUN [PRINT "WOW]
+PRINT RUN (SE "SUM 18 5)`);
+  for (const _ of execute(program, state, event => {
+    if (event.type === 'text') lines.push(event.text);
+  })) {}
+  assert.equal(state.y, 20);
+  assert.deepEqual(lines, ['WOW\n', '23\n']);
+  assert.throws(() => [...execute(compile('PRINT RUN [1 2]'))], /complete value expression/);
+  assert.throws(() => [...execute(compile('RUN 3'))], /RUN needs a list/);
+});
+
+test('TRACE reports values and STEP suspends once per direct source line', () => {
+  const lines = [];
+  const runner = execute(compile(`TO N :X
+10 PRINT :X PRINT :X
+20 OUTPUT :X
+END
+STEP N
+PRINT N 7
+ERASE STEP ALL
+PRINT N 8`), createState(), event => lines.push(event.text));
+  let step;
+  do { step = runner.next(); } while (!step.done && !step.value?.input);
+  assert.deepEqual(step.value, { input: 'STEP' });
+  assert.deepEqual(lines, ['TRACE N 7\n', '10 PRINT :X PRINT :X\n']);
+  do { step = runner.next(''); } while (!step.done && !step.value?.input);
+  assert.deepEqual(step.value, { input: 'STEP' });
+  assert.deepEqual(lines.slice(-3), ['7\n', '7\n', '20 OUTPUT :X\n']);
+  for (const _ of runner) {}
+  assert.deepEqual(lines.slice(-5), ['TRACE N OUTPUT 7\n', '7\n', '8\n', '8\n', '8\n']);
+});
+
+test('PAUSE reads call locals, survives prompt errors and resumes on the next line', () => {
+  const lines = [];
+  const runner = execute(compile(`TO CHECK :X
+10 IF 1 = 1 THEN PAUSE PRINT "SKIP
+20 PRINT :X
+END
+CHECK 7`), createState(), event => lines.push(event.text));
+  function advance(response) {
+    let step = runner.next(response);
+    while (!step.done && !step.value?.input) step = runner.next();
+    return step;
+  }
+  assert.deepEqual(advance().value, { input: 'PAUSE' });
+  assert.deepEqual(advance('PRINT :X').value, { input: 'PAUSE' });
+  assert.deepEqual(advance('PRINT :MISSING').value, { input: 'PAUSE' });
+  assert.deepEqual(advance('MAKE "X 8').value, { input: 'PAUSE' });
+  assert.equal(advance('CO').done, true);
+  assert.deepEqual(lines, ['7\n', '! Line 1: No value for :MISSING.\n', '8\n']);
 });

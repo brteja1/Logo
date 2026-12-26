@@ -191,3 +191,27 @@ Drawing snapshots: LOGO-SNAPSHOTS-001 validated SNP-001–005. See
 logo/snapshots for the contract review, catalog result, and test evidence.
 The user selected independent captures, whole-picture translation, and
 the CS and WC origin rules. Windows acceptance remains open.
+
+Array data: LOGO-ARRAYS-001 passed. Linux tests, build, and Chromium passed.
+PDF pages 21–24 describe arrays. PDF pages 34–36 contain chapter 10 workspace
+rules. A74-012 points to chapter 11 and needs a locator correction at the
+workspace spec gate. Windows acceptance remains open.
+
+Workspace: LOGO-WORKSPACE-001 passed. Linux tests, build, Chromium passed.
+SETASIZE changes the array limit and clears the active workspace.
+Browser editor source remains available to Run. Windows remains open.
+
+Console input: LOGO-INPUT-001 passed. REQUEST and TYPEIN suspend the run.
+Linux suite, build and Chromium passed. Windows acceptance remains open.
+
+Environment operations: LOGO-ENV-001 passed. Linux suite, build and
+Chromium passed. See logo/environment/. Windows acceptance remains open.
+
+RUN: LOGO-RUN-001 passed. Linux suite, build and Chromium passed.
+See logo/run/. Dynamic definitions and Windows acceptance remain open.
+
+Trace and step: LOGO-TRACE-001 passed. Linux suite, build and Chromium
+passed. See logo/trace/. Pause and Windows acceptance remain open.
+
+Pause and resume: LOGO-PAUSE-001 passed. Linux suite, build and Chromium
+passed. See logo/pause/. Error handling and Windows acceptance remain open.

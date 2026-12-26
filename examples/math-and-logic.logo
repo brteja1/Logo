@@ -1,0 +1,7 @@
+(PRINT "Precedence: 2 + 3 * 4 "Grouped: (2 + 3) * 4 )
+(PRINT "Prefix: (SUM 2 3 4) DIFFERENCE 9 4 (PRODUCT 2 3 4) )
+(PRINT "Division: QUOTIENT 17 5 REMAINDER 17 5 )
+(PRINT "Float: 17. / 5 INTEGER -3.4 "Number: NUMBERP 4N2 )
+(PRINT "Trig: SIN 30 COS 60 )
+(PRINT "Logic: BOTH (3 < 4) (5 = 5) EITHER (GREATER 2 8) (LESS 1 2) NOT "FALSE )
+(PRINT "Random%digit: RANDOM )

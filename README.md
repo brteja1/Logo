@@ -7,7 +7,7 @@ All execution happens locally in JavaScript with no server-side runtime.
 [Open Logo](https://brteja1.github.io/Logo/).
 
 This environment implements a subset of the December 1974 MIT AIM-313 Logo manual.
-Arrays and other commands remain open.
+Debugging and other commands remain open.
 Read the [AIM-313 manual at MIT](https://dspace.mit.edu/entities/publication/b3a67090-ad15-42da-98f4-df0a568c559b).
 The PDF is not included in this repository.
 
@@ -68,6 +68,12 @@ You can also work with words and lists and print text output:
 PRINT FIRST [HELLO WORLD]
 ```
 
+## Example programs
+
+Import and run the [example programs](examples/README.md) to try turtle drawing,
+recursion, procedure results, variable scope, control flow, words and lists,
+arithmetic, and snapshots.
+
 ## Using the workspace
 
 The workspace shows the drawing canvas, a header with your filename and status, an expandable toolbar, and a translucent command pane.
@@ -117,6 +123,12 @@ Commands and procedure names are case-insensitive.
 | Words and lists | `COUNT`, `FIRST` (`F`), `LAST` (`L`), `BUTFIRST` (`BF`), `BUTLAST` (`BL`), `WORD`, `SENTENCE` (`SE`), `LIST`, `FPUT`, `LPUT`, `WORDP`, `LISTP`, `EMPTYP`, `EQUAL` |
 | Arithmetic and math | `SUM` (`+`), `DIFFERENCE` (`-`), `PRODUCT` (`*`), `QUOTIENT` (`/`), `REMAINDER` (`\`), `INTEGER`, `RANDOM`, `SIN`, `COS`, `NUMBERP` |
 | Comparisons and logic | `GREATER` (`>`), `LESS` (`<`), `EQUAL` (`=`), `BOTH`, `EITHER`, `NOT` |
+| Arrays | `DEFINEARRAY` (`DEFAR`), `GET`, `STORE`, `ASIZE` |
+| Workspace | `CONTENTS`, `TEXT`, `PRINTOUT` (`PO`), `POTS`, `ERASE` (`ER`), `BURY`, `BURIED`, `SETASIZE` |
+| Console input | `REQUEST`, `TYPEIN` |
+| Environment | `CLOCK`, `DATE`, `TIME`, `WAIT`, `LEVEL`, `HELLO`, `GOODBYE` |
+| Evaluate a list | `RUN` |
+| Diagnostics | `TRACE`, `STEP`, `ERASE TRACE`, `ERASE STEP`, `PAUSE`, `CONTINUE` (`CO`) |
 | Text output | `PRINT` (`PR`), `TYPE`, `FPRINT` |
 
 ### Drawing and language rules
