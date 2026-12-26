@@ -38,3 +38,7 @@ Current delivery state: the user explicitly approved public visibility and exclu
 the PDF. The public repository exists. Gate LOGO-DEPLOY-002 is current.
 The PDF is absent from all history prepared for push; see evidence/pdf-exclusion.json.
 Remote platform tests and publication remain pending.
+
+Current gate: LOGO-DEPLOY-003. Windows tests were removed at the user's request.
+Read linux-consistency.md and evidence/linux-contract.json for the revised
+four-input permission check. The current workflow requires Linux checks only.

@@ -1,0 +1,25 @@
+{
+  "result": "pass",
+  "valuations": [
+    {
+      "main": false,
+      "linux": false,
+      "deploy": false
+    },
+    {
+      "main": false,
+      "linux": true,
+      "deploy": false
+    },
+    {
+      "main": true,
+      "linux": false,
+      "deploy": false
+    },
+    {
+      "main": true,
+      "linux": true,
+      "deploy": true
+    }
+  ]
+}

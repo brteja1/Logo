@@ -15,6 +15,10 @@ and excluded the manual PDF. Unpublished history was filtered; earlier recorded
 commit IDs remain historical. Read logo/deploy/evidence/pdf-exclusion.json.
 Use the MIT source link; do not add the PDF back to the repository.
 
+Current delivery gate: LOGO-DEPLOY-003. The user removed Windows testing for
+this browser deployment. The workflow now uses Linux browser checks only.
+The Windows platform goal remains; Windows tests do not block this delivery.
+
 The user authorized core language implementation in increments.
 Physical devices and PDP-11 file operations are excluded. Browser Load and Save remain required.
 Baseline: AIM-313, December 1974. Direction: JavaScript static site for GitHub Pages.

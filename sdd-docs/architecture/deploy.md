@@ -1,5 +1,9 @@
 # Pages deployment design
 
+Current revision: LOGO-DEPLOY-003 uses Linux for test and hosted-check jobs.
+The user removed Windows checks for this task. The matrix design below is
+historical. The current guard is main eligibility and Linux success.
+
 Gate: LOGO-DEPLOY-001. Requirements: DEP-001–005.
 
 MAP-DEP-001: A test matrix on ubuntu-latest and windows-latest runs Node.js 22,

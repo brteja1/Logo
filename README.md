@@ -35,9 +35,9 @@ The build uses relative paths, so you can also host `dist/` on GitHub Pages.
 
 The [Pages workflow](.github/workflows/pages.yml) runs on pushes to `main`.
 You can also run it from the GitHub Actions page with **Run workflow**.
-Only `main` can publish. Tests, builds, and Chromium checks run on Linux and
-Windows before deployment. The workflow publishes only `dist/` and then checks
-the published page on both systems. It needs no custom secret.
+Only `main` can publish. Tests, builds, and Chromium checks run on Linux
+before deployment. The workflow publishes only `dist/` and then checks
+the published page in Chromium. It needs no custom secret.
 
 In the repository settings, select **Pages → Source → GitHub Actions**.
 The deployment job reports the site URL. See the [deployment records](sdd-docs/reviews/deploy.md)

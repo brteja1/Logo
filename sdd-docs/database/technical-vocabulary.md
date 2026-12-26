@@ -39,6 +39,12 @@ Identifiers and source titles retain their exact spelling.
 | build | The process or output of translation and assembly of software | requirements/logo.md PLAT-001 |
 | platform | An operating system, processor type, and required execution environment | requirements/logo.md PLAT-006 |
 | framework | A software library and structure used to build an application | reviews/implementation-languages.md |
+| repository | A project and its recorded Git history | requirements/deploy.md DEP-001 |
+| branch | A named line of Git development | requirements/deploy.md A-DEP-002 |
+| workflow | A set of jobs run by GitHub Actions | requirements/deploy.md DEP-002 |
+| artifact | A file set retained or published by a workflow | architecture/deploy.md MAP-DEP-002 |
+| Chromium | The browser engine used for deployment checks | requirements/deploy.md A-DEP-002 |
+| Playwright | The tool used to control the browser during checks | architecture/deploy.md MAP-DEP-001 |
 | garbage collection | Automatic recovery of storage that is no longer in use | reviews/implementation-languages.md |
 | worker | An execution context separate from the interface context | reviews/implementation-languages.md |
 | packaging | Preparation of software and dependencies for installation | reviews/implementation-languages.md |

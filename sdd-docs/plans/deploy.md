@@ -1,5 +1,11 @@
 # Pages deployment plan
 
+Current revision: LOGO-DEPLOY-003. DEP-T1 and DEP-T5 now require Linux browser
+checks only. The user removed the Windows check obligation. Review before code:
+keep the main guard, ordered jobs, PDF exclusion, public visibility, and all
+remaining checks. Cancel the waiting cross-platform run and push the revised
+workflow. No app or browser checker change is needed.
+
 Gate: LOGO-DEPLOY-001. Reviewed before implementation.
 
 | Task | Requirements | Prerequisite | Check |

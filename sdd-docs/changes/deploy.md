@@ -21,3 +21,9 @@ a recovery bundle is retained under /tmp. Commit IDs changed during filtering.
 Earlier commit IDs in historical evidence describe the earlier local history.
 The current app and workflow bytes did not change. Existing local test results
 therefore remain applicable to those exact inputs. A new remote run is still required.
+
+LOGO-DEPLOY-003: the user removed Windows tests for this browser deployment.
+The revised workflow uses Linux for pre-deployment and hosted browser checks.
+The earlier cross-platform run was canceled and retained as historical evidence.
+Only workflow scheduling changes. The app, build script, and browser checker
+remain unchanged. The Linux gate and main branch restriction remain required.

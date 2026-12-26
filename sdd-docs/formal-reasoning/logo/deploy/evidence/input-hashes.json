@@ -1,5 +1,5 @@
 {
-  ".github/workflows/pages.yml": "c125aacc67ed62a8539779c9883350eec7acbfeca8c1c963ff37c4d40f583ff5",
+  ".github/workflows/pages.yml": "9c6720a13ce4324eeb04f363e4496d1302115e5a6db0fd4e2c25b707fd6ce1d8",
   "index.html": "10534588ef7c1fa10b21a697793d6d591a2486dee5320fbec609916803fd15f3",
   "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
   "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
@@ -11,5 +11,6 @@
   "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
   "src/session.js": "0b929aefe44770d15174ff3b437b0b763bb83a026f671b77cdd4daeeeffe75ea",
   "style.css": "97737eb22e9aedeb6bc6ea4b0011c3e3d2be33ea311e08279ef8c5c7fee70705",
-  "tests/pages-smoke.mjs": "ea9ac83eab4127f70116bed852818d356d5d3bc0f510a704c5f193838845ca3f"
+  "tests/pages-smoke.mjs": "ea9ac83eab4127f70116bed852818d356d5d3bc0f510a704c5f193838845ca3f",
+  ".gitignore": "030fab2f313da09b6890a631d5e4243a0e03aae585681002fed76e462868217b"
 }

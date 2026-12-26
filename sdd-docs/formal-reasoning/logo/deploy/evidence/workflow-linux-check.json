@@ -1,0 +1,12 @@
+{
+  "result": "pass",
+  "jobs": [
+    "test",
+    "build",
+    "deploy",
+    "hosted-check"
+  ],
+  "runner": "ubuntu-latest",
+  "windowsJobs": 0,
+  "mainGuard": true
+}

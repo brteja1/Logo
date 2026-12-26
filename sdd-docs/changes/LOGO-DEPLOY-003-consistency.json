@@ -1,0 +1,13 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/deploy.md": "3aca2b46336077b1155008665deb8960af7bd7906284177c24af8393865b9e3d"
+  },
+  "method": "Complete deployment contract review with explicit user withdrawal of Windows checks and enumeration of four revised permission inputs.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/deploy/linux-consistency.md",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/linux-contract.json"
+  ],
+  "blockingGaps": []
+}

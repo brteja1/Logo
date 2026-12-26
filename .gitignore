@@ -1,5 +1,6 @@
 dist/
 node_modules/
+/docs/AIM-313.pdf
 
 # Temporary task navigation locks
 **/.assurance/observability/lock

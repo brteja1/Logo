@@ -65,3 +65,19 @@ DEP-001's history requirement now preserves history except for the PDF removal.
 Keep a local recovery copy before rewriting unpublished history. Do not push it.
 Public visibility is now supplied user intent, replacing A-DEP-001's assumption.
 DEP-002–005 and the platform checks remain unchanged.
+
+## Revision 3: Linux deployment checks
+
+Change: LOGO-DEPLOY-003. Date: 2026-12-26.
+The user stated that Windows tests are not required for this browser implementation.
+
+DEP-004 revision 3: Run automated tests, the production build, and a browser check
+at /Logo/ on Linux before deployment. After deployment, check the published page
+and browser execution on Linux. Record failures and actual URLs.
+Windows checks are not required for this delivery. This replaces the Windows
+deployment acceptance obligation in revision 1 and WEB-007 for this task.
+The Windows platform goal remains; no Windows result is claimed.
+DEP-003 and A-DEP-002 no longer require Windows runners for this workflow.
+The revised permission rule needs main eligibility and Linux success.
+DEP-001–003 and DEP-005–006 otherwise remain unchanged. Public visibility and
+PDF exclusion remain supplied requirements. Full historical acceptance stays open.
