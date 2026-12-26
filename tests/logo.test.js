@@ -573,3 +573,35 @@ OUTER`);
   for (const _ of execute(compile('DEBUG'), state)) {}
   assert.throws(() => [...execute(program, state)], /No value for :MISSING/);
 });
+
+test('ERSET can recover a numbered row with the failing call bindings', () => {
+  const text = [];
+  const source = `TO FIX
+10 MAKE "X 42
+20 ERRET ERLIN
+END
+TO SHOWX
+10 LOCAL "X
+20 PRINT :X
+END
+ERSET FIX
+SHOWX
+PRINT ERPRO
+ERCLR`;
+  for (const _ of execute(compile(source), createState(), event => text.push(event.text))) {}
+  assert.deepEqual(text, ['42\n', 'SHOWX\n']);
+});
+
+test('error handlers can replace or retain diagnostics without recursion', () => {
+  const program = body => compile(`TO HANDLE
+${body}
+END
+ERSET HANDLE
+PRINT :MISSING`);
+  assert.throws(() => [...execute(program('STOP'), createState())], /No value for :MISSING/);
+  assert.throws(() => [...execute(program('OUTPUT "CUSTOM'), createState())], /CUSTOM/);
+  const text = [];
+  assert.throws(() => [...execute(program('PRINT "ONCE PRINT :OTHER'), createState(), event => text.push(event.text))],
+    /No value for :OTHER/);
+  assert.deepEqual(text, ['ONCE\n']);
+});

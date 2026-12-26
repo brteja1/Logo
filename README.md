@@ -129,6 +129,7 @@ Commands and procedure names are case-insensitive.
 | Environment | `CLOCK`, `DATE`, `TIME`, `WAIT`, `LEVEL`, `HELLO`, `GOODBYE` |
 | Evaluate a list | `RUN` |
 | Diagnostics | `TRACE`, `STEP`, `ERASE TRACE`, `ERASE STEP`, `PAUSE`, `CONTINUE` (`CO`), `DEBUG` |
+| Error recovery | `ERSET`, `ERCLR`, `ERRET`, `ERLIN`, `ERPRO` |
 | Text output | `PRINT` (`PR`), `TYPE`, `FPRINT` |
 
 ### Drawing and language rules

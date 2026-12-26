@@ -22560,6 +22560,288 @@
         "DBG-002",
         "DBG-003"
       ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/error-recovery/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/error-recovery/consistency.md": "1a3bd518386e535dbc81f4ef347dcf0aeef391baae09fc987a50e2bdba178573",
+        "sdd-docs/requirements/logo.md": "5289d3520866e41b42e4bfc168b938b7be366623259d30acad3657cc1d55accc",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a2018c7d286d40046149b675062d36e8f4a37835121e9c8494bb81fffce8dd87",
+        "tests/logo.test.js": "50508078e5149216a1801808047d403402d57d561847a40a31520e466c936a12"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ERROR_RECOVERY-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "Error handler consistency",
+      "suppliedRequirements": [
+        "ERR-001",
+        "ERR-002",
+        "ERR-003",
+        "ERR-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/error-recovery.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ERROR_RECOVERY-STAGE-001": 1
+      },
+      "dependsOn": [
+        "LOGO-ERROR_RECOVERY-STAGE-001"
+      ],
+      "fingerprints": {
+        "sdd-docs/abstractions/error-recovery.md": "15128cabcc52c99e6243ef15edacead6ddd75244a235462b1dcd1fcb0fc70b96",
+        "sdd-docs/requirements/logo.md": "5289d3520866e41b42e4bfc168b938b7be366623259d30acad3657cc1d55accc",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a2018c7d286d40046149b675062d36e8f4a37835121e9c8494bb81fffce8dd87",
+        "tests/logo.test.js": "50508078e5149216a1801808047d403402d57d561847a40a31520e466c936a12"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ERROR_RECOVERY-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "Error recovery transition model",
+      "suppliedRequirements": [
+        "ERR-001",
+        "ERR-002",
+        "ERR-003",
+        "ERR-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/error-recovery.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ERROR_RECOVERY-STAGE-002": 1
+      },
+      "dependsOn": [
+        "LOGO-ERROR_RECOVERY-STAGE-002"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/error-recovery.md": "17c92eddb81a1105419bf68c2715e47de7622f894e836b2166516ad0dd374dfe",
+        "sdd-docs/requirements/logo.md": "5289d3520866e41b42e4bfc168b938b7be366623259d30acad3657cc1d55accc",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a2018c7d286d40046149b675062d36e8f4a37835121e9c8494bb81fffce8dd87",
+        "tests/logo.test.js": "50508078e5149216a1801808047d403402d57d561847a40a31520e466c936a12"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ERROR_RECOVERY-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "Error handler design",
+      "suppliedRequirements": [
+        "ERR-001",
+        "ERR-002",
+        "ERR-003",
+        "ERR-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/error-recovery.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ERROR_RECOVERY-STAGE-003": 1
+      },
+      "dependsOn": [
+        "LOGO-ERROR_RECOVERY-STAGE-003"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/error-recovery.md": "d2cb5c61906fb6661e9ca8446d35b71eba7fce1476074515b4366d6837ae587c",
+        "sdd-docs/requirements/logo.md": "5289d3520866e41b42e4bfc168b938b7be366623259d30acad3657cc1d55accc",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a2018c7d286d40046149b675062d36e8f4a37835121e9c8494bb81fffce8dd87",
+        "tests/logo.test.js": "50508078e5149216a1801808047d403402d57d561847a40a31520e466c936a12"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ERROR_RECOVERY-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "Runtime error handler plan",
+      "suppliedRequirements": [
+        "ERR-001",
+        "ERR-002",
+        "ERR-003",
+        "ERR-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/error-recovery.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ERROR_RECOVERY-STAGE-004": 1
+      },
+      "dependsOn": [
+        "LOGO-ERROR_RECOVERY-STAGE-004"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/error-recovery.md": "85b1559c97439099e8fa10734444bef4430393d39ed61888938323c0c3d937e1",
+        "sdd-docs/requirements/logo.md": "5289d3520866e41b42e4bfc168b938b7be366623259d30acad3657cc1d55accc",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a2018c7d286d40046149b675062d36e8f4a37835121e9c8494bb81fffce8dd87",
+        "tests/logo.test.js": "50508078e5149216a1801808047d403402d57d561847a40a31520e466c936a12"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ERROR_RECOVERY-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "Runtime error handler implementation",
+      "suppliedRequirements": [
+        "ERR-001",
+        "ERR-002",
+        "ERR-003",
+        "ERR-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/error-recovery.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ERROR_RECOVERY-STAGE-005": 1
+      },
+      "dependsOn": [
+        "LOGO-ERROR_RECOVERY-STAGE-005"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/error-recovery/browser-check.mjs": "b5f05984ef1af839c63ee683a56078b9629cde784810f95b9db1811ee68e7c1c",
+        "sdd-docs/formal-reasoning/logo/error-recovery/browser.log": "a1c239a264bd936c70cc2534e415965f32a53b9a05ae3c66808b1e6f3a06264c",
+        "sdd-docs/formal-reasoning/logo/error-recovery/test.log": "693b430e1181d7b2d09dbc0f93cd37822bc7f47b2d9001cabf6ce14ca50f0681",
+        "sdd-docs/requirements/logo.md": "5289d3520866e41b42e4bfc168b938b7be366623259d30acad3657cc1d55accc",
+        "sdd-docs/tests/error-recovery.md": "e6152f17c281425bce4e72af95cdf5f9b407f70f6a7788aa8d2b18f6698eae99",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a2018c7d286d40046149b675062d36e8f4a37835121e9c8494bb81fffce8dd87",
+        "tests/logo.test.js": "50508078e5149216a1801808047d403402d57d561847a40a31520e466c936a12"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ERROR_RECOVERY-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/error-recovery/test.log",
+        "sdd-docs/formal-reasoning/logo/error-recovery/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/error-recovery/browser.log"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "Runtime error handler checks",
+      "suppliedRequirements": [
+        "ERR-001",
+        "ERR-002",
+        "ERR-003",
+        "ERR-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/error-recovery.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-ERROR_RECOVERY-STAGE-006": 1
+      },
+      "dependsOn": [
+        "LOGO-ERROR_RECOVERY-STAGE-006"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "5289d3520866e41b42e4bfc168b938b7be366623259d30acad3657cc1d55accc",
+        "sdd-docs/reviews/error-recovery.md": "69d5b7d7894facef6369f4c8dde6abfe81d5482620d40c69fb0fd70826488ffd",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "a2018c7d286d40046149b675062d36e8f4a37835121e9c8494bb81fffce8dd87",
+        "tests/logo.test.js": "50508078e5149216a1801808047d403402d57d561847a40a31520e466c936a12"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-ERROR_RECOVERY-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Runtime error handler review",
+      "suppliedRequirements": [
+        "ERR-001",
+        "ERR-002",
+        "ERR-003",
+        "ERR-004"
+      ]
     }
   ],
   "schemaVersion": 1

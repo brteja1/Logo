@@ -219,3 +219,7 @@ passed. See logo/pause/. Error handling and Windows acceptance remain open.
 DEBUG error pauses: LOGO-DEBUG-001 passed. Linux suite, build and
 Chromium passed. Include a runnable example with each new language
 increment. Error handlers and Windows acceptance remain open.
+
+Runtime error handlers: LOGO-RECOVERY-001 passed. Linux suite, build and
+Chromium passed. See logo/error-recovery/. Historical error metadata,
+control keys and Windows acceptance remain open.

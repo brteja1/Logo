@@ -181,3 +181,6 @@ sdd-docs/reviews/pause.md. Error handling is the next debugging increment.
 
 DEBUG error pauses: DBG-001–003 are implemented. Each new language
 increment must include a runnable example. See sdd-docs/reviews/debug.md.
+
+Runtime error handlers: ERR-001–004 are implemented. Read
+sdd-docs/reviews/error-recovery.md and run examples/error-recovery.logo.

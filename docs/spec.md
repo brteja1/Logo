@@ -191,3 +191,9 @@ line. The Stop control cancels execution.
 DEBUG toggles runtime error pauses in procedures. The paused prompt
 shows the error and gives access to local values. CO resumes on the
 next source line. Reset turns DEBUG off.
+
+ERSET selects a procedure with no inputs. ERCLR removes the selection.
+The handler can replace the diagnostic by returning a value. ERLIN
+and ERPRO report the last handled source row and procedure. ERRET
+continues at an existing numbered row in the failing procedure.
+See examples/error-recovery.logo for a retry.

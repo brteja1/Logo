@@ -18,3 +18,9 @@ for each example. Read the printed results in the command pane.
 fresh workspace. The missing variable causes an error and opens the
 paused prompt. Enter `PRINT :READING` to see `42`. Enter `CO` to resume.
 The program prints `REACHED THE NEXT LINE` and turns DEBUG off.
+
+[Error recovery](error-recovery.logo) registers a procedure with
+`ERSET`. The handler reports `SHOWREADING` and row `20`, assigns the
+missing local value, then uses `ERRET ERLIN` to retry that row. The
+program prints `42` and `RECOVERED`, then removes the handler with
+`ERCLR`.

@@ -9,7 +9,7 @@ Other input counts, output flags, and numeric/operator rules require main-text v
 Restricted movement/procedure support does not imply complete historical grammar or numeric compatibility.
 REPEAT and BACKWARD are user-profile extensions, not additional manual coverage rows.
 
-The index contains 195 recorded command and subcommand rows. Of these, 100 have a restricted implementation. Remaining rows are pending, including scope-dependent device and system operations.
+The index contains 195 recorded command and subcommand rows. Of these, 105 have a restricted implementation. Remaining rows are pending, including scope-dependent device and system operations.
 
 | ID | Command | Abbreviation | Source row | Status |
 | --- | --- | --- | --- | --- |
@@ -67,14 +67,14 @@ The index contains 195 recorded command and subcommand rows. Of these, 100 have 
 | CMD-052 | ERASE TRACE | — | PDF 82 | Implemented in restricted profile |
 | CMD-053 | ERASE TRACE ALL | — | PDF 82 | Implemented in restricted profile |
 | CMD-054 | ERBRK | — | PDF 82 | Pending |
-| CMD-055 | ERCLR | — | PDF 82 | Pending |
-| CMD-056 | ERLIN | — | PDF 82 | Pending |
+| CMD-055 | ERCLR | — | PDF 82 | Implemented in restricted profile |
+| CMD-056 | ERLIN | — | PDF 82 | Implemented in restricted profile |
 | CMD-057 | ERLOC | — | PDF 82 | Pending |
 | CMD-058 | ERNAM | — | PDF 82 | Pending |
 | CMD-059 | ERNUM | — | PDF 82 | Pending |
-| CMD-060 | ERPRO | — | PDF 82 | Pending |
-| CMD-061 | ERRET | — | PDF 82 | Pending |
-| CMD-062 | ERSET | — | PDF 82 | Pending |
+| CMD-060 | ERPRO | — | PDF 82 | Implemented in restricted profile |
+| CMD-061 | ERRET | — | PDF 82 | Implemented in restricted profile |
+| CMD-062 | ERSET | — | PDF 82 | Implemented in restricted profile |
 | CMD-063 | ERTOK | — | PDF 82 | Pending |
 | CMD-064 | .FILEP | — | PDF 82 | Pending |
 | CMD-065 | .FILER | — | PDF 82 | Pending |

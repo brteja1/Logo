@@ -17,8 +17,8 @@ const oneOrMore = new Set(['SUM', 'PRODUCT']);
 Object.assign(arity, { MAKE: 2, LOCAL: 1, OUTPUT: 1, GO: 1, TOPLEVEL: 0, SETTURTLE: 1, WRAP: 0, NOWRAP: 0, DISPLAY: 1, WIPE: 1, NEWSNAP: 0 });
 Object.assign(reporters, { THING: 1, XCOR: 0, YCOR: 0, HEADING: 0, HERE: 0, PENP: 0, SNAP: 0 });
 Object.assign(arity, { DEFINEARRAY: 3, STORE: 3 });
-Object.assign(reporters, { GET: 2, ASIZE: 1, CONTENTS: 0, TEXT: 1, BURIED: 0, REQUEST: 0, TYPEIN: 0, CLOCK: 0, DATE: 0, TIME: 0, LEVEL: 0, RUN: 1 });
-Object.assign(arity, { PRINTOUT: 1, ERASE: 1, BURY: 1, POTS: 0, SETASIZE: 1, WAIT: 1, HELLO: 0, GOODBYE: 0, RUN: 1, TRACE: 1, STEP: 1, PAUSE: 0, CONTINUE: 0, DEBUG: 0 });
+Object.assign(reporters, { GET: 2, ASIZE: 1, CONTENTS: 0, TEXT: 1, BURIED: 0, REQUEST: 0, TYPEIN: 0, CLOCK: 0, DATE: 0, TIME: 0, LEVEL: 0, RUN: 1, ERLIN: 0, ERPRO: 0 });
+Object.assign(arity, { PRINTOUT: 1, ERASE: 1, BURY: 1, POTS: 0, SETASIZE: 1, WAIT: 1, HELLO: 0, GOODBYE: 0, RUN: 1, TRACE: 1, STEP: 1, PAUSE: 0, CONTINUE: 0, DEBUG: 0, ERSET: 1, ERCLR: 0, ERRET: 1 });
 const workspaceCommands = new Set(['PRINTOUT', 'ERASE', 'BURY', 'POTS', 'TRACE', 'STEP']);
 const groupedArrays = { DEFINEARRAY: [3, 5], STORE: [3, 5], GET: [2, 4] };
 function checkArrayArity(name, count, line) {
@@ -350,6 +350,10 @@ export function compile(source, active = new Map(), runMode) {
             if (!args.length || tokens[cursor++]?.text !== ')') fail('Missing command input or closing parenthesis.', line);
             if (own(groupedArrays, name)) checkArrayArity(name, args.length, line);
           }
+        } else if (name === 'ERSET') {
+          const token = tokens[cursor++];
+          if (token?.line !== line || !namePattern.test(token.text)) fail('ERSET needs an unquoted procedure name.', line);
+          args.push({ literal: token.text });
         } else if (workspaceCommands.has(name) && name !== 'POTS') {
           args.push(procedureSelector(line));
           const selector = args[0].literal;
@@ -513,6 +517,7 @@ function normalizeMotionStart(state) {
   if (Math.abs(state.x) > 200) state.x = wrappedCoordinate(state.x);
   if (Math.abs(state.y) > 200) state.y = wrappedCoordinate(state.y);
 }
+const errorContexts = new WeakMap();
 export function createState() { return { x: 0, y: 0, heading: 0, penDown: true, visible: true, wrap: false, bounded: false, debug: false }; }
 export function setWrap(state, enabled) {
   const wasWrapped = state.wrap;
@@ -671,6 +676,8 @@ export function* execute(program, state = createState(), emit = () => {}) {
     const selected = target === 'ALL' ? procedures.values() : [namedProcedure(target, line)];
     for (const procedure of selected) procedure[mode.toLowerCase()] = enabled;
   }
+  const handledErrors = new WeakSet();
+  let recovery = null;
   const noResult = Symbol('no result');
   const exit = Symbol('TOPLEVEL');
   let runValueDepth = 0;
@@ -689,13 +696,13 @@ export function* execute(program, state = createState(), emit = () => {}) {
       body: proc.body, targets: proc.targets, pc: 0,
       stepRows: proc.step ? new Map(rowsOf(proc).map((text, index) => [proc.rows[index].line, text])) : null,
       inputs: new Map(proc.inputs.map((key, index) => [key, args[index]])),
-      kind: 'call', testBox: false
+      kind: 'call', procedure: proc, testBox: false
     });
     yield { ...state };
     const result = yield* run(base);
     if (traced && result !== noResult) diagnostic(`TRACE ${name} OUTPUT ${traceValue(result)}`);
-    if (needsValue && result === noResult) fail(`${name} did not output a value.`, line);
-    if (!needsValue && result !== noResult) fail(`Unused output from ${name}.`, line);
+    if (needsValue === true && result === noResult) fail(`${name} did not output a value.`, line);
+    if (needsValue === false && result !== noResult) fail(`Unused output from ${name}.`, line);
     return result;
   }
   function* valueOf(arg, line) {
@@ -707,6 +714,11 @@ export function* execute(program, state = createState(), emit = () => {}) {
     }
     if ('reporter' in arg) {
       const values = yield* inputsOf(arg.args, line);
+      if (arg.reporter === 'ERLIN' || arg.reporter === 'ERPRO') {
+        const context = errorContexts.get(state);
+        if (!context) fail('No handled error.', line);
+        return arg.reporter === 'ERLIN' ? context.line : context.procedure;
+      }
       if (arg.reporter === 'THING') return readBinding(bindingName(values[0], line), line);
       const turtleNumber = n => Number.isInteger(n) && Math.abs(n) <= MAX_INT ? n : formatFloat(n, line);
       switch (arg.reporter) {
@@ -777,13 +789,46 @@ export function* execute(program, state = createState(), emit = () => {}) {
     frames.length = base + 1;
     while (call.body[call.pc]?.line === sourceLine) call.pc++;
   }
+  function* handleError(base, error) {
+    const call = frames[base];
+    const handler = procedures.get(state.errorHandler);
+    handledErrors.add(error);
+    if (!handler || handler.inputs.length) throw error;
+    const sourceLine = call.body[call.pc - 1]?.line ?? error.line;
+    const row = call.procedure?.rows.find(row => row.line === sourceLine);
+    errorContexts.set(state, { line: row?.label ?? sourceLine, procedure: call.procedure?.name ?? '' });
+    const depth = frames.length;
+    recovery = { call, target: undefined, signal: Symbol('ERRET') };
+    try {
+      const result = yield* invoke(handler.name, [], error.line, null);
+      if (result === noResult) throw error;
+      if (containsSnapshot(result)) fail('An error handler cannot print a snapshot.', error.line);
+      throw new Error(format(result, true));
+    } catch (failure) {
+      if (failure !== recovery.signal) {
+        if (failure instanceof LogoError) handledErrors.add(failure);
+        throw failure;
+      }
+      frames.length = base + 1;
+      call.pc = recovery.target;
+      call.stepLine = undefined;
+    } finally {
+      if (frames.length > depth) frames.length = depth;
+      recovery = null;
+    }
+  }
   function* run(base) {
     for (;;) {
       try {
         return yield* runCommands(base);
       } catch (error) {
-        if (!(error instanceof LogoError) || !state.debug || base === 0 ||
-            frames[base]?.kind !== 'call' || frames.some(frame => frame.kind === 'prompt')) throw error;
+        if (!(error instanceof LogoError) || recovery || handledErrors.has(error) ||
+            frames.some(frame => frame.kind === 'prompt')) throw error;
+        if (state.errorHandler && frames[base]?.kind === 'call') {
+          yield* handleError(base, error);
+          continue;
+        }
+        if (!state.debug || base === 0 || frames[base]?.kind !== 'call') throw error;
         diagnostic(`! ${error.message}`);
         skipSourceRow(base);
         yield* pauseConsole(error.line);
@@ -824,6 +869,18 @@ export function* execute(program, state = createState(), emit = () => {}) {
         if (base === 0 || call.kind !== 'call') fail('PAUSE needs a procedure call.', line);
         skipSourceRow(base);
         yield* pauseConsole(line);
+      } else if (name === 'ERSET') {
+        const handler = namedProcedure(args[0], line);
+        if (handler.inputs.length) fail('ERSET needs a procedure with no inputs.', line);
+        state.errorHandler = handler.name;
+      } else if (name === 'ERCLR') {
+        delete state.errorHandler;
+      } else if (name === 'ERRET') {
+        const label = parseLogoNumber(args[0]);
+        const target = label && !label.isFloat ? recovery?.call.targets?.get(label.value) : undefined;
+        if (target === undefined) fail('ERRET needs a numbered row in the failing procedure.', line);
+        recovery.target = target;
+        throw recovery.signal;
       } else if (name === 'DEBUG') {
         state.debug = !state.debug;
       } else if (name === 'CONTINUE') {

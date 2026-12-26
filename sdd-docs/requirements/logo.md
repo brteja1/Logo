@@ -1170,3 +1170,33 @@ separate contracts.
 
 DBG-003: Supply a standalone browser example. Show an error pause,
 inspection of a local input and successful continuation.
+
+## Runtime error handler
+
+ERR-001: AIM-313 PDF pages 68–70, sections 17.1–17.3, specify ERSET,
+ERCLR, ERRET, ERLIN and ERPRO. ERSET takes an unquoted name of an
+existing procedure with no inputs. It selects that handler for the
+session. ERCLR removes it. The browser starts and resets with no handler.
+
+ERR-002: An ordinary Logo runtime error invokes the selected handler
+once, with access to the failing call's local bindings. A handler that
+outputs a printable value replaces the normal error text with that
+value. A handler without output retains the original error. Either
+result terminates execution. A handler error terminates execution with
+that error. A registered handler takes precedence over DEBUG. Browser
+Stop, compiler errors and errors in paused prompt commands use their
+existing paths. If the handler procedure no longer exists or needs
+inputs, report the original error.
+
+ERR-003: ERLIN and ERPRO report the last handled error's numbered row
+and procedure name. For an unnumbered row, ERLIN reports the physical
+source row. At top level, ERLIN reports the physical source row and
+ERPRO reports the empty word. Before a handled error, both reporters
+report an error. Inside the active handler, ERRET takes an existing
+numbered row in the failing procedure. It exits the handler and resumes
+from the start of that row, retaining bindings and completed effects.
+Outside that context, ERRET reports an error.
+
+ERR-004: Supply a runnable example of recovery. Historical error codes,
+token indices, core addresses, console input history and control keys
+remain separate work.
