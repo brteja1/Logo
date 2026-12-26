@@ -764,3 +764,12 @@ EDX-002: When `#save` is activated, use `window.showSaveFilePicker` when availab
 EDX-003: Check in automated tests, build, and Linux Chrome that `.editor-actions` contains only `#minimize` with an SVG icon, that closing retains the draft, and that `#save` uses `showSaveFilePicker` when available and falls back when absent. Windows acceptance remains required and open.
 
 Precedence: USR-034 and EDX-001–003 replace the overlay `Apply`, `Run`, and `Stop` buttons in SES-006 and TBR-001, and extend SES-008 and TBR-003 for native file-picker saving when supported. Retain all other active UI, file, session, language, and platform requirements.
+
+## Always-collapsed default toolbar
+
+USR-035: Keep the top-right toolbar icon bar collapsed by default behind its expandable toggle button at all viewport sizes.
+
+TBC-001: Collapse `.toolbar-actions` by default at all viewport widths behind `#toolbar-toggle` (`aria-expanded="false"`). Activating `#toolbar-toggle` expands `.toolbar-actions` (`aria-expanded="true"`) as a floating row below the toggle button. Activating `#toolbar-toggle` again, pressing `Escape`, or clicking outside collapses it. Remove the `480px`-only breakpoint restriction and the `matchMedia` auto-collapse listener for inline mode.
+TBC-002: Check in automated tests, build, and Linux Chrome across `1280x900`, `640x480`, `360x480`, and `320x240` that `#toolbar-toggle` is visible and `.toolbar-actions` is collapsed by default, expands on click, and collapses on `Escape` and outside click, while `LOGO` stays visible at the top left. Windows acceptance remains required and open.
+
+Precedence: USR-035 and TBC-001–002 replace the `> 480px` inline toolbar rule in HDR-002 and refine TBR-001–002. Retain all other active UI, file, session, language, and platform requirements.

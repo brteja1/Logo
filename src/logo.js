@@ -73,8 +73,10 @@ function report(name, args, line) {
     const a = num(first), b = num(args[1]);
     return truth(name === 'GREATER' ? a.value > b.value : a.value < b.value);
   }
-  if (name === 'BOTH') return truth(bool(first) && bool(args[1]));
-  if (name === 'EITHER') return truth(bool(first) || bool(args[1]));
+  if (name === 'BOTH' || name === 'EITHER') {
+    const a = bool(first), b = bool(args[1]);
+    return truth(name === 'BOTH' ? a && b : a || b);
+  }
   if (name === 'NOT') return truth(!bool(first));
   if (name === 'RANDOM') return Math.floor(Math.random() * 10);
   if (name === 'INTEGER') return requireIntegerResult(Math.trunc(num(first).value), line);

@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "3ee5988476577b3574cd0164d1fe7659a467d7f64b9bb4d5e24a091a28fbd323"
+  },
+  "method": "Manual requirement consistency, precedence, and nonvacuity review for default-collapsed toolbar across all viewports",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/toolbar-collapse/consistency.md"
+  ],
+  "blockingGaps": []
+}

@@ -52,7 +52,7 @@ PRINT FIRST [HELLO WORLD]
 
 ## Using the workspace
 
-The workspace shows the drawing canvas, a header with your filename and status, four corner buttons, and a translucent command pane.
+The workspace shows the drawing canvas, a header with your filename and status, an expandable toolbar, and a translucent command pane.
 
 ### Command prompt (`?`)
 
@@ -73,7 +73,7 @@ The editor provides syntax colors, automatic indentation, **Tab** / **Shift+Tab*
 
 ### Import, export, and reset
 
-Four buttons in the top-right corner manage your session (on narrow screens, they collapse into a menu button in the top-right corner):
+Open the menu button in the top-right corner to use four session controls. The menu is collapsed by default at every window size:
 
 - **Run / Stop** (play or stop icon): applies the draft and runs top-level commands, or stops execution while running.
 - **Import** (folder icon): loads a local UTF-8 `.logo` or `.txt` file into the editor and active workspace. It does not run commands or clear the canvas.

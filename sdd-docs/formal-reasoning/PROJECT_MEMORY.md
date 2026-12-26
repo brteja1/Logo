@@ -95,3 +95,18 @@ Gate LOGO-COND-001 validates USR-033 and CND-001–004. Implements AIM-313 line-
 ## Overlay close icon and Save file picker
 
 Gate LOGO-EDITOR-CLOSE-001 validates USR-034 and EDX-001–003. Overlay `.editor-actions` has only `#minimize` with an `X` SVG icon. `#save` uses `window.showSaveFilePicker` when supported, falling back to blob download + `#retained`. Read `sdd-docs/reviews/editor-close.md` and `sdd-docs/formal-reasoning/logo/editor-close/consistency.md`. Linux: 62 automated tests, build, and 5 Chrome checks pass. Windows acceptance remains open. No commit or push authorized.
+
+
+## Implementation consolidation, 2026-12-26
+
+Current gate: LOGO-TOOLBAR-COLLAPSE-001. USR-035 and TBC-001–002 replace
+inline desktop actions with a toolbar collapsed by default at every width.
+The MTH-004 repair validates both Boolean inputs before BOTH/EITHER combination.
+Read sdd-docs/reviews/implementation-consolidation.md from the project root.
+Detailed evidence: sdd-docs/formal-reasoning/logo/implementation-consolidation/README.md.
+Linux evidence: 63 automated tests, build and 51 browser checks pass.
+Current summaries include arithmetic, conditionals, the Close icon and Save picker.
+Earlier receipts keep their original scope and stale status.
+Windows, real mobile, broad accessibility and full historical acceptance remain open.
+Optional observability remains off. No commit, push or publication is requested.
+Refresh affected evidence when source, requirements, checkers or toolchain inputs change.

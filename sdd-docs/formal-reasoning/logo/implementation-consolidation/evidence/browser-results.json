@@ -1,0 +1,262 @@
+{
+  "total": 51,
+  "passed": 51,
+  "failed": 0,
+  "results": [
+    {
+      "check": "1280x900: initially collapsed",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "1280x900: LOGO visible",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "1280x900: toggle expands bounded actions",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "1280x900: LOGO retained when expanded",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "1280x900: toggle collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "1280x900: Escape collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "1280x900: Escape focuses toggle",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "1280x900: outside pointer collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x480: initially collapsed",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x480: LOGO visible",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x480: toggle expands bounded actions",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x480: LOGO retained when expanded",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x480: toggle collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x480: Escape collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x480: Escape focuses toggle",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x480: outside pointer collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: initially collapsed",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: LOGO visible",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: toggle expands bounded actions",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: LOGO retained when expanded",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: toggle collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: Escape collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: Escape focuses toggle",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "360x480: outside pointer collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "320x240: initially collapsed",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "320x240: LOGO visible",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "320x240: toggle expands bounded actions",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "320x240: LOGO retained when expanded",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "320x240: toggle collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "320x240: Escape collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "320x240: Escape focuses toggle",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "320x240: outside pointer collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x200: initially collapsed",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x200: LOGO visible",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x200: toggle expands bounded actions",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x200: LOGO retained when expanded",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x200: toggle collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x200: Escape collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x200: Escape focuses toggle",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "640x200: outside pointer collapses",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "resize retains expanded floating row",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "resize allows collapse",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "toolbar Run executes starter source",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "arithmetic and conditional output",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Boolean operators reject either invalid input",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "overlay open with only one close icon button in .editor-actions",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "minimize closes overlay, retains draft, and focuses prompt",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Save AbortError cancels cleanly and keeps dirty status",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Save via showSaveFilePicker writes draft, updates filename and clears Unsaved changes",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Save falls back to #save-as filename dialog when showSaveFilePicker is unavailable",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Confirming #save-as opens #retained confirmation dialog",
+      "pass": true,
+      "value": true
+    }
+  ]
+}

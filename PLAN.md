@@ -83,4 +83,19 @@ USR-028 and PAN-001–004 are implemented under validated gate LOGO-PANE-001. Th
 
 ## Compact toolbar, 2026-12-26
 
-Commit c36488e saves the completed pane and focus work. The next increment implements USR-030 and TBR-001–004. Gate LOGO-TOOLBAR-001 passed. Read [the toolbar plan](sdd-docs/plans/toolbar.md). Four smaller controls replace the earlier six: Run/Stop, import, export and Reset. The user selected folder and disk icons. EDIT/ED retains editor access. The stage results and limits are in [the review](sdd-docs/reviews/toolbar.md). No new commit or push is requested.
+Commit c36488e saves the completed pane and focus work. The next increment implements USR-030 and TBR-001–004. Gate LOGO-TOOLBAR-001 passed. Read [the toolbar plan](sdd-docs/plans/toolbar.md). Four smaller controls replace the earlier six: Run/Stop, import, export and Reset. The user selected folder and disk icons. EDIT/ED retains editor access. The stage results and limits are in [the current consolidation review](sdd-docs/reviews/implementation-consolidation.md). No new commit or push is requested.
+
+
+## Implementation consolidation, 2026-12-26
+
+Current gate: LOGO-TOOLBAR-COLLAPSE-001. USR-035 and TBC-001–002 replace
+inline desktop actions with a toolbar collapsed by default at every width.
+The MTH-004 repair validates both Boolean inputs before BOTH/EITHER combination.
+Read sdd-docs/reviews/implementation-consolidation.md from the project root.
+Detailed evidence: sdd-docs/formal-reasoning/logo/implementation-consolidation/README.md.
+Linux evidence: 63 automated tests, build and 51 browser checks pass.
+Current summaries include arithmetic, conditionals, the Close icon and Save picker.
+Earlier receipts keep their original scope and stale status.
+Windows, real mobile, broad accessibility and full historical acceptance remain open.
+Optional observability remains off. No commit, push or publication is requested.
+Refresh affected evidence when source, requirements, checkers or toolchain inputs change.

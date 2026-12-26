@@ -1,0 +1,43 @@
+{
+  "platform": "Linux-7.0.0-56-generic-x86_64-with-glibc2.43",
+  "machine": "x86_64",
+  "python": "3.13.9 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 19:16:10) [GCC 11.2.0]",
+  "versions": {
+    "node --version": {
+      "exit": 0,
+      "stdout": "v22.22.1"
+    },
+    "npm --version": {
+      "exit": 0,
+      "stdout": "9.2.0"
+    },
+    "google-chrome --version": {
+      "exit": 0,
+      "stdout": "Google Chrome 159.0.8154.112"
+    }
+  },
+  "executables": {
+    "node": {
+      "path": "/usr/bin/node",
+      "sha256": "d0efb6fcb9d023ba4e2b160ec2384dc28fe4f17732141ef47f676828fa960505"
+    },
+    "python3": {
+      "path": "/opt/anaconda3/bin/python3.13",
+      "sha256": "8f463543ee031f1c8804f869624bebcf3927c56d3e30b3217b4489a31d01ac32"
+    },
+    "google-chrome": {
+      "path": "/opt/google/chrome/google-chrome",
+      "sha256": "aea09d69ce7f24d5901f6bfb15dd44d0c856e793e0a498f8d8393ec7d2c308ec"
+    }
+  },
+  "catalogRevision": "6890da349cd182a51d37f82b0cdd0e9b575eb35a",
+  "externalCheckers": {
+    "/linuxdev/github/mathematical-abstractions/scripts/sdd_store.py": "aa4f1af01fefa109ec87ff93a48efd9c009c6f5177f0b22fba2a36185589cf8f",
+    "/linuxdev/github/mathematical-abstractions/scripts/catalog.py": "6814ce9f8bf7181593863a270d7e4a1d93ad722dff7fc3a8bb83be70a5514c05"
+  },
+  "websocketModule": {
+    "version": "1.8.0",
+    "path": "/opt/anaconda3/lib/python3.13/site-packages/websocket/__init__.py",
+    "sha256": "1af5694cf923be16041997235eccd27ebb3615a547b9d51d1a0192a9ffd16f0e"
+  }
+}

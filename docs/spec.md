@@ -44,8 +44,10 @@ The [command inventory](../sdd-docs/requirements/manual-command-inventory.md) re
 | Iteration | REPEAT with bracketed instruction lists and nested bodies |
 | Data | Word and list literals; COUNT, FIRST/F, LAST/L, BUTFIRST/BF, BUTLAST/BL, WORD, SENTENCE/SE, LIST, FPUT, LPUT, WORDP, LISTP, EMPTYP, EQUAL |
 | Text output | PRINT/PR, TYPE, FPRINT |
+| Arithmetic and logic | SUM/+, DIFFERENCE/-, PRODUCT/*, QUOTIENT, REMAINDER, INTEGER, RANDOM, SIN, COS, GREATER/>, LESS/<, NUMBERP, BOTH, EITHER, NOT |
+| Conditionals | IF, THEN, ELSE, TEST, IFTRUE/IFT, IFFALSE/IFF |
 
-Commands and names are case-insensitive in this profile. Inputs can be integer literals, quoted words, nested list literals, colon-prefixed procedure input references, or supported reporter expressions. Arithmetic, general variables and procedure return values remain pending. Numeric commands retain their integer checks. Procedure names and input names must match the supported name syntax. Duplicate procedure names, duplicate inputs and reserved command names are rejected.
+Commands and names are case-insensitive in this profile. Inputs can be integer literals, quoted words, nested list literals, colon-prefixed procedure input references, or supported reporter expressions. Arithmetic expressions and numeric comparisons are supported. General variables and procedure return values remain pending. Movement and setter commands retain their integer checks. Procedure names and input names must match the supported name syntax. Duplicate procedure names, duplicate inputs and reserved command names are rejected.
 
 Procedure definitions occupy source lines. Optional procedure line numbers must increase. The whole source is compiled before execution. A syntax error therefore leaves the drawing unchanged. Runtime errors retain effects from commands that already finished. Diagnostics identify the source line.
 
@@ -55,7 +57,11 @@ REPEAT counts are nonnegative safe integers. The count is evaluated once on entr
 
 REPEAT, BACKWARD and unnumbered procedure lines are explicit browser-profile extensions. Their implementation does not establish AIM-313 equivalence.
 
-Requirement groups: CORE-001–003, SCOPE-002–005, REP-001–004 and VAL-001–007.
+Integers range from -2147483647 through 2147483647. Decimal and E/N notation use finite host floating-point values. Arithmetic includes infix operators, unary minus and parenthesized expressions. Integer division truncates toward zero. Division by zero and integer overflow produce errors. RANDOM returns one digit from 0 through 9. SIN and COS use degrees. BOTH, EITHER and NOT require Boolean words. This profile does not reproduce PDP-11 precision.
+
+IF selects the remainder of a source line, with an optional THEN and ELSE. Parenthesized IF groups are supported. TEST stores a Boolean value in the current call frame. IFTRUE and IFFALSE read that value. Each call starts with FALSE; called procedures retain separate test state. REPEAT shares its enclosing call state. These are not bracket-block IF forms.
+
+Requirement groups: CORE-001–003, SCOPE-002–005, REP-001–004, VAL-001–007, MTH-001–006 and CND-001–004.
 
 ### Drawing behavior
 
@@ -73,7 +79,7 @@ Requirement groups: A74-016–017, HOM-001–002 and GFX-001–004.
 
 ## Workspace and execution controls
 
-One continuous canvas fills the workspace. Four compact controls occupy one corner: one Run/Stop button, import, export and Reset. The shared button shows Run while idle and Stop during execution. Import uses a folder icon and export uses a disk icon. The filename and separate source-state labels occupy another corner. The lower `?` prompt and compact expandable transcript remain over the canvas. Controls have accessible names. Toolbar buttons have 32 CSS pixel hit areas and 18 CSS pixel glyphs. Other controls retain their earlier sizes. At 640 by 480, required controls remain reachable. Resize retains drawing and interpreter state.
+One continuous canvas fills the workspace. One toggle at the top right opens four compact controls: one Run/Stop button, import, export and Reset. The shared button shows Run while idle and Stop during execution. Import uses a folder icon and export uses a disk icon. The filename and separate source-state labels occupy another corner. The LOGO title stays visible at the top left. The toolbar starts collapsed at every window size. Its actions open as a floating row below the toggle. Toggle, Escape and outside input close it. The lower `?` prompt and translucent command pane remain over the canvas. Pane edges support pointer and keyboard resizing; output scrolls inside the pane. Controls have accessible names. Toolbar buttons have 32 CSS pixel hit areas and 18 CSS pixel glyphs. Other controls retain their earlier sizes. At 640 by 480, required controls remain reachable. Resize retains drawing and interpreter state.
 
 Enter executes the complete prompt against active procedures. Shift+Enter inserts a newline. Run first applies the draft, then executes its top-level commands. Neither action implicitly clears the drawing. Stop cancels execution and retains completed effects and procedures. Invalid compilation has no execution effects. Runtime errors retain earlier completed effects.
 
@@ -89,11 +95,13 @@ Requirement groups: USR-026 and SES-001–003,007,010–012. Their explicit prec
 
 Load decodes local UTF-8 plain text and validates its complete Logo source before replacement. It protects unsaved source with Save, Discard and Cancel. Success replaces draft, active definitions, loaded baseline and filename together. Load does not execute main commands or clear turtle state, drawing or output. Invalid or cancelled Load retains those values.
 
-Save exports the exact draft under the loaded filename or program.logo. Warn when the draft has unapplied changes. Export preparation is not proof that a file reached disk. An explicit saved-file confirmation changes the saved baseline. Saving does not Apply. Cancelling a later replacement retains source and definitions, even if Save was separately confirmed.
+Save exports the exact draft under the loaded filename or program.logo. Warn when the draft has unapplied changes. Export preparation is not proof that a file reached disk. For a download, explicit saved-file confirmation changes the saved baseline. Saving does not Apply. Cancelling a later replacement retains source and definitions, even if Save was separately confirmed.
 
 Request browser exit protection for dirty source. Program content stays in the browser. Downloaded files are outside session Reset.
 
-Requirement groups: FILE-001–006 as replaced by SES-008.
+When available, showSaveFilePicker lets the user select the save name and folder. Successful writing and closing confirm the saved baseline and filename. Cancellation retains the source. Other browsers use a named download and explicit saved-file confirmation.
+
+Requirement groups: FILE-001–006 as replaced by SES-008 and EDX-002.
 
 ## Expanded program editor
 
@@ -101,7 +109,7 @@ Use bare EDIT/ED to open the only program editor. EDIT name or ED name selects a
 
 AIM-313 supports named EDIT/ED. Bare EDIT/ED, modal source selection, Apply and draft transactions are approved browser extensions. Full historical terminal editing and interactive numbered-line TO mode remain future work.
 
-The modal has slight transparency and backdrop blur. Text remains sharp. Opaque fallback applies when blur is unavailable or reduced transparency is requested. Native focus containment and Escape dismissal apply. Close retains the draft. Apply, Run, Stop and Close are available there. The source editor uses the full overlay width; there is no example selector.
+The modal has slight transparency and backdrop blur. Text remains sharp. Opaque fallback applies when blur is unavailable or reduced transparency is requested. Native focus containment and Escape dismissal apply. Close retains the draft. Only the Close icon appears in its header. Main-toolbar Run applies and runs the draft. The source editor uses the full overlay width; there is no example selector.
 
 The editor provides syntax colors, indentation, Tab/Shift+Tab, draft procedure/input completion and TO/REPEAT templates. Prompt completion instead uses implemented primitives and active procedures with their signatures. It excludes inactive draft names and procedure-local input references. EDIT/ED suggestions are prompt-only. Enter executes the prompt even with suggestions open. Tab accepts a suggestion, Ctrl+Space opens suggestions and arrow keys select. Escape dismisses completion before closing the editor. Composition and read-only states suppress assistance.
 
@@ -127,4 +135,8 @@ UIF-001–004 keep the prompt at one visible line plus a small buffer. Multiline
 
 PAN-001–004 add a translucent command pane with opaque preference fallbacks. The Output button is removed. Edge or corner dragging and keyboard controls change the pane size within the window. The initial message is `Ready. Enter a command.` Read [the pane contract](../sdd-docs/requirements/pane.md).
 
-The [compact toolbar contract](../sdd-docs/requirements/toolbar.md) replaces the earlier separate top-right controls. Busy source confirmations disable the shared button. Completion, Stop, errors and approved Reset restore Run. The editor retains its separate Run and Stop controls.
+The [compact toolbar contract](../sdd-docs/requirements/toolbar.md) replaces the earlier separate top-right controls. Busy source confirmations disable the shared button. Completion, Stop, errors and approved Reset restore Run. EDX-001 later removes the overlay execution controls; main-toolbar Run applies the draft.
+
+## Current consolidation
+
+Read [the consolidation review](../sdd-docs/reviews/implementation-consolidation.md) for fresh Linux evidence. TBC-001–002 replace the earlier desktop inline toolbar rule. EDX-001–003 replace overlay execution buttons. Windows, real mobile, broad accessibility and complete historical acceptance remain open.

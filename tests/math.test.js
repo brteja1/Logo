@@ -47,3 +47,24 @@ test('arithmetic integrates with movement and rejects invalid operations', () =>
     assert.throws(() => run(bad));
   }
 });
+
+// MTH-004: both inputs require validation, including a decisive first input.
+test('BOTH and EITHER validate both Boolean inputs', () => {
+  for (const a of ['TRUE', 'FALSE']) {
+    for (const b of ['TRUE', 'FALSE']) {
+      assert.equal(run(`PRINT BOTH "${a} "${b}`).text,
+        `${a === 'TRUE' && b === 'TRUE' ? 'TRUE' : 'FALSE'}\n`);
+      assert.equal(run(`PRINT EITHER "${a} "${b}`).text,
+        `${a === 'TRUE' || b === 'TRUE' ? 'TRUE' : 'FALSE'}\n`);
+    }
+  }
+  for (const op of ['BOTH', 'EITHER']) {
+    for (const good of ['"TRUE', '"FALSE']) {
+      for (const bad of ['"MAYBE', '1', '[TRUE]']) {
+        for (const args of [`${good} ${bad}`, `${bad} ${good}`]) {
+          assert.throws(() => run(`PRINT ${op} ${args}`), /inputs must be TRUE or FALSE/);
+        }
+      }
+    }
+  }
+});

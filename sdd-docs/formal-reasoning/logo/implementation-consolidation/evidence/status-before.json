@@ -1,0 +1,1208 @@
+{
+  "drift": [
+    "PLAN.md",
+    "README.md"
+  ],
+  "stale": [
+    "LOGO-CONSOLIDATION-001",
+    "LOGO-CONSOLIDATION-REVIEW-001",
+    "LOGO-CONSOLIDATION-SESSION-001",
+    "LOGO-CONSOLIDATION-SESSION-REVIEW",
+    "LOGO-CORE-DESIGN",
+    "LOGO-CORE-IMPL",
+    "LOGO-CORE-PLAN",
+    "LOGO-CORE-REQ",
+    "LOGO-CORE-REVIEW",
+    "LOGO-CORE-TEST",
+    "LOGO-DOC-PATHS-001",
+    "LOGO-EDITOR-IMPL",
+    "LOGO-GFX-IMPL",
+    "LOGO-HOME-IMPL",
+    "LOGO-LAYOUT-003-IMPL",
+    "LOGO-LAYOUT-004-IMPL",
+    "LOGO-LAYOUT-005-IMPL",
+    "LOGO-LAYOUT-006-IMPL",
+    "LOGO-LAYOUT-007-IMPL",
+    "LOGO-LAYOUT-REVERT-001",
+    "LOGO-MOBILE-001",
+    "LOGO-MOBILE-DESIGN",
+    "LOGO-MOBILE-IMPL",
+    "LOGO-MOBILE-PLAN",
+    "LOGO-MOBILE-REQ",
+    "LOGO-MOBILE-REVIEW",
+    "LOGO-MOBILE-VALIDATION",
+    "LOGO-PANE-001",
+    "LOGO-PANE-DESIGN",
+    "LOGO-PANE-IMPL",
+    "LOGO-PANE-PLAN",
+    "LOGO-PANE-REQ",
+    "LOGO-PANE-REVIEW",
+    "LOGO-PANE-TEST",
+    "LOGO-PANE-VALIDATION",
+    "LOGO-PLAN",
+    "LOGO-PROJECT-DOCS",
+    "LOGO-PROMPT-FOCUS-001",
+    "LOGO-PROMPT-FOCUS-IMPL",
+    "LOGO-PROMPT-FOCUS-REQ",
+    "LOGO-PROMPT-FOCUS-REVIEW",
+    "LOGO-PROMPT-FOCUS-TEST",
+    "LOGO-PROMPT-FOCUS-VALIDATION",
+    "LOGO-REPEAT-IMPL",
+    "LOGO-REQ",
+    "LOGO-REVIEW",
+    "LOGO-SESSION-001",
+    "LOGO-SESSION-DESIGN",
+    "LOGO-SESSION-IMPL",
+    "LOGO-SESSION-PLAN",
+    "LOGO-SESSION-REQ",
+    "LOGO-SESSION-REVIEW",
+    "LOGO-SESSION-TEST",
+    "LOGO-SESSION-VALIDATION",
+    "LOGO-SOURCES",
+    "LOGO-UI-FIT-001",
+    "LOGO-UI-FIT-DESIGN",
+    "LOGO-UI-FIT-IMPL",
+    "LOGO-UI-FIT-MAINTENANCE",
+    "LOGO-UI-FIT-PLAN",
+    "LOGO-UI-FIT-REQ",
+    "LOGO-UI-FIT-REVIEW",
+    "LOGO-UI-FIT-TEST",
+    "LOGO-UI-FIT-VALIDATION",
+    "LOGO-VALUES-IMPL",
+    "LOGO-VIEWPORT-REPAIR-001",
+    "LOGO-VIEWPORT-REPAIR-IMPL",
+    "LOGO-VIEWPORT-REPAIR-REVIEW",
+    "LOGO-VIEWPORT-REPAIR-TEST"
+  ],
+  "reasons": {
+    "LOGO-MOBILE-001": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-CONSOLIDATION-SESSION-REVIEW": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-EDITOR-IMPL": {
+      "changedInputs": [
+        "index.html",
+        "scripts/build.mjs",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-LAYOUT-005-IMPL": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md",
+        "style.css"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-LAYOUT-REVERT-001": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-SESSION-REVIEW": {
+      "changedInputs": [
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-CORE-DESIGN": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-PANE-DESIGN": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-PROJECT-DOCS": {
+      "changedInputs": [
+        "README.md",
+        "architecture.md",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/requirements/logo.md",
+        "spec.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-MOBILE-VALIDATION": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-MOBILE-IMPL": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-UI-FIT-DESIGN": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-HOME-IMPL": {
+      "changedInputs": [
+        "README.md",
+        "index.html",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-CONSOLIDATION-SESSION-001": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-MOBILE-DESIGN": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-CONSOLIDATION-REVIEW-001": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "architecture.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "spec.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-VALUES-IMPL": {
+      "changedInputs": [
+        "index.html",
+        "package.json",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-VIEWPORT-REPAIR-REVIEW": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-LAYOUT-004-IMPL": {
+      "changedInputs": [
+        "index.html",
+        "sdd-docs/requirements/logo.md",
+        "style.css"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-SESSION-TEST": {
+      "changedInputs": [
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-CORE-PLAN": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-CORE-IMPL": {
+      "changedInputs": [
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/logo.js",
+        "style.css",
+        "tests/logo.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-PANE-PLAN": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-LAYOUT-003-IMPL": {
+      "changedInputs": [
+        "index.html",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "style.css"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-PANE-TEST": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-PLAN": {
+      "changedInputs": [
+        "PLAN.md",
+        "sdd-docs/plans/logo.md",
+        "sdd-docs/reviews/logo.md"
+      ],
+      "changedDependencies": [
+        "LOGO-REQ",
+        "LOGO-REVIEW"
+      ],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-SESSION-REQ": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-REPEAT-IMPL": {
+      "changedInputs": [
+        "README.md",
+        "index.html",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-CORE-REVIEW": {
+      "changedInputs": [
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/logo.js",
+        "style.css",
+        "tests/logo.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-UI-FIT-VALIDATION": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-SESSION-IMPL": {
+      "changedInputs": [
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-LAYOUT-007-IMPL": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md",
+        "style.css"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-SESSION-DESIGN": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-CONSOLIDATION-001": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "architecture.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "spec.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-VIEWPORT-REPAIR-TEST": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-MOBILE-PLAN": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-REQ": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-PANE-VALIDATION": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-VIEWPORT-REPAIR-IMPL": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-GFX-IMPL": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/logo.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-REVIEW": {
+      "changedInputs": [
+        "sdd-docs/formal-reasoning/logo/aim313-review.md",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-MOBILE-REQ": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-PANE-REVIEW": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-VIEWPORT-REPAIR-001": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-MOBILE-REVIEW": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-UI-FIT-001": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-UI-FIT-MAINTENANCE": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-CORE-REQ": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-SESSION-001": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-CORE-TEST": {
+      "changedInputs": [
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/logo.js",
+        "style.css",
+        "tests/logo.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-PANE-REQ": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-UI-FIT-PLAN": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-UI-FIT-REQ": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-SESSION-PLAN": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-UI-FIT-TEST": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-LAYOUT-006-IMPL": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md",
+        "style.css"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-PANE-001": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-SESSION-VALIDATION": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-UI-FIT-REVIEW": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-PANE-IMPL": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-UI-FIT-IMPL": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-SOURCES": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": true
+    },
+    "LOGO-DOC-PATHS-001": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-PROMPT-FOCUS-REQ": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-PROMPT-FOCUS-VALIDATION": {
+      "changedInputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-PROMPT-FOCUS-IMPL": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-PROMPT-FOCUS-TEST": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-PROMPT-FOCUS-REVIEW": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    },
+    "LOGO-PROMPT-FOCUS-001": {
+      "changedInputs": [
+        "PLAN.md",
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "package.json",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "style.css",
+        "tests/editor.test.js"
+      ],
+      "changedDependencies": [],
+      "incompleteDependencyCoverage": false
+    }
+  },
+  "scope": [
+    "README.md",
+    "AGENTS.md",
+    "PLAN.md"
+  ],
+  "baseline": "LOGO-PROMPT-FOCUS-001",
+  "limit": "Declared inputs only. Freshness does not establish semantic correctness."
+}

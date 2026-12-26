@@ -1,0 +1,151 @@
+{
+  "id": "urn:csabs:concept/LabelledTransitionSystem",
+  "type": "Concept",
+  "shortForm": "LabelledTransitionSystem",
+  "fullName": "Action-labelled transition system with initial states",
+  "category": [
+    "urn:csabs:category/behavior",
+    "urn:csabs:category/programming-semantics",
+    "urn:csabs:category/concurrent-behavior"
+  ],
+  "kind": "urn:csabs:kind/semantic-model",
+  "definition": "States evolve through an arbitrary relation labelled by actions; a chosen initial-state set supports system-level executions.",
+  "notation": "T=(S,Act,I,→); I⊆S; →⊆S×Act×S",
+  "relatedConcept": [
+    "urn:csabs:concept/TraceEquivalence",
+    "urn:csabs:concept/NFA",
+    "urn:csabs:concept/Simulation",
+    "urn:csabs:concept/Bisimulation"
+  ],
+  "coverageStatus": "basis-reviewed",
+  "axiomBasis": "Selected defining presentation: The labelled next-state relation may have zero, one, or many outcomes. Finite traces are the labels of finite paths, including the zero-step path. Utility definitions are recorded separately; optional bottom, subtype and goal-relative conventions are conditional and do not strengthen the base carrier.",
+  "basisKind": "defined-structure",
+  "basisScope": "States and actions use identity equality. State/action sets and branching may be infinite; transitions may deadlock or be nondeterministic. All actions, including a symbol called τ if present, are observable here; hiding requires a variant.",
+  "sourceLocator": "Lecture 1, process graphs and LTSs; Lecture 2, trace semantics",
+  "sourceNote": "Adapts the source process graph with one initial state to a possibly empty set of initial states. No successful-termination predicate is included.",
+  "provenanceKind": "adapted",
+  "reviewStatus": "editorial review of defining basis and selected laws, theorems and proof principles; no machine-checked proof",
+  "verificationObligation": [
+    "States and actions use identity equality. State/action sets and branching may be infinite; transitions may deadlock or be nondeterministic. All actions, including a symbol called τ if present, are observable here; hiding requires a variant."
+  ],
+  "specializationOf": [
+    "urn:csabs:concept/TransitionSystem"
+  ],
+  "specializationNote": "Forget action labels to obtain parent Next(s,t) iff ∃a∈Act:s —a→ t, with the same S and I. Parent post is the union of action-indexed post operations. No parent law is transferred implicitly.",
+  "formulationScope": "model",
+  "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+  "mathematicalFormulation": "An LTS is (S,Act,I,→) with I⊆S and →⊆S×Act×S. Finite traces from s are words a₁…a_n labeling a path from s; the empty word is admitted by the reflexive path. Utility profile: enabled(s,a) iff ∃t,s —a→ t; enabledAny(s) iff ∃a,t,s —a→ t.; No outgoing labelled transition: ¬∃a,t,s —a→ t; internal labels count unless explicitly hidden by a separate model.; Membership in a designated goal set, independent of termination.; No outgoing labelled step and not in the designated goal set; no implicit stutter.; For a valid finite state path (initial state included), every Q-state has a strictly earlier P-state. State predicate, not a predicate on label words alone; empty and Q-free lists satisfy it vacuously.",
+  "synonyms": [
+    "Labeled transition system",
+    "LTS"
+  ],
+  "operations": [
+    {
+      "id": "urn:csabs:operation/LabelledTransitionSystem-postAction",
+      "type": "Operation",
+      "name": "postAction",
+      "signature": "post_a : 𝒫(S)→𝒫(S)",
+      "description": "Returns states reachable in one a-labelled step.",
+      "concept": "urn:csabs:concept/LabelledTransitionSystem",
+      "precondition": "Arguments belong to the carriers in the signature.",
+      "totality": "total mathematical operation on the stated domain",
+      "postcondition": "Returns states reachable in one a-labelled step."
+    },
+    {
+      "id": "urn:csabs:operation/LabelledTransitionSystem-traces",
+      "type": "Operation",
+      "name": "traces",
+      "signature": "Tr : S→𝒫(Act*)",
+      "description": "Returns all finite action words realizable from a state; it does not record termination or infinite behavior.",
+      "concept": "urn:csabs:concept/LabelledTransitionSystem",
+      "precondition": "Arguments belong to the carriers in the signature.",
+      "totality": "total mathematical operation on the stated domain",
+      "postcondition": "Returns all finite action words realizable from a state; it does not record termination or infinite behavior."
+    },
+    {
+      "id": "urn:csabs:operation/LabelledTransitionSystem-enabled-label",
+      "type": "Operation",
+      "concept": "urn:csabs:concept/LabelledTransitionSystem",
+      "name": "enabled-label",
+      "signature": "enabled : S×Label→Prop",
+      "description": "enabled(s,a) iff ∃t,s —a→ t; enabledAny(s) iff ∃a,t,s —a→ t.",
+      "precondition": "Stated carrier and optional-profile assumptions; executable equality/predicates require decision procedures.",
+      "postcondition": "enabled(s,a) iff ∃t,s —a→ t; enabledAny(s) iff ∃a,t,s —a→ t.",
+      "totality": "Mathematical totality on the stated domain; no runtime resource or floating-point guarantee.",
+      "source": [
+        "urn:csabs:source/utility-mathlib-pinned"
+      ],
+      "sourceLocator": "Logic/Relation.lean: terminal-state closure equality; constructed predicates for the erased labelled-step relation and finite-state traces",
+      "sourceNote": "Adapts consulted primitives to this explicitly defined mathematical profile; no claim that the source states the entire constructed composition.",
+      "provenanceKind": "adapted"
+    },
+    {
+      "id": "urn:csabs:operation/LabelledTransitionSystem-terminal",
+      "type": "Operation",
+      "concept": "urn:csabs:concept/LabelledTransitionSystem",
+      "name": "terminal",
+      "signature": "terminal : S→Prop",
+      "description": "No outgoing labelled transition: ¬∃a,t,s —a→ t; internal labels count unless explicitly hidden by a separate model.",
+      "precondition": "Stated carrier and optional-profile assumptions; executable equality/predicates require decision procedures.",
+      "postcondition": "No outgoing labelled transition: ¬∃a,t,s —a→ t; internal labels count unless explicitly hidden by a separate model.",
+      "totality": "Mathematical totality on the stated domain; no runtime resource or floating-point guarantee.",
+      "source": [
+        "urn:csabs:source/utility-mathlib-pinned"
+      ],
+      "sourceLocator": "Logic/Relation.lean: terminal-state closure equality; constructed predicates for the erased labelled-step relation and finite-state traces",
+      "sourceNote": "Adapts consulted primitives to this explicitly defined mathematical profile; no claim that the source states the entire constructed composition.",
+      "provenanceKind": "adapted"
+    },
+    {
+      "id": "urn:csabs:operation/LabelledTransitionSystem-goal",
+      "type": "Operation",
+      "concept": "urn:csabs:concept/LabelledTransitionSystem",
+      "name": "goal",
+      "signature": "goal : Set(S)×S→Prop",
+      "description": "Membership in a designated goal set, independent of termination.",
+      "precondition": "Stated carrier and optional-profile assumptions; executable equality/predicates require decision procedures.",
+      "postcondition": "Membership in a designated goal set, independent of termination.",
+      "totality": "Mathematical totality on the stated domain; no runtime resource or floating-point guarantee.",
+      "source": [
+        "urn:csabs:source/utility-mathlib-pinned"
+      ],
+      "sourceLocator": "Logic/Relation.lean: terminal-state closure equality; constructed predicates for the erased labelled-step relation and finite-state traces",
+      "sourceNote": "Adapts consulted primitives to this explicitly defined mathematical profile; no claim that the source states the entire constructed composition.",
+      "provenanceKind": "adapted"
+    },
+    {
+      "id": "urn:csabs:operation/LabelledTransitionSystem-deadlock",
+      "type": "Operation",
+      "concept": "urn:csabs:concept/LabelledTransitionSystem",
+      "name": "deadlock",
+      "signature": "deadlock : Set(S)×S→Prop",
+      "description": "No outgoing labelled step and not in the designated goal set; no implicit stutter.",
+      "precondition": "Stated carrier and optional-profile assumptions; executable equality/predicates require decision procedures.",
+      "postcondition": "No outgoing labelled step and not in the designated goal set; no implicit stutter.",
+      "totality": "Mathematical totality on the stated domain; no runtime resource or floating-point guarantee.",
+      "source": [
+        "urn:csabs:source/utility-mathlib-pinned"
+      ],
+      "sourceLocator": "Logic/Relation.lean: terminal-state closure equality; constructed predicates for the erased labelled-step relation and finite-state traces",
+      "sourceNote": "Adapts consulted primitives to this explicitly defined mathematical profile; no claim that the source states the entire constructed composition.",
+      "provenanceKind": "adapted"
+    },
+    {
+      "id": "urn:csabs:operation/LabelledTransitionSystem-finite-trace-precedence",
+      "type": "Operation",
+      "concept": "urn:csabs:concept/LabelledTransitionSystem",
+      "name": "finite-trace-precedence",
+      "signature": "precedes : (S→Prop)²×Seq(S)→Prop",
+      "description": "For a valid finite state path (initial state included), every Q-state has a strictly earlier P-state. State predicate, not a predicate on label words alone; empty and Q-free lists satisfy it vacuously.",
+      "precondition": "Stated carrier and optional-profile assumptions; executable equality/predicates require decision procedures.",
+      "postcondition": "For a valid finite state path (initial state included), every Q-state has a strictly earlier P-state. State predicate, not a predicate on label words alone; empty and Q-free lists satisfy it vacuously.",
+      "totality": "Mathematical totality on the stated domain; no runtime resource or floating-point guarantee.",
+      "source": [
+        "urn:csabs:source/utility-mathlib-pinned"
+      ],
+      "sourceLocator": "Logic/Relation.lean: terminal-state closure equality; constructed predicates for the erased labelled-step relation and finite-state traces",
+      "sourceNote": "Adapts consulted primitives to this explicitly defined mathematical profile; no claim that the source states the entire constructed composition.",
+      "provenanceKind": "adapted"
+    }
+  ]
+}

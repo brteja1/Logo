@@ -21,4 +21,4 @@ No full command support is claimed.
 Validate each executable group before its implementation. Resolve source gaps before dependent work.
 The source review still has open numeric, binding, editor, and device-boundary questions. Read the main text rather than guessing from index arity/output flags.
 Record unsupported commands as pending. A placeholder or no-op does not satisfy a command requirement.
-HOME is implemented and tested. The remaining work above is open.
+HOME, elementary setters and visibility, word/list operations, text output, arithmetic, logic and conditional branching are implemented as subsets. Read the current consolidation review. Remaining work includes names, return values, arrays, input, workspace operations, advanced display and debugging. Full acceptance remains open.

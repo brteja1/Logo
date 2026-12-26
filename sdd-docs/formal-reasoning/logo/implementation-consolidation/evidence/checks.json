@@ -1,0 +1,546 @@
+{
+  "assetEquality": {
+    "index.html": true,
+    "style.css": true,
+    "src/app.js": true,
+    "src/assist.js": true,
+    "src/examples.js": true,
+    "src/highlight.js": true,
+    "src/logo.js": true,
+    "src/pane.js": true,
+    "src/session.js": true
+  },
+  "unexpectedAssets": [],
+  "links": [
+    {
+      "source": "README.md",
+      "target": "docs/spec.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "docs/architecture.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "sdd-docs/README.md",
+      "exists": true
+    },
+    {
+      "source": "README.md",
+      "target": "sdd-docs/plans/all-commands.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/plans/core.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/changes/consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/plans/mobile.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/reviews/mobile.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/plans/session.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/architecture/session.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/reviews/session.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/changes/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/reviews/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/reviews/ui-fit.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/plans/ui-fit.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/reviews/viewport-repair.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/reviews/pane.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/plans/toolbar.md",
+      "exists": true
+    },
+    {
+      "source": "PLAN.md",
+      "target": "sdd-docs/reviews/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/requirements/logo.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/requirements/sources.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "AIM-313.pdf",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/plans/all-commands.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/requirements/manual-command-inventory.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/reviews/session.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/reviews/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/implementation/editor.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "architecture.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/README.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/plans/all-commands.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/implementation/values.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/architecture/ui-fit.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/requirements/pane.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/requirements/toolbar.md",
+      "exists": true
+    },
+    {
+      "source": "docs/spec.md",
+      "target": "../sdd-docs/reviews/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "spec.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "../sdd-docs/requirements/logo.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "../sdd-docs/formal-reasoning/logo/core/catalog-lookups.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "../sdd-docs/architecture/session.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "../sdd-docs/reviews/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "../sdd-docs/plans/all-commands.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "../sdd-docs/architecture/values.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "../sdd-docs/architecture/ui-fit.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "../sdd-docs/changes/viewport-repair.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "../sdd-docs/architecture/pane.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "../sdd-docs/architecture/toolbar.md",
+      "exists": true
+    },
+    {
+      "source": "docs/architecture.md",
+      "target": "../sdd-docs/architecture/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "requirements/logo.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "requirements/sources.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "plans/logo.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/logo.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "formal-reasoning/logo/aim313-review.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/document-language.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "database/technical-vocabulary.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "../docs/spec.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "../docs/architecture.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "changes/consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "architecture/mobile.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "plans/mobile.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "implementation/mobile.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/mobile.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "changes/layout-revert.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "architecture/session.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "plans/session.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "implementation/session.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "tests/session.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/session.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "changes/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/consolidation-session.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "architecture/ui-fit.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "plans/ui-fit.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "implementation/ui-fit.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "tests/ui-fit.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/ui-fit.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "changes/ui-fit.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "changes/viewport-repair.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "tests/viewport-repair.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/viewport-repair.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "changes/pane.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "tests/pane.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/pane.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "changes/prompt-focus.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "requirements/toolbar.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "architecture/toolbar.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "plans/toolbar.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "implementation/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "tests/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "changes/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/header.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/math.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/cond.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/editor-close.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "reviews/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "formal-reasoning/logo/implementation-consolidation/README.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/README.md",
+      "target": "changes/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/tests/implementation-consolidation.md",
+      "target": "../formal-reasoning/logo/implementation-consolidation/tests.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/formal-reasoning/logo/implementation-consolidation/README.md",
+      "target": "../../../architecture/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/formal-reasoning/logo/implementation-consolidation/README.md",
+      "target": "../../../plans/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/formal-reasoning/logo/implementation-consolidation/README.md",
+      "target": "decisions.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/formal-reasoning/logo/implementation-consolidation/README.md",
+      "target": "catalog-lookup-log.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/formal-reasoning/logo/implementation-consolidation/README.md",
+      "target": "../../../tests/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/formal-reasoning/logo/implementation-consolidation/README.md",
+      "target": "../../../reviews/implementation-consolidation.md",
+      "exists": true
+    },
+    {
+      "source": "sdd-docs/formal-reasoning/logo/implementation-consolidation/README.md",
+      "target": "../../../changes/implementation-consolidation.md",
+      "exists": true
+    }
+  ],
+  "automatedTests": 63,
+  "automatedFailures": 0,
+  "automatedSuites": 8,
+  "browserChecks": 51,
+  "browserFailures": 0
+}

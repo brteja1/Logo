@@ -13,9 +13,9 @@ h1 { font-size: 18px; letter-spacing: .18em; margin: 0 0 8px; }
 h1 span { font-size: 11px; color: var(--muted); letter-spacing: .04em; font-weight: 400; }
 #filename { margin: 0; font: 13px ui-monospace, monospace; overflow-wrap: anywhere; }
 #source-status, #editor-state { font-size: 12px; color: #e4d29c; margin: 5px 0; }
-.toolbar { display: flex; flex-wrap: wrap; justify-content: end; min-width: 0; max-width: 100%; gap: 5px; padding: 5px; border: 1px solid #425248; background: #142119ec; border-radius: 12px; }
-.toolbar-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 5px; }
-#toolbar-toggle { display: none; }
+.toolbar { position: relative; display: flex; flex-wrap: wrap; justify-content: end; min-width: 0; max-width: 100%; gap: 5px; padding: 5px; border: 1px solid #425248; background: #142119ec; border-radius: 12px; }
+.toolbar-actions { display: none; justify-content: end; gap: 5px; }
+#toolbar-toggle { display: grid; place-items: center; }
 .toolbar button { flex: none; width: 32px; height: 32px; min-height: 32px; padding: 6px; line-height: 1; display: grid; place-items: center; }
 .toolbar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 button.accent { background: #c1df9e; color: #142119; border-color: #c1df9e; }
@@ -72,12 +72,7 @@ h2 { margin: 0; font-size: 19px; }
   .identity h1 { margin: 0 0 4px; }
   #filename, #source-status { margin: 0; font-size: 12px; }
 }
-@media (max-width: 480px) {
-  .toolbar { position: relative; }
-  #toolbar-toggle { display: grid; place-items: center; }
-  .toolbar-actions { display: none; }
-  .toolbar.expanded .toolbar-actions { display: flex; flex-wrap: nowrap; position: absolute; top: calc(100% + 4px); right: 0; padding: 5px; border: 1px solid #425248; background: #142119ec; border-radius: 12px; box-shadow: 0 8px 24px #0008; z-index: 6; }
-}
+.toolbar.expanded .toolbar-actions { display: flex; flex-wrap: nowrap; position: absolute; top: calc(100% + 4px); right: 0; padding: 5px; border: 1px solid #425248; background: #142119ec; border-radius: 12px; box-shadow: 0 8px 24px #0008; z-index: 6; }
 @media (max-height: 360px) {
   .identity { max-height: 44px; }
   .identity h1 { font-size: 15px; margin: 0 0 2px; }

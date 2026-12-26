@@ -35,7 +35,7 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
 
 - [Command focus appearance](changes/prompt-focus.md): FOC-001 removes the command field highlight and retains its caret.
 
-- [Compact toolbar](requirements/toolbar.md), [design](architecture/toolbar.md), [plan](plans/toolbar.md), [implementation](implementation/toolbar.md), [tests](tests/toolbar.md), [review](reviews/toolbar.md) and [change](changes/toolbar.md): current four-button toolbar under LOGO-TOOLBAR-001. Earlier six-button evidence is historical for the replaced controls.
+- [Compact toolbar](requirements/toolbar.md), [design](architecture/toolbar.md), [plan](plans/toolbar.md), [current implementation](implementation/implementation-consolidation.md), [tests](tests/implementation-consolidation.md), [review](reviews/implementation-consolidation.md) and [change](changes/implementation-consolidation.md): current four-button toolbar under LOGO-TOOLBAR-001. Earlier six-button evidence is historical for the replaced controls.
 
 - [Header title and collapsible toolbar](reviews/header.md): `USR-031` and `HDR-001`–`HDR-003` under `LOGO-HEADER-001`, keeping `LOGO` visible at the top left and collapsing toolbar buttons into `#toolbar-toggle` at `<= 480px`.
 
@@ -44,3 +44,10 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
 - [Conditional branching](reviews/cond.md): `USR-033` and `CND-001`–`CND-004` under `LOGO-COND-001`.
 
 - [Overlay close icon and Save file picker](reviews/editor-close.md): `USR-034` and `EDX-001`–`EDX-003` under `LOGO-EDITOR-CLOSE-001`.
+
+
+- [Implementation consolidation](reviews/implementation-consolidation.md): current TBC toolbar,
+  MTH-004 Boolean validation repair, corrected summaries and fresh Linux checks.
+  Read [the evidence index](formal-reasoning/logo/implementation-consolidation/README.md)
+  and [the maintenance outcome](changes/implementation-consolidation.md).
+  Earlier snapshots retain their dated scope. Windows acceptance remains open.

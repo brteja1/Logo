@@ -267,9 +267,6 @@ document.addEventListener('keydown', event => {
     toolbarToggle.focus();
   }
 });
-window.matchMedia('(max-width: 480px)').addEventListener('change', event => {
-  if (!event.matches) setToolbarExpanded(false);
-});
 window.addEventListener('beforeunload', event => { if (session.dirty) { event.preventDefault(); event.returnValue = ''; } });
 new ResizeObserver(render).observe(screen);
 installPane(document.querySelector('.terminal'), document.querySelector('.surface'), document.querySelector('.workspace-header'));

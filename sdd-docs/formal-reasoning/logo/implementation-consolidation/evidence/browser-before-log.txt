@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/linuxdev/localgit/Logo/sdd-docs/formal-reasoning/logo/implementation-consolidation/browser-run.py", line 27, in <module>
+    httpd = socketserver.TCPServer(('127.0.0.1', 0), handler)
+  File "/opt/anaconda3/lib/python3.13/socketserver.py", line 453, in __init__
+    self.socket = socket.socket(self.address_family,
+                  ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+                                self.socket_type)
+                                ^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/socket.py", line 233, in __init__
+    _socket.socket.__init__(self, family, type, proto, fileno)
+    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+PermissionError: [Errno 1] Operation not permitted
