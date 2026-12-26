@@ -605,3 +605,111 @@ PRINT :MISSING`);
     /No value for :OTHER/);
   assert.deepEqual(text, ['ONCE\n']);
 });
+
+test('numbered rows and RUN can generate procedures in the active workspace', () => {
+  const program = compile(`TO BUILD :N
+10 RUN [TO RESULT]
+20 20 PRINT "DONE
+30 RUN SE [10 PRINT] :N
+40 END
+END
+BUILD 73
+RUN [RESULT]`);
+  const text = [];
+  for (const _ of execute(program, createState(), event => text.push(event.text))) {}
+  assert.deepEqual(text, ['73\n', 'DONE\n']);
+  assert.ok(program.procedures.has('RESULT'));
+});
+
+test('an invalid or unfinished definition does not publish a procedure', () => {
+  const program = compile(`TO LEAVE
+10 TO INCOMPLETE
+20 STOP
+END
+LEAVE
+RUN [TO BOGUS]
+RUN [10 UNKNOWN]
+RUN [END]`);
+  assert.throws(() => [...execute(program, createState())], /Unknown command UNKNOWN/);
+  assert.ok(!program.procedures.has('INCOMPLETE'));
+  assert.ok(!program.procedures.has('BOGUS'));
+});
+
+test('programmatic editing preserves the installed procedure until END', () => {
+  const program = compile(`TO REPORT :VALUE
+10 PRINT "OLD
+20 PRINT "REMOVE
+END
+TO REVISE
+10 RUN [ED REPORT]
+20 POT
+30 10 PRINT :VALUE
+40 POL 10
+50 ERL 20
+60 REPORT 42
+70 END
+END
+BURY REPORT
+REVISE
+REPORT 42`);
+  const text = [];
+  for (const _ of execute(program, createState(), event => text.push(event.text))) {}
+  assert.deepEqual(text, ['TO REPORT :VALUE\n', '10 PRINT :VALUE\n', 'OLD\n', 'REMOVE\n', '42\n']);
+  assert.equal(program.procedures.get('REPORT').buried, true);
+});
+
+test('failed, abandoned, and conflicting edits never publish a candidate', () => {
+  for (const [rows, error] of [
+    ['20 10 BADCOMMAND\n30 END', /Unknown command BADCOMMAND/],
+    ['20 10 PRINT "CHANGED\n30 STOP', null],
+    ['20 ERASE REPORT\n30 END', /Procedure REPORT changed during EDIT/],
+    ['20 ERL 99', /No numbered row 99/]
+  ]) {
+    const program = compile(`TO REPORT
+10 PRINT "OLD
+END
+TO REVISE
+10 EDIT REPORT
+${rows}
+END
+REVISE`);
+    const original = program.procedures.get('REPORT');
+    const run = () => [...execute(program, createState())];
+    if (error) assert.throws(run, error);
+    else run();
+    assert.equal(program.procedures.get('REPORT'), rows.includes('ERASE REPORT') ? undefined : original);
+  }
+});
+
+test('a procedure edit preserves the body of a call already in progress', () => {
+  const program = compile(`TO REPORT :VALUE
+10 REVISE
+20 PRINT "OLD
+END
+TO REVISE
+10 EDIT REPORT
+20 ERL 10
+30 20 PRINT :VALUE
+40 END
+END
+REPORT 42
+REPORT 73`);
+  const text = [];
+  for (const _ of execute(program, createState(), event => text.push(event.text))) {}
+  assert.deepEqual(text, ['OLD\n', '73\n']);
+});
+
+test('line and title commands also use a pending TO definition', () => {
+  const program = compile(`RUN [TO REPORT :VALUE]
+POT
+RUN [20 PRINT "REMOVE]
+RUN [10 PRINT "OLD]
+RUN [10 PRINT :VALUE]
+POL 10
+ERL 20
+RUN [END]
+RUN [REPORT 42]`);
+  const text = [];
+  for (const _ of execute(program, createState(), event => text.push(event.text))) {}
+  assert.deepEqual(text, ['TO REPORT :VALUE\n', '10 PRINT :VALUE\n', '42\n']);
+});

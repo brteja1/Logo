@@ -20,7 +20,7 @@ The application is a static HTML, CSS and JavaScript site. The user prefers Type
 
 Build and browser operation must work on Windows and Linux. Production assets must use relative paths suitable for a GitHub Pages project URL. Document the required tools and supported platform choices. Browser versions and full platform acceptance remain open.
 
-The current build requires Node.js 22 or later. It uses no external packages. The production artifact is `dist/`. A local static server is needed to open the application through HTTP. Deployment has not been performed. Native installers and offline operation are not current guarantees.
+The current build requires Node.js 22 or later. It uses no external packages. The production artifact is `dist/`. A local static server serves it over HTTP. The [deployment review](../sdd-docs/reviews/deploy.md) records the version checked on GitHub Pages.
 
 Requirement groups: USR-008–009, PLAT-001–006 and WEB-001–007.
 
@@ -30,7 +30,7 @@ Implement the manual through validated increments. Each affected group needs sou
 
 The target covers values and evaluation, procedure definitions and calls, names and dynamic scope, data operations and arrays, control flow, console input and output, workspace operations, graphics, debugging and error handling. The [remaining command plan](../sdd-docs/plans/all-commands.md) describes these groups.
 
-The [command inventory](../sdd-docs/requirements/manual-command-inventory.md) records 195 index rows, including subcommands and excluded operations. It is not a complete grammar. Its initial status counts predate later graphics additions. Do not use that count as current implementation coverage. Operators, special syntax and main-text definitions also need review.
+The [command inventory](../sdd-docs/requirements/manual-command-inventory.md) records 195 index rows, including subcommands and excluded operations. Its status counts describe the restricted profile. Operators, special syntax and main-text definitions also need review.
 
 ### Implemented profile
 
@@ -49,6 +49,12 @@ The [command inventory](../sdd-docs/requirements/manual-command-inventory.md) re
 | Text output | PRINT/PR, TYPE, FPRINT |
 | Arithmetic and logic | SUM/+, DIFFERENCE/-, PRODUCT/*, QUOTIENT, REMAINDER, INTEGER, RANDOM, SIN, COS, GREATER/>, LESS/<, NUMBERP, BOTH, EITHER, NOT |
 | Conditionals | IF, THEN, ELSE, TEST, IFTRUE/IFT, IFFALSE/IFF |
+| Arrays | DEFINEARRAY/DEFAR, STORE, GET, ASIZE, SETASIZE |
+| Workspace | CONTENTS, PRINTOUT/PO, POTS, ERASE/ER, BURY, BURIED, TEXT |
+| Console and environment | REQUEST, TYPEIN, CLOCK, WAIT, DATE, TIME, LEVEL, HELLO, GOODBYE |
+| Source evaluation | RUN for instructions or one expression |
+| Debugging and recovery | TRACE, STEP, PAUSE, CONTINUE/CO, DEBUG, ERSET, ERCLR, ERLIN, ERPRO, ERRET |
+| Procedure generation and editing | Numbered TO and END rows, EDIT/ED, ERASE LINE/ERL, PRINTOUT LINE/POL, PRINTOUT TITLE/POT |
 
 Commands and names are case-insensitive in this profile. Inputs can be integer literals, quoted words, nested list literals, colon-prefixed name references, reporter expressions, or calls that return a value. Arithmetic expressions and numeric comparisons are supported. Movement and individual setter commands retain their integer checks. SETTURTLE accepts fractions. Procedure names and input names must match the supported name syntax. Duplicate procedure names, duplicate inputs and reserved command names are rejected.
 
@@ -76,9 +82,7 @@ The Wrap checkbox defaults to off. Off permits coordinates beyond the viewport a
 
 HOME draws to the center when the pen is down, then sets heading to zero. SETX, SETY and SETXY draw to the new position when the pen is down. SETHEADING changes direction without drawing. CS clears the drawing and resets position and heading. WC clears the drawing and retains position and heading. These operations retain pen and visibility state.
 
-Wrapping, position reporters, complete numeric semantics and advanced display operations remain pending.
-
-Requirement groups: A74-016–017, HOM-001–002 and GFX-001–004.
+Requirement groups: A74-016–017, HOM-001–002, GFX-001–004, VWP-001–004, TUR-001–004 and SNP-001–005.
 
 ## Workspace and execution controls
 
@@ -122,17 +126,15 @@ Requirement groups: retained EDT-001,003,005–008 and SES-004–009, as replace
 
 ## Verification and remaining work
 
-The [session review](../sdd-docs/reviews/session.md) gives the current test results, build hashes and review limits. Earlier value and consolidation checks remain historical evidence. These results cover selected behavior. They do not establish full historical or platform conformance.
+The [procedure consolidation review](../sdd-docs/reviews/procedure-consolidation.md) records the current test results and platform limits. The [session review](../sdd-docs/reviews/session.md) records earlier source and browser checks.
 
 Pending work includes remaining manual commands, historical grammar and numeric decisions, Windows acceptance, broader browser/file/accessibility acceptance, full coverage reconciliation and review of stale SDD outcomes. Full ASD-STE100 dictionary compliance is also unverified. The requested external semantics download remains incomplete. That project is a reference and does not execute Logo.
-
-The proposed external observability skill verification update has not been applied. The user now requests SDD consolidation and a local commit of the current state. Read [the current review](../sdd-docs/reviews/consolidation-session.md). Optional observability is off for this task. Push and publication are not authorized.
 
 See [the editor review](../sdd-docs/implementation/editor.md), [current architecture](architecture.md), [project records](../sdd-docs/README.md) and [remaining command plan](../sdd-docs/plans/all-commands.md). A passed incremental gate does not establish full-language completion.
 
 ## Words and lists increment
 
-VAL-001–007 define the implemented data and output subset. Read [the review](../sdd-docs/implementation/values.md). Arithmetic, general variables and the complete historical grammar remain pending. Windows has not been checked because no Windows machine is available.
+VAL-001–007 define the implemented data and output subset. Read [the review](../sdd-docs/implementation/values.md).
 
 UIF-001–004 keep the prompt at one visible line plus a small buffer. Multiline input scrolls inside it. The workspace and editor fit the visible window. Long output, messages, filenames and suggestions use bounded internal scrolling. Small windows retain control access through scrolling. Initial example source remains. See [UI fit design](../sdd-docs/architecture/ui-fit.md).
 
@@ -140,11 +142,7 @@ PAN-001–004 add a translucent command pane with opaque preference fallbacks. T
 
 The [compact toolbar contract](../sdd-docs/requirements/toolbar.md) replaces the earlier separate top-right controls. Busy source confirmations disable the shared button. Completion, Stop, errors and approved Reset restore Run. APL-001 restores Apply beside Close. Overlay Run and Stop remain absent; main-toolbar Run applies and runs the draft.
 
-## Current consolidation
-
-Read [the consolidation review](../sdd-docs/reviews/implementation-consolidation.md) for fresh Linux evidence. TBC-001–002 replace the earlier desktop inline toolbar rule. EDX-001–003 replace overlay execution buttons. Windows, real mobile, broad accessibility and complete historical acceptance remain open.
-
-The editor overlay has an Apply button. Apply validates and installs the draft without running it or closing the editor. It does not mark the draft as saved. Invalid source retains the previous active definitions and the editable draft. Apply is disabled during execution and source transactions.
+## Additional language behavior
 
 `SNAP` returns a reference to the visible drawing since the last `NEWSNAP`
 or screen clear. `DISPLAY` places a copy at the turtle and moves it to the
@@ -197,3 +195,14 @@ The handler can replace the diagnostic by returning a value. ERLIN
 and ERPRO report the last handled source row and procedure. ERRET
 continues at an existing numbered row in the failing procedure.
 See examples/error-recovery.logo for a retry.
+
+A procedure can use numbered TO, body and END rows to create another
+procedure. Command RUN can supply these rows. EDIT or ED opens an
+existing numbered procedure for editing. A numbered row adds or replaces
+a row. ERL deletes a row, POL prints a row, and POT prints the title.
+These commands act on the pending definition in the call that opened it.
+END validates the candidate before installation. Calls already in progress
+continue with their compiled bodies. Later calls use the installed revision.
+The editor draft and saved baseline keep their values. See the
+[generation example](../examples/generated-procedure.logo) and the
+[editing example](../examples/edit-procedure.logo).

@@ -1,0 +1,1 @@
+{"result": "consistent", "scope": "complete-revised-set", "specHashes": {"sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41"}, "method": "Clause review and execution scenarios", "evidence": ["sdd-docs/formal-reasoning/logo/procedure-editing/consistency.md"], "blockingGaps": []}

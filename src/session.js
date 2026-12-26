@@ -39,7 +39,7 @@ export class Session {
   }
   activeVocabulary() {
     const signatures = [...this.program.procedures.values()].map(p => `TO ${p.name} ${p.inputs.map(i => ':' + i).join(' ')}`).join('\n');
-    return vocabulary(signatures).filter(item => !item.name.startsWith(':')).concat([
+    return vocabulary(signatures).filter(item => !item.name.startsWith(':') && !['EDIT', 'ED'].includes(item.name)).concat([
       { name: 'EDIT', signature: 'EDIT [name]', hint: 'Open the program draft. A name selects an active procedure.' },
       { name: 'ED', signature: 'ED [name]', hint: 'Open the program draft.' }
     ]);

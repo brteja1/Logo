@@ -24,3 +24,11 @@ The program prints `REACHED THE NEXT LINE` and turns DEBUG off.
 missing local value, then uses `ERRET ERLIN` to retry that row. The
 program prints `42` and `RECOVERED`, then removes the handler with
 `ERCLR`.
+
+[Generated procedure](generated-procedure.logo) uses RUN to create
+a procedure from a name and a number. It calls the new procedure,
+which prints `73`, and then prints its definition.
+
+[Edit a procedure](edit-procedure.logo) opens REPORT to show its
+title, replace line 10, show the new line, and erase line 20.
+END installs the edit. The final REPORT call prints `NEW`.

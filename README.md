@@ -7,7 +7,9 @@ All execution happens locally in JavaScript with no server-side runtime.
 [Open Logo](https://brteja1.github.io/Logo/).
 
 This environment implements a subset of the December 1974 MIT AIM-313 Logo manual.
-Debugging and other commands remain open.
+It includes procedure generation and editing during execution, tracing,
+pauses and error recovery. See the [implemented profile](docs/spec.md#implemented-profile)
+and [remaining command plan](sdd-docs/plans/all-commands.md).
 Read the [AIM-313 manual at MIT](https://dspace.mit.edu/entities/publication/b3a67090-ad15-42da-98f4-df0a568c559b).
 The PDF is not included in this repository.
 
@@ -128,6 +130,8 @@ Commands and procedure names are case-insensitive.
 | Console input | `REQUEST`, `TYPEIN` |
 | Environment | `CLOCK`, `DATE`, `TIME`, `WAIT`, `LEVEL`, `HELLO`, `GOODBYE` |
 | Evaluate a list | `RUN` |
+| Generated procedures | Numbered `TO` and `END` rows, with computed rows from `RUN` |
+| Edit procedures in a program | `EDIT` (`ED`), `ERASE LINE` (`ERL`), `PRINTOUT LINE` (`POL`), `PRINTOUT TITLE` (`POT`), `END` |
 | Diagnostics | `TRACE`, `STEP`, `ERASE TRACE`, `ERASE STEP`, `PAUSE`, `CONTINUE` (`CO`), `DEBUG` |
 | Error recovery | `ERSET`, `ERCLR`, `ERRET`, `ERLIN`, `ERPRO` |
 | Text output | `PRINT` (`PR`), `TYPE`, `FPRINT` |

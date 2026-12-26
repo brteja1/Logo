@@ -1200,3 +1200,57 @@ Outside that context, ERRET reports an error.
 ERR-004: Supply a runnable example of recovery. Historical error codes,
 token indices, core addresses, console input history and control keys
 remain separate work.
+
+## Procedure definitions during execution
+
+GEN-001: AIM-313 PDF pages 72–74, section 18.2, shows procedures
+defining procedures. A numbered procedure row can supply a TO header,
+an inner numbered source row, or END. A command RUN can also supply
+one of these rows from a list. Only one definition can be open.
+Each inner row starts with a label in 1 through 32767. A new row
+inserts that label. An existing label replaces that row.
+
+GEN-002: END validates and installs the complete new procedure.
+Use the existing compiler and procedures. Reject duplicate titles,
+invalid rows, and a second open definition. A generated definition
+belongs to the call that opens it, or to the current execution at
+top level. Leaving that call or stopping execution discards an open
+definition. If END fails validation, discard that candidate. Completed
+definitions belong to the active workspace and are available to later
+RUN commands and prompt submissions. The browser draft and Save
+baseline retain their values. A subsequent Apply or toolbar Run
+installs the editor draft under the existing rules.
+
+GEN-003: Keep ordinary RUN commands and value evaluation. Calls to
+a name unknown when the enclosing source compiles can use RUN after
+installation. Supply a runnable example of a computed procedure.
+Existing procedure editing remains a separate increment.
+
+## Editing procedures during execution
+
+PED-001: AIM-313 PDF pages 6–9 and 74 permit a running procedure
+to open an existing procedure with EDIT (ED), change numbered rows,
+and leave edit mode with END. Support EDIT with one unquoted procedure
+name in program source and command RUN. A standalone prompt EDIT
+continues to open the browser editor. This increment supports
+definitions with numbered rows only. TO and EDIT share the single
+open definition rule in GEN-001.
+
+PED-002: In the call that opens the definition or edit, a numbered
+source row inserts or replaces the row with that label. ERASE LINE
+(ERL) removes an existing row. PRINTOUT LINE (POL) prints the
+selected row with its label. PRINTOUT TITLE (POT) prints the TO
+header. Line commands take one integer label from 1 through 32767.
+Reject a missing label for ERL or POL. These commands can also
+operate on a new pending TO definition.
+
+PED-003: Apply GEN-002 validation and lifetime rules to the edit.
+END installs the candidate only after successful compilation.
+Keep the existing signature, workspace flags and editor draft.
+Active calls retain their compiled bodies. Calls made after END
+use the revised definition. If an operation removes or replaces the
+original procedure before END, reject the edit at END. Until then,
+ordinary calls use the installed definition. Staging and conflict
+handling are browser rules. Edit buffer operations EDL and EDT,
+title changes, and terminal control characters remain open. Supply
+a runnable example.

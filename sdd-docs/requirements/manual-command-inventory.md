@@ -9,7 +9,8 @@ Other input counts, output flags, and numeric/operator rules require main-text v
 Restricted movement/procedure support does not imply complete historical grammar or numeric compatibility.
 REPEAT and BACKWARD are user-profile extensions, not additional manual coverage rows.
 
-The index contains 195 recorded command and subcommand rows. Of these, 105 have a restricted implementation. Remaining rows are pending, including scope-dependent device and system operations.
+The index contains 195 recorded command and subcommand rows. Of these, 127 have a restricted implementation.
+Pending rows include device and system operations outside the approved scope.
 
 | ID | Command | Abbreviation | Source row | Status |
 | --- | --- | --- | --- | --- |
@@ -41,9 +42,9 @@ The index contains 195 recorded command and subcommand rows. Of these, 105 have 
 | CMD-026 | DEBUG | — | PDF 81 | Implemented in restricted profile |
 | CMD-027 | DEFINEARRAY | DEFAR | PDF 81 | Implemented in restricted profile |
 | CMD-028 | DIFFERENCE | — | PDF 81 | Implemented in restricted profile |
-| CMD-029 | DISPLAY | — | PDF 81 | Pending |
+| CMD-029 | DISPLAY | — | PDF 81 | Implemented in restricted profile |
 | CMD-030 | .ECHOSW | — | PDF 81 | Pending |
-| CMD-031 | EDIT | ED | PDF 81 | Pending |
+| CMD-031 | EDIT | ED | PDF 81 | Implemented in restricted profile |
 | CMD-032 | EDIT LINE | EDL | PDF 81 | Pending |
 | CMD-033 | EDIT TITLE | EDT | PDF 81 | Pending |
 | CMD-034 | EITHER | — | PDF 81 | Implemented in restricted profile |
@@ -58,7 +59,7 @@ The index contains 195 recorded command and subcommand rows. Of these, 105 have 
 | CMD-043 | ERASE BURY | — | PDF 81 | Implemented in restricted profile |
 | CMD-044 | ERASE BURY ALL | — | PDF 81 | Implemented in restricted profile |
 | CMD-045 | ERASE FILE | — | PDF 81 | Pending |
-| CMD-046 | ERASE LINE | ERL | PDF 81 | Pending |
+| CMD-046 | ERASE LINE | ERL | PDF 81 | Implemented in restricted profile |
 | CMD-047 | ERASE NAME | — | PDF 81 | Implemented in restricted profile |
 | CMD-048 | ERASE NAMES | — | PDF 82 | Implemented in restricted profile |
 | CMD-049 | ERASE PROCEDURES | — | PDF 82 | Implemented in restricted profile |
@@ -84,13 +85,13 @@ The index contains 195 recorded command and subcommand rows. Of these, 105 have 
 | CMD-069 | FPUT | — | PDF 82 | Implemented in restricted profile |
 | CMD-070 | FTOUCH | — | PDF 82 | Pending |
 | CMD-071 | GET | — | PDF 82 | Implemented in restricted profile |
-| CMD-072 | GO | — | PDF 82 | Pending |
+| CMD-072 | GO | — | PDF 82 | Implemented in restricted profile |
 | CMD-073 | GOODBYE | — | PDF 82 | Implemented in restricted profile |
 | CMD-074 | GREATER | — | PDF 82 | Implemented in restricted profile |
 | CMD-075 | .GUN | — | PDF 82 | Pending |
-| CMD-076 | HEADING | — | PDF 82 | Pending |
+| CMD-076 | HEADING | — | PDF 82 | Implemented in restricted profile |
 | CMD-077 | HELLO | — | PDF 82 | Implemented in restricted profile |
-| CMD-078 | HERE | — | PDF 82 | Pending |
+| CMD-078 | HERE | — | PDF 82 | Implemented in restricted profile |
 | CMD-079 | HIDETURTLE | HT | PDF 82 | Implemented in restricted profile |
 | CMD-080 | HOME | — | PDF 82 | Implemented in restricted profile |
 | CMD-081 | IF | — | PDF 82 | Implemented in restricted profile |
@@ -107,34 +108,34 @@ The index contains 195 recorded command and subcommand rows. Of these, 105 have 
 | CMD-092 | LIGHT | — | PDF 82 | Pending |
 | CMD-093 | LIST | — | PDF 82 | Implemented in restricted profile |
 | CMD-094 | LISTP | — | PDF 82 | Implemented in restricted profile |
-| CMD-095 | LOCAL | — | PDF 82 | Pending |
+| CMD-095 | LOCAL | — | PDF 82 | Implemented in restricted profile |
 | CMD-096 | LOGIN | — | PDF 82 | Pending |
 | CMD-097 | LPUT | — | PDF 82 | Implemented in restricted profile |
 | CMD-098 | LTOUCH | — | PDF 83 | Pending |
 | CMD-099 | MAIL | — | PDF 83 | Pending |
-| CMD-100 | MAKE | — | PDF 83 | Pending |
+| CMD-100 | MAKE | — | PDF 83 | Implemented in restricted profile |
 | CMD-101 | MCLEAR | — | PDF 83 | Pending |
 | CMD-102 | MLEN | — | PDF 83 | Pending |
 | CMD-103 | MUCTRL | — | PDF 83 | Pending |
 | CMD-104 | MUTYO | — | PDF 83 | Pending |
-| CMD-105 | NEWSNAP | — | PDF 83 | Pending |
+| CMD-105 | NEWSNAP | — | PDF 83 | Implemented in restricted profile |
 | CMD-106 | NODISPLAY | — | PDF 83 | Pending |
 | CMD-107 | NOMUSIC | — | PDF 83 | Pending |
 | CMD-108 | NOPLOTTER | — | PDF 83 | Pending |
 | CMD-109 | NOT | — | PDF 83 | Implemented in restricted profile |
 | CMD-110 | NOTE | — | PDF 83 | Pending |
 | CMD-111 | NOTURTLE | — | PDF 83 | Pending |
-| CMD-112 | NOWRAP | — | PDF 83 | Pending |
+| CMD-112 | NOWRAP | — | PDF 83 | Implemented in restricted profile |
 | CMD-113 | NUMBERP | — | PDF 83 | Implemented in restricted profile |
 | CMD-114 | NVOICES | — | PDF 83 | Pending |
 | CMD-115 | .OPENA | — | PDF 83 | Pending |
 | CMD-116 | .OPENR | — | PDF 83 | Pending |
 | CMD-117 | .OPENW | — | PDF 83 | Pending |
-| CMD-118 | OUTPUT | — | PDF 83 | Pending |
+| CMD-118 | OUTPUT | — | PDF 83 | Implemented in restricted profile |
 | CMD-119 | PAUSE | — | PDF 83 | Implemented in restricted profile |
 | CMD-120 | PEEK | — | PDF 83 | Pending |
 | CMD-121 | PENDOWN | PD | PDF 83 | Implemented in restricted profile |
-| CMD-122 | PENP | — | PDF 83 | Pending |
+| CMD-122 | PENP | — | PDF 83 | Implemented in restricted profile |
 | CMD-123 | PENUP | PU | PDF 83 | Implemented in restricted profile |
 | CMD-124 | PLOTTER | — | PDF 83 | Pending |
 | CMD-125 | PM | — | PDF 83 | Pending |
@@ -145,10 +146,10 @@ The index contains 195 recorded command and subcommand rows. Of these, 105 have 
 | CMD-130 | PRINTOUT ARRAYS | — | PDF 83 | Implemented in restricted profile |
 | CMD-131 | PRINTOUT FILE | — | PDF 83 | Pending |
 | CMD-132 | PRINTOUT INDEX | POI | PDF 83 | Pending |
-| CMD-133 | PRINTOUT LINE | POL | PDF 83 | Pending |
+| CMD-133 | PRINTOUT LINE | POL | PDF 83 | Implemented in restricted profile |
 | CMD-134 | PRINTOUT NAMES | — | PDF 83 | Implemented in restricted profile |
 | CMD-135 | PRINTOUT PROCEDURES | — | PDF 83 | Implemented in restricted profile |
-| CMD-136 | PRINTOUT TITLE | POT | PDF 83 | Pending |
+| CMD-136 | PRINTOUT TITLE | POT | PDF 83 | Implemented in restricted profile |
 | CMD-137 | PRINTOUT TITLES | POTS | PDF 83 | Implemented in restricted profile |
 | CMD-138 | PRINTOUT TREE | — | PDF 83 | Pending |
 | CMD-139 | PRODUCT | — | PDF 83 | Implemented in restricted profile |
@@ -166,13 +167,13 @@ The index contains 195 recorded command and subcommand rows. Of these, 105 have 
 | CMD-151 | SETASIZE | — | PDF 84 | Implemented in restricted profile |
 | CMD-152 | SETHEADING | — | PDF 84 | Implemented in restricted profile |
 | CMD-153 | SETINDEX | SETI | PDF 84 | Pending |
-| CMD-154 | SETTURTLE | SETT | PDF 84 | Pending |
+| CMD-154 | SETTURTLE | SETT | PDF 84 | Implemented in restricted profile |
 | CMD-155 | SETX | — | PDF 84 | Implemented in restricted profile |
 | CMD-156 | SETXY | — | PDF 84 | Implemented in restricted profile |
 | CMD-157 | SETY | — | PDF 84 | Implemented in restricted profile |
 | CMD-158 | SHOWTURTLE | ST | PDF 84 | Implemented in restricted profile |
 | CMD-159 | SIN | — | PDF 84 | Implemented in restricted profile |
-| CMD-160 | SNAP | — | PDF 84 | Pending |
+| CMD-160 | SNAP | — | PDF 84 | Implemented in restricted profile |
 | CMD-161 | STARTDISPLAY | — | PDF 84 | Pending |
 | CMD-162 | STEP | — | PDF 84 | Implemented in restricted profile |
 | CMD-163 | STEP ALL | — | PDF 84 | Implemented in restricted profile |
@@ -182,11 +183,11 @@ The index contains 195 recorded command and subcommand rows. Of these, 105 have 
 | CMD-167 | SYSPR | — | PDF 84 | Pending |
 | CMD-168 | TEST | — | PDF 84 | Implemented in restricted profile |
 | CMD-169 | TEXT | — | PDF 84 | Implemented in restricted profile |
-| CMD-170 | THING | — | PDF 84 | Pending |
+| CMD-170 | THING | — | PDF 84 | Implemented in restricted profile |
 | CMD-171 | TIME | — | PDF 84 | Implemented in restricted profile |
 | CMD-172 | TO | — | PDF 84 | Implemented in restricted profile |
 | CMD-173 | TOOT | — | PDF 84 | Pending |
-| CMD-174 | TOPLEVEL | — | PDF 84 | Pending |
+| CMD-174 | TOPLEVEL | — | PDF 84 | Implemented in restricted profile |
 | CMD-175 | TRACE | — | PDF 84 | Implemented in restricted profile |
 | CMD-176 | TRACE ALL | — | PDF 84 | Implemented in restricted profile |
 | CMD-177 | TURTLE | — | PDF 84 | Pending |
@@ -199,15 +200,15 @@ The index contains 195 recorded command and subcommand rows. Of these, 105 have 
 | CMD-184 | VLEN | — | PDF 84 | Pending |
 | CMD-185 | VOICE | — | PDF 84 | Pending |
 | CMD-186 | WAIT | — | PDF 84 | Implemented in restricted profile |
-| CMD-187 | WIPE | — | PDF 84 | Pending |
+| CMD-187 | WIPE | — | PDF 84 | Implemented in restricted profile |
 | CMD-188 | WIPECLEAN | WC | PDF 84 | Implemented in restricted profile |
 | CMD-189 | WORD | — | PDF 84 | Implemented in restricted profile |
 | CMD-190 | WORDP | — | PDF 84 | Implemented in restricted profile |
-| CMD-191 | WRAP | — | PDF 84 | Pending |
+| CMD-191 | WRAP | — | PDF 84 | Implemented in restricted profile |
 | CMD-192 | WRITE | — | PDF 84 | Pending |
 | CMD-193 | WRITEPTR | — | PDF 84 | Pending |
-| CMD-194 | XCOR | — | PDF 84 | Pending |
-| CMD-195 | YCOR | — | PDF 84 | Pending |
+| CMD-194 | XCOR | — | PDF 84 | Implemented in restricted profile |
+| CMD-195 | YCOR | — | PDF 84 | Implemented in restricted profile |
 
 Arithmetic operator spellings and special input syntax also require verification. This index inventory alone does not cover every grammar rule or special key in the manual.
 

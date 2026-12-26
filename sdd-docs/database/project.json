@@ -22842,6 +22842,859 @@
         "ERR-003",
         "ERR-004"
       ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/generated-procedures/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/generated-procedures/consistency.md": "d6c0e7bb785e83cbf013dc5367b14a2062a1f4971caa4a2ea5916262cd046ec7",
+        "sdd-docs/requirements/logo.md": "92afe61d9f9f6567dcbdfb525d9c63fb49608cfd9fe21eb28a2231b8e0fb9928",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "8ccf5c49fe93db93885f9d316a14c6e52cbcb05f398ebaaf8f61ce1da5d895bf",
+        "tests/logo.test.js": "6b854d354ee1076e74835222abfb929bada6d46a5122536a82dbe81fa98ad88e"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-GENERATED_PROCEDURES-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "Generated procedure consistency",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/generated-procedures.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-GENERATED_PROCEDURES-STAGE-001": 1
+      },
+      "dependsOn": [
+        "LOGO-GENERATED_PROCEDURES-STAGE-001"
+      ],
+      "fingerprints": {
+        "sdd-docs/abstractions/generated-procedures.md": "20791ec500556d1557b765082f2eb8b6ea1c439720accfa3a6a38dd1b13296d9",
+        "sdd-docs/requirements/logo.md": "92afe61d9f9f6567dcbdfb525d9c63fb49608cfd9fe21eb28a2231b8e0fb9928",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "8ccf5c49fe93db93885f9d316a14c6e52cbcb05f398ebaaf8f61ce1da5d895bf",
+        "tests/logo.test.js": "6b854d354ee1076e74835222abfb929bada6d46a5122536a82dbe81fa98ad88e"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-GENERATED_PROCEDURES-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "Definition transition model",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/generated-procedures.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-GENERATED_PROCEDURES-STAGE-002": 1
+      },
+      "dependsOn": [
+        "LOGO-GENERATED_PROCEDURES-STAGE-002"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/generated-procedures.md": "24a1634ede14792004a1997ebe06eb3a94fc53bfa8384202f34b29d4b1dac02c",
+        "sdd-docs/requirements/logo.md": "92afe61d9f9f6567dcbdfb525d9c63fb49608cfd9fe21eb28a2231b8e0fb9928",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "8ccf5c49fe93db93885f9d316a14c6e52cbcb05f398ebaaf8f61ce1da5d895bf",
+        "tests/logo.test.js": "6b854d354ee1076e74835222abfb929bada6d46a5122536a82dbe81fa98ad88e"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-GENERATED_PROCEDURES-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "Generated procedure design",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/generated-procedures.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-GENERATED_PROCEDURES-STAGE-003": 1
+      },
+      "dependsOn": [
+        "LOGO-GENERATED_PROCEDURES-STAGE-003"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/generated-procedures.md": "30b25b7178168d2fb15cae99422fbe01070f05067f454b77c4e837c50910ed6b",
+        "sdd-docs/requirements/logo.md": "92afe61d9f9f6567dcbdfb525d9c63fb49608cfd9fe21eb28a2231b8e0fb9928",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "8ccf5c49fe93db93885f9d316a14c6e52cbcb05f398ebaaf8f61ce1da5d895bf",
+        "tests/logo.test.js": "6b854d354ee1076e74835222abfb929bada6d46a5122536a82dbe81fa98ad88e"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-GENERATED_PROCEDURES-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "Generated procedure plan",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/generated-procedures.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-GENERATED_PROCEDURES-STAGE-004": 1
+      },
+      "dependsOn": [
+        "LOGO-GENERATED_PROCEDURES-STAGE-004"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/generated-procedures.md": "c049c9e1721a9bfd6b09d10e08ed20bbf4b3284e2f8e0563666850d875e61e98",
+        "sdd-docs/requirements/logo.md": "92afe61d9f9f6567dcbdfb525d9c63fb49608cfd9fe21eb28a2231b8e0fb9928",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "8ccf5c49fe93db93885f9d316a14c6e52cbcb05f398ebaaf8f61ce1da5d895bf",
+        "tests/logo.test.js": "6b854d354ee1076e74835222abfb929bada6d46a5122536a82dbe81fa98ad88e"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-GENERATED_PROCEDURES-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "Generated procedure implementation",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/generated-procedures.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-GENERATED_PROCEDURES-STAGE-005": 1
+      },
+      "dependsOn": [
+        "LOGO-GENERATED_PROCEDURES-STAGE-005"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/generated-procedures/browser-check.mjs": "541e3764e22ecc2a27d4cce6b8fc99daf51aa6e0d96f2b78b893c6f03ea758cf",
+        "sdd-docs/formal-reasoning/logo/generated-procedures/browser.log": "8e0af5598e25f6551dc367b56b23c04aeb1f9fbb2e318c23a0f19bf50d75fcd9",
+        "sdd-docs/formal-reasoning/logo/generated-procedures/test.log": "0db9268e2a60b54e81f118a271dce4d17ca6bb975c5afc82803e899215e01894",
+        "sdd-docs/requirements/logo.md": "92afe61d9f9f6567dcbdfb525d9c63fb49608cfd9fe21eb28a2231b8e0fb9928",
+        "sdd-docs/tests/generated-procedures.md": "4a0fbcf310d5acac3a50906c801d2e6514387595597d6440445e7594756e7f82",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "8ccf5c49fe93db93885f9d316a14c6e52cbcb05f398ebaaf8f61ce1da5d895bf",
+        "tests/logo.test.js": "6b854d354ee1076e74835222abfb929bada6d46a5122536a82dbe81fa98ad88e"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-GENERATED_PROCEDURES-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/generated-procedures/test.log",
+        "sdd-docs/formal-reasoning/logo/generated-procedures/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/generated-procedures/browser.log"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "Generated procedure checks",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/generated-procedures.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-GENERATED_PROCEDURES-STAGE-006": 1
+      },
+      "dependsOn": [
+        "LOGO-GENERATED_PROCEDURES-STAGE-006"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "92afe61d9f9f6567dcbdfb525d9c63fb49608cfd9fe21eb28a2231b8e0fb9928",
+        "sdd-docs/reviews/generated-procedures.md": "c736b90c1c984930c4110fa5004bd8f643b3d4597e3397735a486910b27e22bc",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "8ccf5c49fe93db93885f9d316a14c6e52cbcb05f398ebaaf8f61ce1da5d895bf",
+        "tests/logo.test.js": "6b854d354ee1076e74835222abfb929bada6d46a5122536a82dbe81fa98ad88e"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-GENERATED_PROCEDURES-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Generated procedure review",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/procedure-editing/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/procedure-editing/consistency.md": "8cc442c3518e760e985d7cbde437778daee52db9001f7aa91e4f26952f9af656",
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "d9da81aa18d3be30e33beb9fd4f9d7d8effd5f112e94e6fe8b18d0c5e3489115",
+        "tests/logo.test.js": "1edf9e0e24aa0681339b4006b94f02855cdd4dcce94258f9eb8c8a898e161a9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PROCEDURE_EDITING-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "Procedure editing consistency",
+      "suppliedRequirements": [
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/procedure-editing.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PROCEDURE_EDITING-STAGE-001": 1
+      },
+      "dependsOn": [
+        "LOGO-PROCEDURE_EDITING-STAGE-001"
+      ],
+      "fingerprints": {
+        "sdd-docs/abstractions/procedure-editing.md": "40e24c8b9146d7a527566a86b97ae7d36a5997f6942081201f16016d370f06b0",
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "d9da81aa18d3be30e33beb9fd4f9d7d8effd5f112e94e6fe8b18d0c5e3489115",
+        "tests/logo.test.js": "1edf9e0e24aa0681339b4006b94f02855cdd4dcce94258f9eb8c8a898e161a9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PROCEDURE_EDITING-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "Procedure editing transition model",
+      "suppliedRequirements": [
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/procedure-editing.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PROCEDURE_EDITING-STAGE-002": 1
+      },
+      "dependsOn": [
+        "LOGO-PROCEDURE_EDITING-STAGE-002"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/procedure-editing.md": "197216eac3749e1faa9d748dde77041d45418381bd18d6245719e260e25d9f60",
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "d9da81aa18d3be30e33beb9fd4f9d7d8effd5f112e94e6fe8b18d0c5e3489115",
+        "tests/logo.test.js": "1edf9e0e24aa0681339b4006b94f02855cdd4dcce94258f9eb8c8a898e161a9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PROCEDURE_EDITING-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "Procedure editing design",
+      "suppliedRequirements": [
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/procedure-editing.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PROCEDURE_EDITING-STAGE-003": 1
+      },
+      "dependsOn": [
+        "LOGO-PROCEDURE_EDITING-STAGE-003"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/procedure-editing.md": "bcc984b298be967f5fa709291eb65e51f099017be7179ec5f923f702b7933b6b",
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "d9da81aa18d3be30e33beb9fd4f9d7d8effd5f112e94e6fe8b18d0c5e3489115",
+        "tests/logo.test.js": "1edf9e0e24aa0681339b4006b94f02855cdd4dcce94258f9eb8c8a898e161a9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PROCEDURE_EDITING-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "Procedure editing plan",
+      "suppliedRequirements": [
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/procedure-editing.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PROCEDURE_EDITING-STAGE-004": 1
+      },
+      "dependsOn": [
+        "LOGO-PROCEDURE_EDITING-STAGE-004"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/procedure-editing.md": "5200ad947593553e3594f7af31d4f7fcb52cd2c82b07671b3a7893c530545caf",
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "d9da81aa18d3be30e33beb9fd4f9d7d8effd5f112e94e6fe8b18d0c5e3489115",
+        "tests/logo.test.js": "1edf9e0e24aa0681339b4006b94f02855cdd4dcce94258f9eb8c8a898e161a9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PROCEDURE_EDITING-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "Procedure editing implementation",
+      "suppliedRequirements": [
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/procedure-editing.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PROCEDURE_EDITING-STAGE-005": 1
+      },
+      "dependsOn": [
+        "LOGO-PROCEDURE_EDITING-STAGE-005"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/procedure-editing/browser-check.mjs": "3b0c1d315d95aced3fdc365fc081a1664fa69f81e08ada1009e1bd83550558fe",
+        "sdd-docs/formal-reasoning/logo/procedure-editing/browser.log": "b5a1532e92a4c8da928b7a5edf7ff5c66ec41a078d89c924c8fcfac271d0adc0",
+        "sdd-docs/formal-reasoning/logo/procedure-editing/test.log": "1da99a593841f951413a0de0ea2a1f89063dbf34c729b57d0482c873d7a7f54d",
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41",
+        "sdd-docs/tests/procedure-editing.md": "13e3be5fd9bff6a18b7b73b41c25c532ce319b6451714e2c868445e100585ee9",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "d9da81aa18d3be30e33beb9fd4f9d7d8effd5f112e94e6fe8b18d0c5e3489115",
+        "tests/logo.test.js": "1edf9e0e24aa0681339b4006b94f02855cdd4dcce94258f9eb8c8a898e161a9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PROCEDURE_EDITING-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/procedure-editing/test.log",
+        "sdd-docs/formal-reasoning/logo/procedure-editing/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/procedure-editing/browser.log"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "Procedure editing checks",
+      "suppliedRequirements": [
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/procedure-editing.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PROCEDURE_EDITING-STAGE-006": 1
+      },
+      "dependsOn": [
+        "LOGO-PROCEDURE_EDITING-STAGE-006"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41",
+        "sdd-docs/reviews/procedure-editing.md": "9e1e6c98fe2cd2acff77cab3a3536e712dcc6a6b0e72eef66d6677d05beda2e4",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/logo.js": "d9da81aa18d3be30e33beb9fd4f9d7d8effd5f112e94e6fe8b18d0c5e3489115",
+        "tests/logo.test.js": "1edf9e0e24aa0681339b4006b94f02855cdd4dcce94258f9eb8c8a898e161a9c"
+      },
+      "gaps": [
+        "Windows acceptance pending"
+      ],
+      "id": "LOGO-PROCEDURE_EDITING-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Remaining language increments",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Procedure editing review",
+      "suppliedRequirements": [
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/procedure-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/architecture/generated-procedures.md": "24a1634ede14792004a1997ebe06eb3a94fc53bfa8384202f34b29d4b1dac02c",
+        "sdd-docs/architecture/procedure-editing.md": "197216eac3749e1faa9d748dde77041d45418381bd18d6245719e260e25d9f60",
+        "sdd-docs/database/requirement-gates/LOGO-PROCEDURE-EDITING-001.json": "6bd834337656ae60b21d7c421a9b87fbc751929af8414a31eb6929f2bf1df264",
+        "sdd-docs/plans/procedure-consolidation.md": "92b65f37320a6bc04fce8ec514b07f9ca78f9ddb56ce4be6abd853fbb5455ffd",
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROCEDURE-CONSOLIDATION-PLAN",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/architecture/generated-procedures.md",
+        "sdd-docs/architecture/procedure-editing.md",
+        "sdd-docs/database/requirement-gates/LOGO-PROCEDURE-EDITING-001.json"
+      ],
+      "kind": "outcome",
+      "next": "sdd-implement",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Plan shared procedure source assembly and END installation.",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003",
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/procedure-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PROCEDURE-CONSOLIDATION-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-PROCEDURE-CONSOLIDATION-PLAN"
+      ],
+      "fingerprints": {
+        "dist/src/logo.js": "45438545872d6c057edfaa0357ba31e303ccf13f0b3dfa6db7b14012085259e1",
+        "dist/src/session.js": "e4fe47cdcd36df22781c2bee62dbd8b969a97f049224c89cbc0570ec49fca155",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/implementation/procedure-consolidation.md": "1443c2e2cf778da98c842ca768bbb086da4d40daadbc2ca392954548a8ea6ee6",
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41",
+        "src/logo.js": "45438545872d6c057edfaa0357ba31e303ccf13f0b3dfa6db7b14012085259e1",
+        "src/session.js": "e4fe47cdcd36df22781c2bee62dbd8b969a97f049224c89cbc0570ec49fca155"
+      },
+      "gaps": [
+        "Windows acceptance remains open.",
+        "Project-wide dependency coverage is incomplete."
+      ],
+      "id": "LOGO-PROCEDURE-CONSOLIDATION-IMPLEMENTATION",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/session.js",
+        "dist/src/logo.js",
+        "dist/src/session.js",
+        "scripts/build.mjs"
+      ],
+      "kind": "outcome",
+      "next": "sdd-test",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Share source assembly and END installation.",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003",
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/procedure-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PROCEDURE-CONSOLIDATION-IMPLEMENTATION": 1
+      },
+      "dependsOn": [
+        "LOGO-PROCEDURE-CONSOLIDATION-IMPLEMENTATION"
+      ],
+      "evidenceKind": "finite-execution",
+      "fingerprints": {
+        "dist/index.html": "8da36627b24353eb7f4b530cee8d3bf07679e2254f4fb333466d31a1e77266b9",
+        "dist/src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "dist/src/assist.js": "b1183ae8723cb70a1091a017412fe7a7630c768fcbb9fac5b5b0657596a0a48f",
+        "dist/src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "dist/src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "dist/src/logo.js": "45438545872d6c057edfaa0357ba31e303ccf13f0b3dfa6db7b14012085259e1",
+        "dist/src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "dist/src/session.js": "e4fe47cdcd36df22781c2bee62dbd8b969a97f049224c89cbc0570ec49fca155",
+        "dist/style.css": "97737eb22e9aedeb6bc6ea4b0011c3e3d2be33ea311e08279ef8c5c7fee70705",
+        "examples/edit-procedure.logo": "3239aa57d4f3225791cca71dd0f3bd20579f952b4588d49e990ad3e230535fdb",
+        "index.html": "8da36627b24353eb7f4b530cee8d3bf07679e2254f4fb333466d31a1e77266b9",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/automated-before.log": "a3285268b566de612205ef6115b3cfe9051cc28cc854eebffa3b2dc2064bdd8c",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/automated.log": "a24d44f8b9aa00fe0ada5412581b7d2cc8c96a82a7ff45f0dd0c85c9f8e2fc73",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/browser-loopback.log": "512abe540c56bc9a06b51a9cc1a41b24f16b8be179a73ee24a6f9f374042b89a",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/browser.log": "b5a1532e92a4c8da928b7a5edf7ff5c66ec41a078d89c924c8fcfac271d0adc0",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/build.log": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/delivery.txt": "6b129b4bc05699b0f66a219d7853d49fdb0cf4835efa17d235cfb0360cc67acd",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/inputs-before.sha256": "41d93d0ab94861a0d7a99637cea00b899bcd564799bf94ff1779cc68c0c6c380",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/toolchain.txt": "fc620d415660893d1680ed44241e5b73ed78d4de55fcd7f1d755f79d91e407f4",
+        "sdd-docs/formal-reasoning/logo/procedure-editing/browser-check.mjs": "3b0c1d315d95aced3fdc365fc081a1664fa69f81e08ada1009e1bd83550558fe",
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41",
+        "sdd-docs/tests/procedure-consolidation.md": "7a62b3f64628a6d3b3be3f51879b7ca045fd0ad43002808ac6eaedb668aa0ed4",
+        "src/app.js": "7dabca99997f25117a7050e450fe08d29a66c4292dc24a1687a085887b800075",
+        "src/assist.js": "b1183ae8723cb70a1091a017412fe7a7630c768fcbb9fac5b5b0657596a0a48f",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "45438545872d6c057edfaa0357ba31e303ccf13f0b3dfa6db7b14012085259e1",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "e4fe47cdcd36df22781c2bee62dbd8b969a97f049224c89cbc0570ec49fca155",
+        "style.css": "97737eb22e9aedeb6bc6ea4b0011c3e3d2be33ea311e08279ef8c5c7fee70705",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/cond.test.js": "4cca4dc57a0414c44e093b0facc21d05df3e90ddf9d02dca1359c817eb1645cb",
+        "tests/editor.test.js": "acadaa715ec0c2977119c09a30478634112935bf70c664888f0b35028729bdb2",
+        "tests/logo.test.js": "3e1fad33c82c5a62942cd6cf75c1a23d36cc77cdf31b773992de748078c7e7f0",
+        "tests/math.test.js": "8899c22ac917fffb57c58b5bbe79d176e34df40a84791820f34115771a203d23",
+        "tests/pane.test.js": "3a9fd92b786df70cd80900b0ce483f9fddcf10e245c2035082bfbfa83bf7a2d2",
+        "tests/session.test.js": "a863fb14f5785f4acc42d88bee1e2bfc6b75312d1a3f02180291eec77a1abc06",
+        "tests/values.test.js": "4e4a43e5d406f83bdf017fecb16f3202ee2a0a6ccd2bd47fc9cfd0d989a10c61"
+      },
+      "gaps": [
+        "Windows acceptance remains open.",
+        "Project-wide dependency coverage is incomplete."
+      ],
+      "id": "LOGO-PROCEDURE-CONSOLIDATION-TEST",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/session.js",
+        "dist/src/logo.js",
+        "dist/src/session.js",
+        "index.html",
+        "style.css",
+        "src/app.js",
+        "src/highlight.js",
+        "src/examples.js",
+        "src/assist.js",
+        "src/pane.js",
+        "dist/index.html",
+        "dist/style.css",
+        "dist/src/app.js",
+        "dist/src/highlight.js",
+        "dist/src/examples.js",
+        "dist/src/assist.js",
+        "dist/src/pane.js",
+        "scripts/build.mjs",
+        "package.json",
+        "tests/build.test.js",
+        "tests/cond.test.js",
+        "tests/editor.test.js",
+        "tests/logo.test.js",
+        "tests/math.test.js",
+        "tests/pane.test.js",
+        "tests/session.test.js",
+        "tests/values.test.js",
+        "examples/edit-procedure.logo",
+        "sdd-docs/formal-reasoning/logo/procedure-editing/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/automated-before.log",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/inputs-before.sha256",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/automated.log",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/build.log",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/browser.log",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/browser-loopback.log",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/toolchain.txt",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/delivery.txt"
+      ],
+      "kind": "test",
+      "next": "sdd-review",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Record 104 tests, static build and Linux Chrome loopback.",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003",
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/procedure-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PROCEDURE-CONSOLIDATION-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-PROCEDURE-CONSOLIDATION-TEST"
+      ],
+      "fingerprints": {
+        "README.md": "9530f58e858d94d7aab49db807dc9c75ba9eda6a5dfe5e02a8edbf03ff6cc7e6",
+        "dist/src/logo.js": "45438545872d6c057edfaa0357ba31e303ccf13f0b3dfa6db7b14012085259e1",
+        "dist/src/session.js": "e4fe47cdcd36df22781c2bee62dbd8b969a97f049224c89cbc0570ec49fca155",
+        "docs/architecture.md": "624ab2f96d63926e90ce917d8f12ef94a227cf0022f8febc2dcf62cb199444f3",
+        "docs/spec.md": "2fe94f6010d6a43d78bfbd7344c295847cd2200f30b2ff740fcacf5553c27ce1",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/README.md": "683c8893ad25ded3aa1acd90e448d4ed829ff33c500317c2029512713fc24c85",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/catalog-full.json": "60aa1a6cace0e8dc84d3ae83f0f3e23b001bb6a960940a022d27d0abc4cfa9c1",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/catalog.json": "36e0a4b87a630fe1e3e833b1c8f7d6e58399d747c247a11b71b49883389a54a7",
+        "sdd-docs/plans/all-commands.md": "03bfbefca3343ed3416a517705514710cbcf682116f379a32a97aea412a9ea75",
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41",
+        "sdd-docs/requirements/manual-command-inventory.md": "41561c89479edb4c16d343870ccb8a0c33b0bb191ce303e59a290b69f30662f0",
+        "sdd-docs/reviews/procedure-consolidation.md": "84fb89ff30732f1afbb50a0c5cd3e8695a2a4bc32a760de2abdfd4e6078dce44",
+        "src/logo.js": "45438545872d6c057edfaa0357ba31e303ccf13f0b3dfa6db7b14012085259e1",
+        "src/session.js": "e4fe47cdcd36df22781c2bee62dbd8b969a97f049224c89cbc0570ec49fca155"
+      },
+      "gaps": [
+        "Windows acceptance remains open.",
+        "Project-wide dependency coverage is incomplete."
+      ],
+      "id": "LOGO-PROCEDURE-CONSOLIDATION-REVIEW",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/session.js",
+        "dist/src/logo.js",
+        "dist/src/session.js",
+        "README.md",
+        "docs/spec.md",
+        "docs/architecture.md",
+        "sdd-docs/plans/all-commands.md",
+        "sdd-docs/requirements/manual-command-inventory.md",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/README.md",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/catalog.json",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/catalog-full.json"
+      ],
+      "kind": "outcome",
+      "next": "sdd-maintain",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review GEN and PED conformance for the maintenance change.",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003",
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/procedure-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-PROCEDURE-CONSOLIDATION-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-PROCEDURE-CONSOLIDATION-REVIEW"
+      ],
+      "fingerprints": {
+        "PLAN.md": "1b543c959b99b7a828608271eb6fb7ec88072f6fe1a856fb6d244bec8d216f39",
+        "sdd-docs/changes/procedure-consolidation.md": "b4c4e474dc0cffd6292c09f0407f0038781be83f5692090eb9640798ee9ff22d",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "c829564732a1f3919db99697fc5757530db832a3c83645aa63ed9d9094efa839",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/delivery.txt": "6b129b4bc05699b0f66a219d7853d49fdb0cf4835efa17d235cfb0360cc67acd",
+        "sdd-docs/requirements/logo.md": "a64fda56f555a635edf2e97d147004aa8fbdf3aa6b8a55d2574895d8e06c7b41"
+      },
+      "gaps": [
+        "Windows acceptance remains open.",
+        "Project-wide dependency coverage is incomplete."
+      ],
+      "id": "LOGO-PROCEDURE-CONSOLIDATION-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "PLAN.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/formal-reasoning/logo/procedure-consolidation/delivery.txt"
+      ],
+      "kind": "change",
+      "next": "Remaining historical increments and Windows acceptance",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the consolidation and retained acceptance gaps.",
+      "suppliedRequirements": [
+        "GEN-001",
+        "GEN-002",
+        "GEN-003",
+        "PED-001",
+        "PED-002",
+        "PED-003"
+      ]
     }
   ],
   "schemaVersion": 1

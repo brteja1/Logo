@@ -21,6 +21,10 @@ No full command support is claimed.
 Validate each executable group before its implementation. Resolve source gaps before dependent work.
 The source review still has open numeric, binding, editor, and device-boundary questions. Read the main text rather than guessing from index arity/output flags.
 Record unsupported commands as pending. A placeholder or no-op does not satisfy a command requirement.
-HOME, elementary setters and visibility, word/list operations, text output, arithmetic, logic and conditional branching are implemented as subsets. Read the current consolidation review. Remaining work includes names, return values, arrays, input, workspace operations, advanced display and debugging. Full acceptance remains open.
-
-Array data is implemented under ARR-001–005. SETASIZE belongs to workspace allocation and reinitialization. See [the array review](../reviews/arrays.md).
+Use the [implemented profile](../../docs/spec.md#implemented-profile) and
+the [manual inventory](../requirements/manual-command-inventory.md) to find
+the supported subsets. They cover dynamic bindings, procedure results,
+arrays, console input, workspace operations, snapshots and debugging.
+GEN-001–003 and PED-001–003 cover procedure generation and editing during
+execution. EDL, EDT and terminal editing controls remain open. Full
+historical and platform acceptance remain open.

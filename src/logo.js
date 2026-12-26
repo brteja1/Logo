@@ -2,7 +2,7 @@ const clockOrigin = performance.now();
 const aliases = {
   FD: 'FORWARD', BK: 'BACK', BACKWARD: 'BACK', RT: 'RIGHT', LT: 'LEFT',
   PU: 'PENUP', PD: 'PENDOWN', CS: 'CLEARSCREEN', WC: 'WIPECLEAN', HT: 'HIDETURTLE', ST: 'SHOWTURTLE', PR: 'PRINT', F: 'FIRST', L: 'LAST', BF: 'BUTFIRST', BL: 'BUTLAST', SE: 'SENTENCE',
-  IFT: 'IFTRUE', IFF: 'IFFALSE', SETT: 'SETTURTLE', DEFAR: 'DEFINEARRAY', PO: 'PRINTOUT', ER: 'ERASE', CO: 'CONTINUE'
+  IFT: 'IFTRUE', IFF: 'IFFALSE', SETT: 'SETTURTLE', DEFAR: 'DEFINEARRAY', PO: 'PRINTOUT', ER: 'ERASE', CO: 'CONTINUE', ED: 'EDIT'
 };
 const arity = { FORWARD: 1, BACK: 1, RIGHT: 1, LEFT: 1,
   PENUP: 0, PENDOWN: 0, CLEARSCREEN: 0, WIPECLEAN: 0, STOP: 0, REPEAT: 1, HOME: 0, SETX: 1, SETY: 1, SETXY: 2, SETHEADING: 1,
@@ -18,7 +18,7 @@ Object.assign(arity, { MAKE: 2, LOCAL: 1, OUTPUT: 1, GO: 1, TOPLEVEL: 0, SETTURT
 Object.assign(reporters, { THING: 1, XCOR: 0, YCOR: 0, HEADING: 0, HERE: 0, PENP: 0, SNAP: 0 });
 Object.assign(arity, { DEFINEARRAY: 3, STORE: 3 });
 Object.assign(reporters, { GET: 2, ASIZE: 1, CONTENTS: 0, TEXT: 1, BURIED: 0, REQUEST: 0, TYPEIN: 0, CLOCK: 0, DATE: 0, TIME: 0, LEVEL: 0, RUN: 1, ERLIN: 0, ERPRO: 0 });
-Object.assign(arity, { PRINTOUT: 1, ERASE: 1, BURY: 1, POTS: 0, SETASIZE: 1, WAIT: 1, HELLO: 0, GOODBYE: 0, RUN: 1, TRACE: 1, STEP: 1, PAUSE: 0, CONTINUE: 0, DEBUG: 0, ERSET: 1, ERCLR: 0, ERRET: 1 });
+Object.assign(arity, { PRINTOUT: 1, ERASE: 1, BURY: 1, POTS: 0, SETASIZE: 1, WAIT: 1, HELLO: 0, GOODBYE: 0, RUN: 1, TRACE: 1, STEP: 1, PAUSE: 0, CONTINUE: 0, DEBUG: 0, ERSET: 1, ERCLR: 0, ERRET: 1, EDIT: 1, ERL: 1, POL: 1, POT: 0 });
 const workspaceCommands = new Set(['PRINTOUT', 'ERASE', 'BURY', 'POTS', 'TRACE', 'STEP']);
 const groupedArrays = { DEFINEARRAY: [3, 5], STORE: [3, 5], GET: [2, 4] };
 function checkArrayArity(name, count, line) {
@@ -166,6 +166,14 @@ export class LogoError extends Error {
 }
 const fail = (message, line) => { throw new LogoError(message, line); };
 
+function isDefinitionRow(source) {
+  return /^(?:TO(?:\s|$)|END$|\d+(?:\s|$))/i.test(source);
+}
+
+function procedureSource(header, rows = []) {
+  return [header, ...rows, 'END'].join('\n');
+}
+
 // Compilation is separate from execution so syntax errors have no drawing effects.
 export function compile(source, active = new Map(), runMode) {
   // Copy records so prompt compilation cannot mutate the active program.
@@ -204,11 +212,16 @@ export function compile(source, active = new Map(), runMode) {
         text = numbered[2];
       }
     }
+    if (label !== undefined && isDefinitionRow(text)) {
+      current.rows.push({ text, line, label, definition: true });
+      continue;
+    }
     brackets += (text.match(/\[/g) ?? []).length - (text.match(/\]/g) ?? []).length;
     (current ? current.rows : main).push({ text, line, label });
   }
   if (current) fail(`Missing END for ${current.name}.`, current.line);
   function commands(rows) {
+    const definitions = new Map(rows.filter(row => row.definition).map(row => [row.line, row.text]));
     const tokens = rows.flatMap(({ text, line }) =>
       [...text.matchAll(/\"[^\s\[\]()]*|[\[\]()+\-*/\\=<>]|[^\s\[\]()+\-*/\\=<>]+/g)].map(m => ({ text: m[0], line, start: m.index, end: m.index + m[0].length })));
     let cursor = 0;
@@ -328,6 +341,12 @@ export function compile(source, active = new Map(), runMode) {
         if (stop.onElse && tokens[cursor].text === 'ELSE') break;
         if (stop.onParen && tokens[cursor].text === ')') break;
         if (tokens[cursor].text === ']' && (activeLine !== null || stop.onElse || stop.onParen)) break;
+        const sourceLine = tokens[cursor].line;
+        if (definitions.has(sourceLine)) {
+          while (tokens[cursor]?.line === sourceLine) cursor++;
+          result.push({ name: 'define-row', args: [], line: sourceLine, source: definitions.get(sourceLine) });
+          continue;
+        }
         let { text: token, line } = tokens[cursor++];
         const grouped = token === '(';
         if (grouped) token = tokens[cursor++]?.text;
@@ -337,6 +356,17 @@ export function compile(source, active = new Map(), runMode) {
         }
         if (token === 'ELSE') fail('ELSE needs a matching IF.', line);
         if (token === 'THEN') fail('THEN needs a matching IF.', line);
+        const part = tokens[cursor];
+        if (part?.line === line) {
+          const longName = token + ' ' + part.text;
+          const shortName = {
+            'ERASE LINE': 'ERL', 'PRINTOUT LINE': 'POL', 'PRINTOUT TITLE': 'POT'
+          }[longName];
+          if (shortName) {
+            token = shortName;
+            cursor++;
+          }
+        }
         const name = aliases[token] ?? token;
         const count = own(arity, name) ? arity[name] : procedures.get(name)?.inputs.length;
         if (count === undefined) fail(`Unknown command ${token}.`, line);
@@ -350,6 +380,10 @@ export function compile(source, active = new Map(), runMode) {
             if (!args.length || tokens[cursor++]?.text !== ')') fail('Missing command input or closing parenthesis.', line);
             if (own(groupedArrays, name)) checkArrayArity(name, args.length, line);
           }
+        } else if (name === 'EDIT') {
+          const target = tokens[cursor++];
+          if (target?.line !== line || !namePattern.test(target.text)) fail('EDIT needs an unquoted procedure name.', line);
+          args.push({ literal: target.text });
         } else if (name === 'ERSET') {
           const token = tokens[cursor++];
           if (token?.line !== line || !namePattern.test(token.text)) fail('ERSET needs an unquoted procedure name.', line);
@@ -599,7 +633,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
   const titleOf = procedure => ['TO', procedure.name, ...procedure.inputs.map(key => ':' + key)].join(' ');
   const rowsOf = procedure => procedure.rows.map(row =>
     row.label === undefined ? row.text : `${row.label} ${row.text}`);
-  const definitionOf = procedure => [titleOf(procedure), ...rowsOf(procedure), 'END'].join('\n');
+  const definitionOf = procedure => procedureSource(titleOf(procedure), rowsOf(procedure));
   const arrayDescriptor = ([key, array]) =>
     `${key} SIZE ${array.dimensions.join(' ')} TYPE ${['INTEGER', 'FLOATING POINT', 'POINTER'][array.type]}`;
   const printWorkspace = (selector, input, line) => {
@@ -765,6 +799,88 @@ export function* execute(program, state = createState(), emit = () => {}) {
     }
     return readBinding(arg.ref, line);
   }
+  let pendingDefinition = null;
+  function openDefinition(line) {
+    if (pendingDefinition && !frames.includes(pendingDefinition.owner)) pendingDefinition = null;
+    if (pendingDefinition) fail('A procedure definition or edit is already open.', line);
+    return currentCall();
+  }
+  function ownedDefinition(line) {
+    if (!pendingDefinition || pendingDefinition.owner !== currentCall()) {
+      fail('No procedure definition or edit is open in this call.', line);
+    }
+    return pendingDefinition;
+  }
+  function checkDefinitionLength(length, line) {
+    if (length > 100000) fail('Generated procedure source limit reached (100000 characters).', line);
+  }
+  function editProcedure(name, line) {
+    const owner = openDefinition(line);
+    const original = namedProcedure(name, line);
+    if (original.rows.some(row => row.label === undefined || row.label > 32767)) {
+      fail('EDIT needs a procedure with numbered rows from 1 to 32767.', line);
+    }
+    const header = titleOf(original);
+    const numbered = rowsOf(original);
+    const length = procedureSource(header, numbered).length;
+    checkDefinitionLength(length, line);
+    const rows = new Map(original.rows.map((row, index) => [row.label, numbered[index]]));
+    pendingDefinition = { owner, name, header, rows, length, original };
+  }
+  function editDetail(command, input, line) {
+    const candidate = ownedDefinition(line);
+    if (command === 'POT') {
+      emit({ type: 'text', text: candidate.header + '\n' });
+      return;
+    }
+    const label = arrayInteger(input, `${command} needs an integer line number.`, line);
+    if (label < 1 || label > 32767) fail('Line number must be between 1 and 32767.', line);
+    const row = candidate.rows.get(label);
+    if (!row) fail(`No numbered row ${label}.`, line);
+    if (command === 'POL') emit({ type: 'text', text: row + '\n' });
+    else {
+      candidate.rows.delete(label);
+      candidate.length -= row.length + 1;
+    }
+  }
+  function installDefinition({ name, header, rows, original }, line) {
+    pendingDefinition = null;
+    let workspace = procedures;
+    if (original) {
+      if (procedures.get(name) !== original) fail(`Procedure ${name} changed during EDIT.`, line);
+      workspace = new Map(procedures);
+      workspace.delete(name);
+    }
+    const numbered = [...rows.keys()].sort((a, b) => a - b).map(label => rows.get(label));
+    const candidate = compile(procedureSource(header, numbered), workspace);
+    const updated = candidate.procedures.get(name);
+    procedures.set(name, original ? { ...original, ...updated } : updated);
+  }
+  function defineRow(source, line) {
+    if (/^TO(?:\s|$)/i.test(source)) {
+      const owner = openDefinition(line);
+      const headerSource = procedureSource(source);
+      const title = compile(headerSource, procedures);
+      const name = source.split(/\s+/)[1].toUpperCase();
+      pendingDefinition = {
+        owner, name, header: titleOf(title.procedures.get(name)), rows: new Map(), length: headerSource.length
+      };
+      return;
+    }
+    const candidate = ownedDefinition(line);
+    if (source.toUpperCase() === 'END') {
+      installDefinition(candidate, line);
+      return;
+    }
+    const match = /^(\d+)\s+(\S.*)$/.exec(source);
+    const label = Number(match?.[1]);
+    if (!match || label < 1 || label > 32767) fail('A generated row needs a line number from 1 to 32767 and an instruction.', line);
+    const previous = candidate.rows.get(label);
+    const length = candidate.length - (previous ? previous.length + 1 : 0) + source.length + 1;
+    checkDefinitionLength(length, line);
+    candidate.rows.set(label, source);
+    candidate.length = length;
+  }
   function* pauseConsole(line) {
     const base = frames.length;
     for (;;) {
@@ -860,10 +976,20 @@ export function* execute(program, state = createState(), emit = () => {}) {
           return Number(value);
         });
       }
-      if (name === 'RUN') {
+      if (name === 'define-row') {
+        defineRow(command.source, line);
+      } else if (name === 'EDIT') {
+        editProcedure(args[0], line);
+      } else if (name === 'ERL' || name === 'POL' || name === 'POT') {
+        editDetail(name, args[0], line);
+      } else if (name === 'RUN') {
         if (frames.length + runValueDepth >= 256) fail('Host execution depth limit reached (256).', line);
-        const body = compile(runSource(args[0], line), procedures, 'command');
-        frames.push({ body, pc: 0, inputs: new Map(), kind: 'run' });
+        const source = runSource(args[0], line).trim();
+        if (isDefinitionRow(source)) defineRow(source, line);
+        else {
+          const body = compile(source, procedures, 'command');
+          frames.push({ body, pc: 0, inputs: new Map(), kind: 'run' });
+        }
       } else if (name === 'PAUSE') {
         const call = frames[base];
         if (base === 0 || call.kind !== 'call') fail('PAUSE needs a procedure call.', line);

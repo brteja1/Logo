@@ -46,7 +46,7 @@ The compiler retains source line locations. It creates command objects with a ca
 
 Aliases become canonical command names. Reserved names, duplicate definitions, invalid inputs, malformed brackets, unknown commands and unsupported values produce `LogoError` diagnostics. Instruction-list parsing limits nesting to 128.
 
-This compiler is specific to the implemented profile. It is not a parser for the complete AIM-313 grammar. Words, lists and reporter expressions use the validated value design. Arithmetic and conditional parsing use the MTH and CND contracts. General variables and procedure return values need later design increments.
+This compiler accepts the implemented profile. Words, lists and reporter expressions use the validated value design. Arithmetic and conditional parsing use the MTH and CND contracts. Dynamic bindings and procedure results follow the BND and RES contracts.
 
 ## Execution model
 
@@ -59,6 +59,12 @@ Frames contain a command body, program counter, input map and kind. Each call fr
 Procedure calls push call frames. Body completion pops a frame. Repeat completion either resets its program counter or pops it. STOP removes active repeat frames and the nearest call frame. The total frame limit is 256. Loop execution does not expand a body into count-sized storage.
 
 Movement computes and validates the destination before it emits a line or commits coordinates. Drawing callbacks receive `{ type: 'line', from, to }` or `{ type: 'clear' }`. Text output uses `{ type: 'text', text }`. The browser provides the callback used in production. Errors retain earlier completed effects.
+
+Programmatic TO and EDIT use one pending definition owned by a call.
+END compiles its numbered rows in label order, then installs the compiled
+record. An edit checks that the original record is still installed and
+retains its workspace flags. Existing frames retain their compiled bodies.
+Read the [procedure consolidation review](../sdd-docs/reviews/procedure-consolidation.md).
 
 The existing [stack mapping](../sdd-docs/formal-reasoning/logo/core/catalog-lookups.md) maps array-end push/pop to the catalog Stack operations through sequence reversal. Dynamic name lookup comes from the language contract. No compiled theorem witness or proof of full interpreter correctness is claimed.
 
@@ -98,7 +104,7 @@ Before-unload protection requests a browser warning for dirty source. Source and
 
 The project uses native ES modules and Node.js 22 or later. `npm test` runs the interpreter, editor, values, session, pane, arithmetic, conditional and build checks. `npm run build` recreates `dist/` and copies HTML, CSS and seven runtime JavaScript modules. No package installation, bundler or TypeScript compilation is required by the current implementation.
 
-Relative asset paths support a GitHub Pages repository path. Serve `dist/` over HTTP for local operation. Production publication and hosted acceptance remain pending. Observability tools and SDD evidence are development tools and are excluded from production assets.
+Relative asset paths support a GitHub Pages repository path. Serve `dist/` over HTTP for local operation. The [deployment review](../sdd-docs/reviews/deploy.md) identifies the publication that passed hosted checks. Production assets exclude observability tools and SDD evidence.
 
 The separate programming-language-semantics checkout is not a runtime component. Its language analysis support does not provide Logo execution.
 
@@ -112,9 +118,7 @@ Read [the consolidation review](../sdd-docs/reviews/implementation-consolidation
 
 ## Design work still required
 
-The [remaining command plan](../sdd-docs/plans/all-commands.md) governs later increments. Resolve remaining historical expression, numeric-precision and scope gaps before their later increments. Arrays, procedure return values, console input, workspace operations, display snapshots and debugging need their own validated contracts and representation choices.
-
-Pending input must retain a Stop path. Display snapshots need explicit ownership and lifetime rules. New features must retain current file protection, layout and cancellation behavior. Their final APIs and representations are not selected here.
+The [remaining command plan](../sdd-docs/plans/all-commands.md) governs later increments. Resolve the remaining historical expression, numeric precision and scope questions before the affected increments. Retain file protection, layout and cancellation behavior.
 
 ## Data and text output
 
@@ -129,8 +133,8 @@ The [compact toolbar design](../sdd-docs/architecture/toolbar.md) maps TBR-001â€
 
 The toolbar uses one expanded class and matching aria-expanded state at every width.
 The previous 480-pixel inline-mode listener is removed under TBC-001.
-Only the Close icon remains in the modal header under EDX-001.
-The existing internal Apply transaction is still used by main-toolbar Run.
+The modal header has Apply and Close under APL-001 and API-001.
+Main-toolbar Run also uses the Apply transaction.
 
 Arithmetic uses bounded integers and explicit numeric-word conversion.
 Floating results use host arithmetic and profile formatting.

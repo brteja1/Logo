@@ -223,3 +223,20 @@ increment. Error handlers and Windows acceptance remain open.
 Runtime error handlers: LOGO-RECOVERY-001 passed. Linux suite, build and
 Chromium passed. See logo/error-recovery/. Historical error metadata,
 control keys and Windows acceptance remain open.
+
+Generated procedures: LOGO-GENERATED-001 passed. Linux suite, build
+and Chromium passed. See logo/generated-procedures/. Existing procedure
+editing and Windows acceptance remain open.
+
+Procedure editing: gate LOGO-PROCEDURE-EDITING-001 passed. The Linux
+suite, build and interpreter example passed. The loopback browser
+check was blocked. See logo/procedure-editing/. Windows remains open.
+
+## Procedure consolidation
+
+Read [the change record](../changes/procedure-consolidation.md) and
+[the evidence index](logo/procedure-consolidation/README.md). Use the
+applicable SDD maintenance and implementation stages for later changes.
+Check the database and current gate before reusing these results.
+GEN-001–003 and PED-001–003 retain the existing contract. The Linux
+suite, build and focused Chrome check passed. Windows remains open.

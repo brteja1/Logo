@@ -184,3 +184,19 @@ increment must include a runnable example. See sdd-docs/reviews/debug.md.
 
 Runtime error handlers: ERR-001–004 are implemented. Read
 sdd-docs/reviews/error-recovery.md and run examples/error-recovery.logo.
+
+Generated procedures: GEN-001–003 are implemented. See
+sdd-docs/reviews/generated-procedures.md. Editing existing procedures
+remains open.
+
+Procedure editing: PED-001–003 are implemented for numbered definitions.
+See sdd-docs/reviews/procedure-editing.md. Edit buffer commands and
+title edits remain open. Chromium and Windows checks remain open.
+
+## Procedure consolidation
+
+The [consolidation plan](sdd-docs/plans/procedure-consolidation.md) and
+[review](sdd-docs/reviews/procedure-consolidation.md) record the shared
+procedure source and END paths. Continue under the
+[remaining command plan](sdd-docs/plans/all-commands.md). Windows acceptance
+and the remaining historical commands stay open.
