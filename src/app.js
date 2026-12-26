@@ -212,7 +212,7 @@ element('file').onchange = () => transaction(async () => {
 element('reset').onclick = () => transaction(async () => {
   if (!await protect()) return;
   generation++; runner?.return(); runner = null;
-  saveNotice = null; session.reset(); Object.assign(state, createState(), { wrap: state.wrap });
+  saveNotice = null; session.reset(); Object.assign(state, createState(), { wrap: state.wrap, globals: new Map() });
   lines.length = 0;
   prompt.value = ''; editor.value = ''; editor.setSelectionRange(0, 0);
   editor.scrollTop = editor.scrollLeft = 0;

@@ -169,3 +169,38 @@ test('wrap mode switch normalizes without a line and retains flags', async () =>
   assert.equal(state.heading,30); assert.equal(state.penDown,false); assert.equal(state.visible,false);
   setWrap(state,false); assert.equal(state.x,50);
 });
+
+
+test('MAKE and THING share globals across executions', () => {
+  const state = createState(), events = [];
+  for (const source of ['MAKE "N 12', 'PRINT THING "N FD :N']) {
+    for (const _ of execute(compile(source), state, event => events.push(event))) {}
+  }
+  assert.equal(state.y, 12);
+  assert.equal(events[0].text, '12\n');
+});
+test('LOCAL shadows inputs and globals and MAKE updates caller locals', () => {
+  const source = `TO CHILD
+MAKE "N 7
+END
+TO PARENT :N
+LOCAL "N
+MAKE "N 3
+CHILD
+PRINT :N
+END
+MAKE "N 1
+PARENT 2
+PRINT :N`;
+  assert.deepEqual(run(source).events.map(e => e.text), ['7\n', '1\n']);
+});
+test('repeated LOCAL hides the prior value and rejects unassigned reads', () => {
+  assert.throws(() => run('TO P :N\nLOCAL "N MAKE "N 3 LOCAL "N PRINT :N\nEND\nP 2'), /No value/);
+  assert.throws(() => run('LOCAL "N'), /needs a procedure/);
+  assert.throws(() => run('MAKE [N] 1'), /identifier word/);
+  assert.throws(() => run('PRINT THING "ABSENT'), /No value/);
+});
+test('locals disappear after STOP and unbound MAKE in a call creates a global', () => {
+  assert.equal(run('TO P\nLOCAL "N MAKE "N 3 MAKE "OTHER 5 STOP\nEND\nP FD :OTHER').state.y, 5);
+  assert.throws(() => run('TO P\nLOCAL "N MAKE "N 3 STOP\nEND\nP PRINT :N'), /No value/);
+});

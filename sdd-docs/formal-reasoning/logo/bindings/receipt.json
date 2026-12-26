@@ -1,0 +1,13 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "85703b5dc965c316a41086e3310b4331001b0fc10c9fd5d259e58d4163c6a73c"
+  },
+  "method": "Direct whole-clause impact review and binding transition witnesses; same-agent review",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/bindings/consistency.md",
+    "sdd-docs/formal-reasoning/logo/bindings/catalog.json"
+  ],
+  "blockingGaps": []
+}

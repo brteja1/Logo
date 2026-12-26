@@ -19057,6 +19057,301 @@
       "suppliedRequirements": [
         "USR-042"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/bindings.md",
+      "assumedRequirements": [
+        "BND-004",
+        "BND-005",
+        "BND-006"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/bindings.md": "235e8063619c02b8a9114e186b1704e74fd73deaf117f06856de80314a37f5c9",
+        "sdd-docs/requirements/logo.md": "85703b5dc965c316a41086e3310b4331001b0fc10c9fd5d259e58d4163c6a73c",
+        "src/app.js": "d0ddc8ab1b7a567c50a68d032d4d2663df7077dcd581547fe318e28a01e4fd18",
+        "src/logo.js": "79ecc872e13c1f3402cd12426645985ce4c1f9b8b0dd3f4f9637dc362ba9b130",
+        "tests/logo.test.js": "c3ee403dc5df0ca0168baa848475bb411939934254ee0f2d26bd6db4eed11c5b"
+      },
+      "gaps": [
+        "Browser and Windows checks pending",
+        "Procedure results, control and graphics remain open",
+        "Stage note ordering error recorded"
+      ],
+      "id": "LOGO-BINDINGS-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/requirements/bindings.md"
+      ],
+      "kind": "outcome",
+      "next": "Continue remaining command increments",
+      "revision": 1,
+      "stage": "sdd-specify",
+      "status": "draft",
+      "summary": "Binding increment with remaining browser, Windows and later command work.",
+      "suppliedRequirements": [
+        "USR-043",
+        "BND-001",
+        "BND-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/bindings.md",
+      "assumedRequirements": [
+        "BND-004",
+        "BND-005",
+        "BND-006"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/abstractions/bindings.md": "e195dc2f37d55b0a6c3822412de8494e35841371e21203ee33f10ea92ef7f4bb",
+        "sdd-docs/requirements/logo.md": "85703b5dc965c316a41086e3310b4331001b0fc10c9fd5d259e58d4163c6a73c",
+        "src/app.js": "d0ddc8ab1b7a567c50a68d032d4d2663df7077dcd581547fe318e28a01e4fd18",
+        "src/logo.js": "79ecc872e13c1f3402cd12426645985ce4c1f9b8b0dd3f4f9637dc362ba9b130",
+        "tests/logo.test.js": "c3ee403dc5df0ca0168baa848475bb411939934254ee0f2d26bd6db4eed11c5b"
+      },
+      "gaps": [
+        "Browser and Windows checks pending",
+        "Procedure results, control and graphics remain open",
+        "Stage note ordering error recorded"
+      ],
+      "id": "LOGO-BINDINGS-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/abstractions/bindings.md"
+      ],
+      "kind": "outcome",
+      "next": "Continue remaining command increments",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "Binding increment with remaining browser, Windows and later command work.",
+      "suppliedRequirements": [
+        "USR-043",
+        "BND-001",
+        "BND-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/bindings.md",
+      "assumedRequirements": [
+        "BND-004",
+        "BND-005",
+        "BND-006"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/architecture/bindings.md": "1b64e7fffeea760f4c1b8f91772e1b048a677e30958368fe90944976f5c451be",
+        "sdd-docs/requirements/logo.md": "85703b5dc965c316a41086e3310b4331001b0fc10c9fd5d259e58d4163c6a73c",
+        "src/app.js": "d0ddc8ab1b7a567c50a68d032d4d2663df7077dcd581547fe318e28a01e4fd18",
+        "src/logo.js": "79ecc872e13c1f3402cd12426645985ce4c1f9b8b0dd3f4f9637dc362ba9b130",
+        "tests/logo.test.js": "c3ee403dc5df0ca0168baa848475bb411939934254ee0f2d26bd6db4eed11c5b"
+      },
+      "gaps": [
+        "Browser and Windows checks pending",
+        "Procedure results, control and graphics remain open",
+        "Stage note ordering error recorded"
+      ],
+      "id": "LOGO-BINDINGS-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/architecture/bindings.md"
+      ],
+      "kind": "outcome",
+      "next": "Continue remaining command increments",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "Binding increment with remaining browser, Windows and later command work.",
+      "suppliedRequirements": [
+        "USR-043",
+        "BND-001",
+        "BND-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/bindings.md",
+      "assumedRequirements": [
+        "BND-004",
+        "BND-005",
+        "BND-006"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/plans/bindings.md": "d51ef3b87c6da0308c743594215fdc0cd00c1a40b425c20b619807e79bb11657",
+        "sdd-docs/requirements/logo.md": "85703b5dc965c316a41086e3310b4331001b0fc10c9fd5d259e58d4163c6a73c",
+        "src/app.js": "d0ddc8ab1b7a567c50a68d032d4d2663df7077dcd581547fe318e28a01e4fd18",
+        "src/logo.js": "79ecc872e13c1f3402cd12426645985ce4c1f9b8b0dd3f4f9637dc362ba9b130",
+        "tests/logo.test.js": "c3ee403dc5df0ca0168baa848475bb411939934254ee0f2d26bd6db4eed11c5b"
+      },
+      "gaps": [
+        "Browser and Windows checks pending",
+        "Procedure results, control and graphics remain open",
+        "Stage note ordering error recorded"
+      ],
+      "id": "LOGO-BINDINGS-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/plans/bindings.md"
+      ],
+      "kind": "outcome",
+      "next": "Continue remaining command increments",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "Binding increment with remaining browser, Windows and later command work.",
+      "suppliedRequirements": [
+        "USR-043",
+        "BND-001",
+        "BND-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/bindings.md",
+      "assumedRequirements": [
+        "BND-004",
+        "BND-005",
+        "BND-006"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/implementation/bindings.md": "2b9d54641718e1bf133fd098673e2dda02950924569a38ef1c5444fc858879cd",
+        "sdd-docs/requirements/logo.md": "85703b5dc965c316a41086e3310b4331001b0fc10c9fd5d259e58d4163c6a73c",
+        "src/app.js": "d0ddc8ab1b7a567c50a68d032d4d2663df7077dcd581547fe318e28a01e4fd18",
+        "src/logo.js": "79ecc872e13c1f3402cd12426645985ce4c1f9b8b0dd3f4f9637dc362ba9b130",
+        "tests/logo.test.js": "c3ee403dc5df0ca0168baa848475bb411939934254ee0f2d26bd6db4eed11c5b"
+      },
+      "gaps": [
+        "Browser and Windows checks pending",
+        "Procedure results, control and graphics remain open",
+        "Stage note ordering error recorded"
+      ],
+      "id": "LOGO-BINDINGS-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/implementation/bindings.md"
+      ],
+      "kind": "outcome",
+      "next": "Continue remaining command increments",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "Binding increment with remaining browser, Windows and later command work.",
+      "suppliedRequirements": [
+        "USR-043",
+        "BND-001",
+        "BND-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/bindings.md",
+      "assumedRequirements": [
+        "BND-004",
+        "BND-005",
+        "BND-006"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "85703b5dc965c316a41086e3310b4331001b0fc10c9fd5d259e58d4163c6a73c",
+        "sdd-docs/tests/bindings.md": "2deb50a2a5384857dcc0c4cdc14b510a8067bbea2d4dd98084c9c9f2149d1e18",
+        "src/app.js": "d0ddc8ab1b7a567c50a68d032d4d2663df7077dcd581547fe318e28a01e4fd18",
+        "src/logo.js": "79ecc872e13c1f3402cd12426645985ce4c1f9b8b0dd3f4f9637dc362ba9b130",
+        "tests/logo.test.js": "c3ee403dc5df0ca0168baa848475bb411939934254ee0f2d26bd6db4eed11c5b"
+      },
+      "gaps": [
+        "Browser and Windows checks pending",
+        "Procedure results, control and graphics remain open",
+        "Stage note ordering error recorded"
+      ],
+      "id": "LOGO-BINDINGS-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/tests/bindings.md"
+      ],
+      "kind": "outcome",
+      "next": "Continue remaining command increments",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "Binding increment with remaining browser, Windows and later command work.",
+      "suppliedRequirements": [
+        "USR-043",
+        "BND-001",
+        "BND-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/bindings.md",
+      "assumedRequirements": [
+        "BND-004",
+        "BND-005",
+        "BND-006"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "85703b5dc965c316a41086e3310b4331001b0fc10c9fd5d259e58d4163c6a73c",
+        "sdd-docs/reviews/bindings.md": "1367a2c67ac1a2d9c9e7e52f41b3a2538c4d0c3d18c2403a825129ef02d3f56d",
+        "src/app.js": "d0ddc8ab1b7a567c50a68d032d4d2663df7077dcd581547fe318e28a01e4fd18",
+        "src/logo.js": "79ecc872e13c1f3402cd12426645985ce4c1f9b8b0dd3f4f9637dc362ba9b130",
+        "tests/logo.test.js": "c3ee403dc5df0ca0168baa848475bb411939934254ee0f2d26bd6db4eed11c5b"
+      },
+      "gaps": [
+        "Browser and Windows checks pending",
+        "Procedure results, control and graphics remain open",
+        "Stage note ordering error recorded"
+      ],
+      "id": "LOGO-BINDINGS-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/reviews/bindings.md"
+      ],
+      "kind": "outcome",
+      "next": "Continue remaining command increments",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Binding increment with remaining browser, Windows and later command work.",
+      "suppliedRequirements": [
+        "USR-043",
+        "BND-001",
+        "BND-002"
+      ]
     }
   ],
   "schemaVersion": 1

@@ -13,6 +13,9 @@ const reporters = { COUNT: 1, FIRST: 1, LAST: 1, BUTFIRST: 1, BUTLAST: 1,
 Object.assign(arity, { PRINT: 1, TYPE: 1, FPRINT: 1 });
 const variable = new Set(['WORD', 'SENTENCE', 'LIST', 'FPUT', 'LPUT', 'PRINT', 'TYPE', 'SUM', 'PRODUCT']);
 const oneOrMore = new Set(['SUM', 'PRODUCT']);
+Object.assign(arity, { MAKE: 2, LOCAL: 1 });
+Object.assign(reporters, { THING: 1 });
+const UNASSIGNED = Symbol('unassigned local');
 const MAX_INT = 2147483647;
 const word = value => !Array.isArray(value);
 const textOf = value => String(value);
@@ -385,6 +388,20 @@ function moveTo(state, x, y, emit) {
 }
 export function* execute(program, state = createState(), emit = () => {}) {
   const frames = [{ body: program.main, pc: 0, inputs: new Map(), kind: 'call', testBox: false }];
+  if (!state.globals) Object.defineProperty(state, 'globals', { value: new Map(), writable: true });
+  const bindingName = (value, line) => {
+    if (!word(value) || !namePattern.test(String(value).toUpperCase())) fail('Name must be an identifier word.', line);
+    return String(value).toUpperCase();
+  };
+  const bindingMap = name => {
+    for (let n = frames.length - 1; n >= 0; n--) if (frames[n].inputs.has(name)) return frames[n].inputs;
+    return state.globals;
+  };
+  const readBinding = (name, line) => {
+    const map = bindingMap(name);
+    if (!map.has(name) || map.get(name) === UNASSIGNED) fail(`No value for :${name}.`, line);
+    return map.get(name);
+  };
   const currentCall = () => {
     for (let n = frames.length - 1; n >= 0; n--) if (frames[n].kind === 'call') return frames[n];
     return frames[0];
@@ -399,11 +416,12 @@ export function* execute(program, state = createState(), emit = () => {}) {
   const valueOf = (arg, line) => {
     if ('number' in arg) return arg.number;
     if ('literal' in arg) return arg.literal;
-    if ('reporter' in arg) return report(arg.reporter, arg.args.map(a => valueOf(a, line)), line);
-    for (let n = frames.length - 1; n >= 0; n--) {
-      if (frames[n].inputs.has(arg.ref)) return frames[n].inputs.get(arg.ref);
+    if ('reporter' in arg) {
+      const values = arg.args.map(a => valueOf(a, line));
+      if (arg.reporter === 'THING') return readBinding(bindingName(values[0], line), line);
+      return report(arg.reporter, values, line);
     }
-    fail(`No value for :${arg.ref}.`, line);
+    return readBinding(arg.ref, line);
   };
   while (frames.length) {
     const frame = frames.at(-1);
@@ -422,7 +440,15 @@ export function* execute(program, state = createState(), emit = () => {}) {
         return Number(value);
       });
     }
-    if (name === 'REPEAT') {
+    if (name === 'MAKE') {
+      const key = bindingName(args[0], line);
+      bindingMap(key).set(key, args[1]);
+    } else if (name === 'LOCAL') {
+      const key = bindingName(args[0], line);
+      const call = currentCall();
+      if (call === frames[0]) fail('LOCAL needs a procedure call.', line);
+      call.inputs.set(key, UNASSIGNED);
+    } else if (name === 'REPEAT') {
       const count = args[0];
       if (!Number.isSafeInteger(count) || count < 0) fail('REPEAT count must be a nonnegative safe integer.', line);
       if (count > 0) {

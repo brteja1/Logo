@@ -148,3 +148,5 @@ USR-040 and HNT-001 remove the smaller static #editor-keys help paragraph and re
 USR-041 and SAV-001–003 remove the #retained completion dialog. Native completed writes show Saved at the top left; fallback downloads show Download started and retain dirty source protection. Gate LOGO-SAVE-STATUS-001 passed. 66 automated tests, build and ten Linux browser checks pass. Read sdd-docs/reviews/save-status.md and sdd-docs/formal-reasoning/logo/save-status/README.md from the root. Windows remains open. No commit or push requested.
 
 Viewport Wrap setting: implemented USR-042. See sdd-docs/reviews/viewport-wrap.md for checks and limits. Windows acceptance remains open.
+
+Names and scope, 2026-12-27: BND-001–006 implemented. Read sdd-docs/reviews/bindings.md. Automated tests and build pass. Browser and Windows remain open. Procedure results, control and graphics are still requested and incomplete.

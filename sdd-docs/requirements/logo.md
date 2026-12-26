@@ -835,3 +835,42 @@ VWP-003: With Wrap on, use the square from -200 to 200 on each axis. Continue a 
 VWP-004: Setters follow the selected movement mode along the straight line from the old position to the destination. HOME still returns directly to the origin. CS and WC retain the setting. Offscreen drawing can be observed when a line returns into the viewport. Resizing changes presentation only.
 
 Precedence: VWP-001–004 replace the boundary rejection rule in the first increment, GFX-002/004, SES-001 and docs/spec.md. Replace the future-only WRAP restriction for this browser setting. Retain EDT-005's bounded examples. Retain all other active requirements and historical obligations. Wrap off is a user-requested browser extension; it is not historical NOWRAP. No Logo WRAP or NOWRAP primitive is claimed by this increment. Retain earlier requirement revisions above. Full core compatibility and Windows acceptance remain open.
+
+## Names and scope decisions, 2026-12-27
+
+USR-043: The user approved these binding rules during the procedure-results,
+control, names, scope and graphics implementation request. These are supplied
+project decisions. They are not newly verified AIM-313 claims.
+
+BND-001: LOCAL creates a binding in the current procedure call. The most recent
+LOCAL binding of a name is active. It takes precedence over earlier bindings of
+that name, including a procedure input. A local binding ends with its call.
+
+BND-002: MAKE changes the most recent visible binding of its name. Search the
+current call, then its callers, then global bindings. If no binding exists,
+MAKE creates a global binding. LOCAL is the operation that creates local
+bindings. Retain the dynamic visibility rule in A74-009.
+
+BND-003: These decisions replace the unresolved binding-creation and duplicate
+LOCAL rules in A74-009 and the duplicate-LOCAL gap in the values increment.
+They do not establish rules for an unassigned local value, accepted name inputs,
+or procedure result errors. Validate those contracts before dependent code.
+Retain all other active requirements, browser scope and platform obligations.
+
+### Binding execution contract
+
+BND-004: For this increment, names supplied to MAKE, THING and LOCAL must be
+words that match the existing identifier syntax: a letter followed by letters,
+digits or underscores. Compare names without case. THING and colon references
+use the same lookup. Reject invalid name inputs before changing bindings.
+
+BND-005: A new LOCAL declaration has no value. Reading it reports an error;
+it does not fall through to an older binding. MAKE can assign it a value.
+A repeated LOCAL declaration replaces the active local binding with a new
+unassigned binding. LOCAL at the console reports an error. These are explicit
+browser contract choices derived for execution; they are not historical claims.
+
+BND-006: Global bindings persist between commands in the shared browser session.
+Reset clears them. A failed command retains changes from earlier commands.
+Retain procedure cancellation and execution limits. This increment does not
+implement workspace inspection or change the existing source save format.
