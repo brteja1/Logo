@@ -22,7 +22,11 @@
     "package.json",
     "scripts/build.mjs",
     "sdd-docs/architecture/deploy.md",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/automated.txt",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/browser-local.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/build.txt",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/local-checks.json",
     "sdd-docs/plans/deploy.md",
     "sdd-docs/requirements/deploy.md",
     "src/app.js",
@@ -41,8 +45,9 @@
   "dependencyComplete": false,
   "status": "blocked",
   "gaps": [
-    "Remote delivery and Windows/hosted checks pending."
+    "Public repository creation blocked by automatic approval review; explicit visibility choice pending.",
+    "Remote Windows/Linux and hosted checks are not run."
   ],
-  "next": "Execute and inspect GitHub delivery.",
+  "next": "Wait for the visibility decision, then create, push and inspect the Actions run.",
   "evidenceKind": "test"
 }

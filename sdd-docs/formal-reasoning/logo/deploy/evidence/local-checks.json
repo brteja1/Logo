@@ -1,0 +1,10 @@
+{
+  "automatedTests": 66,
+  "automatedFailures": 0,
+  "build": "pass",
+  "browserLocal": "pass",
+  "workflowStructure": "pass",
+  "sourceAndDist": "nine assets match",
+  "publication": "blocked pending explicit public visibility approval",
+  "initialLoopbackAttempt": "EPERM; permitted retry passed"
+}

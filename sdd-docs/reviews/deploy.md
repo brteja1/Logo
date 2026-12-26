@@ -24,3 +24,12 @@ compatibility, native picker acceptance, real mobile acceptance, or full browser
 support is claimed. The initial worktree was clean; no unrelated edits were excluded.
 
 Evidence index: ../formal-reasoning/logo/deploy/README.md.
+
+## External action blocked
+
+Automatic approval review rejected the public repository creation command.
+It requires explicit approval for public visibility and the full project payload,
+including docs/AIM-313.pdf and SDD history. No repository or remote was created.
+The user was asked to approve public delivery or choose a private repository.
+Do not retry public creation before the user answers. Account plan information
+was unavailable, so private Pages availability is not established.
