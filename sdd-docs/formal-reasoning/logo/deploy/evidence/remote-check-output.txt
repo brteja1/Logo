@@ -1,0 +1,21 @@
+Test browser site	Run actions/setup-node@v7	2026-12-26T09:21:51.1615648Z node: v22.24.0
+Test browser site	Run npm test	2026-12-26T09:21:51.4438336Z # tests 25
+Test browser site	Run npm test	2026-12-26T09:21:51.4439210Z # fail 0
+Test browser site	Run npm test	2026-12-26T09:21:51.4923663Z # tests 5
+Test browser site	Run npm test	2026-12-26T09:21:51.4924627Z # fail 0
+Test browser site	Run npm test	2026-12-26T09:21:51.5420409Z # tests 7
+Test browser site	Run npm test	2026-12-26T09:21:51.5421039Z # fail 0
+Test browser site	Run npm test	2026-12-26T09:21:51.5944166Z # tests 8
+Test browser site	Run npm test	2026-12-26T09:21:51.5945058Z # fail 0
+Test browser site	Run npm test	2026-12-26T09:21:51.6410742Z # tests 6
+Test browser site	Run npm test	2026-12-26T09:21:51.6411687Z # fail 0
+Test browser site	Run npm test	2026-12-26T09:21:51.6886304Z # tests 6
+Test browser site	Run npm test	2026-12-26T09:21:51.6887258Z # fail 0
+Test browser site	Run npm test	2026-12-26T09:21:51.7370661Z # tests 8
+Test browser site	Run npm test	2026-12-26T09:21:51.7372198Z # fail 0
+Test browser site	Run npm test	2026-12-26T09:21:51.7823859Z # tests 1
+Test browser site	Run npm test	2026-12-26T09:21:51.7845468Z # fail 0
+Test browser site	Check the site under /Logo/	2026-12-26T09:22:19.3842647Z {"result":"pass","url":"http://127.0.0.1:43405/Logo/","platform":"linux","browser":"161.0.8219.4","checks":["entry","assets","PRINT","FORWARD","canvas","import/export controls","subset label","reload"]}
+Build Pages artifact	Run actions/setup-node@v7	2026-12-26T09:22:32.1720965Z node: v22.24.0
+Check published site	Run actions/setup-node@v7	2026-12-26T09:23:00.4950608Z node: v22.24.0
+Check published site	Check published entry, assets and execution	2026-12-26T09:23:16.6822590Z {"result":"pass","url":"https://brteja1.github.io/Logo/","platform":"linux","browser":"161.0.8219.4","checks":["entry","assets","PRINT","FORWARD","canvas","import/export controls","subset label","reload"]}

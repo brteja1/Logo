@@ -4,6 +4,8 @@ An interactive Logo programming environment that runs in your web browser.
 Write Logo commands, define procedures, and draw with the turtle on a continuous canvas.
 All execution happens locally in JavaScript with no server-side runtime.
 
+[Open Logo](https://brteja1.github.io/Logo/).
+
 This environment implements a subset of the December 1974 MIT AIM-313 Logo manual.
 General variables, procedure return values (`OUTPUT`), arrays, and some commands are not implemented yet.
 Read the [AIM-313 manual at MIT](https://dspace.mit.edu/entities/publication/b3a67090-ad15-42da-98f4-df0a568c559b).

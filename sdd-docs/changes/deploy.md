@@ -27,3 +27,8 @@ The revised workflow uses Linux for pre-deployment and hosted browser checks.
 The earlier cross-platform run was canceled and retained as historical evidence.
 Only workflow scheduling changes. The app, build script, and browser checker
 remain unchanged. The Linux gate and main branch restriction remain required.
+
+Run 51927534883 passed for 98d3e03. Linux tests, build, project-path browser
+check, publication, and hosted browser check all passed. The final documentation
+commit retains exact external results without another deployment. Its [skip ci]
+marker avoids a duplicate build of unchanged runtime assets.

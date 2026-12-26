@@ -3,7 +3,7 @@
   "kind": "outcome",
   "stage": "sdd-implement",
   "artifact": "sdd-docs/implementation/deploy.md",
-  "summary": "Add the workflow and browser smoke check.",
+  "summary": "Publish the static app with a Linux-only Pages workflow and external manual link.",
   "suppliedRequirements": [
     "DEP-001",
     "DEP-002",
@@ -22,8 +22,11 @@
     "package.json",
     "scripts/build.mjs",
     "sdd-docs/architecture/deploy.md",
+    "sdd-docs/changes/LOGO-DEPLOY-003-consistency.json",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/linux-contract.json",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+    "sdd-docs/formal-reasoning/logo/deploy/linux-consistency.md",
     "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
     "sdd-docs/plans/deploy.md",
     "sdd-docs/requirements/deploy.md",
@@ -44,5 +47,5 @@
   "dependencyComplete": false,
   "status": "complete",
   "gaps": [],
-  "next": "Execute and inspect GitHub delivery."
+  "next": "Refresh affected checks when app, build, workflow or requirements change."
 }

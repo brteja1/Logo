@@ -1,5 +1,9 @@
 # Deployment test outcome
 
+Current gate: LOGO-DEPLOY-003. Required remote checks run on Linux only.
+The user withdrew Windows tests for this task. Earlier matrix results remain
+historical; they do not impose a Windows requirement on this delivery.
+
 TEST-DEP-001: npm test. All 66 existing automated tests pass on Linux.
 TEST-DEP-002: npm run build. Static dist build passes.
 TEST-DEP-003: tests/pages-smoke.mjs. Linux Chrome passes under /Logo/.
@@ -17,6 +21,10 @@ An always-publish variant violates DEP-002/004 on those inputs.
 
 Evidence: ../formal-reasoning/logo/deploy/evidence/.
 The initial local loopback attempt failed with EPERM. A permitted retry passed.
-Remote Windows/Linux and hosted checks remain pending until actual Actions execution.
+Run 51927534883 passed all four jobs: Test browser site, Build Pages artifact,
+Deploy Pages, and Check published site. The remote automated suite has 66 tests.
+The project-path and hosted Chromium checks both passed.
+Read evidence/deployment-run.json and evidence/remote-check-output.txt in the
+deployment evidence folder for exact results and browser versions.
 File controls are checked for visibility only. Full file and broad platform acceptance
-remain open. No compiled proof is claimed.
+remain outside this delivery. No compiled proof is claimed.

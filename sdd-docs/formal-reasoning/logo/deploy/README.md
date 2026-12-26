@@ -37,8 +37,18 @@ Passing finite checks do not prove full compatibility or service availability.
 Current delivery state: the user explicitly approved public visibility and excluded
 the PDF. The public repository exists. Gate LOGO-DEPLOY-002 is current.
 The PDF is absent from all history prepared for push; see evidence/pdf-exclusion.json.
-Remote platform tests and publication remain pending.
+The Linux-only run 51927534883 passed all jobs. The deployed source commit is
+98d3e03. The site is https://brteja1.github.io/Logo/.
 
 Current gate: LOGO-DEPLOY-003. Windows tests were removed at the user's request.
 Read linux-consistency.md and evidence/linux-contract.json for the revised
 four-input permission check. The current workflow requires Linux checks only.
+
+Final evidence: evidence/deployment-run.json records all job results;
+evidence/remote-check-output.txt records actual browser observations;
+evidence/repository.json and evidence/pages-settings.json record service settings.
+evidence/remote-pdf-history.json is empty: no pushed commit contains the PDF path.
+The final documentation commit uses [skip ci] because runtime inputs are unchanged.
+The store inventory covers its original navigation roots. Explicit stage inputs
+cover the workflow, app assets and checker; dependency completeness remains false.
+Earlier stage records and commit hashes keep their historical scope.

@@ -19,6 +19,11 @@ Current delivery gate: LOGO-DEPLOY-003. The user removed Windows testing for
 this browser deployment. The workflow now uses Linux browser checks only.
 The Windows platform goal remains; Windows tests do not block this delivery.
 
+Pages is published at https://brteja1.github.io/Logo/ from 98d3e03.
+Run 51927534883 passed Linux tests, build, deployment and hosted Chromium checks.
+The public repository is https://github.com/brteja1/Logo. No pushed history
+contains the manual PDF. Read logo/deploy/README.md before changing deployment.
+
 The user authorized core language implementation in increments.
 Physical devices and PDP-11 file operations are excluded. Browser Load and Save remain required.
 Baseline: AIM-313, December 1974. Direction: JavaScript static site for GitHub Pages.

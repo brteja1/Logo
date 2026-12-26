@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "deployedCommit": "98d3e03a2bcd19a463e92f45fab2fce0cdde5538",
+  "runUrl": "https://github.com/brteja1/Logo/actions/runs/51927534883",
+  "workflow": "success",
+  "sourceMatchesDeployedInputs": true,
+  "sourceMatchesDist": true,
+  "pdfBlobReachable": false,
+  "scope": "Linux deployment checks; Windows checks removed by user"
+}

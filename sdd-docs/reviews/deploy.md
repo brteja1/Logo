@@ -1,15 +1,16 @@
 # Pages delivery review
 
-Review type: same-agent source review and finite tests. Current gate: LOGO-DEPLOY-002.
+Review type: same-agent source review and finite tests. Current gate: LOGO-DEPLOY-003.
 
-DEP-001: The authenticated account is brteja1. Logo does not exist at the initial check.
-Repository creation and remote commit verification are pending.
+DEP-001: The public repository is https://github.com/brteja1/Logo.
+Filtered main history was pushed and the first remote commit matched local HEAD.
 DEP-002: The workflow uses official Pages actions and uploads only dist.
-The test matrix and main guard prevent publication after a failed check or from
+The Linux test job and main guard prevent publication after a failed check or from
 a non-main manual run. The github-pages environment reports the actual page_url.
 DEP-003: App source is unchanged. The subset label and file controls remain.
 DEP-004: Local 66 tests, production build, and project-path Chrome check pass.
-Windows/Linux Actions execution, first deployment and hosted checks are pending.
+Linux Actions execution, deployment and the hosted check passed in run 51927534883.
+The user withdrew Windows checks for this task under LOGO-DEPLOY-003.
 DEP-005: Requirement gate, stage records and evidence are retained in sdd-docs.
 
 Reverse review: workflow jobs, browser checker, and new documents serve DEP-001–005.
@@ -43,4 +44,18 @@ The PDF path and original PDF blob are absent from all objects reachable from ma
 The recovery bundle is outside the repository under /tmp and is not pushed.
 The README and current specification link to the MIT source page.
 Evidence: ../formal-reasoning/logo/deploy/evidence/pdf-exclusion.json.
-Remote tests, push verification, and publication remain pending.
+The first run was canceled after the user withdrew Windows checks.
+The replacement Linux-only run 51927534883 passed all jobs for commit 98d3e03.
+The site is https://brteja1.github.io/Logo/ and its hosted Chromium check passed.
+Read evidence/deployment-run.json and evidence/remote-check-output.txt in the
+deployment evidence folder. The app and build input hashes match the checked source.
+Earlier pending and blocked results above are historical.
+
+## Final delivery scope
+
+DEP-001–006 are supported by repository settings, Git history checks, source review,
+66 automated tests, the build, and project-path and hosted browser checks.
+Windows tests are not required under the user's revised scope. Full language,
+file-picker, mobile, accessibility, and all-browser acceptance are not established.
+The final evidence commit changes documentation only and uses [skip ci].
+The deployed app remains the tested app from 98d3e03.

@@ -3,7 +3,7 @@
   "kind": "outcome",
   "stage": "sdd-plan",
   "artifact": "sdd-docs/plans/deploy.md",
-  "summary": "Review task order and requirement coverage before implementation.",
+  "summary": "Review requirement coverage, PDF filtering and ordered Linux publication.",
   "suppliedRequirements": [
     "DEP-001",
     "DEP-002",
@@ -18,7 +18,10 @@
   ],
   "inputs": [
     "sdd-docs/architecture/deploy.md",
+    "sdd-docs/changes/LOGO-DEPLOY-003-consistency.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/linux-contract.json",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+    "sdd-docs/formal-reasoning/logo/deploy/linux-consistency.md",
     "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
     "sdd-docs/plans/deploy.md",
     "sdd-docs/requirements/deploy.md",
@@ -30,5 +33,5 @@
   "dependencyComplete": false,
   "status": "complete",
   "gaps": [],
-  "next": "Execute and inspect GitHub delivery."
+  "next": "Refresh affected checks when app, build, workflow or requirements change."
 }

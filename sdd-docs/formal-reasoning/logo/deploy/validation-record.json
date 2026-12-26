@@ -3,7 +3,7 @@
   "kind": "outcome",
   "stage": "sdd-validate-spec",
   "artifact": "sdd-docs/requirements/deploy.md",
-  "summary": "Review the deployment contract and enumerate its permission inputs.",
+  "summary": "Gate LOGO-DEPLOY-003 validates the revised deployment contract.",
   "suppliedRequirements": [
     "DEP-001",
     "DEP-002",
@@ -17,7 +17,10 @@
     "A-DEP-003"
   ],
   "inputs": [
+    "sdd-docs/changes/LOGO-DEPLOY-003-consistency.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/linux-contract.json",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+    "sdd-docs/formal-reasoning/logo/deploy/linux-consistency.md",
     "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
     "sdd-docs/requirements/deploy.md",
     "sdd-docs/requirements/sources.md"
@@ -28,5 +31,5 @@
   "dependencyComplete": false,
   "status": "complete",
   "gaps": [],
-  "next": "Execute and inspect GitHub delivery."
+  "next": "Refresh affected checks when app, build, workflow or requirements change."
 }

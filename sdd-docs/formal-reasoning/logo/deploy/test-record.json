@@ -3,7 +3,7 @@
   "kind": "test",
   "stage": "sdd-test",
   "artifact": "sdd-docs/tests/deploy.md",
-  "summary": "Local 66 tests, build and browser check pass; remote checks pending.",
+  "summary": "All 66 tests, build, project-path and hosted Linux Chromium checks pass.",
   "suppliedRequirements": [
     "DEP-001",
     "DEP-002",
@@ -18,16 +18,27 @@
   ],
   "inputs": [
     ".github/workflows/pages.yml",
+    ".gitignore",
+    "README.md",
     "index.html",
     "package.json",
     "scripts/build.mjs",
     "sdd-docs/architecture/deploy.md",
+    "sdd-docs/changes/LOGO-DEPLOY-003-consistency.json",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/automated.txt",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/browser-local.json",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/build.txt",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/deployment-run.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/final-checks.json",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/linux-contract.json",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/local-checks.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/pages-settings.json",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/remote-check-output.txt",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/remote-pdf-history.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/repository.json",
+    "sdd-docs/formal-reasoning/logo/deploy/linux-consistency.md",
     "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
     "sdd-docs/plans/deploy.md",
     "sdd-docs/requirements/deploy.md",
@@ -46,10 +57,8 @@
     "LOGO-DEPLOY-IMPL"
   ],
   "dependencyComplete": false,
-  "status": "blocked",
-  "gaps": [
-    "Remote platform checks and hosted acceptance pending."
-  ],
-  "next": "Push the filtered main history and inspect GitHub Actions.",
+  "status": "complete",
+  "gaps": [],
+  "next": "Refresh affected checks when app, build, workflow or requirements change.",
   "evidenceKind": "test"
 }
