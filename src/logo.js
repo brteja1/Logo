@@ -1,10 +1,11 @@
 const aliases = {
   FD: 'FORWARD', BK: 'BACK', BACKWARD: 'BACK', RT: 'RIGHT', LT: 'LEFT',
-  PU: 'PENUP', PD: 'PENDOWN', CS: 'CLEARSCREEN', WC: 'WIPECLEAN', HT: 'HIDETURTLE', ST: 'SHOWTURTLE', PR: 'PRINT', F: 'FIRST', L: 'LAST', BF: 'BUTFIRST', BL: 'BUTLAST', SE: 'SENTENCE'
+  PU: 'PENUP', PD: 'PENDOWN', CS: 'CLEARSCREEN', WC: 'WIPECLEAN', HT: 'HIDETURTLE', ST: 'SHOWTURTLE', PR: 'PRINT', F: 'FIRST', L: 'LAST', BF: 'BUTFIRST', BL: 'BUTLAST', SE: 'SENTENCE',
+  IFT: 'IFTRUE', IFF: 'IFFALSE'
 };
 const arity = { FORWARD: 1, BACK: 1, RIGHT: 1, LEFT: 1,
   PENUP: 0, PENDOWN: 0, CLEARSCREEN: 0, WIPECLEAN: 0, STOP: 0, REPEAT: 1, HOME: 0, SETX: 1, SETY: 1, SETXY: 2, SETHEADING: 1,
-  HIDETURTLE: 0, SHOWTURTLE: 0 };
+  HIDETURTLE: 0, SHOWTURTLE: 0, IF: 1, ELSE: 0, TEST: 1, IFTRUE: 0, IFFALSE: 0 };
 const reporters = { COUNT: 1, FIRST: 1, LAST: 1, BUTFIRST: 1, BUTLAST: 1,
   WORD: 2, SENTENCE: 2, LIST: 2, FPUT: 2, LPUT: 2, WORDP: 1, LISTP: 1, EMPTYP: 1, EQUAL: 2,
   SUM: 2, DIFFERENCE: 2, PRODUCT: 2, QUOTIENT: 2, REMAINDER: 2, GREATER: 2, LESS: 2,
@@ -149,7 +150,7 @@ export function compile(source, active = new Map()) {
     if (!brackets && /^TO(?:\s|$)/.test(text)) {
       if (current) fail('Nested TO is not supported.', line);
       const [, name, ...inputs] = text.split(/\s+/);
-      if (!namePattern.test(name ?? '') || own(arity, name) || own(reporters, name) || own(aliases, name)) fail('Invalid procedure name.', line);
+      if (!namePattern.test(name ?? '') || own(arity, name) || own(reporters, name) || own(aliases, name) || name === 'THEN') fail('Invalid procedure name.', line);
       if (procedures.has(name)) fail(`Duplicate procedure ${name}.`, line);
       if (inputs.some(input => !/^:[A-Z][A-Z0-9_]*$/.test(input)) || new Set(inputs).size !== inputs.length) fail('Use unique colon-prefixed procedure inputs.', line);
       current = { name, inputs: inputs.map(input => input.slice(1)), rows: [], lastNumber: 0, line };
@@ -274,9 +275,14 @@ export function compile(source, active = new Map()) {
       }
       return left;
     }
-    function body(depth = 0, openingLine = 1) {
+    function body(depth = 0, openingLine = 1, stop = {}) {
       const result = [];
+      let activeLine = stop.line ?? null;
       while (cursor < tokens.length) {
+        if (activeLine !== null && tokens[cursor].line !== activeLine) break;
+        if (stop.onElse && tokens[cursor].text === 'ELSE') break;
+        if (stop.onParen && tokens[cursor].text === ')') break;
+        if (tokens[cursor].text === ']' && (activeLine !== null || stop.onElse || stop.onParen)) break;
         let { text: token, line } = tokens[cursor++];
         const grouped = token === '(';
         if (grouped) token = tokens[cursor++]?.text;
@@ -284,25 +290,49 @@ export function compile(source, active = new Map()) {
           if (!depth) fail('Unexpected closing bracket.', line);
           return result;
         }
+        if (token === 'ELSE') fail('ELSE needs a matching IF.', line);
+        if (token === 'THEN') fail('THEN needs a matching IF.', line);
         const name = aliases[token] ?? token;
         const count = own(arity, name) ? arity[name] : procedures.get(name)?.inputs.length;
         if (count === undefined) fail(`Unknown command ${token}.`, line);
         const args = [];
         if (grouped) {
-          if (!['PRINT', 'TYPE'].includes(name)) fail('Only PRINT and TYPE support command grouping in this increment.', line);
-          while (cursor < tokens.length && tokens[cursor].text !== ')') args.push(expression());
-          if (!args.length || tokens[cursor++]?.text !== ')') fail('Missing command input or closing parenthesis.', line);
+          if (name === 'IF') {
+            args.push(expression());
+          } else {
+            if (!['PRINT', 'TYPE'].includes(name)) fail('Only PRINT, TYPE, and IF support command grouping in this increment.', line);
+            while (cursor < tokens.length && tokens[cursor].text !== ')') args.push(expression());
+            if (!args.length || tokens[cursor++]?.text !== ')') fail('Missing command input or closing parenthesis.', line);
+          }
         } else for (let n = 0; n < count; n++) args.push(expression());
         if ((name === 'REPEAT' || ['FORWARD','BACK','RIGHT','LEFT','SETX','SETY','SETXY','SETHEADING'].includes(name)) && args.some(a => 'literal' in a && (Array.isArray(a.literal) || !/^[+-]?\d+$/.test(a.literal) || !Number.isSafeInteger(Number(a.literal))))) fail('Numeric commands require integer inputs.', line);
         const command = { name, args, line };
-        if (name === 'REPEAT') {
+        if (name === 'IF') {
+          if (tokens[cursor]?.text === 'THEN') cursor++;
+          const branchLine = grouped ? null : (tokens[cursor - 1]?.line ?? line);
+          if (depth >= 128) fail('Host instruction-list nesting limit reached (128).', line);
+          command.thenBody = body(depth + 1, line, { line: branchLine, onElse: true, onParen: grouped });
+          if (tokens[cursor]?.text === 'ELSE' && (branchLine === null || tokens[cursor].line === (tokens[cursor - 1]?.line ?? branchLine))) {
+            cursor++;
+            const elseLine = grouped ? null : (tokens[cursor - 1]?.line ?? line);
+            command.elseBody = body(depth + 1, line, { line: elseLine, onElse: stop.onElse, onParen: grouped });
+          } else command.elseBody = [];
+          if (grouped && tokens[cursor++]?.text !== ')') fail('Missing closing parenthesis.', line);
+          if (activeLine !== null) activeLine = tokens[cursor - 1]?.line ?? activeLine;
+        } else if (name === 'IFTRUE' || name === 'IFFALSE') {
+          const branchLine = stop.onParen ? null : (tokens[cursor - 1]?.line ?? line);
+          if (depth >= 128) fail('Host instruction-list nesting limit reached (128).', line);
+          command.body = body(depth + 1, line, { line: branchLine, onElse: stop.onElse, onParen: stop.onParen });
+          if (activeLine !== null) activeLine = tokens[cursor - 1]?.line ?? activeLine;
+        } else if (name === 'REPEAT') {
           if (tokens[cursor++]?.text !== '[') fail('REPEAT needs a bracketed instruction list.', line);
           if (depth >= 128) fail('Host instruction-list nesting limit reached (128).', line);
           command.body = body(depth + 1, line);
+          if (activeLine !== null) activeLine = tokens[cursor - 1]?.line ?? activeLine;
         }
         result.push(command);
       }
-      if (depth) fail('Missing closing bracket.', openingLine);
+      if (depth && !stop.line && !stop.onElse && !stop.onParen) fail('Missing closing bracket.', openingLine);
       return result;
     }
     return body();
@@ -316,7 +346,18 @@ export function compile(source, active = new Map()) {
 
 export function createState() { return { x: 0, y: 0, heading: 0, penDown: true, visible: true }; }
 export function* execute(program, state = createState(), emit = () => {}) {
-  const frames = [{ body: program.main, pc: 0, inputs: new Map(), kind: 'call' }];
+  const frames = [{ body: program.main, pc: 0, inputs: new Map(), kind: 'call', testBox: false }];
+  const currentCall = () => {
+    for (let n = frames.length - 1; n >= 0; n--) if (frames[n].kind === 'call') return frames[n];
+    return frames[0];
+  };
+  const evalBool = (value, name, line) => {
+    if (!word(value)) fail(`${name} input must be TRUE or FALSE.`, line);
+    const u = textOf(value).toUpperCase();
+    if (u === 'TRUE') return true;
+    if (u === 'FALSE') return false;
+    fail(`${name} input must be TRUE or FALSE.`, line);
+  };
   const valueOf = (arg, line) => {
     if ('number' in arg) return arg.number;
     if ('literal' in arg) return arg.literal;
@@ -353,9 +394,23 @@ export function* execute(program, state = createState(), emit = () => {}) {
     } else if (program.procedures.has(name)) {
       if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
       const proc = program.procedures.get(name);
-      frames.push({ body: proc.body, pc: 0, inputs: new Map(proc.inputs.map((key, n) => [key, args[n]])), kind: 'call' });
+      frames.push({ body: proc.body, pc: 0, inputs: new Map(proc.inputs.map((key, n) => [key, args[n]])), kind: 'call', testBox: false });
+    } else if (name === 'IF') {
+      const branch = evalBool(args[0], 'IF', line) ? command.thenBody : command.elseBody;
+      if (branch.length > 0) {
+        if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
+        frames.push({ body: branch, pc: 0, inputs: new Map(), kind: 'branch' });
+      }
+    } else if (name === 'TEST') {
+      currentCall().testBox = evalBool(args[0], 'TEST', line);
+    } else if (name === 'IFTRUE' || name === 'IFFALSE') {
+      const box = currentCall().testBox;
+      if ((name === 'IFTRUE' ? box : !box) && command.body.length > 0) {
+        if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
+        frames.push({ body: command.body, pc: 0, inputs: new Map(), kind: 'branch' });
+      }
     } else if (name === 'STOP') {
-      while (frames.at(-1)?.kind === 'repeat') frames.pop();
+      while (frames.at(-1) && frames.at(-1).kind !== 'call') frames.pop();
       frames.pop();
     } else if (['PRINT', 'TYPE', 'FPRINT'].includes(name)) {
       emit({ type: 'text', text: args.map(value => format(value, name === 'FPRINT')).join(' ') + (name === 'TYPE' ? '' : '\n') });

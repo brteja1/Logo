@@ -5,7 +5,7 @@ Write Logo commands, define procedures, and draw with the turtle on a continuous
 All execution happens locally in JavaScript with no server-side runtime.
 
 This environment implements a subset of the December 1974 MIT AIM-313 Logo manual.
-General variables, conditionals (`IF`), procedure return values (`OUTPUT`), arrays, and some commands are not implemented yet.
+General variables, procedure return values (`OUTPUT`), arrays, and some commands are not implemented yet.
 
 ## Run in your browser
 
@@ -95,7 +95,7 @@ Commands and procedure names are case-insensitive.
 | Pen and screen | `PENUP` (`PU`), `PENDOWN` (`PD`), `CLEARSCREEN` (`CS`), `WIPECLEAN` (`WC`) |
 | Position and heading | `HOME`, `SETX`, `SETY`, `SETXY`, `SETHEADING` |
 | Turtle visibility | `HIDETURTLE` (`HT`), `SHOWTURTLE` (`ST`) |
-| Procedures and loops | `TO ... END`, `STOP`, `REPEAT` |
+| Procedures, loops, and conditionals | `TO ... END`, `STOP`, `REPEAT`, `IF`, `THEN`, `ELSE`, `TEST`, `IFTRUE` (`IFT`), `IFFALSE` (`IFF`) |
 | Words and lists | `COUNT`, `FIRST` (`F`), `LAST` (`L`), `BUTFIRST` (`BF`), `BUTLAST` (`BL`), `WORD`, `SENTENCE` (`SE`), `LIST`, `FPUT`, `LPUT`, `WORDP`, `LISTP`, `EMPTYP`, `EQUAL` |
 | Arithmetic and math | `SUM` (`+`), `DIFFERENCE` (`-`), `PRODUCT` (`*`), `QUOTIENT` (`/`), `REMAINDER` (`\`), `INTEGER`, `RANDOM`, `SIN`, `COS`, `NUMBERP` |
 | Comparisons and logic | `GREATER` (`>`), `LESS` (`<`), `EQUAL` (`=`), `BOTH`, `EITHER`, `NOT` |

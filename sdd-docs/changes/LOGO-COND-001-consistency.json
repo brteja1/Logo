@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "b04db201c4adcd09344ec2d937017b609420d8eef27aa8869267cccc147e7da3"
+  },
+  "method": "Manual requirement consistency, precedence, and nonvacuity review against AIM-313 section 9.2 (pages 31-32)",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/cond/consistency.md"
+  ],
+  "blockingGaps": []
+}

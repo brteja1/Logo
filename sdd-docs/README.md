@@ -40,3 +40,5 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
 - [Header title and collapsible toolbar](reviews/header.md): `USR-031` and `HDR-001`–`HDR-003` under `LOGO-HEADER-001`, keeping `LOGO` visible at the top left and collapsing toolbar buttons into `#toolbar-toggle` at `<= 480px`.
 
 - [Arithmetic, math, and logic](reviews/math.md): `USR-032` and `MTH-001`–`MTH-006` under `LOGO-MATH-001`.
+
+- [Conditional branching](reviews/cond.md): `USR-033` and `CND-001`–`CND-004` under `LOGO-COND-001`.

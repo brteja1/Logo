@@ -87,3 +87,7 @@ Gate LOGO-HEADER-001 validates USR-031 and HDR-001–003. The `LOGO` title at th
 ## Arithmetic, math, and logic
 
 Gate LOGO-MATH-001 validates USR-032 and MTH-001–006. Implements AIM-313 integers/floats (`E`/`N` notation), infix precedence, unary `-`, `SUM`, `DIFFERENCE`, `PRODUCT`, `QUOTIENT`, `REMAINDER`, `INTEGER`, `RANDOM`, `SIN`, `COS`, `GREATER`, `LESS`, `NUMBERP`, `BOTH`, `EITHER`, and `NOT`. Read `sdd-docs/reviews/math.md` and `sdd-docs/formal-reasoning/logo/math/consistency.md`. Linux: 57 automated tests and build pass. Windows acceptance remains open. No commit or push authorized.
+
+## Conditional branching
+
+Gate LOGO-COND-001 validates USR-033 and CND-001–004. Implements AIM-313 line-based `IF` / `THEN` / `ELSE`, `(IF ...)`, and procedure-local `TEST` / `IFTRUE` (`IFT`) / `IFFALSE` (`IFF`). Read `sdd-docs/reviews/cond.md` and `sdd-docs/formal-reasoning/logo/cond/consistency.md`. Linux: 62 automated tests and build pass. Windows acceptance remains open. No commit or push authorized.

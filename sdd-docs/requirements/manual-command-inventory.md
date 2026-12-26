@@ -9,7 +9,7 @@ Other input counts, output flags, and numeric/operator rules require main-text v
 Restricted movement/procedure support does not imply complete historical grammar or numeric compatibility.
 REPEAT and BACKWARD are user-profile extensions, not additional manual coverage rows.
 
-The index contains 195 recorded command and subcommand rows. Of these, 50 have a restricted implementation. Remaining rows are pending, including scope-dependent device and system operations.
+The index contains 195 recorded command and subcommand rows. Of these, 55 have a restricted implementation. Remaining rows are pending, including scope-dependent device and system operations.
 
 | ID | Command | Abbreviation | Source row | Status |
 | --- | --- | --- | --- | --- |
@@ -47,7 +47,7 @@ The index contains 195 recorded command and subcommand rows. Of these, 50 have a
 | CMD-032 | EDIT LINE | EDL | PDF 81 | Pending |
 | CMD-033 | EDIT TITLE | EDT | PDF 81 | Pending |
 | CMD-034 | EITHER | — | PDF 81 | Implemented in restricted profile |
-| CMD-035 | ELSE | — | PDF 81 | Pending |
+| CMD-035 | ELSE | — | PDF 81 | Implemented in restricted profile |
 | CMD-036 | EMPTYP | — | PDF 81 | Implemented in restricted profile |
 | CMD-037 | END | — | PDF 81 | Implemented in restricted profile |
 | CMD-038 | EQUAL | — | PDF 81 | Implemented in restricted profile |
@@ -93,9 +93,9 @@ The index contains 195 recorded command and subcommand rows. Of these, 50 have a
 | CMD-078 | HERE | — | PDF 82 | Pending |
 | CMD-079 | HIDETURTLE | HT | PDF 82 | Implemented in restricted profile |
 | CMD-080 | HOME | — | PDF 82 | Implemented in restricted profile |
-| CMD-081 | IF | — | PDF 82 | Pending |
-| CMD-082 | IFFALSE | IFF | PDF 82 | Pending |
-| CMD-083 | IFTRUE | IFT | PDF 82 | Pending |
+| CMD-081 | IF | — | PDF 82 | Implemented in restricted profile |
+| CMD-082 | IFFALSE | IFF | PDF 82 | Implemented in restricted profile |
+| CMD-083 | IFTRUE | IFT | PDF 82 | Implemented in restricted profile |
 | CMD-084 | ILINE | — | PDF 82 | Pending |
 | CMD-085 | INTEGER | — | PDF 82 | Implemented in restricted profile |
 | CMD-086 | LAMPOFF | — | PDF 82 | Pending |
@@ -180,7 +180,7 @@ The index contains 195 recorded command and subcommand rows. Of these, 50 have a
 | CMD-165 | STORE | — | PDF 84 | Pending |
 | CMD-166 | SUM | — | PDF 84 | Implemented in restricted profile |
 | CMD-167 | SYSPR | — | PDF 84 | Pending |
-| CMD-168 | TEST | — | PDF 84 | Pending |
+| CMD-168 | TEST | — | PDF 84 | Implemented in restricted profile |
 | CMD-169 | TEXT | — | PDF 84 | Pending |
 | CMD-170 | THING | — | PDF 84 | Pending |
 | CMD-171 | TIME | — | PDF 84 | Pending |

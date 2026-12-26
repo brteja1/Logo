@@ -743,3 +743,14 @@ MTH-005: Retain movement, setter, and `REPEAT` integer/range checks (`-32768`..`
 MTH-006: Check integer/float parsing, `E`/`N` exponential notation, operator precedence, unary minus, `/` and `\` semantics, division by zero, `(SUM ...)` / `(PRODUCT ...)` variable arity, `RANDOM`, `INTEGER`, `SIN`, `COS`, `<`, `>`, `=`, `NUMBERP`, `BOTH`, `EITHER`, `NOT`, numbers-as-words, and error cases in automated tests, build, and Linux Chrome. Windows acceptance remains required and open.
 
 Precedence: USR-032 and MTH-001–006 extend VAL-001–007 and CORE-001–003 with AIM-313 arithmetic, math, and logic. Retain all active UI, file, session, excluded-device/file, and platform requirements.
+
+## Conditional branching (`IF`, `ELSE`, `TEST`, `IFTRUE`, `IFFALSE`)
+
+USR-033: Implement AIM-313 conditional branching: `IF`, `ELSE`, `TEST`, `IFTRUE` (`IFT`), and `IFFALSE` (`IFF`).
+
+CND-001: Implement `IF` (1 input) and `ELSE` (0-input delimiter) per `AIM-313` section 9.2(a) (pages 31–32). `IF` evaluates its input (requiring `TRUE` or `FALSE`; other values fail at runtime). If `TRUE`, execute the rest of the current source line (or parenthesized `(IF ...)` group) up to a matching `ELSE` on that line, if present, and skip the `ELSE` branch. If `FALSE`, skip the then-branch and execute the `ELSE` branch if present. Support optional noise word `THEN` immediately after the `IF` condition and stacked/nested `IF`–`ELSE` pairs on a line.
+CND-002: Implement `TEST` (1 input), `IFTRUE` (`IFT`, 0 inputs), and `IFFALSE` (`IFF`, 0 inputs) per `AIM-313` section 9.2(b) (page 32). Each procedure/top-level call frame has a local test box initialized to `FALSE`. `TEST` evaluates its input (requiring `TRUE` or `FALSE`) and updates the current call frame's test box. `IFTRUE` executes the rest of the current line when the local test box is `TRUE`; `IFFALSE` executes the rest of the current line when the local test box is `FALSE`. Subprocedure `TEST` calls do not affect the caller's test box. `REPEAT` blocks share their enclosing procedure/top-level call frame's test box.
+CND-003: Reserve `IF`, `THEN`, `ELSE`, `TEST`, `IFTRUE`, `IFT`, `IFFALSE`, and `IFF` as command/keyword names so they cannot be used as procedure names. Add them to syntax highlighting and completion.
+CND-004: Check `IF` / `ELSE` / `THEN`, stacked `IF`–`ELSE` pairs, `(IF ...)` parenthesized forms, `TEST` / `IFTRUE` / `IFFALSE` default `FALSE`, subprocedure test-box isolation, `STOP` inside a conditional branch, and non-boolean error cases in automated tests and build. Windows acceptance remains required and open.
+
+Precedence: USR-033 and CND-001–004 extend CORE-001–003 and MTH-001–006 with AIM-313 conditional execution. Retain all active UI, file, session, excluded-device/file, and platform requirements.
