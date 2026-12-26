@@ -14,3 +14,11 @@ Each task maps to the supplied contract. All DEP obligations have planned checks
 The app source and current language behavior are retained. Existing tests rerun.
 Earlier stale records remain historical. Optional observability remains disabled.
 Publication records must identify actual results, including failures.
+
+## PDF exclusion and public delivery
+
+Gate LOGO-DEPLOY-002 validates DEP-006 and explicit public visibility.
+Before DEP-T4, remove the PDF, replace its live document link, save a recovery
+bundle under /tmp, and filter the unpublished history. Check all reachable commits
+and the original PDF blob ID before push. Retain source hashes as provenance.
+Then create the public repository, push main, enable Pages, and inspect the checks.

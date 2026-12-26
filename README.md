@@ -6,6 +6,8 @@ All execution happens locally in JavaScript with no server-side runtime.
 
 This environment implements a subset of the December 1974 MIT AIM-313 Logo manual.
 General variables, procedure return values (`OUTPUT`), arrays, and some commands are not implemented yet.
+Read the [AIM-313 manual at MIT](https://dspace.mit.edu/entities/publication/b3a67090-ad15-42da-98f4-df0a568c559b).
+The PDF is not included in this repository.
 
 ## Run in your browser
 

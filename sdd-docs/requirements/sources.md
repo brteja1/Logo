@@ -31,5 +31,13 @@ Read the mymem skill and recalled urn:mymem:node/08dc8022-9bd1-468d-a7a6-83cc0b8
 
 ## SRC-10: user-supplied primary manual
 
+Current distribution rule, LOGO-DEPLOY-002: the user requested removal of the
+PDF from this repository and its published history. Use the
+[MIT source page](https://dspace.mit.edu/entities/publication/b3a67090-ad15-42da-98f4-df0a568c559b)
+or its persistent identifier https://hdl.handle.net/1721.1/6226.
+Search metadata checked on 2026-12-26 identifies AIM-313 and December 1, 1974.
+Direct source-page access failed in the browser tool. No new PDF was downloaded.
+The historical inspection record below describes the earlier local file.
+
 Path: docs/AIM-313.pdf. SHA-256: b65bb20ab41b943f720112dc0a27dc99f77c6c338f17f258879da390f3420135.
 The PDF has 84 scanned pages and no text layer. Visual examination identified it as L. E. Goodman, LOGO Manual, AIM-313 / LOGO Memo 7, December 1974, for the MIT PDP-11/45 system. On 2026-12-25, the agent used pdftoppm to make images of PDF pages 1–84. The agent visually examined each image. The 2002 PDF creation timestamp is scan metadata, not publication date. OCR was unavailable. Page locators and paraphrased clauses are in requirements/logo.md revision 2. User explicitly approved this manual as the new baseline. Earlier failed accesses above are retained historical results. The 1974 source is no longer merely a later-edition comparison.

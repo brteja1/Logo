@@ -6,7 +6,7 @@ This document brings the approved requirements into one project view. The [detai
 
 ## Purpose and baseline
 
-Build an interactive Logo programming environment for learning and drawing. Use the December 1974 MIT LOGO Manual, AIM-313, by L. E. Goodman as the historical baseline. The user supplied [the scanned manual](AIM-313.pdf).
+Build an interactive Logo programming environment for learning and drawing. Use the December 1974 MIT LOGO Manual, AIM-313, as the historical baseline. Read the [manual at MIT](https://dspace.mit.edu/entities/publication/b3a67090-ad15-42da-98f4-df0a568c559b). The PDF is not included in this repository.
 
 The original 1970–1971 target was replaced by this baseline. Modern Logo behavior must not fill historical gaps without evidence and an approved requirement change.
 

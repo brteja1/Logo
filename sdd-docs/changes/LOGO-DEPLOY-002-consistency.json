@@ -1,0 +1,13 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/deploy.md": "e817eb801686ee57971837fb0f5645d4723ebf5d647462433f8c7b465966c762",
+    "sdd-docs/requirements/sources.md": "9450131cd7c168cb27834b5562a01702ef63afabfbaaaf6985f9f329b67d02fe"
+  },
+  "method": "Same-agent complete deployment contract review; user-supplied PDF exclusion explicitly refines history preservation.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md"
+  ],
+  "blockingGaps": []
+}

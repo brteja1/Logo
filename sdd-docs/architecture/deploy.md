@@ -32,3 +32,8 @@ The same-agent review and finite checks do not establish full historical accepta
 
 Source: GitHub Docs, Using custom workflows with GitHub Pages, read 2026-12-26.
 https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+
+MAP-DEP-005: DEP-006 removes the PDF from the worktree and unpublished branch
+history. Save a recovery bundle outside the project before filtering.
+Publish only the filtered main history. The source link and original inspection
+hash remain documentation. App assets and build behavior do not change.

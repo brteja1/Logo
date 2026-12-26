@@ -51,3 +51,17 @@ The previous project had no remote and no Actions workflow. WEB-007 had no hoste
 result. The new workflow must record actual results without reusing stale receipts.
 This independent deployment increment does not close historical language gaps.
 Optional observability remains disabled under the retained project choice.
+
+## Revision 2: public delivery without the PDF
+
+Change: LOGO-DEPLOY-002. Date: 2026-12-26.
+The user explicitly requested a publicly visible repository. The user also
+requested removal of the PDF and inclusion of its link.
+
+DEP-006: Exclude docs/AIM-313.pdf from the current project and every commit
+sent to GitHub. Include the MIT source link in current documentation.
+Keep the AIM-313 historical baseline and the recorded source hash.
+DEP-001's history requirement now preserves history except for the PDF removal.
+Keep a local recovery copy before rewriting unpublished history. Do not push it.
+Public visibility is now supplied user intent, replacing A-DEP-001's assumption.
+DEP-002–005 and the platform checks remain unchanged.
