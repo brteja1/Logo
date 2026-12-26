@@ -1,5 +1,5 @@
 import { installPane } from './pane.js';
-import { createState, execute } from './logo.js';
+import { createState, execute, setWrap } from './logo.js';
 import { Session } from './session.js';
 import { highlight } from './highlight.js';
 import { installAssistance } from './assist.js';
@@ -9,11 +9,10 @@ const prompt = element('prompt');
 const overlay = element('expanded-program');
 const session = new Session(editor.value);
 const state = createState();
+element('wrap').addEventListener('change', event => { setWrap(state, event.target.checked); render(); });
 const screen = element('screen');
 const ctx = screen.getContext('2d');
-const drawing = document.createElement('canvas');
-drawing.width = drawing.height = 800;
-const ink = drawing.getContext('2d');
+const lines = [];
 let runner = null, generation = 0, busy = false;
 let editorAssistance;
 let saveNotice = null;
@@ -46,6 +45,7 @@ editor.addEventListener('input', changed);
 editor.addEventListener('scroll', paintSource);
 function controls() {
   const locked = !!runner || busy;
+  element('wrap').disabled = locked;
   element('load').disabled = locked;
   element('apply').disabled = locked;
   for (const id of ['reset', 'save', 'minimize']) element(id).disabled = busy;
@@ -73,22 +73,28 @@ function render() {
   ctx.fillStyle = '#070e09'; ctx.fillRect(0, 0, width, height);
   const size = Math.min(width, height);
   const scale = size / 400;
-  ctx.drawImage(drawing, (width - size) / 2, (height - size) / 2, size, size);
+  ctx.save();
+  ctx.beginPath(); ctx.rect((width-size)/2, (height-size)/2, size, size); ctx.clip();
+  ctx.strokeStyle = '#a9dcb4'; ctx.lineWidth = scale;
+  for (const event of lines) {
+    ctx.beginPath(); ctx.moveTo(width/2 + event.from[0]*scale, height/2 - event.from[1]*scale);
+    ctx.lineTo(width/2 + event.to[0]*scale, height/2 - event.to[1]*scale); ctx.stroke();
+  }
   if (state.visible) {
     ctx.save(); ctx.translate(width / 2 + state.x * scale, height / 2 - state.y * scale);
     ctx.rotate(state.heading * Math.PI / 180);
     ctx.strokeStyle = '#d6f6a6'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(8, 8); ctx.lineTo(0, 4); ctx.lineTo(-8, 8); ctx.closePath(); ctx.stroke(); ctx.restore();
   }
+  ctx.restore();
   element('position').textContent = `X ${state.x.toFixed(2)} · Y ${state.y.toFixed(2)} · Heading ${state.heading}° · Pen ${state.penDown ? 'down' : 'up'}`;
 }
 function emit(event) {
   if (event.type === 'text') { transcript(event.text); return; }
-  if (event.type === 'clear') { ink.clearRect(0, 0, 800, 800); return; }
-  ink.strokeStyle = '#a9dcb4'; ink.lineWidth = 2;
-  ink.beginPath(); ink.moveTo(400 + event.from[0] * 2, 400 - event.from[1] * 2);
-  ink.lineTo(400 + event.to[0] * 2, 400 - event.to[1] * 2); ink.stroke();
+  if (event.type === 'clear') { lines.length = 0; return; }
+  lines.push(event);
 }
+
 function finish(text) { runner = null; controls(); render(); message(text); }
 function tick(id) {
   if (id !== generation || !runner) return;
@@ -206,8 +212,8 @@ element('file').onchange = () => transaction(async () => {
 element('reset').onclick = () => transaction(async () => {
   if (!await protect()) return;
   generation++; runner?.return(); runner = null;
-  saveNotice = null; session.reset(); Object.assign(state, createState());
-  ink.clearRect(0, 0, 800, 800);
+  saveNotice = null; session.reset(); Object.assign(state, createState(), { wrap: state.wrap });
+  lines.length = 0;
   prompt.value = ''; editor.value = ''; editor.setSelectionRange(0, 0);
   editor.scrollTop = editor.scrollLeft = 0;
   prompt.setSelectionRange(0, 0); prompt.scrollTop = 0;

@@ -18683,6 +18683,380 @@
         "DFT-002",
         "DFT-003"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/viewport-wrap.md",
+      "assumedRequirements": [
+        "VWP-001 interface default",
+        "VWP-003 mode normalization"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "evidenceKind": "review",
+      "fingerprints": {
+        "index.html": "8da36627b24353eb7f4b530cee8d3bf07679e2254f4fb333466d31a1e77266b9",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs": "be31aba24e0af518be8c1ad8af5800b3b8cd82dca8ca023c86afdd6af7e99598",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json": "36e0a4b87a630fe1e3e833b1c8f7d6e58399d747c247a11b71b49883389a54a7",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md": "cd2688186ef9cbfae2d6b5ad74b7dc1f90f8794cd38aea7b6d109f741facd46c",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log": "83307121c9244978c6984c2f99f30a075f19466c4f4053bb734afc55b4e98069",
+        "sdd-docs/requirements/logo.md": "fe1a31e94ceb46a8b9feca697bb6df620cea82de6e8c31670ee39849689a8984",
+        "sdd-docs/requirements/viewport-wrap.md": "3feced0f427d7838c61d162b6f968b3702e7044d84ae8808e57da49cb30ad50f",
+        "src/app.js": "a987ce888e5773404f118b437d617f32b9847c49949a2df62db9e6ef445c76aa",
+        "src/logo.js": "7e6eb71469b1056ead518f1df279aaac2806a5eca1e6401720525db8ae690310",
+        "tests/logo.test.js": "d8468e9bb0ecf8214a97ff2b74036675ff475fb7df1a9691c8ae28e049fcbe46"
+      },
+      "gaps": [
+        "Windows unchecked",
+        "Same-agent review",
+        "Plan and mapping documents followed initial code edits"
+      ],
+      "id": "LOGO-WRAP-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/viewport-wrap.md",
+        "src/logo.js",
+        "src/app.js",
+        "index.html",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs"
+      ],
+      "kind": "outcome",
+      "next": "sdd-validate-spec",
+      "revision": 1,
+      "stage": "sdd-specify",
+      "status": "complete",
+      "summary": "Record viewport wrapping and its checks.",
+      "suppliedRequirements": [
+        "USR-042"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/viewport-wrap.md",
+      "assumedRequirements": [
+        "VWP-001 interface default",
+        "VWP-003 mode normalization"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WRAP-STAGE-001": 1
+      },
+      "dependsOn": [
+        "LOGO-WRAP-STAGE-001"
+      ],
+      "evidenceKind": "review",
+      "fingerprints": {
+        "index.html": "8da36627b24353eb7f4b530cee8d3bf07679e2254f4fb333466d31a1e77266b9",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs": "be31aba24e0af518be8c1ad8af5800b3b8cd82dca8ca023c86afdd6af7e99598",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json": "36e0a4b87a630fe1e3e833b1c8f7d6e58399d747c247a11b71b49883389a54a7",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md": "cd2688186ef9cbfae2d6b5ad74b7dc1f90f8794cd38aea7b6d109f741facd46c",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log": "83307121c9244978c6984c2f99f30a075f19466c4f4053bb734afc55b4e98069",
+        "sdd-docs/requirements/logo.md": "fe1a31e94ceb46a8b9feca697bb6df620cea82de6e8c31670ee39849689a8984",
+        "sdd-docs/requirements/viewport-wrap.md": "3feced0f427d7838c61d162b6f968b3702e7044d84ae8808e57da49cb30ad50f",
+        "src/app.js": "a987ce888e5773404f118b437d617f32b9847c49949a2df62db9e6ef445c76aa",
+        "src/logo.js": "7e6eb71469b1056ead518f1df279aaac2806a5eca1e6401720525db8ae690310",
+        "tests/logo.test.js": "d8468e9bb0ecf8214a97ff2b74036675ff475fb7df1a9691c8ae28e049fcbe46"
+      },
+      "gaps": [
+        "Windows unchecked",
+        "Same-agent review",
+        "Plan and mapping documents followed initial code edits"
+      ],
+      "id": "LOGO-WRAP-STAGE-002",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/viewport-wrap.md",
+        "src/logo.js",
+        "src/app.js",
+        "index.html",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs"
+      ],
+      "kind": "outcome",
+      "next": "sdd-design",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Record viewport wrapping and its checks.",
+      "suppliedRequirements": [
+        "USR-042"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/viewport-wrap.md",
+      "assumedRequirements": [
+        "VWP-001 interface default",
+        "VWP-003 mode normalization"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WRAP-STAGE-002": 1
+      },
+      "dependsOn": [
+        "LOGO-WRAP-STAGE-002"
+      ],
+      "evidenceKind": "review",
+      "fingerprints": {
+        "index.html": "8da36627b24353eb7f4b530cee8d3bf07679e2254f4fb333466d31a1e77266b9",
+        "sdd-docs/abstractions/viewport-wrap.md": "3167bd931d56291b2b779a03d8c9d70ede414f639930f521c99cb68b4af39aa9",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs": "be31aba24e0af518be8c1ad8af5800b3b8cd82dca8ca023c86afdd6af7e99598",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json": "36e0a4b87a630fe1e3e833b1c8f7d6e58399d747c247a11b71b49883389a54a7",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md": "cd2688186ef9cbfae2d6b5ad74b7dc1f90f8794cd38aea7b6d109f741facd46c",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log": "83307121c9244978c6984c2f99f30a075f19466c4f4053bb734afc55b4e98069",
+        "sdd-docs/requirements/logo.md": "fe1a31e94ceb46a8b9feca697bb6df620cea82de6e8c31670ee39849689a8984",
+        "src/app.js": "a987ce888e5773404f118b437d617f32b9847c49949a2df62db9e6ef445c76aa",
+        "src/logo.js": "7e6eb71469b1056ead518f1df279aaac2806a5eca1e6401720525db8ae690310",
+        "tests/logo.test.js": "d8468e9bb0ecf8214a97ff2b74036675ff475fb7df1a9691c8ae28e049fcbe46"
+      },
+      "gaps": [
+        "Windows unchecked",
+        "Same-agent review",
+        "Plan and mapping documents followed initial code edits"
+      ],
+      "id": "LOGO-WRAP-STAGE-003",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/abstractions/viewport-wrap.md",
+        "src/logo.js",
+        "src/app.js",
+        "index.html",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs"
+      ],
+      "kind": "outcome",
+      "next": "sdd-plan",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Record viewport wrapping and its checks.",
+      "suppliedRequirements": [
+        "USR-042"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/viewport-wrap.md",
+      "assumedRequirements": [
+        "VWP-001 interface default",
+        "VWP-003 mode normalization"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WRAP-STAGE-003": 1
+      },
+      "dependsOn": [
+        "LOGO-WRAP-STAGE-003"
+      ],
+      "evidenceKind": "review",
+      "fingerprints": {
+        "index.html": "8da36627b24353eb7f4b530cee8d3bf07679e2254f4fb333466d31a1e77266b9",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs": "be31aba24e0af518be8c1ad8af5800b3b8cd82dca8ca023c86afdd6af7e99598",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json": "36e0a4b87a630fe1e3e833b1c8f7d6e58399d747c247a11b71b49883389a54a7",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md": "cd2688186ef9cbfae2d6b5ad74b7dc1f90f8794cd38aea7b6d109f741facd46c",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log": "83307121c9244978c6984c2f99f30a075f19466c4f4053bb734afc55b4e98069",
+        "sdd-docs/plans/viewport-wrap.md": "60ab31c2348160eb7fb647a9f97593d8d5d58eded0dad51f0fe137451ce78d23",
+        "sdd-docs/requirements/logo.md": "fe1a31e94ceb46a8b9feca697bb6df620cea82de6e8c31670ee39849689a8984",
+        "src/app.js": "a987ce888e5773404f118b437d617f32b9847c49949a2df62db9e6ef445c76aa",
+        "src/logo.js": "7e6eb71469b1056ead518f1df279aaac2806a5eca1e6401720525db8ae690310",
+        "tests/logo.test.js": "d8468e9bb0ecf8214a97ff2b74036675ff475fb7df1a9691c8ae28e049fcbe46"
+      },
+      "gaps": [
+        "Windows unchecked",
+        "Same-agent review",
+        "Plan and mapping documents followed initial code edits"
+      ],
+      "id": "LOGO-WRAP-STAGE-004",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/plans/viewport-wrap.md",
+        "src/logo.js",
+        "src/app.js",
+        "index.html",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs"
+      ],
+      "kind": "outcome",
+      "next": "sdd-implement",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Record viewport wrapping and its checks.",
+      "suppliedRequirements": [
+        "USR-042"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/viewport-wrap.md",
+      "assumedRequirements": [
+        "VWP-001 interface default",
+        "VWP-003 mode normalization"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WRAP-STAGE-004": 1
+      },
+      "dependsOn": [
+        "LOGO-WRAP-STAGE-004"
+      ],
+      "evidenceKind": "review",
+      "fingerprints": {
+        "index.html": "8da36627b24353eb7f4b530cee8d3bf07679e2254f4fb333466d31a1e77266b9",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs": "be31aba24e0af518be8c1ad8af5800b3b8cd82dca8ca023c86afdd6af7e99598",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json": "36e0a4b87a630fe1e3e833b1c8f7d6e58399d747c247a11b71b49883389a54a7",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md": "cd2688186ef9cbfae2d6b5ad74b7dc1f90f8794cd38aea7b6d109f741facd46c",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log": "83307121c9244978c6984c2f99f30a075f19466c4f4053bb734afc55b4e98069",
+        "sdd-docs/implementation/viewport-wrap.md": "102d81c48883465d7c8830c519d92686f7e9201ccd9e8c8e04b4b28758e1c4bb",
+        "sdd-docs/requirements/logo.md": "fe1a31e94ceb46a8b9feca697bb6df620cea82de6e8c31670ee39849689a8984",
+        "src/app.js": "a987ce888e5773404f118b437d617f32b9847c49949a2df62db9e6ef445c76aa",
+        "src/logo.js": "7e6eb71469b1056ead518f1df279aaac2806a5eca1e6401720525db8ae690310",
+        "tests/logo.test.js": "d8468e9bb0ecf8214a97ff2b74036675ff475fb7df1a9691c8ae28e049fcbe46"
+      },
+      "gaps": [
+        "Windows unchecked",
+        "Same-agent review",
+        "Plan and mapping documents followed initial code edits"
+      ],
+      "id": "LOGO-WRAP-STAGE-005",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/implementation/viewport-wrap.md",
+        "src/logo.js",
+        "src/app.js",
+        "index.html",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs"
+      ],
+      "kind": "outcome",
+      "next": "sdd-test",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Record viewport wrapping and its checks.",
+      "suppliedRequirements": [
+        "USR-042"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/viewport-wrap.md",
+      "assumedRequirements": [
+        "VWP-001 interface default",
+        "VWP-003 mode normalization"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WRAP-STAGE-005": 1
+      },
+      "dependsOn": [
+        "LOGO-WRAP-STAGE-005"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "index.html": "8da36627b24353eb7f4b530cee8d3bf07679e2254f4fb333466d31a1e77266b9",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs": "be31aba24e0af518be8c1ad8af5800b3b8cd82dca8ca023c86afdd6af7e99598",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json": "36e0a4b87a630fe1e3e833b1c8f7d6e58399d747c247a11b71b49883389a54a7",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md": "cd2688186ef9cbfae2d6b5ad74b7dc1f90f8794cd38aea7b6d109f741facd46c",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log": "83307121c9244978c6984c2f99f30a075f19466c4f4053bb734afc55b4e98069",
+        "sdd-docs/requirements/logo.md": "fe1a31e94ceb46a8b9feca697bb6df620cea82de6e8c31670ee39849689a8984",
+        "sdd-docs/tests/viewport-wrap.md": "1267d8d98d9d798f3ca80bdc15003b9230220c9d399404ba67dae3c033b6afeb",
+        "src/app.js": "a987ce888e5773404f118b437d617f32b9847c49949a2df62db9e6ef445c76aa",
+        "src/logo.js": "7e6eb71469b1056ead518f1df279aaac2806a5eca1e6401720525db8ae690310",
+        "tests/logo.test.js": "d8468e9bb0ecf8214a97ff2b74036675ff475fb7df1a9691c8ae28e049fcbe46"
+      },
+      "gaps": [
+        "Windows unchecked",
+        "Same-agent review",
+        "Plan and mapping documents followed initial code edits"
+      ],
+      "id": "LOGO-WRAP-STAGE-006",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/tests/viewport-wrap.md",
+        "src/logo.js",
+        "src/app.js",
+        "index.html",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs"
+      ],
+      "kind": "outcome",
+      "next": "sdd-review",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Record viewport wrapping and its checks.",
+      "suppliedRequirements": [
+        "USR-042"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/viewport-wrap.md",
+      "assumedRequirements": [
+        "VWP-001 interface default",
+        "VWP-003 mode normalization"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-WRAP-STAGE-006": 1
+      },
+      "dependsOn": [
+        "LOGO-WRAP-STAGE-006"
+      ],
+      "evidenceKind": "review",
+      "fingerprints": {
+        "index.html": "8da36627b24353eb7f4b530cee8d3bf07679e2254f4fb333466d31a1e77266b9",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs": "be31aba24e0af518be8c1ad8af5800b3b8cd82dca8ca023c86afdd6af7e99598",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json": "36e0a4b87a630fe1e3e833b1c8f7d6e58399d747c247a11b71b49883389a54a7",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md": "cd2688186ef9cbfae2d6b5ad74b7dc1f90f8794cd38aea7b6d109f741facd46c",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log": "83307121c9244978c6984c2f99f30a075f19466c4f4053bb734afc55b4e98069",
+        "sdd-docs/requirements/logo.md": "fe1a31e94ceb46a8b9feca697bb6df620cea82de6e8c31670ee39849689a8984",
+        "sdd-docs/reviews/viewport-wrap.md": "470fba2962490537d3f022d4a61a9452166eb587de54fe95551165513d878d4d",
+        "src/app.js": "a987ce888e5773404f118b437d617f32b9847c49949a2df62db9e6ef445c76aa",
+        "src/logo.js": "7e6eb71469b1056ead518f1df279aaac2806a5eca1e6401720525db8ae690310",
+        "tests/logo.test.js": "d8468e9bb0ecf8214a97ff2b74036675ff475fb7df1a9691c8ae28e049fcbe46"
+      },
+      "gaps": [
+        "Windows unchecked",
+        "Same-agent review",
+        "Plan and mapping documents followed initial code edits"
+      ],
+      "id": "LOGO-WRAP-STAGE-007",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/reviews/viewport-wrap.md",
+        "src/logo.js",
+        "src/app.js",
+        "index.html",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/catalog.json",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/consistency.md",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/test.log",
+        "sdd-docs/formal-reasoning/logo/viewport-wrap/browser-check.mjs"
+      ],
+      "kind": "outcome",
+      "next": "Windows acceptance",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Record viewport wrapping and its checks.",
+      "suppliedRequirements": [
+        "USR-042"
+      ]
     }
   ],
   "schemaVersion": 1

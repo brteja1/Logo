@@ -69,7 +69,7 @@ The logical display is 400 by 400 units. The center is `(0, 0)`. Positive Y poin
 
 The turtle starts at the center, visible, with the pen down. Movement draws when the pen is down. Hiding the turtle hides its marker and retains drawing behavior.
 
-The current profile uses NOWRAP. Coordinates must remain in `[-200, 200]`. Movement and setter inputs use the range `-32768` through `32767`. A failed movement or setter must not change position or add its line. Movement uses host floating-point trigonometry, with a small boundary tolerance. It does not reproduce PDP-11 numeric precision.
+The Wrap checkbox defaults to off. Off permits coordinates beyond the viewport and clips the drawing presentation. On splits crossing lines at the edges of `[-200, 200]` and continues at the opposite edge. Enabling Wrap normalizes coordinates modulo 400 without drawing. This browser off mode is not historical NOWRAP. Movement and setter inputs use the range `-32768` through `32767`. A failed movement or setter must not change position or add its line. Movement uses host floating-point trigonometry. It does not reproduce PDP-11 numeric precision.
 
 HOME draws to the center when the pen is down, then sets heading to zero. SETX, SETY and SETXY draw to the new position when the pen is down. SETHEADING changes direction without drawing. CS clears the drawing and resets position and heading. WC clears the drawing and retains position and heading. These operations retain pen and visibility state.
 

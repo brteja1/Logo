@@ -356,7 +356,33 @@ export function compile(source, active = new Map()) {
   return { main: commands(main), procedures };
 }
 
-export function createState() { return { x: 0, y: 0, heading: 0, penDown: true, visible: true }; }
+export function createState() { return { x: 0, y: 0, heading: 0, penDown: true, visible: true, wrap: false }; }
+export function setWrap(state, enabled) {
+  state.wrap = enabled;
+  if (enabled) {
+    state.x = ((state.x + 200) % 400 + 400) % 400 - 200;
+    state.y = ((state.y + 200) % 400 + 400) % 400 - 200;
+  }
+}
+function moveTo(state, x, y, emit) {
+  let dx = x - state.x, dy = y - state.y;
+  const line = (a, b) => { if (state.penDown) emit({ type: 'line', from: a, to: b }); };
+  if (!state.wrap) {
+    line([state.x, state.y], [x, y]); Object.assign(state, { x, y }); return;
+  }
+  for (;;) {
+    const tx = dx > 0 ? (200 - state.x) / dx : dx < 0 ? (-200 - state.x) / dx : Infinity;
+    const ty = dy > 0 ? (200 - state.y) / dy : dy < 0 ? (-200 - state.y) / dy : Infinity;
+    const t = Math.max(0, Math.min(1, tx, ty));
+    const from = [state.x, state.y];
+    state.x += dx * t; state.y += dy * t;
+    if (t > 0 || (dx === 0 && dy === 0)) line(from, [state.x, state.y]);
+    if (t === 1) return;
+    if (tx <= ty) state.x = dx > 0 ? -200 : 200;
+    if (ty <= tx) state.y = dy > 0 ? -200 : 200;
+    dx *= 1 - t; dy *= 1 - t;
+  }
+}
 export function* execute(program, state = createState(), emit = () => {}) {
   const frames = [{ body: program.main, pc: 0, inputs: new Map(), kind: 'call', testBox: false }];
   const currentCall = () => {
@@ -436,9 +462,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
       else {
         const x = name === 'SETY' ? state.x : args[0];
         const y = name === 'SETX' ? state.y : name === 'SETY' ? args[0] : args[1];
-        if (Math.abs(x) > 200 || Math.abs(y) > 200) fail('NOWRAP: movement exceeds the display boundary.', line);
-        if (state.penDown) emit({ type: 'line', from: [state.x, state.y], to: [x, y] });
-        Object.assign(state, { x, y });
+        moveTo(state, x, y, emit);
       }
     } else if (name === 'HOME') {
       if (state.penDown) emit({ type: 'line', from: [state.x, state.y], to: [0, 0] });
@@ -455,11 +479,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
         const angle = state.heading * Math.PI / 180;
         let x = state.x + distance * Math.sin(angle);
         let y = state.y + distance * Math.cos(angle);
-        const epsilon = 1e-9;
-        if (Math.abs(x) > 200 + epsilon || Math.abs(y) > 200 + epsilon) fail('NOWRAP: movement exceeds the display boundary.', line);
-        x = Math.max(-200, Math.min(200, x)); y = Math.max(-200, Math.min(200, y));
-        if (state.penDown) emit({ type: 'line', from: [state.x, state.y], to: [x, y] });
-        Object.assign(state, { x, y });
+        moveTo(state, x, y, emit);
       }
     }
     yield { ...state };

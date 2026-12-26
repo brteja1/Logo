@@ -823,3 +823,15 @@ SAV-002: For browser downloads, initiate the exact draft download without a comp
 SAV-003: Check native success/cancel/failure, fallback without completion confirmation, exact source, top-left status, stale-status clearing and protected replacement in Linux Chrome. Run automated tests and build. Windows acceptance remains open.
 
 Precedence: SAV-001–003 replace the #retained completion-confirmation provisions in SES-008, EDX-002, TBR-003 and SCOPE-005. They retain FILE-005's distinction between export preparation and confirmed storage and all other active language, interface, file and scope requirements.
+
+## USR-042: Optional viewport wrapping
+
+Source: user request, 2026-12-26. Add a setting for wrap on and wrap off.
+When wrap is off, drawing and turtle movement continue beyond the viewport.
+
+VWP-001: Add an accessible Wrap checkbox. Default to off. This default is an agent interface choice. Retain the choice during execution and Reset. Disable the checkbox during execution. The choice applies to subsequent motion and position setters.
+VWP-002: With Wrap off, retain world coordinates beyond the visible area. Clip presentation at the viewport. Preserve line data outside the viewport until clear or Reset. Do not report a display boundary error. Retain input range errors, command cancellation, heading, pen and visibility rules.
+VWP-003: With Wrap on, use the square from -200 to 200 on each axis. Continue a crossing at the opposite edge. Draw separate segments at crossings; do not draw a connecting line across the square. An exact edge endpoint stays at that edge until motion continues outward. Handle corners and repeated crossings. When enabling Wrap outside this square, map coordinates modulo 400 into [-200,200) without drawing. Retain heading, pen and visibility. This coordinate normalization is an agent interface choice.
+VWP-004: Setters follow the selected movement mode along the straight line from the old position to the destination. HOME still returns directly to the origin. CS and WC retain the setting. Offscreen drawing can be observed when a line returns into the viewport. Resizing changes presentation only.
+
+Precedence: VWP-001–004 replace the boundary rejection rule in the first increment, GFX-002/004, SES-001 and docs/spec.md. Replace the future-only WRAP restriction for this browser setting. Retain EDT-005's bounded examples. Retain all other active requirements and historical obligations. Wrap off is a user-requested browser extension; it is not historical NOWRAP. No Logo WRAP or NOWRAP primitive is claimed by this increment. Retain earlier requirement revisions above. Full core compatibility and Windows acceptance remain open.

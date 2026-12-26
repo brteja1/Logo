@@ -174,3 +174,5 @@ USR-040 and HNT-001 remove the smaller static #editor-keys help paragraph and re
 ## Save status
 
 USR-041 and SAV-001–003 remove the #retained completion dialog. Native completed writes show Saved at the top left; fallback downloads show Download started and retain dirty source protection. Gate LOGO-SAVE-STATUS-001 passed. 66 automated tests, build and ten Linux browser checks pass. Read sdd-docs/reviews/save-status.md and sdd-docs/formal-reasoning/logo/save-status/README.md from the root. Windows remains open. No commit or push requested.
+
+Viewport wrap: see requirements/logo.md USR-042 and formal-reasoning/logo/viewport-wrap. Mode transitions require renewed edge tests. Windows acceptance remains open.

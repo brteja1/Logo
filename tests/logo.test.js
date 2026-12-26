@@ -33,10 +33,9 @@ test('WC retains location and heading; CS resets both', () => {
   const cleared = run('FD 10 RT 90 CS'); assert.equal(cleared.state.y, 0); assert.equal(cleared.state.heading, 0);
   assert.equal(cleared.events.at(-1).type, 'clear');
 });
-test('boundary failure does not commit invalid movement', () => {
-  const state = createState(), events = [];
-  assert.throws(() => [...execute(compile('FD 20 FD 190'), state, e => events.push(e))], /NOWRAP/);
-  assert.equal(state.y, 20); assert.equal(events.length, 1);
+test('offscreen movement continues', () => {
+  const result = run('FD 20 FD 190');
+  assert.equal(result.state.y, 210); assert.equal(result.events.length, 2);
 });
 test('range and syntax errors are explicit', () => {
   for (const source of ['FD 32768', 'FD -32769']) assert.throws(() => run(source), /between/);
@@ -135,7 +134,7 @@ test('turtle visibility does not control ink or reset with HOME/CS/WC', () => {
   assert.equal(run('HT ST').state.visible, true);
 });
 test('setter failure is atomic and reports both coordinate ranges', () => {
-  for (const source of ['SETXY 201 0','SETXY 0 -201', 'SETX -201', 'SETY 201', 'SETXY 1 32768', 'SETHEADING 32768']) {
+  for (const source of ['SETXY 1 32768', 'SETHEADING 32768']) {
     const state = createState(), events = [];
     assert.throws(() => [...execute(compile(source), state, e => events.push(e))], /NOWRAP|between/);
     assert.deepEqual(state, createState()); assert.deepEqual(events, []);
@@ -147,4 +146,26 @@ test('graphics commands use procedure inputs and yield for cancellation', () => 
   const state = createState(); const iterator = execute(compile('HT SETXY 10 20 ST'), state);
   iterator.next(); iterator.return(); assert.equal(state.visible, false); assert.equal(state.x, 0);
   for (const name of ['SETX', 'SETY', 'SETXY', 'SETHEADING', 'HT', 'ST', 'HIDETURTLE', 'SHOWTURTLE']) assert.throws(() => compile(`TO ${name}\nEND`), /Invalid procedure name/);
+});
+test('wrap splits crossings and retains exact edge endpoints', () => {
+  const state = createState(), events = []; state.wrap = true;
+  const go = source => [...execute(compile(source), state, e => events.push(e))];
+  go('FD 200'); assert.equal(state.y, 200);
+  go('FD 10'); assert.equal(state.y, -190);
+  assert.deepEqual(events.at(-1), { type: 'line', from: [0,-200], to: [0,-190] });
+  go('CS FD 1000'); assert.equal(state.y, 200);
+  go('CS SETXY 250 250'); assert.deepEqual([state.x,state.y], [-150,-150]);
+  assert.deepEqual(events.at(-2).to, [200,200]);
+  assert.deepEqual(events.at(-1).from, [-200,-200]);
+  go('CS PU BK 1000'); assert.equal(state.y, -200);
+  const count = events.length; go('RT 90 FD 1000'); assert.equal(events.length,count);
+  assert.ok(Math.abs(state.x-200)<1e-8);
+});
+test('wrap mode switch normalizes without a line and retains flags', async () => {
+  const { setWrap } = await import('../src/logo.js');
+  const state = run('PU HT SETXY 850 -610 RT 30').state;
+  setWrap(state,true);
+  assert.equal(state.x,50); assert.equal(state.y,190);
+  assert.equal(state.heading,30); assert.equal(state.penDown,false); assert.equal(state.visible,false);
+  setWrap(state,false); assert.equal(state.x,50);
 });

@@ -119,7 +119,7 @@ Commands and procedure names are case-insensitive.
 ### Drawing and language rules
 
 - **Canvas coordinates**: the drawing area is 400 by 400 units (`-200` to `200` on X and Y). The center is `(0, 0)`, and heading `0` points up.
-- **Boundaries**: the turtle uses `NOWRAP` mode. A move outside `-200` to `200` stops with an error without changing position.
+- **Wrap**: open Session controls to change the Wrap checkbox. Off is the default: movement continues beyond the viewport. On crosses each edge to the opposite edge of the 400-unit square. The setting stays selected during Reset.
 - **Numeric inputs**: movement and setter commands accept integers from `-32768` through `32767`. `REPEAT` counts must be nonnegative safe integers.
 - **Limits**: instruction-list nesting is limited to 128, execution frames to 256, and output to the latest 100000 characters.
 - **Browser extensions**: `REPEAT`, bracketed `IF`, `BACKWARD`, unnumbered procedure lines, and `EDIT` / `ED` modal editing are browser extensions beyond the December 1974 AIM-313 manual. Physical devices and PDP-11 file operations are outside scope.
