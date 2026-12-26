@@ -1,0 +1,10 @@
+{
+  "src/logo.js": "822fae50a668aa05b29d3442e20693eb3ed8a0e6938345a0a1c6649027d87e9f",
+  "src/app.js": "584632edc8517dfb48883bd6bf2d0f05585c325aa988a31d5c99a500faca8ece",
+  "index.html": "141f88d1f70776ab0be738aef9d285e16fcb2d1eaf8a477c39f28e4b7a8e5622",
+  "style.css": "c23d05cf2ff1c1b14127ede6f4b2a95af0ec693cff755181b1bd5a7a0a0f9af7",
+  "scripts/build.mjs": "fb6b2e732acadd6261432ae2a3128095ebd55b99f44bf6ff448e1b59aa0573de",
+  "tests/logo.test.js": "da3f92e5bb860bb40d63608f2e986646890f2a64ea42a0bfff9f0ebe85735fbe",
+  "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+  "package.json": "1c505cf57aac65f9b97c9e34da2352cac11423a19096994bdbb66a9598e04abb"
+}

@@ -1,0 +1,36 @@
+<!doctype html><html><body><iframe src="./index.html" style="width:1200px;height:850px"></iframe><pre id="result">Pending</pre><script>
+const frame = document.querySelector('iframe');
+frame.onload = async () => {
+ const results=[];
+ try {
+  const d=frame.contentDocument, e=id=>d.getElementById(id), w=frame.contentWindow;
+  const check=(value,label)=>{if(!value)throw new Error(label);results.push(label);};
+  check(e('run').textContent==='Run','Idle shows Run');
+  const box=e('program').getBoundingClientRect(), controls=d.querySelector('.controls').getBoundingClientRect();
+  check(box.width>controls.width,'Editor uses available workspace width');
+  check(Math.abs(box.height-controls.height)<1 && Math.abs(box.top-controls.top)<1 && Math.abs(box.bottom-controls.bottom)<1,'Editor height and edges match button area');
+  check(w.getComputedStyle(e('program')).overflowY==='scroll','Vertical scrollbar enabled');
+  e('program').value=('FD 1\n').repeat(30)+'FD '+ '1'.repeat(200);
+  check(e('program').scrollHeight>e('program').clientHeight && e('program').scrollWidth>e('program').clientWidth,'Long programs overflow vertically and horizontally');
+  e('program').scrollTop=100; e('program').scrollLeft=100;
+  check(e('program').scrollTop>0 && e('program').scrollLeft>0,'Program scrolls on both axes');
+  check(e('clear').textContent==='Clear Prg','Clear Prg retained');
+  e('program').value='REPEAT 9007199254740991 []'; e('run').click();
+  check(e('run').textContent==='Stop' && !e('run').disabled,'Running shows enabled Stop');
+  check(e('program').readOnly && e('load').disabled && e('clear').disabled,'Source protected while running');
+  e('run').click(); check(e('run').textContent==='Run' && !e('program').readOnly,'Stop restores Run and editing');
+  e('program').value='CS REPEAT 4 [FD 20 RT 90]'; e('run').click();
+  check(e('run').textContent==='Run' && e('message').textContent==='Finished.','Completion restores Run');
+  const position=e('position').textContent;
+  frame.style.width='640px';
+  await new Promise(resolve=>w.requestAnimationFrame(()=>w.requestAnimationFrame(resolve)));
+  check(e('position').textContent===position,'Resize preserves turtle state');
+  check(Math.abs(e('screen').width-e('screen').getBoundingClientRect().width*w.devicePixelRatio)<2,'Resize updates canvas resolution');
+  check(e('load').getBoundingClientRect().left>e('run').getBoundingClientRect().right,'File controls occupy second column at narrow width');
+  check(w.getComputedStyle(e('program')).fontSize==='13px' && w.getComputedStyle(e('run')).fontSize==='12px','Smaller editor and button text');
+  e('program').value='FD 32768';e('run').click();check(e('run').textContent==='Run' && e('message').textContent.includes('between'),'Runtime error restores Run');
+  e('program').value='BAD';e('run').click();check(e('run').textContent==='Run' && e('message').textContent.includes('Unknown'),'Syntax error retains Run');
+  document.getElementById('result').textContent='PASS '+JSON.stringify(results);
+ }catch(error){document.getElementById('result').textContent='FAIL '+error.message+' '+JSON.stringify(results);}
+};
+</script></body></html>

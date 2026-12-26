@@ -1,0 +1,5 @@
+dist/
+node_modules/
+
+# Temporary task navigation locks
+**/.assurance/observability/lock

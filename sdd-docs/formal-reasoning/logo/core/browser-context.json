@@ -1,0 +1,25 @@
+{
+  "specification": [
+    {
+      "id": "scope",
+      "title": "First core increment",
+      "explanation": "Integer movement, procedure calls, dynamic inputs and cancellation.",
+      "source": "sdd-docs/architecture/core.md"
+    }
+  ],
+  "review": [],
+  "implemented": [
+    {
+      "id": "model",
+      "title": "Frame stack and browser scheduling",
+      "explanation": "The attached design and catalog lookup log describe existing implementation choices. No formal proof is claimed."
+    }
+  ],
+  "pending": [
+    {
+      "id": "limits",
+      "title": "Remaining core and acceptance",
+      "explanation": "Full core commands and Windows acceptance remain incomplete. Earlier stage receipts are not automatically current."
+    }
+  ]
+}

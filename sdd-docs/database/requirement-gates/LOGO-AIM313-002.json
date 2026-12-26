@@ -1,0 +1,57 @@
+{
+  "before": {
+    ".assurance/observability/lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".assurance/observability/project-plan.jsonl": "283f268a7720617fba3f9b2d37671e8518b2a3b3bdc1606a006d637e7f086a92",
+    "AGENTS.md": "3a352db87ebda84ec7e377cf4c2bbc1e71d3a38dde5903ff8f2bdffe1317588c",
+    "PLAN.md": "a0dc48db00dfe5d8d469dcbfa36c23e7a42862c94271cf11ab974ffe469f0f91",
+    "README.md": "f550f86915a3f43715368c89d98daac8e1d399e0b016fbe9cd8d804875e7ec1b",
+    "docs/AIM-313.pdf": "b65bb20ab41b943f720112dc0a27dc99f77c6c338f17f258879da390f3420135",
+    "sdd-docs/README.md": "1e05a34976de4c044520224df7e6ae81055410094583c6a795d0d57e6d3cb70c",
+    "sdd-docs/database/project.json": "94ddfbd8b59e50d5d98e51047beae59c50a68991213d3442ca0401a2e10de346",
+    "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "5fcbc459e69e164656c61a8447cabddfc107e50499e4f4542096b1d420532290",
+    "sdd-docs/formal-reasoning/logo/.assurance/observability/lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdd-docs/formal-reasoning/logo/.assurance/observability/work.jsonl": "82004a9b432c00d12a29b10ae765d446623629e74e01607918f87ff85290765e",
+    "sdd-docs/formal-reasoning/logo/document-check.json": "e2fd20eed8f9ce9b1b6715002c88a2bc3d4518c0791f7dd15f0e46e0707d9291",
+    "sdd-docs/formal-reasoning/logo/logo-plan.json": "9fa58f6865b4adbd80668298d049593f7080466a250c1c220bfa840546a6227d",
+    "sdd-docs/formal-reasoning/logo/logo-req.json": "f4961d2b91834fe5b6c587de025a881564d9b233316ad4c5dd3d68fe92d72b76",
+    "sdd-docs/formal-reasoning/logo/logo-review.json": "5dc005062879898a1febd7f39412f009f29f73409cbaba5e6734cee8d2a1de3a",
+    "sdd-docs/formal-reasoning/logo/logo-sources.json": "510853c8cac6d44f69edbe3c4deeacd99feccfbfb0e5cafe21f0cbc63b26dae5",
+    "sdd-docs/formal-reasoning/logo/recording-limits.md": "ef0d2183315b039566c61f8705a2ccc5b2e055621570da37696dbbac2da02159",
+    "sdd-docs/plans/logo.md": "59a45a2a651191bfecbbd3c67a4f4b6ced73bdc4c214e9d851d3acd2cda3e1b2",
+    "sdd-docs/requirements/logo.md": "320f7f82ba7b82e46c6298486da5b3d64afb99a7a9d7462cb9033be618a8c2c8",
+    "sdd-docs/requirements/sources.md": "835bda8012192fb10956e5b0a911f5a51624e54be73b2d1e88a1e709a541dd2e",
+    "sdd-docs/reviews/logo.md": "b96733cb688cc795d466fe3098ecac1a47b4d95fc2eb3ef3d71304a6674138c6"
+  },
+  "readyFiles": {
+    ".assurance/observability/lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".assurance/observability/project-plan.jsonl": "283f268a7720617fba3f9b2d37671e8518b2a3b3bdc1606a006d637e7f086a92",
+    "AGENTS.md": "3a352db87ebda84ec7e377cf4c2bbc1e71d3a38dde5903ff8f2bdffe1317588c",
+    "PLAN.md": "a0dc48db00dfe5d8d469dcbfa36c23e7a42862c94271cf11ab974ffe469f0f91",
+    "README.md": "f550f86915a3f43715368c89d98daac8e1d399e0b016fbe9cd8d804875e7ec1b",
+    "docs/AIM-313.pdf": "b65bb20ab41b943f720112dc0a27dc99f77c6c338f17f258879da390f3420135",
+    "sdd-docs/README.md": "1e05a34976de4c044520224df7e6ae81055410094583c6a795d0d57e6d3cb70c",
+    "sdd-docs/database/project.json": "94ddfbd8b59e50d5d98e51047beae59c50a68991213d3442ca0401a2e10de346",
+    "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "5fcbc459e69e164656c61a8447cabddfc107e50499e4f4542096b1d420532290",
+    "sdd-docs/formal-reasoning/logo/.assurance/observability/lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdd-docs/formal-reasoning/logo/.assurance/observability/work.jsonl": "82004a9b432c00d12a29b10ae765d446623629e74e01607918f87ff85290765e",
+    "sdd-docs/formal-reasoning/logo/document-check.json": "e2fd20eed8f9ce9b1b6715002c88a2bc3d4518c0791f7dd15f0e46e0707d9291",
+    "sdd-docs/formal-reasoning/logo/logo-plan.json": "9fa58f6865b4adbd80668298d049593f7080466a250c1c220bfa840546a6227d",
+    "sdd-docs/formal-reasoning/logo/logo-req.json": "f4961d2b91834fe5b6c587de025a881564d9b233316ad4c5dd3d68fe92d72b76",
+    "sdd-docs/formal-reasoning/logo/logo-review.json": "5dc005062879898a1febd7f39412f009f29f73409cbaba5e6734cee8d2a1de3a",
+    "sdd-docs/formal-reasoning/logo/logo-sources.json": "510853c8cac6d44f69edbe3c4deeacd99feccfbfb0e5cafe21f0cbc63b26dae5",
+    "sdd-docs/formal-reasoning/logo/recording-limits.md": "ef0d2183315b039566c61f8705a2ccc5b2e055621570da37696dbbac2da02159",
+    "sdd-docs/plans/logo.md": "59a45a2a651191bfecbbd3c67a4f4b6ced73bdc4c214e9d851d3acd2cda3e1b2",
+    "sdd-docs/requirements/logo.md": "48ea10a6482b804b685a65be2a0f434f4416d3a23f6481cd25d9adcf9868c16b",
+    "sdd-docs/requirements/sources.md": "6ea3de09b40c95aa91cd6285b2f10bcef66c6b9c0d1cd1c0eafa8e3e0f97b8cc",
+    "sdd-docs/reviews/logo.md": "b96733cb688cc795d466fe3098ecac1a47b4d95fc2eb3ef3d71304a6674138c6"
+  },
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "48ea10a6482b804b685a65be2a0f434f4416d3a23f6481cd25d9adcf9868c16b",
+    "sdd-docs/requirements/sources.md": "6ea3de09b40c95aa91cd6285b2f10bcef66c6b9c0d1cd1c0eafa8e3e0f97b8cc"
+  },
+  "specifications": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/requirements/sources.md"
+  ],
+  "state": "specified"
+}

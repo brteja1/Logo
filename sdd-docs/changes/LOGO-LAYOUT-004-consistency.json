@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "8d5c4f5e6f862b1c794a70a42547f344bb5f3f053a6a0cbc32e8df98314064b6"
+  },
+  "method": "Direct retained-requirement comparison, explicit precedence and constructive width and action witnesses.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/layout-004-consistency.md"
+  ],
+  "blockingGaps": []
+}

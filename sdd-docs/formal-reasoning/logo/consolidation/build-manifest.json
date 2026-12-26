@@ -1,0 +1,48 @@
+{
+  "algorithm": "SHA-256",
+  "artifacts": [
+    {
+      "source": "index.html",
+      "artifact": "dist/index.html",
+      "bytes": 4954,
+      "sha256": "a6329aa4e0f990b645f41ac02c8ea4736d54376b197d3e0283607f2fc7b65667"
+    },
+    {
+      "source": "style.css",
+      "artifact": "dist/style.css",
+      "bytes": 5388,
+      "sha256": "335a69df490b0e44e7ad2c83c2cf238d97284fb93045a28ca903bfbd59c0a4d3"
+    },
+    {
+      "source": "src/app.js",
+      "artifact": "dist/src/app.js",
+      "bytes": 8548,
+      "sha256": "685986129114f5e9663c7564c087bcfb66ec8a705e069880efe5779ff11973a4"
+    },
+    {
+      "source": "src/assist.js",
+      "artifact": "dist/src/assist.js",
+      "bytes": 10115,
+      "sha256": "7345923d7587cc7233193b4897e36a9e137482424421040212178dff8afe8e38"
+    },
+    {
+      "source": "src/examples.js",
+      "artifact": "dist/src/examples.js",
+      "bytes": 1998,
+      "sha256": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e"
+    },
+    {
+      "source": "src/highlight.js",
+      "artifact": "dist/src/highlight.js",
+      "bytes": 1155,
+      "sha256": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86"
+    },
+    {
+      "source": "src/logo.js",
+      "artifact": "dist/src/logo.js",
+      "bytes": 13647,
+      "sha256": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6"
+    }
+  ],
+  "check": "Each generated file equals its source. No browser harness is in dist."
+}

@@ -1,0 +1,7 @@
+{
+  "sdd-docs/requirements/logo.md": "bf174b0b4480818f6255b99ccb776645cab1afd6e8329752aa57f401a0e9731d",
+  "src/logo.js": "3350079b699a4976b3172430bf2ca5617396e23f7cd7ea856976fc32ff5d169c",
+  "src/app.js": "af79ee71c9befc95fb9c58d0bb2ddf72a6c3531bbb4e22b765321de4dbec70dc",
+  "tests/logo.test.js": "80fc4ee5697e42e0f7e66969cd5c98ba3cf76e04c682ba10e25d9fa5f3908a9d",
+  "sdd-docs/formal-reasoning/logo/gfx/browser-result.txt": "9c0a087b0b438b7599d96e28bcd9ea87e70494cbbea95548ca735ba726dd3fa2"
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "id": "values",
+    "label": "Specify, implement and check sourced word/list expressions and output",
+    "requires": [],
+    "skill": "ai/skills/spec-driven-development/SKILL.md"
+  },
+  {
+    "id": "remaining",
+    "label": "Resolve and implement remaining historical language and graphics contracts",
+    "requires": [
+      "values"
+    ],
+    "skill": "ai/skills/spec-driven-development/SKILL.md"
+  },
+  {
+    "id": "acceptance",
+    "label": "Check platform, browser, evidence and external tooling limits",
+    "requires": [
+      "remaining"
+    ],
+    "skill": "ai/skills/sdd-review/SKILL.md"
+  }
+]

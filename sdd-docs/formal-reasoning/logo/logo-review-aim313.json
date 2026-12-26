@@ -1,0 +1,47 @@
+{
+  "id": "LOGO-REVIEW",
+  "kind": "outcome",
+  "stage": "sdd-validate-spec",
+  "artifact": "sdd-docs/formal-reasoning/logo/aim313-review.md",
+  "summary": "AIM-313 revision 2: source inspected; full semantic contract remains incomplete",
+  "suppliedRequirements": [
+    "USR-001",
+    "USR-002",
+    "USR-003",
+    "USR-004",
+    "USR-005",
+    "USR-006"
+  ],
+  "assumedRequirements": [
+    "UI-001",
+    "UI-002",
+    "UI-003",
+    "UI-004",
+    "UI-005",
+    "UI-006",
+    "UI-007",
+    "UI-008",
+    "UI-009",
+    "UI-010",
+    "UI-011",
+    "UI-012"
+  ],
+  "inputs": [
+    "docs/AIM-313.pdf",
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/requirements/sources.md",
+    "sdd-docs/formal-reasoning/logo/aim313-review.md",
+    "sdd-docs/changes/aim313-consistency.json"
+  ],
+  "dependsOn": [
+    "LOGO-REQ"
+  ],
+  "dependencyComplete": false,
+  "status": "blocked",
+  "gaps": [
+    "Full per-operation inventory and grammar missing",
+    "Numeric boundary semantics unresolved",
+    "Platform/device scope and index/prose conflicts unresolved"
+  ],
+  "next": "Acquire complete primary historical sources before design"
+}

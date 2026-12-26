@@ -1,0 +1,4 @@
+The restricted browser run could not retrieve a Chrome page.
+The copied runner then failed at browser-run.py:12:
+NameError: name 'page' is not defined. Did you mean: 'range'?
+No browser acceptance result came from this attempt.

@@ -1,0 +1,28 @@
+{
+  "id": "LOGO-LAYOUT-007-IMPL",
+  "kind": "implementation",
+  "stage": "sdd-implement",
+  "artifact": "sdd-docs/implementation/layout-007.md",
+  "summary": "Complete workspace fits browser height. Build and 20 Linux browser checks pass, including 640 by 480 fit.",
+  "suppliedRequirements": [
+    "USR-019"
+  ],
+  "assumedRequirements": [
+    "LAY-015"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/formal-reasoning/logo/layout-007-consistency.md",
+    "style.css",
+    "sdd-docs/formal-reasoning/logo/layout-007/browser-result.txt"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Windows checks unrun",
+    "Full browser acceptance incomplete",
+    "No new live telemetry"
+  ],
+  "next": "Windows and full browser acceptance"
+}

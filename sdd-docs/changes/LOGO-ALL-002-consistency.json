@@ -1,0 +1,13 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "dda05db85f28e17f1a369cb852cda1f6cf58cfd75ceb6497948a0b5bc903fafc",
+    "sdd-docs/requirements/manual-command-inventory.md": "12dfcbf28a12fb7a0cf721c92938c7bc80ccd5107db460317a761e5cf3a719b6"
+  },
+  "method": "Whole-set scope comparison with explicit retained exclusions and per-increment source-contract gates. Not executable command semantics or implementation acceptance.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/all-scope-consistency.md"
+  ],
+  "blockingGaps": []
+}

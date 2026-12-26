@@ -1,0 +1,30 @@
+<!doctype html><html><body><iframe src="./index.html" style="width:1200px;height:850px"></iframe><pre id="result">Pending</pre><script>
+const frame = document.querySelector('iframe');
+frame.onload = async () => {
+ const results=[];
+ try {
+  const d=frame.contentDocument, e=id=>d.getElementById(id), w=frame.contentWindow;
+  const check=(value,label)=>{if(!value)throw new Error(label);results.push(label);};
+  check(e('run').textContent==='Run','Idle shows Run');
+  check(e('program').getBoundingClientRect().width===216 && d.querySelector('.controls').getBoundingClientRect().width===216,'Editor matches two-column control width');
+  check(e('clear').textContent==='Clear Prg' && w.getComputedStyle(e('clear')).whiteSpace==='nowrap','Clear Prg label stays on one line');
+  check(e('clear').getBoundingClientRect().width===e('run').getBoundingClientRect().width && e('clear').scrollWidth<=e('clear').clientWidth,'Clear label fits unchanged button width');
+  e('program').value='REPEAT 9007199254740991 []'; e('run').click();
+  check(e('run').textContent==='Stop' && !e('run').disabled,'Running shows enabled Stop');
+  check(e('program').readOnly && e('load').disabled && e('clear').disabled,'Source protected while running');
+  e('run').click(); check(e('run').textContent==='Run' && !e('program').readOnly,'Stop restores Run and editing');
+  e('program').value='CS REPEAT 4 [FD 20 RT 90]'; e('run').click();
+  check(e('run').textContent==='Run' && e('message').textContent==='Finished.','Completion restores Run');
+  const position=e('position').textContent;
+  frame.style.width='640px';
+  await new Promise(resolve=>w.requestAnimationFrame(()=>w.requestAnimationFrame(resolve)));
+  check(e('position').textContent===position,'Resize preserves turtle state');
+  check(Math.abs(e('screen').width-e('screen').getBoundingClientRect().width*w.devicePixelRatio)<2,'Resize updates canvas resolution');
+  check(e('load').getBoundingClientRect().left>e('run').getBoundingClientRect().right,'File controls occupy second column at narrow width');
+  check(w.getComputedStyle(e('program')).fontSize==='13px' && w.getComputedStyle(e('run')).fontSize==='12px','Smaller editor and button text');
+  e('program').value='FD 32768';e('run').click();check(e('run').textContent==='Run' && e('message').textContent.includes('between'),'Runtime error restores Run');
+  e('program').value='BAD';e('run').click();check(e('run').textContent==='Run' && e('message').textContent.includes('Unknown'),'Syntax error retains Run');
+  document.getElementById('result').textContent='PASS '+JSON.stringify(results);
+ }catch(error){document.getElementById('result').textContent='FAIL '+error.message+' '+JSON.stringify(results);}
+};
+</script></body></html>

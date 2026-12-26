@@ -1,0 +1,44 @@
+{
+  "id": "LOGO-CORE-TEST",
+  "kind": "test",
+  "stage": "sdd-test",
+  "artifact": "sdd-docs/implementation/core.md",
+  "summary": "First integer movement/procedure increment only. Full core incomplete; browser and Windows acceptance pending.",
+  "suppliedRequirements": [
+    "USR-012",
+    "USR-013"
+  ],
+  "assumedRequirements": [
+    "SCOPE-002",
+    "SCOPE-003",
+    "SCOPE-004",
+    "SCOPE-005"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/formal-reasoning/logo/core-consistency.md",
+    "src/logo.js",
+    "src/app.js",
+    "index.html",
+    "style.css",
+    "scripts/build.mjs",
+    "tests/logo.test.js",
+    "tests/build.test.js",
+    "package.json",
+    "sdd-docs/formal-reasoning/logo/core/tests.txt",
+    "sdd-docs/formal-reasoning/logo/core/build.txt"
+  ],
+  "dependsOn": [
+    "LOGO-CORE-IMPL"
+  ],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Full core not implemented",
+    "Browser acceptance unavailable",
+    "Windows checks not run",
+    "Automatic source inventory excludes new files"
+  ],
+  "next": "Browser acceptance and next core increment",
+  "evidenceKind": "Executable tests, limited to the recorded interpreter and build scenarios"
+}

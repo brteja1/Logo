@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Logo</title><link rel="stylesheet" href="./style.css"></head>
+<body><main>
+<header><h1>LOGO</h1><span>AIM-313 core · REPEAT extension · NOWRAP</span></header>
+<section aria-label="Turtle display" class="display"><canvas id="screen" width="800" height="800" aria-label="Logo drawing canvas">The turtle position is shown below.</canvas></section>
+<p id="position" role="status"></p>
+<section class="workspace" aria-label="Program workspace">
+<div class="editor"><div class="editor-heading"><label for="program">Program</label><button id="expand" aria-haspopup="dialog">Expand</button></div><div class="code-editor"><pre id="program-highlight" aria-hidden="true"></pre><textarea id="program" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">TO TIER :LEFT :RIGHT :TOP :BASE
+PU SETXY 0 :TOP PD
+SETXY :LEFT :BASE
+SETXY :RIGHT :BASE
+SETXY 0 :TOP
+PU
+END
+
+TO ORNAMENT :X :Y
+PU SETXY :X :Y SETHEADING 45 PD
+REPEAT 4 [FD 9 RT 90]
+PU
+END
+
+TO PRESENT :X :Y :SIZE
+PU SETXY :X :Y SETHEADING 0 PD
+REPEAT 4 [FD :SIZE RT 90]
+PU
+END
+
+CS PU
+TIER -55 55 140 50
+TIER -85 85 95 -20
+TIER -120 120 40 -100
+
+SETXY -15 -100 PD
+SETXY -15 -150 SETXY 15 -150
+SETXY 15 -100 PU
+
+SETXY -14 162 SETHEADING 90 PD
+REPEAT 5 [FD 28 RT 144]
+PU
+
+ORNAMENT -18 78
+ORNAMENT 20 58
+ORNAMENT -36 0
+ORNAMENT 30 -6
+ORNAMENT -64 -70
+ORNAMENT 2 -58
+ORNAMENT 64 -74
+
+PRESENT -96 -150 30
+PRESENT 65 -150 26
+SETXY -81 -150 PD SETXY -81 -120 PU
+SETXY -96 -135 PD SETXY -66 -135 PU
+SETXY 78 -150 PD SETXY 78 -124 PU
+SETXY 65 -137 PD SETXY 91 -137 PU
+HT</textarea></div></div>
+<div class="controls"><div class="control-column"><button id="run">Run</button><button id="clear">Clear Prg</button></div><div class="control-column"><button id="load">Load</button><button id="save">Save</button></div><input id="file" type="file" accept=".logo,.txt,text/plain" hidden></div>
+</section>
+<p id="message" role="status" aria-live="polite">Ready. Use Run to draw the example.</p>
+<details id="console"><summary>Output</summary><p id="output-limit" hidden>Older output was removed.</p><pre id="output" role="log" aria-label="Logo output" aria-live="polite"></pre></details>
+<details><summary>Commands and current limits</summary><p>FORWARD/FD, BACK/BK/BACKWARD, RIGHT/RT, LEFT/LT, PENUP/PU, PENDOWN/PD, CLEARSCREEN/CS, WIPECLEAN/WC, TO, END, STOP, REPEAT, HOME. Use integer inputs and colon references. Call a procedure after END to run it.</p><p>Use REPEAT 4 [FD 80 RT 90] to draw a square. REPEAT is a user-requested extension. Counts are nonnegative integers or procedure inputs. Nested loops are supported. Word/list reporters, PRINT, TYPE and FPRINT are available. Arithmetic, general variables, conditionals and other core operations are still pending. The display range is −200 to 200 on each axis. Save exports UTF-8 .logo source in the documented AIM-313 core profile. No program content is sent to a service.</p></details>
+<dialog id="expanded-program" aria-labelledby="expanded-title">
+<div class="expanded-header"><h2 id="expanded-title">Program</h2><div><button id="expanded-run">Run</button> <button id="minimize">Minimize</button></div></div>
+<div class="expanded-body">
+<div class="expanded-editor"><label for="expanded-source">Full program</label><div class="code-editor"><pre id="expanded-highlight" aria-hidden="true"></pre><textarea aria-describedby="syntax-hint editor-keys" aria-controls="completion-list" aria-autocomplete="list" id="expanded-source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off"></textarea></div><div id="completion-list" role="listbox" aria-label="Completion suggestions"></div><p id="syntax-hint" role="status" aria-live="polite"></p><p id="editor-keys">Enter: indent · Tab: complete or indent · Shift+Tab: unindent · Ctrl+Space: suggestions · Esc: dismiss</p></div>
+<aside class="examples"><h3>Examples</h3><label for="example-select">Choose a program</label><select id="example-select"></select><p id="example-description"></p><button id="use-example">Use Example</button><p>Examples use the supported commands. Use Example replaces the program after the unsaved changes check. Use Run to draw.</p></aside>
+</div><p id="expanded-message" role="status" aria-live="polite"></p>
+</dialog>
+<dialog id="unsaved"><form method="dialog"><h2>Unsaved program</h2><p>Save the program, discard changes, or cancel.</p><button value="save">Save</button><button value="discard">Discard</button><button value="cancel" autofocus>Cancel</button></form></dialog>
+<dialog id="retained"><form method="dialog"><h2>Check your saved file</h2><p>The export is ready. Confirm that you saved the file before replacing the program.</p><button value="yes">I saved the file</button><button value="cancel" autofocus>Cancel</button></form></dialog>
+</main><script type="module" src="./src/app.js"></script></body></html>

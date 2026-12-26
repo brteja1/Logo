@@ -1,0 +1,12 @@
+PASS local task browser API check
+URL: http://127.0.0.1:8765/api/state
+Task owner: logo, sdd-docs/formal-reasoning/logo
+Plan prerequisite: sources
+Current context: consolidation-20261226
+Requirements, design and mapping attachment hashes match current files.
+All dependency edge targets exist. No project or task-state gaps were reported.
+The finalization task is separately discovered.
+Agent-declared work events are task records, not observed execution boundaries.
+The restricted listener failed with [Errno 1] Operation not permitted.
+A first host API read succeeded; a later read found that its server was no longer running.
+This check used a new temporary host loopback server and closed it in the same command.

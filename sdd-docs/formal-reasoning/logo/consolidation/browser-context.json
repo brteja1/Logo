@@ -1,0 +1,32 @@
+{
+  "specification": [
+    {
+      "id": "baseline",
+      "title": "AIM-313, December 1974",
+      "explanation": "The user selected this baseline. Physical devices and PDP-11 file operations are excluded. Browser Load and Save remain required.",
+      "source": "sdd-docs/requirements/logo.md"
+    },
+    {
+      "id": "project-docs",
+      "title": "Project specification and architecture",
+      "explanation": "spec.md summarizes the approved contract. architecture.md describes current code and future design limits. The attached requirements remain the authoritative detailed clauses.",
+      "source": "spec.md; architecture.md"
+    }
+  ],
+  "review": [],
+  "implemented": [
+    {
+      "id": "profile",
+      "title": "Current implemented profile",
+      "explanation": "Movement, procedures, REPEAT, graphics, editor assistance, words, lists and text output are implemented. The consolidation records current checks and saved build hashes.",
+      "source": "sdd-docs/changes/consolidation.md"
+    }
+  ],
+  "pending": [
+    {
+      "id": "remaining",
+      "title": "Acceptance limits",
+      "explanation": "Full manual coverage, historical numeric semantics, Windows acceptance, broader browser acceptance and full STE dictionary review remain open. Historical stage records are not renewed by this consolidation."
+    }
+  ]
+}

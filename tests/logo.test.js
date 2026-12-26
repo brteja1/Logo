@@ -1,0 +1,150 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { compile, execute, createState } from '../src/logo.js';
+function run(source) {
+  const state = createState(), events = [];
+  for (const _ of execute(compile(source), state, event => events.push(event))) { /* exhaust */ }
+  return { state, events };
+}
+const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, `${a} differs from ${b}`);
+test('all movement aliases have matching effects', () => {
+  for (const [a, b] of [['FD', 'FORWARD'], ['BK', 'BACK'], ['BACKWARD', 'BACK'], ['RT', 'RIGHT'], ['LT', 'LEFT']]) {
+    assert.deepEqual(run(`${a} 30`), run(`${b} 30`));
+  }
+});
+test('four procedure calls make a square', () => {
+  const { state, events } = run('TO SIDE :N\n10 FD :N\n20 RT 90\nEND\nSIDE 40 SIDE 40 SIDE 40 SIDE 40');
+  near(state.x, 0); near(state.y, 0); assert.equal(state.heading, 0); assert.equal(events.length, 4);
+});
+test('caller input is visible dynamically and callee input shadows it', () => {
+  const source = 'TO INNER\nFD :N\nEND\nTO SHADOW :N\nINNER\nEND\nTO OUTER :N\nSHADOW 10\nINNER\nEND\nOUTER 20';
+  assert.equal(run(source).state.y, 30);
+  assert.throws(() => run(source + '\nINNER'), /No value/);
+});
+test('STOP exits just the current procedure', () => {
+  assert.equal(run('TO WALK\nFD 10 STOP FD 100\nEND\nWALK FD 5').state.y, 15);
+});
+test('pen up moves without drawing', () => {
+  const { events, state } = run('PU FD 10 PD BK 5');
+  assert.equal(events.length, 1); assert.equal(state.y, 5);
+});
+test('WC retains location and heading; CS resets both', () => {
+  const wiped = run('FD 10 RT 90 WC'); assert.equal(wiped.state.y, 10); assert.equal(wiped.state.heading, 90);
+  const cleared = run('FD 10 RT 90 CS'); assert.equal(cleared.state.y, 0); assert.equal(cleared.state.heading, 0);
+  assert.equal(cleared.events.at(-1).type, 'clear');
+});
+test('boundary failure does not commit invalid movement', () => {
+  const state = createState(), events = [];
+  assert.throws(() => [...execute(compile('FD 20 FD 190'), state, e => events.push(e))], /NOWRAP/);
+  assert.equal(state.y, 20); assert.equal(events.length, 1);
+});
+test('range and syntax errors are explicit', () => {
+  for (const source of ['FD 32768', 'FD -32769']) assert.throws(() => run(source), /between/);
+  for (const source of ['FD', 'FD 1.5', 'TO A\nFD 1', 'END', 'BOGUS', 'TO FD\nEND', 'TO A :N :N\nEND', 'TO A\n20 FD 1\n10 FD 2\nEND']) {
+    assert.throws(() => compile(source), /Line/);
+  }
+});
+test('CRLF, lower case, unnumbered procedures and negative movement', () => {
+  assert.equal(run('to walk :n\r\nfd :n\r\nend\r\nwalk -20').state.y, -20);
+});
+test('recursion uses an explicit host limit and can be canceled', () => {
+  const program = compile('TO FOREVER\nRT 1 FOREVER\nEND\nFOREVER');
+  const state = createState(), iterator = execute(program, state);
+  for (let n = 0; n < 10; n++) iterator.next();
+  iterator.return(); assert.equal(iterator.next().done, true);
+  assert.throws(() => [...execute(program)], /depth limit/);
+});
+test('syntax failure prevents starting execution', () => {
+  const state = createState();
+  assert.throws(() => compile('FD 10\nBAD'), /Line 2/);
+  assert.deepEqual(state, createState());
+});
+test('REPEAT draws a square and accepts adjacent brackets', () => {
+  const { state, events } = run('REPEAT 4[FD 40 RT 90]');
+  near(state.x, 0); near(state.y, 0); assert.equal(state.heading, 0); assert.equal(events.length, 4);
+});
+test('nested multiline loops use dynamic procedure inputs', () => {
+  const source = 'TO STEP\nFD :N\nEND\nTO WALK :COUNT :N\n10 REPEAT :COUNT [\n20 REPEAT 2 [STEP]\n30 ]\nEND\nWALK 3 5';
+  assert.equal(run(source).state.y, 30);
+  assert.equal(run('REPEAT 0 [FD :MISSING] FD 1').state.y, 1);
+});
+test('STOP in a loop leaves the current procedure and its loop frames', () => {
+  assert.equal(run('TO WALK\nREPEAT 5 [REPEAT 2 [FD 1 STOP] FD 50] FD 100\nEND\nWALK FD 5').state.y, 6);
+  assert.equal(run('REPEAT 5 [FD 1 STOP] FD 100').state.y, 1);
+  assert.equal(run('TO WALK\nFD 1 STOP FD 100\nEND\nREPEAT 3 [WALK] FD 5').state.y, 8);
+});
+test('REPEAT rejects malformed lists and inputs before body effects', () => {
+  for (const source of ['REPEAT', 'REPEAT 2 FD 1', 'REPEAT 2 [FD 1', 'REPEAT 2 [FD 1]]', '[FD 1]', 'REPEAT 1.5 []', 'REPEAT 9007199254740992 []', 'REPEAT 1 [\nTO BAD\nEND\n]']) {
+    assert.throws(() => compile(source), /Line/);
+  }
+  const state = createState();
+  assert.throws(() => [...execute(compile('REPEAT -1 [FD 10]'), state)], /nonnegative/);
+  assert.deepEqual(state, createState());
+  assert.throws(() => run('REPEAT :MISSING []'), /No value/);
+});
+test('large loops yield and can be canceled without expanding bodies', () => {
+  for (const body of ['', 'RT 1']) {
+    const iterator = execute(compile(`REPEAT 9007199254740991 [${body}]`));
+    for (let i = 0; i < 20; i++) assert.equal(iterator.next().done, false);
+    iterator.return(); assert.equal(iterator.next().done, true);
+  }
+});
+test('instruction list nesting has an explicit host limit', () => {
+  assert.doesNotThrow(() => compile('REPEAT 1 ['.repeat(128) + ']'.repeat(128)));
+  assert.throws(() => compile('REPEAT 1 ['.repeat(129) + ']'.repeat(129)), /nesting limit/);
+});
+test('HOME returns to the origin, faces up, and draws without clearing', () => {
+  const { state, events } = run('FD 20 RT 90 FD 10 HOME');
+  assert.deepEqual(state, createState());
+  assert.equal(events.length, 3);
+  assert.deepEqual(events.at(-1), { type: 'line', from: [10, 20], to: [0, 0] });
+  assert.ok(events.every(event => event.type === 'line'));
+});
+test('HOME retains pen up and works in procedures and repeat bodies', () => {
+  const up = run('PU FD 30 RT 45 HOME');
+  assert.deepEqual(up.state, { ...createState(), penDown: false });
+  assert.equal(up.events.length, 0);
+  const loop = run('TO RETURN\nHOME\nEND\nREPEAT 3 [FD 10 RT 45 RETURN]');
+  assert.deepEqual(loop.state, createState()); assert.equal(loop.events.length, 6);
+});
+test('HOME is a reserved zero-input command and can be canceled after execution', () => {
+  assert.throws(() => compile('TO HOME\nEND'), /Invalid procedure name/);
+  assert.throws(() => compile('HOME 10'), /Unknown command/);
+  const state = createState();
+  const iterator = execute(compile('PU FD 20 HOME FD 100'), state);
+  iterator.next(); iterator.next(); iterator.next(); iterator.return();
+  assert.deepEqual(state, { ...createState(), penDown: false });
+});
+test('coordinate setters retain heading and pen, draw each destination', () => {
+  const { state, events } = run('RT 90 SETX 10 SETY 20 SETXY -30 40');
+  assert.deepEqual(state, { ...createState(), x: -30, y: 40, heading: 90 });
+  assert.deepEqual(events.map(e => e.to), [[10,0], [10,20], [-30,40]]);
+  assert.equal(run('PU SETXY 10 20 SETX 30 SETY -40').events.length, 0);
+});
+test('absolute heading normalizes without moving or drawing', () => {
+  assert.deepEqual(run('SETHEADING -90').state, { ...createState(), heading: 270 });
+  assert.equal(run('SETHEADING 720').state.heading, 0);
+  assert.equal(run('SETHEADING 180').events.length, 0);
+});
+test('turtle visibility does not control ink or reset with HOME/CS/WC', () => {
+  assert.deepEqual(run('HT FD 10'), run('HIDETURTLE FD 10'));
+  const hidden = run('HT FD 10 HOME CS WC');
+  assert.equal(hidden.state.visible, false);
+  assert.equal(hidden.events.filter(e => e.type === 'line').length, 2);
+  assert.deepEqual(run('HT ST'), run('HIDETURTLE SHOWTURTLE'));
+  assert.equal(run('HT ST').state.visible, true);
+});
+test('setter failure is atomic and reports both coordinate ranges', () => {
+  for (const source of ['SETXY 201 0','SETXY 0 -201', 'SETX -201', 'SETY 201', 'SETXY 1 32768', 'SETHEADING 32768']) {
+    const state = createState(), events = [];
+    assert.throws(() => [...execute(compile(source), state, e => events.push(e))], /NOWRAP|between/);
+    assert.deepEqual(state, createState()); assert.deepEqual(events, []);
+  }
+});
+test('graphics commands use procedure inputs and yield for cancellation', () => {
+  const result = run('TO PLACE :X :Y\nSETXY :X :Y SETHEADING :X HT\nEND\nREPEAT 2 [PLACE 90 20] ST');
+  assert.deepEqual(result.state, { ...createState(), x:90, y:20, heading:90 });
+  const state = createState(); const iterator = execute(compile('HT SETXY 10 20 ST'), state);
+  iterator.next(); iterator.return(); assert.equal(state.visible, false); assert.equal(state.x, 0);
+  for (const name of ['SETX', 'SETY', 'SETXY', 'SETHEADING', 'HT', 'ST', 'HIDETURTLE', 'SHOWTURTLE']) assert.throws(() => compile(`TO ${name}\nEND`), /Invalid procedure name/);
+});

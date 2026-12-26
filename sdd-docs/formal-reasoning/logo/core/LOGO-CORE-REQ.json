@@ -1,0 +1,31 @@
+{
+  "id": "LOGO-CORE-REQ",
+  "kind": "requirement",
+  "stage": "sdd-specify",
+  "artifact": "sdd-docs/requirements/logo.md",
+  "summary": "First integer movement/procedure increment only. Full core incomplete; browser and Windows acceptance pending.",
+  "suppliedRequirements": [
+    "USR-012",
+    "USR-013"
+  ],
+  "assumedRequirements": [
+    "SCOPE-002",
+    "SCOPE-003",
+    "SCOPE-004",
+    "SCOPE-005"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/formal-reasoning/logo/core-consistency.md"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Full core not implemented",
+    "Browser acceptance unavailable",
+    "Windows checks not run",
+    "Automatic source inventory excludes new files"
+  ],
+  "next": "Browser acceptance and next core increment"
+}

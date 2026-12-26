@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "c7663f6a92ecce4f6c93acc79ceffddcf9af1bfa2fd4bc73fa0cdd3ea661b0d4"
+  },
+  "method": "Whole-set comparison, direct manual verification and constructive state witnesses.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/home-consistency.md"
+  ],
+  "blockingGaps": []
+}

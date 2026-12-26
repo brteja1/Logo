@@ -1,0 +1,8 @@
+[
+  {
+    "id": "final-review",
+    "label": "Review first core increment evidence and record remaining work",
+    "requires": [],
+    "skill": "ai/skills/sdd-review/SKILL.md"
+  }
+]

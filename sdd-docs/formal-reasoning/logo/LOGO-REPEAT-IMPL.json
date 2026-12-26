@@ -1,0 +1,34 @@
+{
+  "id": "LOGO-REPEAT-IMPL",
+  "kind": "implementation",
+  "stage": "sdd-implement",
+  "artifact": "sdd-docs/implementation/repeat.md",
+  "summary": "REPEAT extension with nested instruction lists, scoped STOP and bounded generator steps. 18 tests pass; browser and Windows acceptance unrun.",
+  "suppliedRequirements": [
+    "USR-014"
+  ],
+  "assumedRequirements": [
+    "REP-001",
+    "REP-002",
+    "REP-003",
+    "REP-004"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/formal-reasoning/logo/repeat-consistency.md",
+    "src/logo.js",
+    "tests/logo.test.js",
+    "index.html",
+    "README.md"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Browser interaction unrun",
+    "Windows acceptance unrun",
+    "Full historical core incomplete",
+    "No new live implementation telemetry in this turn"
+  ],
+  "next": "Browser and Windows acceptance"
+}

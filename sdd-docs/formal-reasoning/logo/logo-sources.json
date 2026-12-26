@@ -1,0 +1,28 @@
+{
+  "id": "LOGO-SOURCES",
+  "kind": "outcome",
+  "stage": "sdd-specify",
+  "artifact": "sdd-docs/requirements/sources.md",
+  "summary": "Historical source investigation; complete primary text unavailable",
+  "suppliedRequirements": [
+    "USR-001",
+    "USR-002",
+    "USR-003",
+    "USR-004",
+    "USR-005",
+    "USR-006"
+  ],
+  "assumedRequirements": [],
+  "inputs": [
+    "sdd-docs/requirements/sources.md"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": false,
+  "status": "blocked",
+  "gaps": [
+    "GAP-01",
+    "GAP-02",
+    "GAP-05"
+  ],
+  "next": "Acquire complete primary historical sources before design"
+}

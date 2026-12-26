@@ -1,0 +1,1788 @@
+{
+  "baselines": [
+    {
+      "change": "initial",
+      "files": {
+        "AGENTS.md": "3a352db87ebda84ec7e377cf4c2bbc1e71d3a38dde5903ff8f2bdffe1317588c",
+        "PLAN.md": "a0dc48db00dfe5d8d469dcbfa36c23e7a42862c94271cf11ab974ffe469f0f91",
+        "README.md": "f550f86915a3f43715368c89d98daac8e1d399e0b016fbe9cd8d804875e7ec1b"
+      }
+    },
+    {
+      "change": "LOGO-CONSOLIDATION-001",
+      "files": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "f7808387b71b0aa0218d7e2a938eb94bc133e1ead5548cd59239b2d14f584d1a",
+        "README.md": "7a16e15d3fdcb944728732bc9b23733b87badd07505323854c7fad41dfcea11c"
+      }
+    }
+  ],
+  "includes": [
+    "README.md",
+    "AGENTS.md",
+    "PLAN.md"
+  ],
+  "invalidated": [
+    "LOGO-CORE-DESIGN",
+    "LOGO-CORE-IMPL",
+    "LOGO-CORE-PLAN",
+    "LOGO-CORE-REQ",
+    "LOGO-CORE-REVIEW",
+    "LOGO-CORE-TEST",
+    "LOGO-EDITOR-IMPL",
+    "LOGO-GFX-IMPL",
+    "LOGO-HOME-IMPL",
+    "LOGO-LAYOUT-003-IMPL",
+    "LOGO-LAYOUT-004-IMPL",
+    "LOGO-LAYOUT-005-IMPL",
+    "LOGO-LAYOUT-006-IMPL",
+    "LOGO-LAYOUT-007-IMPL",
+    "LOGO-PLAN",
+    "LOGO-PROJECT-DOCS",
+    "LOGO-REPEAT-IMPL",
+    "LOGO-REQ",
+    "LOGO-REVIEW",
+    "LOGO-SOURCES",
+    "LOGO-VALUES-IMPL"
+  ],
+  "records": [
+    {
+      "artifact": "sdd-docs/requirements/sources.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/sources.md": "835bda8012192fb10956e5b0a911f5a51624e54be73b2d1e88a1e709a541dd2e"
+      },
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-05"
+      ],
+      "id": "LOGO-SOURCES",
+      "inputs": [
+        "sdd-docs/requirements/sources.md"
+      ],
+      "kind": "outcome",
+      "next": "Acquire complete primary historical sources before design",
+      "revision": 1,
+      "stage": "sdd-specify",
+      "status": "blocked",
+      "summary": "Historical source investigation; complete primary text unavailable",
+      "suppliedRequirements": [
+        "USR-001",
+        "USR-002",
+        "USR-003",
+        "USR-004",
+        "USR-005",
+        "USR-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/logo.md",
+      "assumedRequirements": [
+        "UI-001",
+        "UI-002",
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "UI-008",
+        "UI-009",
+        "UI-010",
+        "UI-011",
+        "UI-012"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-SOURCES": 1
+      },
+      "dependsOn": [
+        "LOGO-SOURCES"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "320f7f82ba7b82e46c6298486da5b3d64afb99a7a9d7462cb9033be618a8c2c8",
+        "sdd-docs/requirements/sources.md": "835bda8012192fb10956e5b0a911f5a51624e54be73b2d1e88a1e709a541dd2e"
+      },
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-04"
+      ],
+      "id": "LOGO-REQ",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md"
+      ],
+      "kind": "requirement",
+      "next": "Acquire complete primary historical sources before design",
+      "revision": 1,
+      "stage": "sdd-specify",
+      "status": "draft",
+      "summary": "Initial historical obligations and proposed learner interface",
+      "suppliedRequirements": [
+        "USR-001",
+        "USR-002",
+        "USR-003",
+        "USR-004",
+        "USR-005",
+        "USR-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/logo.md",
+      "assumedRequirements": [
+        "UI-001",
+        "UI-002",
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "UI-008",
+        "UI-009",
+        "UI-010",
+        "UI-011",
+        "UI-012"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-REQ": 1
+      },
+      "dependsOn": [
+        "LOGO-REQ"
+      ],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "320f7f82ba7b82e46c6298486da5b3d64afb99a7a9d7462cb9033be618a8c2c8",
+        "sdd-docs/requirements/sources.md": "835bda8012192fb10956e5b0a911f5a51624e54be73b2d1e88a1e709a541dd2e",
+        "sdd-docs/reviews/logo.md": "b96733cb688cc795d466fe3098ecac1a47b4d95fc2eb3ef3d71304a6674138c6"
+      },
+      "gaps": [
+        "GAP-01",
+        "GAP-02",
+        "GAP-03",
+        "GAP-04"
+      ],
+      "id": "LOGO-REVIEW",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md",
+        "sdd-docs/reviews/logo.md"
+      ],
+      "kind": "outcome",
+      "next": "Acquire complete primary historical sources before design",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "blocked",
+      "summary": "Whole-set semantic validation inconclusive",
+      "suppliedRequirements": [
+        "USR-001",
+        "USR-002",
+        "USR-003",
+        "USR-004",
+        "USR-005",
+        "USR-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/logo.md",
+      "assumedRequirements": [
+        "UI-001",
+        "UI-002",
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "UI-008",
+        "UI-009",
+        "UI-010",
+        "UI-011",
+        "UI-012"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-REQ": 1,
+        "LOGO-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-REQ",
+        "LOGO-REVIEW"
+      ],
+      "fingerprints": {
+        "PLAN.md": "a0dc48db00dfe5d8d469dcbfa36c23e7a42862c94271cf11ab974ffe469f0f91",
+        "sdd-docs/plans/logo.md": "59a45a2a651191bfecbbd3c67a4f4b6ced73bdc4c214e9d851d3acd2cda3e1b2",
+        "sdd-docs/reviews/logo.md": "b96733cb688cc795d466fe3098ecac1a47b4d95fc2eb3ef3d71304a6674138c6"
+      },
+      "gaps": [
+        "Design gate unresolved"
+      ],
+      "id": "LOGO-PLAN",
+      "inputs": [
+        "PLAN.md",
+        "sdd-docs/plans/logo.md",
+        "sdd-docs/reviews/logo.md"
+      ],
+      "kind": "plan",
+      "next": "Acquire complete primary historical sources before design",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "Conditional backlog; no architecture or implementation",
+      "suppliedRequirements": [
+        "USR-001",
+        "USR-002",
+        "USR-003",
+        "USR-004",
+        "USR-005",
+        "USR-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/sources.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "docs/AIM-313.pdf": "b65bb20ab41b943f720112dc0a27dc99f77c6c338f17f258879da390f3420135",
+        "sdd-docs/requirements/logo.md": "48ea10a6482b804b685a65be2a0f434f4416d3a23f6481cd25d9adcf9868c16b",
+        "sdd-docs/requirements/sources.md": "6ea3de09b40c95aa91cd6285b2f10bcef66c6b9c0d1cd1c0eafa8e3e0f97b8cc"
+      },
+      "gaps": [
+        "Full per-operation inventory and grammar missing",
+        "Numeric boundary semantics unresolved",
+        "Platform/device scope and index/prose conflicts unresolved"
+      ],
+      "id": "LOGO-SOURCES",
+      "inputs": [
+        "docs/AIM-313.pdf",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md"
+      ],
+      "kind": "outcome",
+      "next": "Acquire complete primary historical sources before design",
+      "revision": 2,
+      "stage": "sdd-specify",
+      "status": "blocked",
+      "summary": "AIM-313 revision 2: source inspected; full semantic contract remains incomplete",
+      "suppliedRequirements": [
+        "USR-001",
+        "USR-002",
+        "USR-003",
+        "USR-004",
+        "USR-005",
+        "USR-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/logo.md",
+      "assumedRequirements": [
+        "UI-001",
+        "UI-002",
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "UI-008",
+        "UI-009",
+        "UI-010",
+        "UI-011",
+        "UI-012"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-SOURCES": 2
+      },
+      "dependsOn": [
+        "LOGO-SOURCES"
+      ],
+      "fingerprints": {
+        "docs/AIM-313.pdf": "b65bb20ab41b943f720112dc0a27dc99f77c6c338f17f258879da390f3420135",
+        "sdd-docs/requirements/logo.md": "48ea10a6482b804b685a65be2a0f434f4416d3a23f6481cd25d9adcf9868c16b",
+        "sdd-docs/requirements/sources.md": "6ea3de09b40c95aa91cd6285b2f10bcef66c6b9c0d1cd1c0eafa8e3e0f97b8cc"
+      },
+      "gaps": [
+        "Full per-operation inventory and grammar missing",
+        "Numeric boundary semantics unresolved",
+        "Platform/device scope and index/prose conflicts unresolved"
+      ],
+      "id": "LOGO-REQ",
+      "inputs": [
+        "docs/AIM-313.pdf",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md"
+      ],
+      "kind": "requirement",
+      "next": "Acquire complete primary historical sources before design",
+      "revision": 2,
+      "stage": "sdd-specify",
+      "status": "draft",
+      "summary": "AIM-313 revision 2: source inspected; full semantic contract remains incomplete",
+      "suppliedRequirements": [
+        "USR-001",
+        "USR-002",
+        "USR-003",
+        "USR-004",
+        "USR-005",
+        "USR-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/aim313-review.md",
+      "assumedRequirements": [
+        "UI-001",
+        "UI-002",
+        "UI-003",
+        "UI-004",
+        "UI-005",
+        "UI-006",
+        "UI-007",
+        "UI-008",
+        "UI-009",
+        "UI-010",
+        "UI-011",
+        "UI-012"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-REQ": 2
+      },
+      "dependsOn": [
+        "LOGO-REQ"
+      ],
+      "fingerprints": {
+        "docs/AIM-313.pdf": "b65bb20ab41b943f720112dc0a27dc99f77c6c338f17f258879da390f3420135",
+        "sdd-docs/changes/aim313-consistency.json": "59bcacc2f24c1e84591a56fe906a88701a89d2c14d1df2e54b5647424743c61c",
+        "sdd-docs/formal-reasoning/logo/aim313-review.md": "feaa08b8c50b9ec1b11fbfdd06afb79a1edfb1e9ef2285a810123ea72cbe9206",
+        "sdd-docs/requirements/logo.md": "48ea10a6482b804b685a65be2a0f434f4416d3a23f6481cd25d9adcf9868c16b",
+        "sdd-docs/requirements/sources.md": "6ea3de09b40c95aa91cd6285b2f10bcef66c6b9c0d1cd1c0eafa8e3e0f97b8cc"
+      },
+      "gaps": [
+        "Full per-operation inventory and grammar missing",
+        "Numeric boundary semantics unresolved",
+        "Platform/device scope and index/prose conflicts unresolved"
+      ],
+      "id": "LOGO-REVIEW",
+      "inputs": [
+        "docs/AIM-313.pdf",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md",
+        "sdd-docs/formal-reasoning/logo/aim313-review.md",
+        "sdd-docs/changes/aim313-consistency.json"
+      ],
+      "kind": "outcome",
+      "next": "Acquire complete primary historical sources before design",
+      "revision": 2,
+      "stage": "sdd-validate-spec",
+      "status": "blocked",
+      "summary": "AIM-313 revision 2: source inspected; full semantic contract remains incomplete",
+      "suppliedRequirements": [
+        "USR-001",
+        "USR-002",
+        "USR-003",
+        "USR-004",
+        "USR-005",
+        "USR-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/logo.md",
+      "assumedRequirements": [
+        "SCOPE-002",
+        "SCOPE-003",
+        "SCOPE-004",
+        "SCOPE-005"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/core-consistency.md": "929c61374012318ca67b889de0be121b850701e47c89a7fe5cb1ec374e475337",
+        "sdd-docs/requirements/logo.md": "fd83a6ee42fca7403d83161f9865ef0a241d575fd7fa788c2bcb42513801508b"
+      },
+      "gaps": [
+        "Full core not implemented",
+        "Browser acceptance unavailable",
+        "Windows checks not run",
+        "Automatic source inventory excludes new files"
+      ],
+      "id": "LOGO-CORE-REQ",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/core-consistency.md"
+      ],
+      "kind": "requirement",
+      "next": "Browser acceptance and next core increment",
+      "revision": 1,
+      "stage": "sdd-specify",
+      "status": "complete",
+      "summary": "First integer movement/procedure increment only. Full core incomplete; browser and Windows acceptance pending.",
+      "suppliedRequirements": [
+        "USR-012",
+        "USR-013"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/core.md",
+      "assumedRequirements": [
+        "SCOPE-002",
+        "SCOPE-003",
+        "SCOPE-004",
+        "SCOPE-005"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-CORE-REQ": 1
+      },
+      "dependsOn": [
+        "LOGO-CORE-REQ"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/core.md": "e56abd9998df24c0691b3e3f069aa0d76ea3dfe53a6240f95085027bc8454e19",
+        "sdd-docs/formal-reasoning/logo/core-consistency.md": "929c61374012318ca67b889de0be121b850701e47c89a7fe5cb1ec374e475337",
+        "sdd-docs/requirements/logo.md": "fd83a6ee42fca7403d83161f9865ef0a241d575fd7fa788c2bcb42513801508b"
+      },
+      "gaps": [
+        "Full core not implemented",
+        "Browser acceptance unavailable",
+        "Windows checks not run",
+        "Automatic source inventory excludes new files"
+      ],
+      "id": "LOGO-CORE-DESIGN",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/core-consistency.md"
+      ],
+      "kind": "architecture",
+      "next": "Browser acceptance and next core increment",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "First integer movement/procedure increment only. Full core incomplete; browser and Windows acceptance pending.",
+      "suppliedRequirements": [
+        "USR-012",
+        "USR-013"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/core.md",
+      "assumedRequirements": [
+        "SCOPE-002",
+        "SCOPE-003",
+        "SCOPE-004",
+        "SCOPE-005"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-CORE-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-CORE-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/core-consistency.md": "929c61374012318ca67b889de0be121b850701e47c89a7fe5cb1ec374e475337",
+        "sdd-docs/plans/core.md": "caf09e767b068651858c2b3a0a36e076c8517a2db0d7804a7e8d78f10b5aa7af",
+        "sdd-docs/requirements/logo.md": "fd83a6ee42fca7403d83161f9865ef0a241d575fd7fa788c2bcb42513801508b"
+      },
+      "gaps": [
+        "Full core not implemented",
+        "Browser acceptance unavailable",
+        "Windows checks not run",
+        "Automatic source inventory excludes new files"
+      ],
+      "id": "LOGO-CORE-PLAN",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/core-consistency.md"
+      ],
+      "kind": "plan",
+      "next": "Browser acceptance and next core increment",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "First integer movement/procedure increment only. Full core incomplete; browser and Windows acceptance pending.",
+      "suppliedRequirements": [
+        "USR-012",
+        "USR-013"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/core.md",
+      "assumedRequirements": [
+        "SCOPE-002",
+        "SCOPE-003",
+        "SCOPE-004",
+        "SCOPE-005"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-CORE-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-CORE-PLAN"
+      ],
+      "fingerprints": {
+        "index.html": "141f88d1f70776ab0be738aef9d285e16fcb2d1eaf8a477c39f28e4b7a8e5622",
+        "package.json": "1c505cf57aac65f9b97c9e34da2352cac11423a19096994bdbb66a9598e04abb",
+        "scripts/build.mjs": "fb6b2e732acadd6261432ae2a3128095ebd55b99f44bf6ff448e1b59aa0573de",
+        "sdd-docs/formal-reasoning/logo/core-consistency.md": "929c61374012318ca67b889de0be121b850701e47c89a7fe5cb1ec374e475337",
+        "sdd-docs/implementation/core.md": "1e4f9f0ff38d606cb476bc9e350d4c1a9f38e4b88dd6d2ffd5a685901fcda041",
+        "sdd-docs/requirements/logo.md": "fd83a6ee42fca7403d83161f9865ef0a241d575fd7fa788c2bcb42513801508b",
+        "src/app.js": "584632edc8517dfb48883bd6bf2d0f05585c325aa988a31d5c99a500faca8ece",
+        "src/logo.js": "822fae50a668aa05b29d3442e20693eb3ed8a0e6938345a0a1c6649027d87e9f",
+        "style.css": "c23d05cf2ff1c1b14127ede6f4b2a95af0ec693cff755181b1bd5a7a0a0f9af7",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/logo.test.js": "da3f92e5bb860bb40d63608f2e986646890f2a64ea42a0bfff9f0ebe85735fbe"
+      },
+      "gaps": [
+        "Full core not implemented",
+        "Browser acceptance unavailable",
+        "Windows checks not run",
+        "Automatic source inventory excludes new files"
+      ],
+      "id": "LOGO-CORE-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/core-consistency.md",
+        "src/logo.js",
+        "src/app.js",
+        "index.html",
+        "style.css",
+        "scripts/build.mjs",
+        "tests/logo.test.js",
+        "tests/build.test.js",
+        "package.json"
+      ],
+      "kind": "implementation",
+      "next": "Browser acceptance and next core increment",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "First integer movement/procedure increment only. Full core incomplete; browser and Windows acceptance pending.",
+      "suppliedRequirements": [
+        "USR-012",
+        "USR-013"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/core.md",
+      "assumedRequirements": [
+        "SCOPE-002",
+        "SCOPE-003",
+        "SCOPE-004",
+        "SCOPE-005"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-CORE-IMPL": 1
+      },
+      "dependsOn": [
+        "LOGO-CORE-IMPL"
+      ],
+      "evidenceKind": "Executable tests, limited to the recorded interpreter and build scenarios",
+      "fingerprints": {
+        "index.html": "141f88d1f70776ab0be738aef9d285e16fcb2d1eaf8a477c39f28e4b7a8e5622",
+        "package.json": "1c505cf57aac65f9b97c9e34da2352cac11423a19096994bdbb66a9598e04abb",
+        "scripts/build.mjs": "fb6b2e732acadd6261432ae2a3128095ebd55b99f44bf6ff448e1b59aa0573de",
+        "sdd-docs/formal-reasoning/logo/core-consistency.md": "929c61374012318ca67b889de0be121b850701e47c89a7fe5cb1ec374e475337",
+        "sdd-docs/formal-reasoning/logo/core/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/core/tests.txt": "144fa73e3395b0b13f8c3b92773a3ffc48da0d3b2ab34ac30bd8a1aa21408855",
+        "sdd-docs/implementation/core.md": "1e4f9f0ff38d606cb476bc9e350d4c1a9f38e4b88dd6d2ffd5a685901fcda041",
+        "sdd-docs/requirements/logo.md": "fd83a6ee42fca7403d83161f9865ef0a241d575fd7fa788c2bcb42513801508b",
+        "src/app.js": "584632edc8517dfb48883bd6bf2d0f05585c325aa988a31d5c99a500faca8ece",
+        "src/logo.js": "822fae50a668aa05b29d3442e20693eb3ed8a0e6938345a0a1c6649027d87e9f",
+        "style.css": "c23d05cf2ff1c1b14127ede6f4b2a95af0ec693cff755181b1bd5a7a0a0f9af7",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/logo.test.js": "da3f92e5bb860bb40d63608f2e986646890f2a64ea42a0bfff9f0ebe85735fbe"
+      },
+      "gaps": [
+        "Full core not implemented",
+        "Browser acceptance unavailable",
+        "Windows checks not run",
+        "Automatic source inventory excludes new files"
+      ],
+      "id": "LOGO-CORE-TEST",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/core-consistency.md",
+        "src/logo.js",
+        "src/app.js",
+        "index.html",
+        "style.css",
+        "scripts/build.mjs",
+        "tests/logo.test.js",
+        "tests/build.test.js",
+        "package.json",
+        "sdd-docs/formal-reasoning/logo/core/tests.txt",
+        "sdd-docs/formal-reasoning/logo/core/build.txt"
+      ],
+      "kind": "test",
+      "next": "Browser acceptance and next core increment",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "First integer movement/procedure increment only. Full core incomplete; browser and Windows acceptance pending.",
+      "suppliedRequirements": [
+        "USR-012",
+        "USR-013"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/core.md",
+      "assumedRequirements": [
+        "SCOPE-002",
+        "SCOPE-003",
+        "SCOPE-004",
+        "SCOPE-005"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-CORE-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-CORE-TEST"
+      ],
+      "fingerprints": {
+        "index.html": "141f88d1f70776ab0be738aef9d285e16fcb2d1eaf8a477c39f28e4b7a8e5622",
+        "package.json": "1c505cf57aac65f9b97c9e34da2352cac11423a19096994bdbb66a9598e04abb",
+        "scripts/build.mjs": "fb6b2e732acadd6261432ae2a3128095ebd55b99f44bf6ff448e1b59aa0573de",
+        "sdd-docs/formal-reasoning/logo/core-consistency.md": "929c61374012318ca67b889de0be121b850701e47c89a7fe5cb1ec374e475337",
+        "sdd-docs/requirements/logo.md": "fd83a6ee42fca7403d83161f9865ef0a241d575fd7fa788c2bcb42513801508b",
+        "sdd-docs/reviews/core.md": "13d3a9afbcc5ba78db4027b512f3dbca457461bfc3e19563b3dfab61e9c2f655",
+        "src/app.js": "584632edc8517dfb48883bd6bf2d0f05585c325aa988a31d5c99a500faca8ece",
+        "src/logo.js": "822fae50a668aa05b29d3442e20693eb3ed8a0e6938345a0a1c6649027d87e9f",
+        "style.css": "c23d05cf2ff1c1b14127ede6f4b2a95af0ec693cff755181b1bd5a7a0a0f9af7",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/logo.test.js": "da3f92e5bb860bb40d63608f2e986646890f2a64ea42a0bfff9f0ebe85735fbe"
+      },
+      "gaps": [
+        "Full core not implemented",
+        "Browser acceptance unavailable",
+        "Windows checks not run",
+        "Automatic source inventory excludes new files"
+      ],
+      "id": "LOGO-CORE-REVIEW",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/core-consistency.md",
+        "src/logo.js",
+        "src/app.js",
+        "index.html",
+        "style.css",
+        "scripts/build.mjs",
+        "tests/logo.test.js",
+        "tests/build.test.js",
+        "package.json"
+      ],
+      "kind": "review",
+      "next": "Browser acceptance and next core increment",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "blocked",
+      "summary": "First integer movement/procedure increment only. Full core incomplete; browser and Windows acceptance pending.",
+      "suppliedRequirements": [
+        "USR-012",
+        "USR-013"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/repeat.md",
+      "assumedRequirements": [
+        "REP-001",
+        "REP-002",
+        "REP-003",
+        "REP-004"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "README.md": "210d13c98ad0178d2c82ab11ac30d3565253339136f2004642eef8da76fe97a9",
+        "index.html": "2f65e9f5d015480e12e283cd6ab87b78932a678a7a62d2c8e11543c417285109",
+        "sdd-docs/formal-reasoning/logo/repeat-consistency.md": "9e77945e2f66c4ac24f1fcecb343ecf81243d7072d94623268840d573fb2ae03",
+        "sdd-docs/implementation/repeat.md": "34d10ccc18912e43b5bb77bf1f55298a4001591ce213c00d79ca06bd450deb4f",
+        "sdd-docs/requirements/logo.md": "06c64594dfec39b615d6f23e133df57e38dcb88d9535c9ef585c6ab16f1872db",
+        "src/logo.js": "32b51b8143fe1b11ffd0327a2278e20755434a1756afe491e876e275cfff5e17",
+        "tests/logo.test.js": "063a811f7df958f8c870ab1f895a1502dea5284123bbcb0f940dfc2639e81fe8"
+      },
+      "gaps": [
+        "Browser interaction unrun",
+        "Windows acceptance unrun",
+        "Full historical core incomplete",
+        "No new live implementation telemetry in this turn"
+      ],
+      "id": "LOGO-REPEAT-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/repeat-consistency.md",
+        "src/logo.js",
+        "tests/logo.test.js",
+        "index.html",
+        "README.md"
+      ],
+      "kind": "implementation",
+      "next": "Browser and Windows acceptance",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "REPEAT extension with nested instruction lists, scoped STOP and bounded generator steps. 18 tests pass; browser and Windows acceptance unrun.",
+      "suppliedRequirements": [
+        "USR-014"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/layout-003.md",
+      "assumedRequirements": [
+        "LAY-007",
+        "LAY-008",
+        "LAY-009"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "index.html": "443826b6c544c1ee6a14d919f90ad7c9e920007393f705b39970697d271a1a50",
+        "sdd-docs/formal-reasoning/logo/layout-003-consistency.md": "888f30e8cd0ef9fe9c1c5fcb711d6a5010595d90d203a898f388bc5ec1c81846",
+        "sdd-docs/formal-reasoning/logo/layout-003/browser-result.txt": "5bb5684f335b0bade774ce8b6f2d237355d5b205a69cd77a6ba16671bf486fe2",
+        "sdd-docs/implementation/layout-003.md": "d32a1b98b2143d95956f6083cac1476da58038a49ab99a4646f3ba8b25c4a896",
+        "sdd-docs/requirements/logo.md": "c661afc59e3cbae378a0516f13350529d9f4b8bb2269538263a3b062ef94a5ef",
+        "src/app.js": "a2c6bf7ebf9d6a468f99824b3c35b59e7b461a53890af0f71d1be9e807cda9bb",
+        "style.css": "132b0fe34be8e47d10f42459f67e1e6e3ac4b0a283edbb04b5bb6af901a89a6d"
+      },
+      "gaps": [
+        "Windows acceptance unrun",
+        "Full browser acceptance incomplete",
+        "No new live work telemetry"
+      ],
+      "id": "LOGO-LAYOUT-003-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/layout-003-consistency.md",
+        "src/app.js",
+        "style.css",
+        "index.html",
+        "sdd-docs/formal-reasoning/logo/layout-003/browser-result.txt"
+      ],
+      "kind": "implementation",
+      "next": "Windows and full browser acceptance",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Wide responsive canvas, two control columns, combined Run/Stop and smaller text. 18 tests and 11 focused Linux browser checks pass.",
+      "suppliedRequirements": [
+        "USR-015"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/layout-004.md",
+      "assumedRequirements": [
+        "LAY-010",
+        "LAY-011"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "index.html": "28f3d1a881de6dc6a4d835732158c33d759d479501f4defc5013f0e4af1f61b0",
+        "sdd-docs/formal-reasoning/logo/layout-004-consistency.md": "a5571792a06132540a3cf7ad26faac3d75d514bbdd364be797fb2c6a8526760f",
+        "sdd-docs/formal-reasoning/logo/layout-004/browser-result.txt": "7e9bf9d957184c4adb9ee9cb033517d3d6c6ec072f4b398c4eaf38c9ada6904e",
+        "sdd-docs/implementation/layout-004.md": "ddcaba63267f998683b8fffcb421d2db1367c75d3886bf1c1136aed93f8372a8",
+        "sdd-docs/requirements/logo.md": "8d5c4f5e6f862b1c794a70a42547f344bb5f3f053a6a0cbc32e8df98314064b6",
+        "style.css": "b1855eb7239f50e4d5d36825a42f1c1d761f28a96b4c09ede66dd8e48d25e2a8"
+      },
+      "gaps": [
+        "Windows checks unrun",
+        "Full browser acceptance incomplete",
+        "No new live telemetry"
+      ],
+      "id": "LOGO-LAYOUT-004-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/layout-004-consistency.md",
+        "style.css",
+        "index.html",
+        "sdd-docs/formal-reasoning/logo/layout-004/browser-result.txt"
+      ],
+      "kind": "implementation",
+      "next": "Windows and full browser acceptance",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "216-pixel editor matches total control area. Clear Prg fits unchanged button width. Build and 14 Linux browser checks pass.",
+      "suppliedRequirements": [
+        "USR-016"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/layout-005.md",
+      "assumedRequirements": [
+        "LAY-012",
+        "LAY-013"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/layout-005-consistency.md": "8c73ea8bbe11365370104737c0ef4068dd685d998f06f2bca1622cd1d62acaa5",
+        "sdd-docs/formal-reasoning/logo/layout-005/browser-result.txt": "5958bb6c0f0c1f132ffa733f832c486a19aa5a9c09e48eed9fc3979f4e32009b",
+        "sdd-docs/implementation/layout-005.md": "10a6ee262a194c39ed89cb20f13c1d603f7c417f053dfc6429e10bb275e786db",
+        "sdd-docs/requirements/logo.md": "0afc9b831150da12a8876c165a39abdea270a69ab903210417e8f412bf5f421c",
+        "style.css": "e0618d79888aba8dad47484e5cbef5f6e39a49d1f201541b9c08fcfdcb57d313"
+      },
+      "gaps": [
+        "Windows checks unrun",
+        "Full browser acceptance incomplete",
+        "No new live telemetry"
+      ],
+      "id": "LOGO-LAYOUT-005-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/layout-005-consistency.md",
+        "style.css",
+        "sdd-docs/formal-reasoning/logo/layout-005/browser-result.txt"
+      ],
+      "kind": "implementation",
+      "next": "Windows and full browser acceptance",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Restored flexible editor width; editor height matches button area; scrollbars work. Build and 17 Linux browser checks pass.",
+      "suppliedRequirements": [
+        "USR-017"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/layout-006.md",
+      "assumedRequirements": [
+        "LAY-014"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/layout-006-consistency.md": "1517ef362f47661d4296ecc9741d15484b53b0ac7fec6ec357b170419c37a256",
+        "sdd-docs/formal-reasoning/logo/layout-006/browser-result.txt": "367c32842d76a3223f53623c86f71419e992ba35e0f26e2381488f8393b62dcb",
+        "sdd-docs/implementation/layout-006.md": "a001084af78c1663aef6ef8c0d3facca5e08e7453ddd9dcd486372c50b2d0d51",
+        "sdd-docs/requirements/logo.md": "e1671449299ed983867e01f280513faec4c8ff5f991724d0cf5ed776e68de597",
+        "style.css": "3b2ff3d5bba0b72a913cffb0a3483ce1f49da5ed14fb9d7326a28e3ef135989c"
+      },
+      "gaps": [
+        "Windows checks unrun",
+        "Full browser acceptance incomplete",
+        "No new live telemetry"
+      ],
+      "id": "LOGO-LAYOUT-006-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/layout-006-consistency.md",
+        "style.css",
+        "sdd-docs/formal-reasoning/logo/layout-006/browser-result.txt"
+      ],
+      "kind": "implementation",
+      "next": "Windows and full browser acceptance",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Graphics viewport follows browser height with a small buffer. Build and 20 Linux browser checks pass.",
+      "suppliedRequirements": [
+        "USR-018"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/layout-007.md",
+      "assumedRequirements": [
+        "LAY-015"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/layout-007-consistency.md": "6d9be6b7d41d610c57b6d871aad73162d5a699a7ae8e8495bdb4a963f5973115",
+        "sdd-docs/formal-reasoning/logo/layout-007/browser-result.txt": "79b7d974e680f0cc3b444eb9a2f74f344e20863a14c23b76b2e0eca9448127fe",
+        "sdd-docs/implementation/layout-007.md": "936ac82e3a52e31cd07da7a9ad4162fe9bcf06abd57a4e184aa2dead15e80f25",
+        "sdd-docs/requirements/logo.md": "c407423b7d2d735a44bc821c921e8841abc74c19d015400b7edf61d71390b27e",
+        "style.css": "16de555eb7a7e99974e490a609b0f5f2b40a809514b7adc7880cd2415ecd1c67"
+      },
+      "gaps": [
+        "Windows checks unrun",
+        "Full browser acceptance incomplete",
+        "No new live telemetry"
+      ],
+      "id": "LOGO-LAYOUT-007-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/layout-007-consistency.md",
+        "style.css",
+        "sdd-docs/formal-reasoning/logo/layout-007/browser-result.txt"
+      ],
+      "kind": "implementation",
+      "next": "Windows and full browser acceptance",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Complete workspace fits browser height. Build and 20 Linux browser checks pass, including 640 by 480 fit.",
+      "suppliedRequirements": [
+        "USR-019"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/home.md",
+      "assumedRequirements": [
+        "HOM-001",
+        "HOM-002"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "README.md": "14e64a297bca7634f5447205e698ef4c1b927f07643da643ba00eb278c993e5c",
+        "index.html": "c8fcf2823119bb5fa9b4395466a5d78c7d3b4d859de94bf86ac10b92e8296a9b",
+        "sdd-docs/formal-reasoning/logo/home-consistency.md": "106e9cfb9d0248addf955cfad61bf1ea00b2199ae7aacd5f664aff1cffc08e0f",
+        "sdd-docs/implementation/home.md": "f8ea690a3e8fa9bc2a608be2854b550edc50e46b9d079a70ad69220da9ac5fba",
+        "sdd-docs/requirements/logo.md": "c7663f6a92ecce4f6c93acc79ceffddcf9af1bfa2fd4bc73fa0cdd3ea661b0d4",
+        "src/logo.js": "fbfb838603f495df89b19d3361863b1a2ece231515a2df14a60fd80a561f6f60",
+        "tests/logo.test.js": "2a1128dcb0d9719cde4ed4888b3361d98dc4e89114c451de4f04b8e86ba21529"
+      },
+      "gaps": [
+        "Browser/Windows HOME acceptance unrun",
+        "All manual commands not implemented",
+        "No new live telemetry"
+      ],
+      "id": "LOGO-HOME-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/home-consistency.md",
+        "src/logo.js",
+        "tests/logo.test.js",
+        "index.html",
+        "README.md"
+      ],
+      "kind": "implementation",
+      "next": "Resolve expanded scope and remaining command contracts",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "HOME follows AIM-313 section 13.4. 21 tests and build pass. All-command expansion remains open.",
+      "suppliedRequirements": [
+        "USR-020"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/gfx.md",
+      "assumedRequirements": [
+        "GFX-001",
+        "GFX-002",
+        "GFX-003",
+        "GFX-004"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/gfx/browser-result.txt": "9c0a087b0b438b7599d96e28bcd9ea87e70494cbbea95548ca735ba726dd3fa2",
+        "sdd-docs/implementation/gfx.md": "07f572c6c876886e42fad46ef802a30a3c0f1d5fb193e2cc249458e0b6c96c74",
+        "sdd-docs/requirements/logo.md": "bf174b0b4480818f6255b99ccb776645cab1afd6e8329752aa57f401a0e9731d",
+        "src/app.js": "af79ee71c9befc95fb9c58d0bb2ddf72a6c3531bbb4e22b765321de4dbec70dc",
+        "src/logo.js": "3350079b699a4976b3172430bf2ca5617396e23f7cd7ea856976fc32ff5d169c",
+        "tests/logo.test.js": "80fc4ee5697e42e0f7e66969cd5c98ba3cf76e04c682ba10e25d9fa5f3908a9d"
+      },
+      "gaps": [
+        "Complete command implementation remains open",
+        "Restricted integer inputs",
+        "Windows and full browser acceptance unrun",
+        "Retrospective record; no new live telemetry"
+      ],
+      "id": "LOGO-GFX-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "src/app.js",
+        "tests/logo.test.js",
+        "sdd-docs/formal-reasoning/logo/gfx/browser-result.txt"
+      ],
+      "kind": "implementation",
+      "next": "Continue the remaining validated language and graphics increments in sdd-docs/plans/all-commands.md",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Six additional elementary graphics commands and aliases; 26 automated checks and 10 focused Linux browser checks passed. Full command set remains incomplete.",
+      "suppliedRequirements": [
+        "USR-021",
+        "ALL-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/editor.md",
+      "assumedRequirements": [
+        "EDT-001",
+        "EDT-002",
+        "EDT-003",
+        "EDT-004",
+        "EDT-005",
+        "EDT-006",
+        "EDT-007",
+        "EDT-008"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "index.html": "9e776f08316ad06ec39ced69295a7982f827134671b2ec1fb8d66309c5d2f70d",
+        "scripts/build.mjs": "79e146fb448a7c6000401abda0213675ebe88555bdf8ef9a653bc6bc72489b34",
+        "sdd-docs/formal-reasoning/logo/editor/browser-result.txt": "a63f6f1359ce0536c2a0f4e9f211798d4da003b7606cdf18539ac79f4141214a",
+        "sdd-docs/formal-reasoning/logo/editor/tests.txt": "5bc31845aa108fcebd22c0e5526ce158da1f8ee1d6d15f2d920d213a048696f6",
+        "sdd-docs/implementation/editor.md": "d957b40c4ab5cae735c65545cbbf0c07c69b06861b902efea609b65efabdb600",
+        "sdd-docs/plans/editor.md": "b101e400adb37d49c433ec55512f8c3a034041c4c16105db3e6c007f984bd22f",
+        "sdd-docs/requirements/logo.md": "5fa1d501a9e500082a8b2734c6b69154528009ea4447014bef7beb72e3c2fd56",
+        "src/app.js": "a02a69345857a717cf4bde3cae3d008823794d0220735eac06fa6e75bbf55aa9",
+        "src/assist.js": "e070a41d6956048e3b1bb3a647b5764ff8839d9d998cc72526254af289a84d6f",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "642f5c2fae4054e0aa2e22243c1a55ac34bd25a39983f3905ad48dc5d76514c6",
+        "style.css": "0919e1f52a2f8724eaa13e5ef122c890245b848e808f89ef8e79fe1b1c43db8b",
+        "tests/editor.test.js": "6c8a0d7769e81622f4bea52b286b663d5fce3ab4f2859fb3e3e80a6b1be1940c"
+      },
+      "gaps": [
+        "Windows unrun",
+        "Complete accessibility and browser acceptance incomplete",
+        "Full historical command set incomplete",
+        "Retrospective stage record; no new live implementation telemetry"
+      ],
+      "id": "LOGO-EDITOR-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/plans/editor.md",
+        "index.html",
+        "style.css",
+        "src/app.js",
+        "src/highlight.js",
+        "src/assist.js",
+        "src/examples.js",
+        "scripts/build.mjs",
+        "tests/editor.test.js",
+        "sdd-docs/formal-reasoning/logo/editor/tests.txt",
+        "sdd-docs/formal-reasoning/logo/editor/browser-result.txt"
+      ],
+      "kind": "implementation",
+      "next": "Windows and broader accessibility acceptance; remaining language commands are tracked separately",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Highlighted compact editor and modal program editor, six protected examples, indentation, completion and hints. 31 automated checks and 48 focused Linux browser checks passed.",
+      "suppliedRequirements": [
+        "USR-022",
+        "USR-023"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/project-documents.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "README.md": "b294279f6ac87d0bbf4aaf1061fca7e206cc84211e17585851653bd6168a7412",
+        "architecture.md": "3ad89309759f473ded3d57fea6abc6ef04c56aa3281582b615b514b769f17988",
+        "package.json": "c081c55015562df699ee2839ee52cd1f113e9467c53670dd71a39b39d2de5022",
+        "scripts/build.mjs": "79e146fb448a7c6000401abda0213675ebe88555bdf8ef9a653bc6bc72489b34",
+        "sdd-docs/README.md": "f5908f3589007880fad5ea63bee2042a4623ed8baaac074f4fb28693fb4c8bdb",
+        "sdd-docs/architecture/core.md": "e56abd9998df24c0691b3e3f069aa0d76ea3dfe53a6240f95085027bc8454e19",
+        "sdd-docs/changes/project-documents.md": "61eb6939563899b2d4226ee8eecdca653f2f193d36be2aacb09ff673ac1932b9",
+        "sdd-docs/implementation/editor.md": "d957b40c4ab5cae735c65545cbbf0c07c69b06861b902efea609b65efabdb600",
+        "sdd-docs/plans/all-commands.md": "3e339c4c19f8d9d40e98bcc833859f09a5c80946733dc028abb2b237336b64bd",
+        "sdd-docs/plans/editor.md": "b101e400adb37d49c433ec55512f8c3a034041c4c16105db3e6c007f984bd22f",
+        "sdd-docs/requirements/logo.md": "5fa1d501a9e500082a8b2734c6b69154528009ea4447014bef7beb72e3c2fd56",
+        "sdd-docs/requirements/sources.md": "fe35f57ab5201bbda6070ea2865ca73eaa1779f39e845a1b5be6774aff06e54b",
+        "spec.md": "208d813da915490e8276eb45ff7c40d917a33b8681d957024ac0a264842361a8",
+        "src/app.js": "a02a69345857a717cf4bde3cae3d008823794d0220735eac06fa6e75bbf55aa9",
+        "src/assist.js": "e070a41d6956048e3b1bb3a647b5764ff8839d9d998cc72526254af289a84d6f",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "642f5c2fae4054e0aa2e22243c1a55ac34bd25a39983f3905ad48dc5d76514c6",
+        "src/logo.js": "3350079b699a4976b3172430bf2ca5617396e23f7cd7ea856976fc32ff5d169c"
+      },
+      "gaps": [
+        "Documentation summary only",
+        "Historical full design and acceptance incomplete",
+        "Full STE dictionary compliance unverified"
+      ],
+      "id": "LOGO-PROJECT-DOCS",
+      "inputs": [
+        "spec.md",
+        "architecture.md",
+        "README.md",
+        "sdd-docs/README.md",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md",
+        "sdd-docs/plans/all-commands.md",
+        "sdd-docs/architecture/core.md",
+        "sdd-docs/plans/editor.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/highlight.js",
+        "src/assist.js",
+        "src/examples.js",
+        "scripts/build.mjs",
+        "package.json",
+        "sdd-docs/implementation/editor.md"
+      ],
+      "kind": "review",
+      "next": "Validate remaining command semantics before later implementation increments",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Root specification and architecture summarize existing requirements and current implementation; local links checked. No behavior or requirement change.",
+      "suppliedRequirements": [
+        "USR-013",
+        "USR-022",
+        "USR-023"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/values.md",
+      "assumedRequirements": [
+        "VAL-001",
+        "VAL-002",
+        "VAL-003",
+        "VAL-004",
+        "VAL-005",
+        "VAL-006",
+        "VAL-007"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "index.html": "a6329aa4e0f990b645f41ac02c8ea4736d54376b197d3e0283607f2fc7b65667",
+        "package.json": "e31bb6c08baa0685baa0c16e6bf9fc19a7460ed0467b2fca4a4125e5def175f2",
+        "sdd-docs/architecture/values.md": "cb527efd8fbbf1a2bf8f1c72a797e679d2e229cd3e0c1ac67c09d019020fb3f1",
+        "sdd-docs/formal-reasoning/logo/values/browser-check.html": "8b6350b207c6107b0dc4808de66b8f3eaf197ff3e4a54296f26cd71511acc33e",
+        "sdd-docs/formal-reasoning/logo/values/browser-result.txt": "ad8a235a22d049e971b4ad7471ac74830cd59cb305b453e69e58cfcc540a4cff",
+        "sdd-docs/formal-reasoning/logo/values/browser-run.py": "608b18b25239eae86934461e4b70201643623d04a4b9d2714256befe95fd94d5",
+        "sdd-docs/formal-reasoning/logo/values/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/values/tests.txt": "a5bc3f9c9bbcb7d086b2803debc0fd667451c5b5607bd07438a6452eba04089b",
+        "sdd-docs/implementation/values.md": "238a077f0e7aee70b8d0a7d2595c56bce15345a03cdfbeeee2770eb857209087",
+        "sdd-docs/plans/values.md": "e51d89b03c9516ae054ff5c537a5dd7e09b2fc45b809e2d8b5ffcd13101e3186",
+        "sdd-docs/requirements/logo.md": "9acd3f8d97472ac081b2376df0169603ed6d9139b8534bd0c2af4ea05e338cb0",
+        "src/app.js": "685986129114f5e9663c7564c087bcfb66ec8a705e069880efe5779ff11973a4",
+        "src/assist.js": "7345923d7587cc7233193b4897e36a9e137482424421040212178dff8afe8e38",
+        "src/highlight.js": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+        "src/logo.js": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6",
+        "style.css": "335a69df490b0e44e7ad2c83c2cf238d97284fb93045a28ca903bfbd59c0a4d3",
+        "tests/values.test.js": "4e4a43e5d406f83bdf017fecb16f3202ee2a0a6ccd2bd47fc9cfd0d989a10c61"
+      },
+      "gaps": [
+        "Windows unavailable; not checked",
+        "Full historical grammar and numeric semantics incomplete",
+        "Full historical core remains pending",
+        "Earlier changed-input outcomes remain stale; this is a scoped result"
+      ],
+      "id": "LOGO-VALUES-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/architecture/values.md",
+        "sdd-docs/plans/values.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/assist.js",
+        "src/highlight.js",
+        "index.html",
+        "style.css",
+        "tests/values.test.js",
+        "package.json",
+        "sdd-docs/formal-reasoning/logo/values/tests.txt",
+        "sdd-docs/formal-reasoning/logo/values/build.txt",
+        "sdd-docs/formal-reasoning/logo/values/browser-result.txt",
+        "sdd-docs/formal-reasoning/logo/values/browser-check.html",
+        "sdd-docs/formal-reasoning/logo/values/browser-run.py"
+      ],
+      "kind": "implementation",
+      "next": "Resolve remaining source contracts and implement later validated increments",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Restricted word/list reporters and text output. 38 automated tests, production build and 54 focused Linux Chrome checks pass.",
+      "suppliedRequirements": [
+        "USR-012",
+        "USR-013",
+        "ALL-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "f7808387b71b0aa0218d7e2a938eb94bc133e1ead5548cd59239b2d14f584d1a",
+        "README.md": "7a16e15d3fdcb944728732bc9b23733b87badd07505323854c7fad41dfcea11c",
+        "architecture.md": "c3dd27bb6cddb28893c3c1753bafd802b6f385f4f892c040b540a48c5bb6dcc2",
+        "dist/index.html": "a6329aa4e0f990b645f41ac02c8ea4736d54376b197d3e0283607f2fc7b65667",
+        "dist/src/app.js": "685986129114f5e9663c7564c087bcfb66ec8a705e069880efe5779ff11973a4",
+        "dist/src/assist.js": "7345923d7587cc7233193b4897e36a9e137482424421040212178dff8afe8e38",
+        "dist/src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "dist/src/highlight.js": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+        "dist/src/logo.js": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6",
+        "dist/style.css": "335a69df490b0e44e7ad2c83c2cf238d97284fb93045a28ca903bfbd59c0a4d3",
+        "index.html": "a6329aa4e0f990b645f41ac02c8ea4736d54376b197d3e0283607f2fc7b65667",
+        "package.json": "e31bb6c08baa0685baa0c16e6bf9fc19a7460ed0467b2fca4a4125e5def175f2",
+        "scripts/build.mjs": "79e146fb448a7c6000401abda0213675ebe88555bdf8ef9a653bc6bc72489b34",
+        "sdd-docs/README.md": "568b666aa65c701d733b1ca38ed145c8129deb9430b003f04b3edc3da859d0a5",
+        "sdd-docs/architecture/values.md": "cb527efd8fbbf1a2bf8f1c72a797e679d2e229cd3e0c1ac67c09d019020fb3f1",
+        "sdd-docs/changes/consolidation.md": "b65bc0d0793c284d5ac7390cbe412452d95df686741b7de06a95067155d85ac2",
+        "sdd-docs/database/technical-vocabulary.md": "a0031dbfd9512ebd2fe9a497eac1b8f304b13c087c6c733056d80e2a26888383",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "1d937e238ea3dc80ab3f2037fbd66cd6b22dfc2b37f9b39abdbfd42ccab73d1b",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-context.json": "26e06375b0fcb5fb483eaf96a989b75739e1d3b5c4022738727e256e833ace92",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-restricted-failure.txt": "9c5479244ffc9f593de364aa9e688f333ab53f27e403f709d8df47fc229f2b47",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-result.txt": "ad8a235a22d049e971b4ad7471ac74830cd59cb305b453e69e58cfcc540a4cff",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-run.py": "7012342b7bed6236f8316b93dcad5ab3793bfe805b0bab9e8f13d948b64fe7d1",
+        "sdd-docs/formal-reasoning/logo/consolidation/build-manifest.json": "9d08f350aa4835151a1af22e3104c6852a85aad1b7b18fdf617e7786f2d96dee",
+        "sdd-docs/formal-reasoning/logo/consolidation/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/consolidation/compact.png": "d724a2db7d03281dcd4b7d0e388f42bc79b595c6ae4db3c853bde7f9ed54de0e",
+        "sdd-docs/formal-reasoning/logo/consolidation/desktop.png": "452df9d0134e45f0c110f030cae0faf294cd4b6f2fba5eb1b89ac4054814455a",
+        "sdd-docs/formal-reasoning/logo/consolidation/gate-check.json": "078e7573ca6274f03efafa718c0e2c02912024911a02777d1fe3325d56fa983c",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-check.txt": "7fb75684bd78e9ee549ab1ad77e91f652c2a9011c9fe021b0643400deafb3fa4",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-state.json": "1e69275fb93db71073ee119d1d7e29cd37966a60d86d3fd1deb961268b10f1de",
+        "sdd-docs/formal-reasoning/logo/consolidation/node-version.txt": "d757d43c53951704e32c04b9b1e6b4cc65713b659e72fcdbb02f5200675c7fd8",
+        "sdd-docs/formal-reasoning/logo/consolidation/tests.txt": "8ea3ea1d15978c8a05898685fe30418c07645b27e20dbe74acd03a8f21c80216",
+        "sdd-docs/formal-reasoning/logo/recording-limits.md": "7ab1f53cd9d35d104c44c85da01b983fdde55c41f1bd508188f5a9bdfb76cd36",
+        "sdd-docs/formal-reasoning/logo/values/browser-check.html": "8b6350b207c6107b0dc4808de66b8f3eaf197ff3e4a54296f26cd71511acc33e",
+        "sdd-docs/implementation/values.md": "238a077f0e7aee70b8d0a7d2595c56bce15345a03cdfbeeee2770eb857209087",
+        "sdd-docs/plans/all-commands.md": "3e339c4c19f8d9d40e98bcc833859f09a5c80946733dc028abb2b237336b64bd",
+        "sdd-docs/plans/core.md": "caf09e767b068651858c2b3a0a36e076c8517a2db0d7804a7e8d78f10b5aa7af",
+        "sdd-docs/plans/editor.md": "b101e400adb37d49c433ec55512f8c3a034041c4c16105db3e6c007f984bd22f",
+        "sdd-docs/plans/values.md": "e51d89b03c9516ae054ff5c537a5dd7e09b2fc45b809e2d8b5ffcd13101e3186",
+        "sdd-docs/requirements/logo.md": "9acd3f8d97472ac081b2376df0169603ed6d9139b8534bd0c2af4ea05e338cb0",
+        "sdd-docs/requirements/sources.md": "fe35f57ab5201bbda6070ea2865ca73eaa1779f39e845a1b5be6774aff06e54b",
+        "spec.md": "eab86ca5ea7f3e773271419854b46437007171165b9916b64108e212a8c743dc",
+        "src/app.js": "685986129114f5e9663c7564c087bcfb66ec8a705e069880efe5779ff11973a4",
+        "src/assist.js": "7345923d7587cc7233193b4897e36a9e137482424421040212178dff8afe8e38",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+        "src/logo.js": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6",
+        "style.css": "335a69df490b0e44e7ad2c83c2cf238d97284fb93045a28ca903bfbd59c0a4d3",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/editor.test.js": "6c8a0d7769e81622f4bea52b286b663d5fce3ab4f2859fb3e3e80a6b1be1940c",
+        "tests/logo.test.js": "80fc4ee5697e42e0f7e66969cd5c98ba3cf76e04c682ba10e25d9fa5f3908a9d",
+        "tests/values.test.js": "4e4a43e5d406f83bdf017fecb16f3202ee2a0a6ccd2bd47fc9cfd0d989a10c61"
+      },
+      "gaps": [
+        "Windows build and acceptance unavailable",
+        "Full historical core and grammar coverage pending",
+        "Broader file recovery, accessibility and hosted acceptance pending",
+        "Same-agent review; no independent review or proof",
+        "Earlier stale records remain stale",
+        "Full ASD-STE100 dictionary compliance unverified"
+      ],
+      "id": "LOGO-CONSOLIDATION-001",
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "PLAN.md",
+        "spec.md",
+        "architecture.md",
+        "sdd-docs/README.md",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md",
+        "sdd-docs/architecture/values.md",
+        "sdd-docs/plans/core.md",
+        "sdd-docs/plans/all-commands.md",
+        "sdd-docs/plans/editor.md",
+        "sdd-docs/plans/values.md",
+        "sdd-docs/implementation/values.md",
+        "sdd-docs/database/technical-vocabulary.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/formal-reasoning/logo/recording-limits.md",
+        "package.json",
+        "scripts/build.mjs",
+        "index.html",
+        "style.css",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "tests/build.test.js",
+        "tests/editor.test.js",
+        "tests/logo.test.js",
+        "tests/values.test.js",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/examples.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "sdd-docs/formal-reasoning/logo/consolidation/node-version.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/tests.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/build.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-result.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-run.py",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-restricted-failure.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/desktop.png",
+        "sdd-docs/formal-reasoning/logo/consolidation/compact.png",
+        "sdd-docs/formal-reasoning/logo/consolidation/build-manifest.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/gate-check.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-check.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-state.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-context.json",
+        "sdd-docs/formal-reasoning/logo/values/browser-check.html"
+      ],
+      "kind": "change",
+      "next": "Local commit of current source, generated build, documents and evidence; later language work needs a new validated contract",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Current summaries reconciled without language changes. Existing 38 tests, production build and 54 focused Linux Chrome checks pass. Seven generated files saved with source hashes.",
+      "suppliedRequirements": [
+        "USR-005",
+        "USR-012",
+        "USR-013",
+        "SCOPE-001",
+        "SCOPE-002",
+        "SCOPE-003",
+        "SCOPE-004",
+        "SCOPE-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-CONSOLIDATION-001": 1
+      },
+      "dependsOn": [
+        "LOGO-CONSOLIDATION-001"
+      ],
+      "fingerprints": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "f7808387b71b0aa0218d7e2a938eb94bc133e1ead5548cd59239b2d14f584d1a",
+        "README.md": "7a16e15d3fdcb944728732bc9b23733b87badd07505323854c7fad41dfcea11c",
+        "architecture.md": "c3dd27bb6cddb28893c3c1753bafd802b6f385f4f892c040b540a48c5bb6dcc2",
+        "dist/index.html": "a6329aa4e0f990b645f41ac02c8ea4736d54376b197d3e0283607f2fc7b65667",
+        "dist/src/app.js": "685986129114f5e9663c7564c087bcfb66ec8a705e069880efe5779ff11973a4",
+        "dist/src/assist.js": "7345923d7587cc7233193b4897e36a9e137482424421040212178dff8afe8e38",
+        "dist/src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "dist/src/highlight.js": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+        "dist/src/logo.js": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6",
+        "dist/style.css": "335a69df490b0e44e7ad2c83c2cf238d97284fb93045a28ca903bfbd59c0a4d3",
+        "index.html": "a6329aa4e0f990b645f41ac02c8ea4736d54376b197d3e0283607f2fc7b65667",
+        "package.json": "e31bb6c08baa0685baa0c16e6bf9fc19a7460ed0467b2fca4a4125e5def175f2",
+        "scripts/build.mjs": "79e146fb448a7c6000401abda0213675ebe88555bdf8ef9a653bc6bc72489b34",
+        "sdd-docs/README.md": "568b666aa65c701d733b1ca38ed145c8129deb9430b003f04b3edc3da859d0a5",
+        "sdd-docs/architecture/values.md": "cb527efd8fbbf1a2bf8f1c72a797e679d2e229cd3e0c1ac67c09d019020fb3f1",
+        "sdd-docs/changes/consolidation.md": "b65bc0d0793c284d5ac7390cbe412452d95df686741b7de06a95067155d85ac2",
+        "sdd-docs/database/technical-vocabulary.md": "a0031dbfd9512ebd2fe9a497eac1b8f304b13c087c6c733056d80e2a26888383",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "1d937e238ea3dc80ab3f2037fbd66cd6b22dfc2b37f9b39abdbfd42ccab73d1b",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-context.json": "26e06375b0fcb5fb483eaf96a989b75739e1d3b5c4022738727e256e833ace92",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-restricted-failure.txt": "9c5479244ffc9f593de364aa9e688f333ab53f27e403f709d8df47fc229f2b47",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-result.txt": "ad8a235a22d049e971b4ad7471ac74830cd59cb305b453e69e58cfcc540a4cff",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-run.py": "7012342b7bed6236f8316b93dcad5ab3793bfe805b0bab9e8f13d948b64fe7d1",
+        "sdd-docs/formal-reasoning/logo/consolidation/build-manifest.json": "9d08f350aa4835151a1af22e3104c6852a85aad1b7b18fdf617e7786f2d96dee",
+        "sdd-docs/formal-reasoning/logo/consolidation/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/consolidation/compact.png": "d724a2db7d03281dcd4b7d0e388f42bc79b595c6ae4db3c853bde7f9ed54de0e",
+        "sdd-docs/formal-reasoning/logo/consolidation/desktop.png": "452df9d0134e45f0c110f030cae0faf294cd4b6f2fba5eb1b89ac4054814455a",
+        "sdd-docs/formal-reasoning/logo/consolidation/gate-check.json": "078e7573ca6274f03efafa718c0e2c02912024911a02777d1fe3325d56fa983c",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-check.txt": "7fb75684bd78e9ee549ab1ad77e91f652c2a9011c9fe021b0643400deafb3fa4",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-state.json": "1e69275fb93db71073ee119d1d7e29cd37966a60d86d3fd1deb961268b10f1de",
+        "sdd-docs/formal-reasoning/logo/consolidation/node-version.txt": "d757d43c53951704e32c04b9b1e6b4cc65713b659e72fcdbb02f5200675c7fd8",
+        "sdd-docs/formal-reasoning/logo/consolidation/tests.txt": "8ea3ea1d15978c8a05898685fe30418c07645b27e20dbe74acd03a8f21c80216",
+        "sdd-docs/formal-reasoning/logo/recording-limits.md": "7ab1f53cd9d35d104c44c85da01b983fdde55c41f1bd508188f5a9bdfb76cd36",
+        "sdd-docs/formal-reasoning/logo/values/browser-check.html": "8b6350b207c6107b0dc4808de66b8f3eaf197ff3e4a54296f26cd71511acc33e",
+        "sdd-docs/implementation/values.md": "238a077f0e7aee70b8d0a7d2595c56bce15345a03cdfbeeee2770eb857209087",
+        "sdd-docs/plans/all-commands.md": "3e339c4c19f8d9d40e98bcc833859f09a5c80946733dc028abb2b237336b64bd",
+        "sdd-docs/plans/core.md": "caf09e767b068651858c2b3a0a36e076c8517a2db0d7804a7e8d78f10b5aa7af",
+        "sdd-docs/plans/editor.md": "b101e400adb37d49c433ec55512f8c3a034041c4c16105db3e6c007f984bd22f",
+        "sdd-docs/plans/values.md": "e51d89b03c9516ae054ff5c537a5dd7e09b2fc45b809e2d8b5ffcd13101e3186",
+        "sdd-docs/requirements/logo.md": "9acd3f8d97472ac081b2376df0169603ed6d9139b8534bd0c2af4ea05e338cb0",
+        "sdd-docs/requirements/sources.md": "fe35f57ab5201bbda6070ea2865ca73eaa1779f39e845a1b5be6774aff06e54b",
+        "sdd-docs/reviews/consolidation.md": "4b53a294c8cc26e803052ffaa1c175808a5245de024c7d6426a5e55bcc4ca631",
+        "spec.md": "eab86ca5ea7f3e773271419854b46437007171165b9916b64108e212a8c743dc",
+        "src/app.js": "685986129114f5e9663c7564c087bcfb66ec8a705e069880efe5779ff11973a4",
+        "src/assist.js": "7345923d7587cc7233193b4897e36a9e137482424421040212178dff8afe8e38",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+        "src/logo.js": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6",
+        "style.css": "335a69df490b0e44e7ad2c83c2cf238d97284fb93045a28ca903bfbd59c0a4d3",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/editor.test.js": "6c8a0d7769e81622f4bea52b286b663d5fce3ab4f2859fb3e3e80a6b1be1940c",
+        "tests/logo.test.js": "80fc4ee5697e42e0f7e66969cd5c98ba3cf76e04c682ba10e25d9fa5f3908a9d",
+        "tests/values.test.js": "4e4a43e5d406f83bdf017fecb16f3202ee2a0a6ccd2bd47fc9cfd0d989a10c61"
+      },
+      "gaps": [
+        "Windows build and acceptance unavailable",
+        "Full historical core and grammar coverage pending",
+        "Broader file recovery, accessibility and hosted acceptance pending",
+        "Same-agent review; no independent review or proof",
+        "Earlier stale records remain stale",
+        "Full ASD-STE100 dictionary compliance unverified"
+      ],
+      "id": "LOGO-CONSOLIDATION-REVIEW-001",
+      "inputs": [
+        "sdd-docs/changes/consolidation.md",
+        "AGENTS.md",
+        "README.md",
+        "PLAN.md",
+        "spec.md",
+        "architecture.md",
+        "sdd-docs/README.md",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md",
+        "sdd-docs/architecture/values.md",
+        "sdd-docs/plans/core.md",
+        "sdd-docs/plans/all-commands.md",
+        "sdd-docs/plans/editor.md",
+        "sdd-docs/plans/values.md",
+        "sdd-docs/implementation/values.md",
+        "sdd-docs/database/technical-vocabulary.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/formal-reasoning/logo/recording-limits.md",
+        "package.json",
+        "scripts/build.mjs",
+        "index.html",
+        "style.css",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "tests/build.test.js",
+        "tests/editor.test.js",
+        "tests/logo.test.js",
+        "tests/values.test.js",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/examples.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "sdd-docs/formal-reasoning/logo/consolidation/node-version.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/tests.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/build.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-result.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-run.py",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-restricted-failure.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/desktop.png",
+        "sdd-docs/formal-reasoning/logo/consolidation/compact.png",
+        "sdd-docs/formal-reasoning/logo/consolidation/build-manifest.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/gate-check.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-check.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-state.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-context.json",
+        "sdd-docs/formal-reasoning/logo/values/browser-check.html"
+      ],
+      "kind": "review",
+      "next": "Local commit of current source, generated build, documents and evidence; later language work needs a new validated contract",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Same-agent scoped review traces current implementation and evidence in both directions. Full historical and platform acceptance remain open.",
+      "suppliedRequirements": [
+        "USR-005",
+        "USR-012",
+        "USR-013",
+        "SCOPE-001",
+        "SCOPE-002",
+        "SCOPE-003",
+        "SCOPE-004",
+        "SCOPE-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        ".gitignore": "886176915404739b5529f9a6ea50d3fb6ae737ca52c5c473c1d4def7be1721e6",
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "f7808387b71b0aa0218d7e2a938eb94bc133e1ead5548cd59239b2d14f584d1a",
+        "README.md": "7a16e15d3fdcb944728732bc9b23733b87badd07505323854c7fad41dfcea11c",
+        "architecture.md": "c3dd27bb6cddb28893c3c1753bafd802b6f385f4f892c040b540a48c5bb6dcc2",
+        "dist/index.html": "a6329aa4e0f990b645f41ac02c8ea4736d54376b197d3e0283607f2fc7b65667",
+        "dist/src/app.js": "685986129114f5e9663c7564c087bcfb66ec8a705e069880efe5779ff11973a4",
+        "dist/src/assist.js": "7345923d7587cc7233193b4897e36a9e137482424421040212178dff8afe8e38",
+        "dist/src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "dist/src/highlight.js": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+        "dist/src/logo.js": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6",
+        "dist/style.css": "335a69df490b0e44e7ad2c83c2cf238d97284fb93045a28ca903bfbd59c0a4d3",
+        "index.html": "a6329aa4e0f990b645f41ac02c8ea4736d54376b197d3e0283607f2fc7b65667",
+        "package.json": "e31bb6c08baa0685baa0c16e6bf9fc19a7460ed0467b2fca4a4125e5def175f2",
+        "scripts/build.mjs": "79e146fb448a7c6000401abda0213675ebe88555bdf8ef9a653bc6bc72489b34",
+        "sdd-docs/README.md": "568b666aa65c701d733b1ca38ed145c8129deb9430b003f04b3edc3da859d0a5",
+        "sdd-docs/architecture/values.md": "cb527efd8fbbf1a2bf8f1c72a797e679d2e229cd3e0c1ac67c09d019020fb3f1",
+        "sdd-docs/changes/consolidation.md": "b65bc0d0793c284d5ac7390cbe412452d95df686741b7de06a95067155d85ac2",
+        "sdd-docs/database/technical-vocabulary.md": "a0031dbfd9512ebd2fe9a497eac1b8f304b13c087c6c733056d80e2a26888383",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "1d937e238ea3dc80ab3f2037fbd66cd6b22dfc2b37f9b39abdbfd42ccab73d1b",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-context.json": "26e06375b0fcb5fb483eaf96a989b75739e1d3b5c4022738727e256e833ace92",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-restricted-failure.txt": "9c5479244ffc9f593de364aa9e688f333ab53f27e403f709d8df47fc229f2b47",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-result.txt": "ad8a235a22d049e971b4ad7471ac74830cd59cb305b453e69e58cfcc540a4cff",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-run.py": "7012342b7bed6236f8316b93dcad5ab3793bfe805b0bab9e8f13d948b64fe7d1",
+        "sdd-docs/formal-reasoning/logo/consolidation/build-manifest.json": "9d08f350aa4835151a1af22e3104c6852a85aad1b7b18fdf617e7786f2d96dee",
+        "sdd-docs/formal-reasoning/logo/consolidation/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/consolidation/compact.png": "d724a2db7d03281dcd4b7d0e388f42bc79b595c6ae4db3c853bde7f9ed54de0e",
+        "sdd-docs/formal-reasoning/logo/consolidation/desktop.png": "452df9d0134e45f0c110f030cae0faf294cd4b6f2fba5eb1b89ac4054814455a",
+        "sdd-docs/formal-reasoning/logo/consolidation/gate-check.json": "078e7573ca6274f03efafa718c0e2c02912024911a02777d1fe3325d56fa983c",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-check.txt": "7fb75684bd78e9ee549ab1ad77e91f652c2a9011c9fe021b0643400deafb3fa4",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-state.json": "1e69275fb93db71073ee119d1d7e29cd37966a60d86d3fd1deb961268b10f1de",
+        "sdd-docs/formal-reasoning/logo/consolidation/node-version.txt": "d757d43c53951704e32c04b9b1e6b4cc65713b659e72fcdbb02f5200675c7fd8",
+        "sdd-docs/formal-reasoning/logo/consolidation/tests.txt": "8ea3ea1d15978c8a05898685fe30418c07645b27e20dbe74acd03a8f21c80216",
+        "sdd-docs/formal-reasoning/logo/recording-limits.md": "7ab1f53cd9d35d104c44c85da01b983fdde55c41f1bd508188f5a9bdfb76cd36",
+        "sdd-docs/formal-reasoning/logo/values/browser-check.html": "8b6350b207c6107b0dc4808de66b8f3eaf197ff3e4a54296f26cd71511acc33e",
+        "sdd-docs/implementation/values.md": "238a077f0e7aee70b8d0a7d2595c56bce15345a03cdfbeeee2770eb857209087",
+        "sdd-docs/plans/all-commands.md": "3e339c4c19f8d9d40e98bcc833859f09a5c80946733dc028abb2b237336b64bd",
+        "sdd-docs/plans/core.md": "caf09e767b068651858c2b3a0a36e076c8517a2db0d7804a7e8d78f10b5aa7af",
+        "sdd-docs/plans/editor.md": "b101e400adb37d49c433ec55512f8c3a034041c4c16105db3e6c007f984bd22f",
+        "sdd-docs/plans/values.md": "e51d89b03c9516ae054ff5c537a5dd7e09b2fc45b809e2d8b5ffcd13101e3186",
+        "sdd-docs/requirements/logo.md": "9acd3f8d97472ac081b2376df0169603ed6d9139b8534bd0c2af4ea05e338cb0",
+        "sdd-docs/requirements/sources.md": "fe35f57ab5201bbda6070ea2865ca73eaa1779f39e845a1b5be6774aff06e54b",
+        "spec.md": "eab86ca5ea7f3e773271419854b46437007171165b9916b64108e212a8c743dc",
+        "src/app.js": "685986129114f5e9663c7564c087bcfb66ec8a705e069880efe5779ff11973a4",
+        "src/assist.js": "7345923d7587cc7233193b4897e36a9e137482424421040212178dff8afe8e38",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+        "src/logo.js": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6",
+        "style.css": "335a69df490b0e44e7ad2c83c2cf238d97284fb93045a28ca903bfbd59c0a4d3",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/editor.test.js": "6c8a0d7769e81622f4bea52b286b663d5fce3ab4f2859fb3e3e80a6b1be1940c",
+        "tests/logo.test.js": "80fc4ee5697e42e0f7e66969cd5c98ba3cf76e04c682ba10e25d9fa5f3908a9d",
+        "tests/values.test.js": "4e4a43e5d406f83bdf017fecb16f3202ee2a0a6ccd2bd47fc9cfd0d989a10c61"
+      },
+      "gaps": [
+        "Windows build and acceptance unavailable",
+        "Full historical core and grammar coverage pending",
+        "Broader file recovery, accessibility and hosted acceptance pending",
+        "Same-agent review; no independent review or proof",
+        "Earlier stale records remain stale",
+        "Full ASD-STE100 dictionary compliance unverified"
+      ],
+      "id": "LOGO-CONSOLIDATION-001",
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "PLAN.md",
+        "spec.md",
+        "architecture.md",
+        "sdd-docs/README.md",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md",
+        "sdd-docs/architecture/values.md",
+        "sdd-docs/plans/core.md",
+        "sdd-docs/plans/all-commands.md",
+        "sdd-docs/plans/editor.md",
+        "sdd-docs/plans/values.md",
+        "sdd-docs/implementation/values.md",
+        "sdd-docs/database/technical-vocabulary.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/formal-reasoning/logo/recording-limits.md",
+        "package.json",
+        "scripts/build.mjs",
+        "index.html",
+        "style.css",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "tests/build.test.js",
+        "tests/editor.test.js",
+        "tests/logo.test.js",
+        "tests/values.test.js",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/examples.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "sdd-docs/formal-reasoning/logo/consolidation/node-version.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/tests.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/build.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-result.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-run.py",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-restricted-failure.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/desktop.png",
+        "sdd-docs/formal-reasoning/logo/consolidation/compact.png",
+        "sdd-docs/formal-reasoning/logo/consolidation/build-manifest.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/gate-check.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-check.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-state.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-context.json",
+        "sdd-docs/formal-reasoning/logo/values/browser-check.html",
+        ".gitignore"
+      ],
+      "kind": "change",
+      "next": "Local commit of current source, generated build, documents and evidence; later language work needs a new validated contract",
+      "revision": 2,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Current summaries reconciled without language changes. Existing 38 tests, production build and 54 focused Linux Chrome checks pass. Seven generated files saved with source hashes.",
+      "suppliedRequirements": [
+        "USR-005",
+        "USR-012",
+        "USR-013",
+        "SCOPE-001",
+        "SCOPE-002",
+        "SCOPE-003",
+        "SCOPE-004",
+        "SCOPE-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-CONSOLIDATION-001": 2
+      },
+      "dependsOn": [
+        "LOGO-CONSOLIDATION-001"
+      ],
+      "fingerprints": {
+        ".gitignore": "886176915404739b5529f9a6ea50d3fb6ae737ca52c5c473c1d4def7be1721e6",
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "f7808387b71b0aa0218d7e2a938eb94bc133e1ead5548cd59239b2d14f584d1a",
+        "README.md": "7a16e15d3fdcb944728732bc9b23733b87badd07505323854c7fad41dfcea11c",
+        "architecture.md": "c3dd27bb6cddb28893c3c1753bafd802b6f385f4f892c040b540a48c5bb6dcc2",
+        "dist/index.html": "a6329aa4e0f990b645f41ac02c8ea4736d54376b197d3e0283607f2fc7b65667",
+        "dist/src/app.js": "685986129114f5e9663c7564c087bcfb66ec8a705e069880efe5779ff11973a4",
+        "dist/src/assist.js": "7345923d7587cc7233193b4897e36a9e137482424421040212178dff8afe8e38",
+        "dist/src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "dist/src/highlight.js": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+        "dist/src/logo.js": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6",
+        "dist/style.css": "335a69df490b0e44e7ad2c83c2cf238d97284fb93045a28ca903bfbd59c0a4d3",
+        "index.html": "a6329aa4e0f990b645f41ac02c8ea4736d54376b197d3e0283607f2fc7b65667",
+        "package.json": "e31bb6c08baa0685baa0c16e6bf9fc19a7460ed0467b2fca4a4125e5def175f2",
+        "scripts/build.mjs": "79e146fb448a7c6000401abda0213675ebe88555bdf8ef9a653bc6bc72489b34",
+        "sdd-docs/README.md": "568b666aa65c701d733b1ca38ed145c8129deb9430b003f04b3edc3da859d0a5",
+        "sdd-docs/architecture/values.md": "cb527efd8fbbf1a2bf8f1c72a797e679d2e229cd3e0c1ac67c09d019020fb3f1",
+        "sdd-docs/changes/consolidation.md": "b65bc0d0793c284d5ac7390cbe412452d95df686741b7de06a95067155d85ac2",
+        "sdd-docs/database/technical-vocabulary.md": "a0031dbfd9512ebd2fe9a497eac1b8f304b13c087c6c733056d80e2a26888383",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "1d937e238ea3dc80ab3f2037fbd66cd6b22dfc2b37f9b39abdbfd42ccab73d1b",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-context.json": "26e06375b0fcb5fb483eaf96a989b75739e1d3b5c4022738727e256e833ace92",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-restricted-failure.txt": "9c5479244ffc9f593de364aa9e688f333ab53f27e403f709d8df47fc229f2b47",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-result.txt": "ad8a235a22d049e971b4ad7471ac74830cd59cb305b453e69e58cfcc540a4cff",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-run.py": "7012342b7bed6236f8316b93dcad5ab3793bfe805b0bab9e8f13d948b64fe7d1",
+        "sdd-docs/formal-reasoning/logo/consolidation/build-manifest.json": "9d08f350aa4835151a1af22e3104c6852a85aad1b7b18fdf617e7786f2d96dee",
+        "sdd-docs/formal-reasoning/logo/consolidation/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/consolidation/compact.png": "d724a2db7d03281dcd4b7d0e388f42bc79b595c6ae4db3c853bde7f9ed54de0e",
+        "sdd-docs/formal-reasoning/logo/consolidation/desktop.png": "452df9d0134e45f0c110f030cae0faf294cd4b6f2fba5eb1b89ac4054814455a",
+        "sdd-docs/formal-reasoning/logo/consolidation/gate-check.json": "078e7573ca6274f03efafa718c0e2c02912024911a02777d1fe3325d56fa983c",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-check.txt": "7fb75684bd78e9ee549ab1ad77e91f652c2a9011c9fe021b0643400deafb3fa4",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-state.json": "1e69275fb93db71073ee119d1d7e29cd37966a60d86d3fd1deb961268b10f1de",
+        "sdd-docs/formal-reasoning/logo/consolidation/node-version.txt": "d757d43c53951704e32c04b9b1e6b4cc65713b659e72fcdbb02f5200675c7fd8",
+        "sdd-docs/formal-reasoning/logo/consolidation/tests.txt": "8ea3ea1d15978c8a05898685fe30418c07645b27e20dbe74acd03a8f21c80216",
+        "sdd-docs/formal-reasoning/logo/recording-limits.md": "7ab1f53cd9d35d104c44c85da01b983fdde55c41f1bd508188f5a9bdfb76cd36",
+        "sdd-docs/formal-reasoning/logo/values/browser-check.html": "8b6350b207c6107b0dc4808de66b8f3eaf197ff3e4a54296f26cd71511acc33e",
+        "sdd-docs/implementation/values.md": "238a077f0e7aee70b8d0a7d2595c56bce15345a03cdfbeeee2770eb857209087",
+        "sdd-docs/plans/all-commands.md": "3e339c4c19f8d9d40e98bcc833859f09a5c80946733dc028abb2b237336b64bd",
+        "sdd-docs/plans/core.md": "caf09e767b068651858c2b3a0a36e076c8517a2db0d7804a7e8d78f10b5aa7af",
+        "sdd-docs/plans/editor.md": "b101e400adb37d49c433ec55512f8c3a034041c4c16105db3e6c007f984bd22f",
+        "sdd-docs/plans/values.md": "e51d89b03c9516ae054ff5c537a5dd7e09b2fc45b809e2d8b5ffcd13101e3186",
+        "sdd-docs/requirements/logo.md": "9acd3f8d97472ac081b2376df0169603ed6d9139b8534bd0c2af4ea05e338cb0",
+        "sdd-docs/requirements/sources.md": "fe35f57ab5201bbda6070ea2865ca73eaa1779f39e845a1b5be6774aff06e54b",
+        "sdd-docs/reviews/consolidation.md": "4b53a294c8cc26e803052ffaa1c175808a5245de024c7d6426a5e55bcc4ca631",
+        "spec.md": "eab86ca5ea7f3e773271419854b46437007171165b9916b64108e212a8c743dc",
+        "src/app.js": "685986129114f5e9663c7564c087bcfb66ec8a705e069880efe5779ff11973a4",
+        "src/assist.js": "7345923d7587cc7233193b4897e36a9e137482424421040212178dff8afe8e38",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+        "src/logo.js": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6",
+        "style.css": "335a69df490b0e44e7ad2c83c2cf238d97284fb93045a28ca903bfbd59c0a4d3",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/editor.test.js": "6c8a0d7769e81622f4bea52b286b663d5fce3ab4f2859fb3e3e80a6b1be1940c",
+        "tests/logo.test.js": "80fc4ee5697e42e0f7e66969cd5c98ba3cf76e04c682ba10e25d9fa5f3908a9d",
+        "tests/values.test.js": "4e4a43e5d406f83bdf017fecb16f3202ee2a0a6ccd2bd47fc9cfd0d989a10c61"
+      },
+      "gaps": [
+        "Windows build and acceptance unavailable",
+        "Full historical core and grammar coverage pending",
+        "Broader file recovery, accessibility and hosted acceptance pending",
+        "Same-agent review; no independent review or proof",
+        "Earlier stale records remain stale",
+        "Full ASD-STE100 dictionary compliance unverified"
+      ],
+      "id": "LOGO-CONSOLIDATION-REVIEW-001",
+      "inputs": [
+        "sdd-docs/changes/consolidation.md",
+        "AGENTS.md",
+        "README.md",
+        "PLAN.md",
+        "spec.md",
+        "architecture.md",
+        "sdd-docs/README.md",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/sources.md",
+        "sdd-docs/architecture/values.md",
+        "sdd-docs/plans/core.md",
+        "sdd-docs/plans/all-commands.md",
+        "sdd-docs/plans/editor.md",
+        "sdd-docs/plans/values.md",
+        "sdd-docs/implementation/values.md",
+        "sdd-docs/database/technical-vocabulary.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/formal-reasoning/logo/recording-limits.md",
+        "package.json",
+        "scripts/build.mjs",
+        "index.html",
+        "style.css",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "tests/build.test.js",
+        "tests/editor.test.js",
+        "tests/logo.test.js",
+        "tests/values.test.js",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/examples.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/style.css",
+        "sdd-docs/formal-reasoning/logo/consolidation/node-version.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/tests.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/build.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-result.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-run.py",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-restricted-failure.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/desktop.png",
+        "sdd-docs/formal-reasoning/logo/consolidation/compact.png",
+        "sdd-docs/formal-reasoning/logo/consolidation/build-manifest.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/gate-check.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-check.txt",
+        "sdd-docs/formal-reasoning/logo/consolidation/navigation-state.json",
+        "sdd-docs/formal-reasoning/logo/consolidation/browser-context.json",
+        "sdd-docs/formal-reasoning/logo/values/browser-check.html",
+        ".gitignore"
+      ],
+      "kind": "review",
+      "next": "Local commit of current source, generated build, documents and evidence; later language work needs a new validated contract",
+      "revision": 2,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Same-agent scoped review traces current implementation and evidence in both directions. Full historical and platform acceptance remain open.",
+      "suppliedRequirements": [
+        "USR-005",
+        "USR-012",
+        "USR-013",
+        "SCOPE-001",
+        "SCOPE-002",
+        "SCOPE-003",
+        "SCOPE-004",
+        "SCOPE-005"
+      ]
+    }
+  ],
+  "schemaVersion": 1
+}

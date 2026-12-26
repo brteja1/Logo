@@ -1,0 +1,30 @@
+{
+  "id": "LOGO-LAYOUT-004-IMPL",
+  "kind": "implementation",
+  "stage": "sdd-implement",
+  "artifact": "sdd-docs/implementation/layout-004.md",
+  "summary": "216-pixel editor matches total control area. Clear Prg fits unchanged button width. Build and 14 Linux browser checks pass.",
+  "suppliedRequirements": [
+    "USR-016"
+  ],
+  "assumedRequirements": [
+    "LAY-010",
+    "LAY-011"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/formal-reasoning/logo/layout-004-consistency.md",
+    "style.css",
+    "index.html",
+    "sdd-docs/formal-reasoning/logo/layout-004/browser-result.txt"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Windows checks unrun",
+    "Full browser acceptance incomplete",
+    "No new live telemetry"
+  ],
+  "next": "Windows and full browser acceptance"
+}

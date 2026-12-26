@@ -1,0 +1,641 @@
+# Logo requirements — revision 2
+
+Current baseline: AIM-313, December 1974, approved by the user on 2026-12-25.
+Revision 1 is retained below as historical requirements; its 1970–1971 baseline and source-access gaps are superseded as described in revision 2. Stable obligation IDs remain in use.
+
+## Retained revision 1
+
+Date: 2026-12-25. Status: INCOMPLETE; historical conformance is not established.
+This is the initial specification. There is no previous language contract or implementation.
+
+## Authority and interpretation
+
+| ID | Origin | Requirement |
+| --- | --- | --- |
+| USR-001 | User | Plan the full project before implementation. |
+| USR-002 | User | Obtain programming-language-semantics at /linuxdev/localgit/programming-language-semantics and follow its rules. |
+| USR-003 | User | Specify the full historical Logo language and its interface in detail. |
+| USR-004 | User selection | Use earliest documented MIT turtle Logo, circa 1970–1971. |
+| USR-005 | User | Use specification-driven development, mymem guidance, and observability. |
+| USR-006 | User | Supply AGENTS.md. do not implement yet. |
+
+These clauses specify the required evidence and acceptance checks. They do not confirm command spellings for the selected dialect. The UI clauses are proposals from the agent. They are not historical facts or approved user requirements. Use an example as a historical reference only if it has a dated source locator.
+
+## Historical profile and evidence
+
+HIS-001: Identify each baseline artifact by title, author, date, machine, revision, source location and access status. A date range alone does not identify a single executable dialect.
+
+HIS-002: Build a source-to-feature inventory from a contemporary manual and, where available, matched source code. Record all documented language operations, aliases, editor commands, terminal controls, device commands, limitations and errors. Record page/section or immutable source lines for each entry. Explain omissions.
+
+HIS-003: Do not combine BBN Logo, MIT CLOGO, PDP-11 Logo or later educational Logo into a synthetic historical baseline. Each borrowed feature requires explicit profile status and provenance. A later manual can resolve a question only after evidence of continuity with the selected version.
+
+HIS-004: Separate historical language semantics, historical terminal/device behavior and a proposed modern interface. Report implementation limits separately from historical language errors. Full compatibility requires all three historical inventories and explicit device coverage.
+
+HIS-005: Each inventory row must contain these fields: stable ID; exact spelling and aliases; source locator; profile; syntax; arity; input types; result or command effect; evaluation order; errors; state read/write; boundary behavior; acceptance cases; unresolved conflicts. Do not implement an operation while a required field is unknown.
+
+See sources.md for source coverage. The inventory is incomplete. Each language row below specifies required research. Historical details remain unknown.
+
+## Language contract to extract
+
+| ID | Area | Required decisions and acceptance observations |
+| --- | --- | --- |
+| LNG-001 | Character and token rules | Accepted character set. case folding. whitespace. line endings. separators. comments. escape rules. maximum lengths. Compare spelling variants and malformed tokens at exact source spans. |
+| LNG-002 | Literal data | Number syntax and ranges. words. empty words. flat and nested lists. quotation and name-reference syntax. representation versus evaluation. Observe read/print round trips where historically supported. |
+| LNG-003 | Grammar | Publish a complete grammar tied to primitive arities and procedure definitions. Resolve line boundaries, grouping, infix forms, precedence and associativity. Include incomplete-input versus invalid-input rules. |
+| LNG-004 | Evaluation | Resolve command versus value contexts, input evaluation order, variable lookup, coercions, truth representation, unused results and missing inputs. State when side effects occur before an error. |
+| LNG-005 | Procedures | Definition and termination forms. formal parameters. invocation. return/stop behavior. recursion. redefinition. forward references. visibility and name collisions. Observe nested calls and incorrect arity. |
+| LNG-006 | Bindings | Scope and extent. local and global variables. assignment. unbound names. shadowing. procedure/data namespaces. Supply a nested-call witness that distinguishes scope models. |
+| LNG-007 | Arithmetic | Inventory operators and mathematical operations. numeric representation, division, rounding, comparisons, overflow and domain errors. Supply zero, negative and boundary cases. Do not choose floating point solely for convenience. |
+| LNG-008 | Words and lists | Inventory constructors, selectors, predicates, equality and editing operations. Resolve empty inputs, nested values, element indexing, word/list distinctions, mutation and output formatting. |
+| LNG-009 | Control | Inventory conditionals, repetition, instruction-list execution, termination and error handling. Resolve lazy inputs, loop count conversion, nested control and nontermination interruption. |
+| LNG-010 | Text input/output | Inventory printing, input and prompt behavior. Resolve characters versus words/lists, blocking input, end-of-file, newline behavior and read errors. Preserve separation of program output and diagnostic output. |
+| LNG-011 | Turtle motion | Inventory motion and turn operations. Resolve distance and angle units. starting position and heading. positive directions. fractional/negative inputs. absolute versus relative operations. Compare state as well as drawing. |
+| LNG-012 | Turtle drawing | Inventory pen states, marking, clearing, reset/home behavior and visible turtle controls. Resolve travel with pen raised. retraced lines. clipping and coordinate boundaries. Do not assume color, fill, wrapping or multiple turtles. |
+| LNG-013 | Physical devices | Establish whether each source describes floor turtle, display turtle or both. Record physical distance calibration, movement completion, device availability and unsupported operations. Simulated motion must not claim physical equivalence. |
+| LNG-014 | Workspace and editor | Inventory procedure listing, inspection, edit, erase, load/save and session commands actually present. Resolve replacement, file errors, partial loads, and persistence scope. A modern file panel does not establish historical commands. |
+| LNG-015 | Errors and recovery | Inventory historical messages where available. Define category, source location, active call context, state after failure and recovery prompt. Keep host failures distinct. |
+| LNG-016 | Other facilities | Inspect sources for random behavior, time, sound, music, external devices and introspection. Include supported features with evidence. mark absence unproved until the inventory is complete. Do not generate protected musical examples. |
+| LNG-017 | Limits | Record historical memory, nesting, recursion, procedure and input limits separately from chosen host limits. A host limit requires an explicit diagnostic and a published profile difference. |
+
+## Turtle observation schema
+
+LNG-018: The contract must specify observations for these comparisons: position, heading, pen state, drawing actions, and text output. It must also specify observations for waiting, termination, and errors. This requirement defines reference results. It does not select an internal architecture.
+
+LNG-019: For every motion sequence record initial state, inputs, ordered effects, final state and numeric tolerance justified by the source/device. Candidate probes include opposite turns, forward/backward travel, closed paths, pen-up travel and reset after drawing. Expected results remain unknown until sources confirm units, directions, and reset effects.
+
+## Proposed modern learner interface
+
+These proposals add access to the historical profile. They do not add language primitives.
+
+| ID | Proposed behavior | Acceptance scenario |
+| --- | --- | --- |
+| UI-001 | Show the exact selected profile, evidence revision and unresolved compatibility status. | Opening the environment shows incomplete status while HIS-002 remains unresolved. |
+| UI-002 | Provide a command input, procedure text editor, text transcript and turtle view with named controls. | A learner can reach each area by keyboard and identify its purpose. Layout may adapt to window width. |
+| UI-003 | Provide Submit, Run, Stop and Reset with visible execution state. | Invalid source gives a located diagnostic. An active program cannot start a second overlapping run. |
+| UI-004 | Preserve editable source after parse and execution errors. | Correcting an error does not require re-entering the program. Transcript entries retain order and distinguish input, output and diagnostics. |
+| UI-005 | Stop execution cooperatively with a host budget where necessary. | Infinite execution can be interrupted. The transcript reports interruption and identifies retained workspace/drawing state. Maximum response time and budget remain open. |
+| UI-006 | Distinguish reset of execution, workspace and drawing. | Each destructive reset identifies what it clears. unsaved procedure text requires a save/discard/cancel decision. Exact control labels remain design work. |
+| UI-007 | Save/load plain source with an explicit encoding and profile identifier or companion metadata. | Save failure retains source and reports the cause. Malformed input reports the location. no partial replacement without an explicit documented transaction policy. |
+| UI-008 | Supply source help and primitive help from the approved inventory. | Help reports syntax, inputs, effects, errors, source and compatibility status for every supported operation. |
+| UI-009 | Provide text alternatives for turtle position, heading, pen and execution state. | State can be inspected without interpreting color or the turtle image. Focus is visible and controls have accessible names. |
+| UI-010 | Keep program execution local by default. do not send source or learner content to a service without an explicit feature decision. | Running and saving to a chosen local destination require no remote execution. Deployment and storage technology are undecided. |
+| UI-011 | Preserve drawing coordinates when the view resizes or zooms. | Resizing changes presentation only. Exact clipping and world boundary behavior comes from LNG-012. |
+| UI-012 | Identify unsupported device features before attempting them. | A physical-device request without a driver gives a clear capability diagnostic. It is not silently treated as successful simulated work. |
+
+## Acceptance gate and open inputs
+
+ACC-001: Full historical coverage requires a complete HIS-005 inventory. Map each row to language requirements, implementation symbols, and independent acceptance cases. Counts alone do not prove coverage.
+
+ACC-002: Parser acceptance requires both positive and negative cases for every grammar form, literal boundary and arity rule. Get expected results from the selected profile. Do not get them from the parser under test.
+
+ACC-003: Runtime acceptance requires procedure/scope witnesses, arithmetic boundaries, list/word boundaries, control interruption and recovery, turtle state/effect sequences, workspace round trips and applicable device behavior.
+
+ACC-004: Interface acceptance requires keyboard workflows, errors/recovery, unsaved changes, persistence failures, viewport changes and status visibility. Proposed UI acceptance does not establish historical compatibility.
+
+ACC-005: Preserve failures, execution commands, tool versions and evidence provenance. Distinguish finite tests, manual review, model results and proofs. No implementation or historical conformance check has run in this revision.
+
+| Gap | Missing input | Effect |
+| --- | --- | --- |
+| GAP-01 | Accessible contemporary MIT manual/source with exact version and complete text | Blocks grammar, primitive inventory and historical completeness. |
+| GAP-02 | Evidence linking the chosen artifact to 1970–1971 turtle behavior | Blocks choice of exact executable profile and device oracle. |
+| GAP-03 | Historical numeric, scope, evaluation and error rules | Blocks evaluator design. |
+| GAP-04 | Target deployment, physical device scope and host limits | Blocks interface implementation and performance thresholds. |
+| GAP-05 | Requested external checkout download and verification | Blocked by network and destination write restrictions. existing checkout is reference-only. |
+| GAP-06 | Local loopback service availability | Browser launch denied by sandbox. file records remain available. |
+
+Source research can resolve GAP-01 through GAP-03. Do not ask the user to invent historical semantics. Make the GAP-04 project decision after the historical inventory is available. This document does not authorize language implementation.
+
+
+# Revision 2: AIM-313 manual profile
+
+Change ID: LOGO-AIM313-002. The user supplied docs/AIM-313.pdf and selected it as the baseline. USR-004 now specifies the December 1974 MIT PDP-11/45 LOGO in AIM-313. This requirement replaces the 1970–1971 requirement. USR-001–003 and USR-005–006 remain in effect. UI-001–012 remain proposals. This revision does not authorize implementation.
+
+Source: L. E. Goodman, LOGO Manual, MIT Artificial Intelligence Laboratory Memo 313 / LOGO Memo 7, December 1974. The agent visually examined all 84 PDF pages. The locators below use PDF page numbers because some scanned page headers differ. Section numbers give additional locations. Chapter 20 lists system operations on PDF page 79. Chapter 21 introduces the primitive index on PDF page 80. The index tables are on PDF pages 81–84.
+
+## Resolved language clauses
+
+| ID | Source | Required behavior |
+| --- | --- | --- |
+| A74-001 | pp.3–6 §§1–2 | Console accepts immediate commands and procedure definitions. `?` marks top level. Procedure definition begins with TO and ends with END. instructions have line numbers. Definitions are retained for later calls. Procedure names in TO and editing commands are not quoted. |
+| A74-002 | pp.7–9 §3 | Support title and numbered-line editing, replacing/inserting/deleting lines, and printing one line or the title. Editing an existing procedure differs from starting a new definition. Preserve the manual's EDIT TITLE/LINE and PRINTOUT TITLE/LINE forms and abbreviations. |
+| A74-003 | pp.10–12 §4 | Values include words, numbers and lists. A quote introduces a literal word. brackets delimit literal lists. colon names a value. Word/list construction and selection preserve the distinction between a character in a word and an element in a list. Empty inputs need operation-specific handling. |
+| A74-004 | pp.12,62–64 §§4,15 | FIRST/LAST select an outer element or character. BUTFIRST/BUTLAST remove it. COUNT counts outer elements or characters. SENTENCE concatenates list elements and converts word inputs to one-element lists. WORD concatenates words. LIST preserves each input as one element. FPUT/LPUT insert at front/end. the last input must be a list. Parenthesized variable-input forms are supported where indexed. PRINT omits outer list brackets, retaining inner brackets. |
+| A74-005 | pp.13–15 §5 | REQUEST waits for a line and returns a list. TYPEIN returns a word. TYPE prints without the normal trailing newline. PRINT adds the newline. FPRINT supplies formatted printing. implement its documented format processing rather than substituting host formatting. |
+| A74-006 | pp.16–18 §6 | SUM, DIFFERENCE, PRODUCT, QUOTIENT, REMAINDER and comparisons have prefix and documented infix forms. Integer/integer quotient is integer division. floating input enables floating division. Multiplication/division bind before addition/subtraction. parentheses change grouping. Equality/comparison must use Logo values, not host object identity. Negative-division rounding, overflow and complete coercion boundaries still require explicit resolution. |
+| A74-007 | pp.19–20 §7 | Support floating point and INTEGER conversion. INTEGER discards the fractional part as illustrated. Do not replace the historical numeric profile with arbitrary host precision without declaring a difference. RANDOM has no input. NUMBERP, WORDP and LISTP classify values as documented. |
+| A74-008 | pp.21–24 §8 | DEFINEARRAY/DEFAR declares one-, two- or three-dimensional arrays, with the array name followed by dimension sizes. Indices start at zero. GET reads an indexed cell. STORE writes one. ASIZE reads dimensions and SETASIZE changes them as documented. Array names are quoted literal names in examples. Array contents cannot be persisted with WRITE. Do not treat arrays as lists. |
+| A74-009 | pp.25–28 §9 | MAKE takes name and value. colon is an abbreviation for THING. Input names are local to each call. LOCAL introduces locals. Name lookup can see a caller's local name. locals cease to exist on return. This is dynamic visibility, not lexical closure capture. MAKE modifies the visible binding. document unbound-name creation and duplicate-local details before implementation. |
+| A74-010 | pp.29–30 §10 | GO changes the next numbered line. STOP ends the current procedure without a value. OUTPUT returns a value and exits. TOPLEVEL exits to console. A procedure that reaches END stops. Ordinary commands cannot be substituted for value-producing operations. |
+| A74-011 | pp.31–32 §10 | IF consumes a predicate. on false it skips the rest of the current line until ELSE when present. On true it executes that branch and omits the alternative. TEST saves a predicate result for IFTRUE/IFT and IFFALSE/IFF. Each procedure's saved test state is local, so a called procedure's TEST does not destroy the caller's state. This is not a modern bracket-block IF grammar. |
+| A74-012 | pp.34–37 §11 | Workspace includes procedures and names. CONTENTS reports contents. PRINTOUT/PO supports ALL, NAMES, PROCEDURES and individual objects. ERASE supports matching categories. TEXT returns procedure text. BURY hides objects from bulk workspace operations. BURIED reports them. ERASE BURY removes burial. Do not silently delete buried definitions on an ordinary ERASE ALL. |
+| A74-013 | pp.38–42 §11 | Filing uses WRITE, READ, ERASE FILE, PRINTOUT FILE and an index tree. USE chooses the user tree. CRINDEX creates branches. PRINTOUT INDEX/TREE inspects them. SETINDEX/SETI changes the current root. File paths can be lists. The up-arrow moves toward the parent. Erasing a nonempty index is invalid. WRITE does not save arrays or SNAP objects. |
+| A74-014 | pp.42–45 §11 | .OPENW opens for writing from the beginning. .OPENA appends. .FILEP writes a list or executes a named procedure and writes its output. One write emits a line of at most 190 characters. .OPENR opens input. .FILER reads successive lines, returns a blank line at EOF and closes the file. It may execute a procedure name read from a file. .CLOSEF closes the current file. absent file is ignored. LOGIN sets user identity, USE and initialization/mail behavior. READPTR and WRITEPTR support paper tape independently of disk filing. |
+| A74-015 | pp.46–50 §12 | Physical TURTLE selects a numbered device. NOTURTLE releases it. FD/BK and RT/LT take numbers in -32768..32767. RT is clockwise, LT counterclockwise. PENUP/PENDOWN control marking. LAMPON/LAMPOFF, TOOT, touch predicates, LIGHT, SWITCH, RELAY and BITOUT address device-specific facilities. LIGHT reports 0..63. switch positions are 0..15. A seeing-eye turtle changes the meaning of motion commands when its eye is enabled. preserve that device mode distinction. |
+| A74-016 | pp.51–52 §13 | Display world is 400 by 400 units, centered at [0,0], corners [-200,-200] and [200,200]. Heading zero points up. headings increase clockwise. CLEARSCREEN/CS clears and places the turtle at center pointing up. WIPECLEAN/WC clears without relocating it. STARTDISPLAY 0 uses half-size presentation. 1 uses full-size. NODISPLAY turns the display off. |
+| A74-017 | pp.51–55 §13 | Display motion accepts integer and floating inputs. PU/PD change pen state. PENP reports it. WRAP crosses an edge to the opposite side. NOWRAP makes an edge crossing an error. HT/ST alter turtle visibility while preserving drawing. HERE returns [x y heading]. SETTURTLE/SETT sets all three, drawing if the pen is down. HOME is SETT [0 0 0]. XCOR/YCOR/HEADING read state. SETX/SETY/SETXY/SETHEADING update it. |
+| A74-018 | pp.53–54 §13 | SNAP returns a reference to the current drawing. DISPLAY draws the referenced snapshot at current turtle position, then moves the turtle to its end. current heading does not rotate the snapshot. WIPE removes all appearances of that snapshot. NEWSNAP excludes existing display content from subsequent snapshots and changes their origin to current turtle position. SNAP values cannot be saved with WRITE and cannot be printed as ordinary text, including inside a list. |
+| A74-019 | pp.55–56 §13 | PLOTTER/NOPLOTTER select/release plotter. Display-only commands are ignored by plotter as listed in the manual. plotter numeric range is more restricted. ALSO acquires another device. CNTRL switches command destination among acquired devices. Owning a device does not make it the active destination. |
+| A74-020 | pp.57–61 §14 | Music-box operations include NOTE, PM, VOICE, VLEN, MLEN, NVOICES, NOMUSIC, MCLEAR, MUTYO and MUCTRL. NOTE compiles pitch/duration pairs. PM plays and consumes buffered events. VOICE selects 1..4. NVOICES supports 1,2,4, clears storage and resets voice 1. Nominal tick duration changes with voice multiplexing. This specification includes command semantics only. no musical piece is reproduced or generated. |
+| A74-021 | pp.65–67 §16 | PAUSE returns to a numbered-level console where local names are visible. CONTINUE/CO resumes at the next line, so PAUSE should be last on its line. Ctrl-G stops. Ctrl-Z pauses. DEBUG toggles error-induced pauses. TRACE reports calls, inputs and outputs. STEP prints each line and waits for return. Ctrl-G stops and Ctrl-Z pauses. ALL and ERASE variants apply to tracing and stepping. |
+| A74-022 | pp.68–71 §17 | ERSET names a procedure invoked on errors and Ctrl-G/Z. Its output replaces the usual error message. no output retains the usual message. Errors inside the handler and SYSTEM BUG errors are not recursively handled. ERCLR deactivates the handler. ERRET resumes at a chosen numbered line. ERLIN identifies error line. ERNAM, ERPRO, ERBRK, ERNUM, ERTOK, ERLOC and ILINE expose error context. ERBRK is 1 for Ctrl-G, -1 for Ctrl-Z, 0 otherwise. |
+| A74-023 | pp.72–74 §18 | RUN evaluates a list as console source and can itself return a value if the list specifies an operation. Literal quote characters inside the list are semantically significant. Procedures may define and edit procedures. Do not force all RUN results into command-only evaluation. |
+| A74-024 | pp.75–78 §19 | BELL rings console bell. CLOCK counts 1/60 seconds. WAIT uses 1/30-second intervals. DATE/TIME return three-element lists. HELLO and GOODBYE restart the workspace. LEVEL reports call depth. PEEK reports status. MAIL/SEND/SYSPR are historical user communication operations. SIN/COS use degrees. |
+| A74-025 | pp.76–78 §19 | .TYO/.TYI access named/numbered devices, .CLOSE releases them. .CTYO/.CTYI use the console. CTYOWAIT/TYOWAIT synchronize output. .GUN restarts a specified user's session. .CASES W is not a spelling: the scan indexes `.CASESW`, toggling uppercase conversion. `.ECHOSW` toggles echo suppression. These operations need explicit platform emulation, not direct host privileges. |
+| A74-026 | p.79 §20 | Include the separately listed system operations in coverage: .STF, .CTF, .SGCF, .CGCF, .SPNF, .CPNF, .STATUS, .PWRCLR, .RUG, .SETTV, .GCOLL, .EXAMINE, .DEPOSIT, .NODES, .VERSION, .VALUE, .USRTIME. Their PDP-11 core/debugger/garbage-collector observations need source or an explicit compatibility decision. |
+
+## Index coverage register
+
+The index tables on PDF pages 81–84 give primitive spellings, aliases, arities, and output flags. They do not give a complete formal grammar. The groups below include operations other than turtle primitives. Before implementation, make a separate HIS-005 row for each operation.
+
+| Owner | Additional indexed operations/forms to retain | Locator |
+| --- | --- | --- |
+| A74-004 | FIRST/F, BUTFIRST/BF, LAST, BUTLAST/BL, COUNT, WORD, WORDP, SENTENCE/SE, LIST, LISTP, FPUT, LPUT, EMPTYP | pp.81–84 |
+| A74-005 | PRINT/PR, TYPE, FPRINT, REQUEST, TYPEIN | pp.81–84 |
+| A74-006/007 | SUM/+, DIFFERENCE/-, PRODUCT/*, QUOTIENT, REMAINDER, EQUAL/=, GREATER/>, LESS/<, INTEGER, RANDOM, NUMBERP, BOTH, EITHER, NOT | pp.81–84. §§6,7,10 |
+| A74-008 | DEFINEARRAY/DEFAR, GET, STORE, ASIZE, SETASIZE. PRINTOUT ARRAY/ARRAYS. ERASE ARRAY/ARRAYS | pp.81–84 |
+| A74-009/010/011 | MAKE and assignment abbreviation, THING, LOCAL, TO, END, OUTPUT, STOP, GO, TOPLEVEL, IF, ELSE, TEST, IFTRUE/IFT, IFFALSE/IFF | pp.81–84 |
+| A74-012/013/014 | CONTENTS, TEXT, BURY, BURIED, ERASE BURY/BURY ALL, PO ALL/NAME/PROCEDURES/TITLE/TITLES/LINE/FILE/INDEX/TREE, ERASE ALL/NAME/NAMES/PROCEDURES/LINE/FILE, USE, WRITE, READ, CRINDEX, SETINDEX/SETI, LOGIN, READPTR, WRITEPTR | pp.81–84 |
+| A74-015/019 | TURTLE, NOTURTLE, PLOTTER, NOPLOTTER, ALSO, CNTRL, FTOUCH, BTOUCH, RTOUCH, LTOUCH, LIGHT, LAMPON, LAMPOFF, TOOT, SWITCH, RELAY, BITOUT | §§12–13, pp.81–84 |
+| A74-016/017/018 | FORWARD/FD, BACK/BK, RIGHT/RT, LEFT/LT, PENUP/PU, PENDOWN/PD, PENP, WRAP, NOWRAP, HIDETURTLE/HT, SHOWTURTLE/ST, CLEARSCREEN/CS, WIPECLEAN/WC, STARTDISPLAY, NODISPLAY, SNAP, DISPLAY, WIPE, NEWSNAP, HERE, HOME, XCOR, YCOR, SETX, SETY, SETXY, SETTURTLE/SETT, HEADING, SETHEADING | §§12–13, pp.81–84 |
+| A74-021/022/023 | PAUSE, CONTINUE/CO, DEBUG, TRACE/TRACE ALL, STEP/STEP ALL, ERASE TRACE/TRACE ALL/STEP/STEP ALL, ERSET, ERCLR, ERRET, ERLIN, ERNAM, ERNUM, ERPRO, ERBRK, ERTOK, ERLOC, ILINE, RUN | pp.81–84 |
+
+Record differences between the index and the main text. Compare output flags and input counts for MAKE, RUN, device waits, and file opening commands. Do not use a possible typing error as a language rule without evidence.
+
+## Required source-based acceptance scenarios
+
+These scenarios are for later checks. They have not been executed.
+
+- A74-006: integer QUOTIENT on positive integers differs from the corresponding floating-input case; grouping distinguishes SUM followed by PRODUCT from explicitly grouped addition.
+- A74-009: a called procedure reads a caller-local name; after the caller returns that local no longer exists. A lexical-scope evaluator must fail this distinction.
+- A74-011: a callee's TEST does not overwrite the caller's saved condition; IF/ELSE selects only one remainder-of-line branch.
+- A74-008: the zero cell is valid, an out-of-range cell is diagnosed, and WRITE does not persist the array.
+- A74-016/017: CS restores origin/zero heading; WC preserves position; NOWRAP reports an edge crossing while WRAP crosses to the opposite edge.
+- A74-018: DISPLAY after a heading change preserves snapshot orientation; printing a list that contains a snapshot reports an error.
+- A74-021/022: PAUSE exposes locals and CO resumes at the next line; handler failure does not recursively invoke itself; Ctrl-G/Z remain distinguishable in ERBRK.
+- A74-013/014: nonempty index deletion fails, append preserves old contents, and end-of-file closes input as specified.
+
+## Revision 2 gap and validation disposition
+
+GAP-01: the complete primary text is available locally. The agent examined all page images. Source access is complete. Grammar extraction is incomplete.
+GAP-02: the user selected the 1974 profile. Evidence of continuity with 1971 is no longer required.
+GAP-03: substantially reduced by A74-001–026, but not closed. Remaining work includes formal grammar and all lexical boundaries, full per-operation HIS-005 rows, numeric precision/overflow and negative division, array initialization/resizing boundaries, format directives, editing/control-character details, initial mode defaults, and index/prose conflicts.
+GAP-04–06 remain: platform/device choices and host limits, reference checkout download, and browser access. Physical calibration and PDP-11 core observations cannot be inferred from a modern UI.
+
+Complete requirement review: this revision replaces only USR-004 and its source access assumptions. All previous acceptance and evidence requirements remain. There is no implementation, so no implementation guarantee is removed. Manual examples show possible historical scenarios. They do not prove project behavior. The complete language contract remains INCONCLUSIVE until the listed gaps are closed. The design and implementation gates have not passed.
+
+## Document language requirement
+
+Change ID: LOGO-STE-001. Date: 2026-12-25.
+
+USR-007: Write all project documents in ASD-STE100 English. The user supplied this requirement.
+Use short sentences and consistent technical terms. Keep identifiers, commands, formulas, source titles, and diagnostics exact.
+Keep supplied historical evidence in its original form. Record technical terms and language review limits.
+This language requirement does not change USR-001–006 or the language and interface requirements.
+It does not close the semantic gaps or authorize implementation.
+The language edit also corrects the index page description to agree with the existing source locators.
+
+The previous document text is retained in the LOGO-STE-001 change record.
+
+## Required platforms
+
+Change ID: LOGO-PLATFORM-001. Date: 2026-12-25.
+
+USR-008: The implementation must build and operate on Windows and Linux. The user supplied this requirement.
+
+PLAT-001: Supply documented build instructions for Windows and Linux. Include the required tools, dependencies, and build commands.
+PLAT-002: A clean build must succeed on each supported platform. Record the platform version, processor type, tool versions, commands, and results.
+PLAT-003: Run the applicable language and interface acceptance checks on both platforms. The required language behavior must be the same. Record failures and platform differences.
+PLAT-004: Do not require tools or services available on only one platform for required operation. Any optional platform feature must have a stated availability limit.
+PLAT-005: Specify and check file paths, line endings, text encoding, file access, and keyboard input on each platform. Preserve historical language rules.
+PLAT-006: Select supported Windows versions, Linux distributions, processor types, and build tool versions before architecture approval. Installer formats and physical device drivers also remain open decisions.
+
+These requirements add platform coverage. They retain all previous language, evidence, interface, and acceptance requirements.
+They do not select an implementation language or authorize implementation.
+No build or execution result is available because no implementation exists.
+
+## Preferred implementation and deployment
+
+Change ID: LOGO-PAGES-001. Date: 2026-12-25.
+
+USR-009: Prefer a TypeScript/JavaScript solution that can be deployed through GitHub Pages. The user supplied this preference.
+This preference replaces the earlier open language comparison as the current implementation direction.
+It does not select a framework, build tool, or supported browser version.
+
+WEB-001: The deployment output must contain static HTML, CSS, JavaScript, and required assets suitable for GitHub Pages.
+TypeScript source must be compiled to JavaScript before deployment.
+The deployed application must not require an application server to execute Logo.
+Build tools can require a development runtime. Visitors must not need that runtime installed.
+
+WEB-002: Execute Logo in the visitor's browser. Retain UI-010's restriction on sending learner content to a service.
+Loading site assets from GitHub Pages is separate from sending learner programs for execution.
+Do not claim that browser execution makes the hosted site available without a network connection.
+Offline use needs a separate decision.
+
+WEB-003: Retain Windows and Linux build and operation requirements in USR-008 and PLAT-001–006.
+For this deployment, operation means use through supported browsers on those systems.
+A native desktop installer is not required by this preference.
+Supported browser versions, operating system versions, and development tool versions remain open decisions.
+
+WEB-004: Check deployment at a GitHub Pages project path, such as /Logo/.
+Required scripts, styles, images, and execution resources must load from that path.
+Opening and reloading the published entry page must work.
+A project path is an acceptance scenario. It does not select a repository or site address.
+
+WEB-005: Document and check the chosen browser file import, export, and storage behavior.
+Do not assume unrestricted access to local files, historical devices, or operating system services.
+Retain HIS-004, LNG-013–017, UI-007, UI-012, and the A74 device and filing obligations.
+Record any missing capability and the proposed compatibility treatment before implementation.
+This deployment preference does not remove historical coverage requirements.
+
+WEB-006: Retain interruption, error recovery, and interface responsiveness requirements.
+Long Logo execution must not prevent use of the Stop control.
+Execution scheduling, state recovery, and response time limits remain design decisions.
+Do not use JavaScript numeric behavior as evidence of historical Logo arithmetic.
+
+WEB-007: Before deployment, record a successful production build and hosted acceptance results.
+Check the supported browser combinations on Windows and Linux.
+Record the build commands, versions, deployment path, asset failures, and runtime failures.
+No such check has run because there is no implementation.
+
+Source: GitHub Docs, What is GitHub Pages?, accessed 2026-12-25.
+https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
+The source identifies Pages as static hosting for HTML, CSS, and JavaScript.
+It also documents repository paths for project sites.
+
+GAP-04 is reduced: the preferred language family and hosting service are now known.
+Browser versions, file storage, physical device treatment, resource limits, and exact build tools remain open.
+USR-001–008 and all retained historical and acceptance requirements remain in effect.
+UI-001–012 retain their proposal status except where a supplied requirement independently applies.
+This change does not authorize implementation or publication.
+The complete semantic consistency result remains INCONCLUSIVE because GAP-03 is open.
+
+## Required program loading and saving
+
+Change ID: LOGO-FILES-001. Date: 2026-12-25.
+
+USR-010: The user must be able to load and save the programs they create. The user supplied this requirement.
+Program loading and saving are required features. They are no longer optional interface proposals.
+This requirement promotes the program file capability in UI-007 to required status.
+The acceptance criteria below refine the supplied requirement. They do not select browser APIs or storage libraries.
+
+FILE-001: Supply named Load and Save controls that the user can operate with a keyboard.
+Load must let the user select a program file from their computer.
+Save must let the user export the current program as a file on their computer.
+The required capability must work on supported browsers on Windows and Linux through the GitHub Pages application.
+Browser storage alone does not satisfy the file save requirement.
+
+FILE-002: Save the complete editable program source. Preserve procedure definitions and source text needed to load the program again.
+Use a documented text encoding and file format. Identify the selected Logo profile in the file or documented companion information.
+The exact extension, encoding, and metadata representation remain open decisions under UI-007.
+Program source saving does not imply saving execution state, drawings, snapshots, arrays, or device state.
+Any additional workspace persistence needs a separate specification. Retain the historical WRITE restrictions in A74-008, A74-013, and A74-018.
+
+FILE-003: Loading a program must make its source available for inspection and editing.
+Do not execute the loaded program automatically.
+Check the selected file before replacing the current program.
+An unreadable file, unsupported format, or canceled selection must leave the current source unchanged.
+If readable source contains language errors, preserve it for correction and report those errors before execution.
+Distinguish file format errors from Logo language errors.
+
+FILE-004: Before loading replaces unsaved source, offer Save, Discard, and Cancel.
+Discard must require a deliberate user choice. Cancel must preserve the current program.
+Do not replace unsaved source if the requested save is canceled or reports failure.
+A Save and Load sequence must allow the user to recover the same program source.
+
+FILE-005: Report load and save failures in clear language. Keep the editable source after a save failure.
+Distinguish preparation of an export from confirmed file storage.
+Do not claim that a file was written if the browser cannot confirm that result.
+The save completion policy must be specified for the selected browser method before implementation.
+Automatic browser storage, if added, must be identified separately from an exported program file.
+
+FILE-006: Check these scenarios on supported Windows and Linux browsers:
+
+- Create a program with multiple procedures. Save it, load it in a new session, and compare the source.
+- Load a program, edit it, save it, and load the edited version.
+- Cancel file selection and confirm that the source is unchanged.
+- Choose each unsaved change action and check its result.
+- Load an unreadable or unsupported file and confirm that the source is unchanged.
+- Load readable source with a language error. Confirm that it remains editable and does not execute automatically.
+- Simulate a save failure. Confirm that source remains available and no false success is reported.
+- Check the selected encoding with supported characters and both Windows and Linux line endings.
+
+These scenarios are acceptance obligations. They have not been executed.
+USR-001–009, the historical requirements, and all other acceptance obligations remain in effect.
+This revision does not authorize implementation. GAP-03 still blocks complete semantic validation.
+GAP-04 now has a required local file capability. File format, browser versions, and save completion policy remain open.
+
+## Required screen layout
+
+Change ID: LOGO-LAYOUT-001. Date: 2026-12-25.
+
+USR-011: The interface must have the appearance requested by the user: a rectangular canvas with a small turtle initially at its center, a rectangular area for program entry, and buttons to the right of that area to run, stop, and clear the program text.
+The user described this as the original Logo screen.
+This description supplies the required layout. It does not establish an exact reproduction of a particular historical terminal.
+Historical screen details still require evidence from the selected source.
+
+LAY-001: Show a rectangular drawing canvas. In the initial state, show a small, visible turtle at its center.
+The turtle must move and turn according to the specified Logo commands during execution.
+The initial placement does not constrain the turtle to remain at the center.
+Retain the historical coordinate and heading requirements in A74-016. The initial turtle points up.
+The exact canvas size, colors, border, and turtle image remain design decisions.
+
+LAY-002: Show a rectangular program editor where the user can enter and edit multiple lines of program text.
+Place buttons labeled Run, Stop, and Clear Program to the right of this editor.
+Keep these controls visible and identifiable within the supported window sizes.
+The relative placement of the canvas and editor, minimum window size, and small window behavior remain open decisions.
+Any later responsive layout must preserve this requested right-side button placement unless the user approves a change.
+
+LAY-003: Run starts the program entered in the editor. Stop interrupts program execution.
+Retain WEB-006's requirement that Stop remains usable during long execution.
+Do not start a second overlapping run of the same workspace.
+The entry procedure convention, interruption state, and response time remain open semantic and design decisions.
+These controls do not define missing historical language rules.
+
+LAY-004: Clear Program clears the editable program text. Its label and behavior must distinguish it from clearing the canvas or resetting execution.
+Before clearing unsaved source, offer Save, Discard, and Cancel, consistent with FILE-004.
+Cancel or a failed save must preserve the source. Discard must require a deliberate user choice.
+Clearing program text must not itself erase the drawing or reset the turtle.
+The availability of Clear Program during execution must be specified before implementation.
+
+LAY-005: Retain the required Load and Save capability in USR-010 and FILE-001–006.
+Their placement remains open. They must not replace the three requested buttons.
+Supply keyboard access, visible focus, and accessible names for the editor and required controls.
+Provide a text description of turtle position and heading for users who cannot use the turtle image.
+These accessibility criteria refine the requested layout.
+
+LAY-006: Check the following interface scenarios on supported Windows and Linux browsers:
+
+- Open the application. Confirm a rectangular canvas, a small turtle initially at its center, and a rectangular program editor.
+- Confirm Run, Stop, and Clear Program buttons appear to the right of the editor at each supported window size.
+- Enter a program. Use Run and confirm the specified execution behavior. Use Stop during long execution and confirm interruption.
+- Use Clear Program with saved text. Confirm that the editor is cleared and the drawing and turtle state are retained.
+- Use Clear Program with unsaved text. Check Save, Discard, and Cancel, including a canceled or failed save.
+- Reach and operate all required controls with the keyboard. Confirm visible focus and meaningful control names.
+- Confirm Load and Save remain available in this layout.
+
+USR-011 and the specified layout are supplied requirements. The behavior and accessibility criteria above refine them.
+UI-002 and UI-003 are required only to the extent that USR-011 and LAY-001–006 independently require their features.
+The source protection and reset distinctions in UI-006 apply to Clear Program as stated above.
+Other proposed interface features retain their proposal status.
+All previous historical, file, platform, and acceptance obligations remain in effect.
+No interface has been implemented or tested. Complete semantic validation remains blocked by GAP-03.
+
+## Requested command and procedure implementation
+
+Change ID: LOGO-CORE-001. Date: 2026-12-25.
+
+USR-012: Implement Logo movement commands, including FD/FORWARD, BK/BACKWARD, and RT/RIGHT, together with user procedures.
+The user supplied this requirement and authorized implementation of these capabilities.
+The phrase "etc." does not establish a complete command inventory.
+LT/LEFT is a proposed companion movement command. Other commands require an explicit inventory before implementation.
+Retain the TypeScript/JavaScript and GitHub Pages direction, required screen layout, program file capability, and Windows and Linux requirements.
+The request does not by itself establish missing grammar, numeric rules, or historical device behavior.
+
+CORE-001: Treat each specified short and long movement name as an alias for the same operation.
+Use the selected historical source to specify arguments, movement direction, heading changes, and error behavior.
+A movement implementation must update the displayed turtle and the drawing according to the specified pen state.
+
+CORE-002: Support user-defined procedures. Specify definition syntax, invocation, inputs, name lookup, nested calls, termination, and diagnostics before implementation.
+Preserve procedure source through editing, saving, and loading.
+Check procedure calls that contain movement commands and procedure calls with inputs.
+Do not infer the historical procedure contract from JavaScript function behavior.
+
+CORE-003: Define a finite first implementation inventory and its acceptance checks before coding.
+Identify every unsupported feature explicitly. Do not claim complete AIM-313 compatibility for an implementation of a subset.
+The current complete-set validation gate remains unresolved. An incremental contract requires an explicit decision about its relation to that gate.
+This request supersedes the earlier absence of user authorization for implementation. It does not establish successful semantic validation.
+
+## Core language scope and delivery increments
+
+Change ID: LOGO-CORE-002. Date: 2026-12-25.
+
+USR-013: Implement the original core language behavior. Physical devices and PDP-11 file operations are outside the requested scope. The user supplied this change after the proposal to implement validated subsets.
+Browser program Load and Save remain required. They are separate from historical file operations.
+This change authorizes core implementation in increments. Validate each increment before coding it.
+Complete historical coverage is a future completion criterion, not a prerequisite to the first increment.
+Do not claim that an incomplete increment implements the complete core language.
+
+SCOPE-001: Withdraw physical turtle hardware, plotters, music hardware, paper tape, PDP-11 file trees and raw device input/output from required implementation and acceptance coverage.
+Retain the display turtle, procedure language, numeric and data operations, variables, control flow, and text output as core language work.
+Retain the historical clauses as source records. Their physical and PDP-11 system obligations no longer require implementation.
+This scope rule takes precedence over earlier full-device and full-system coverage clauses.
+
+SCOPE-002: The first increment covers FD/FORWARD, BK/BACK/BACKWARD, RT/RIGHT, LT/LEFT, PU/PENUP, PD/PENDOWN, CS/CLEARSCREEN, WC/WIPECLEAN, numbered TO/END procedures with inputs, calls, and STOP.
+BACK is the manual's name. BACKWARD is the user-requested additional alias.
+Procedure inputs are colon-prefixed names. Lookup searches the current call then callers. END and STOP return without a value.
+Definitions can be placed before calls in the same source. Procedure body line numbers must increase. The browser editor also accepts unnumbered body lines as an explicit convenience extension.
+Compile the complete source before execution. A syntax error must not erase existing drawing or editable source.
+Commands accept numeric literals or colon references to procedure inputs. Unknown commands and unresolved values must produce errors.
+Additional expression, variable assignment, data, recursion, return-value, and control features remain required future core increments. Do not silently substitute modern dialect forms.
+
+SCOPE-003: The display starts at [0,0], heading zero up, pen down. CS clears and resets position and heading. WC clears without moving or turning.
+The initial display uses the 400 by 400 coordinate world from A74-016.
+For the first increment, reject movement beyond the display boundary before drawing that movement. WRAP remains future work. Label this initial NOWRAP mode explicitly.
+FD/BACK and RIGHT/LEFT take one numeric input, with the -32768 to 32767 command input range documented on PDF page 46.
+Until the historical floating representation is resolved, the first increment accepts integer inputs only and rejects fractional inputs explicitly. This is a coverage limit, not a different claimed historical arithmetic rule.
+Render geometry with browser arithmetic. Do not claim bit-for-bit PDP-11 geometry.
+
+SCOPE-004: Use cooperative execution that yields to the browser between bounded command batches. Stop cancels execution while retaining completed drawing and editable source.
+Limit procedure call depth and report a host resource limit. Such a limit is not a claim about original machine limits.
+No physical-device requirement or missing historical numeric detail blocks this restricted increment.
+Numeric profile, complete grammar, and the remaining core inventory must be resolved before their respective increments.
+
+SCOPE-005: Preserve USR-007–012, PLAT, WEB, FILE, and LAY requirements as applicable. Program files use UTF-8 plain text with the .logo extension and the documented AIM-313 core profile. Accept CRLF and LF line endings.
+The user explicitly selects a file to load. Loading only edits source. Save exports source and reports export preparation without claiming confirmed disk storage.
+For unsaved replacement or clearing, offer Save, Discard, and Cancel. After Save, require explicit confirmation that the user retained the export before destructive replacement.
+Disable Load and Clear Program during execution. The editor is read-only during execution. Stop stays available.
+The first supported window width is 640 CSS pixels or greater. At smaller widths, allow horizontal scrolling to keep buttons to the editor's right.
+Runtime browser and operating-system checks remain required before a deployment claim. Do not publish as part of this work.
+
+The full historical specification gaps remain open for later increments. The first increment is admissible only within SCOPE-002–005.
+Requirements consistency is separate from historical completeness and implementation conformance.
+
+## REPEAT extension
+
+Change ID: LOGO-REPEAT-001. Date: 2026-12-25.
+
+USR-014: Implement REPEAT. The user supplied this extension request.
+The current source register does not establish REPEAT as an AIM-313 primitive.
+This explicit request permits adding it without claiming historical provenance.
+
+REP-001: Accept REPEAT count [commands]. Count is an integer literal or a colon reference to a procedure input.
+Evaluate count once when execution reaches REPEAT. Require a nonnegative safe integer.
+Zero runs the body zero times. A positive count runs the body exactly that many times unless execution stops or an error occurs.
+A negative count is an error before any body effect. Fractional, missing, and malformed inputs are errors.
+
+REP-002: Accept nested REPEAT, multiple commands per body, and bodies that span source lines.
+Allow REPEAT in procedures and procedure calls in REPEAT bodies. Resolve input references through the existing dynamic call chain.
+The body requires balanced square brackets. Diagnose malformed nesting with a source line before executing the program.
+Procedure definitions inside instruction lists are not supported. Existing procedure line-number rules remain in effect.
+Limit instruction-list nesting to 128 levels and total execution frame depth to 256. Report these as host limits.
+
+REP-003: Execute loops without expanding the body into a count-sized array.
+Yield between iterations even for an empty body, and after executed commands, so the browser Stop control can cancel large loops.
+STOP inside a loop exits the current procedure, including loops active within that procedure. At top level it ends the run.
+STOP in a called procedure returns to the caller's loop. Browser Stop cancels the entire run and retains completed state.
+
+REP-004: Check a square, zero count, nested loops, a procedure-input count, multiline bodies, STOP at each scope, invalid counts, missing brackets, and cancellation of large empty and nonempty loops.
+Retain previous command, source protection, file, layout, platform, and deployment requirements.
+SCOPE-002's finite implementation inventory now also includes REPEAT. Other future core operations remain pending.
+
+## Wider layout and combined Run/Stop control
+
+Change ID: LOGO-LAYOUT-003. Date: 2026-12-25.
+
+USR-015: Use more of the browser width for the canvas, with a small outer margin.
+Use two button columns to the right of the editor. Reduce the editor and button text sizes.
+Change Run to Stop during execution and restore Run when execution ends.
+
+LAY-007: Replace the fixed 760-pixel main width with the available window width, less a 12-pixel margin on each side.
+Use a rectangular canvas across this width. Its height adapts to the window height.
+Keep the turtle at the center initially. Preserve the existing coordinate range and equal horizontal and vertical drawing scales.
+Resizing must retain completed drawing and turtle state.
+The canvas and editor remain above and below each other.
+The existing 640-pixel minimum supported width and horizontal scrolling rule remain in effect.
+
+LAY-008: Replace the separate Run and Stop buttons with one button.
+Show Run while idle, including after completion, cancellation, syntax errors, or runtime errors.
+Show Stop while running. The button cancels the current run when it shows Stop.
+Do not disable this button during execution. Disable Run during file replacement transactions.
+Keep Clear Program below this button in the first column.
+Put Load and Save in the second column. Both columns remain to the right of the editor.
+This explicitly replaces the separate-button wording in LAY-002 and LAY-006.
+The retained UI-003 and LAY-003 functions use this combined control.
+
+LAY-009: Use 13-pixel editor text and 12-pixel button text, smaller than the prior 16-pixel defaults.
+Keep visible keyboard focus, native button keyboard operation, clear text labels, and the existing source protection behavior.
+No interpreter, program-file, or execution-state semantics change in this increment.
+
+## Compact program editor and clear label
+
+Change ID: LOGO-LAYOUT-004. Date: 2026-12-25.
+
+USR-016: Limit the program editor width to the width of the two-column button area.
+Rename Clear Program to Clear Prg. Keep the label on one line without increasing button width.
+
+LAY-010: Use a 216-pixel editor column and a 216-pixel control area beside it.
+Retain the existing gap and two equal button columns. The canvas keeps its full available width.
+The narrow editor retains horizontal source scrolling and vertical resizing.
+This replaces the flexible editor width from the preceding layout. Window minimum-width rules remain in effect.
+
+LAY-011: The program-text clear button displays Clear Prg on one line.
+Its action and source protection rules remain unchanged. This label replaces Clear Program in the visible interface requirements, including LAY-002, LAY-004, LAY-006, and LAY-008.
+Keep the control area and individual button widths unchanged.
+
+## Corrected program editor dimensions
+
+Change ID: LOGO-LAYOUT-005. Date: 2026-12-25.
+
+USR-017: The user corrected USR-016. Match the editor height to the button-column height, not its width. Add a scrollbar to the program editor.
+
+LAY-012: Replace LAY-010's fixed editor width with the available workspace width beside the 216-pixel control area. Retain the 12-pixel gap and the two button columns.
+Set the editor text area height to the height of those columns, excluding the Program label. Align its top and bottom edges with the button area.
+Disable manual editor resizing so this height match is retained. This replaces the earlier vertical-resizing provision in LAY-010.
+The canvas keeps its full available width. Clear Prg remains on one line.
+
+LAY-013: Show a vertical scrollbar in the program text area. Allow vertical scrolling when source exceeds the visible height and horizontal scrolling for long unwrapped lines.
+Retain the text, selection, keyboard editing, source protection, file actions, and Run/Stop behavior. Existing font sizes and supported viewport widths remain unchanged.
+
+## Graphics viewport height
+
+Change ID: LOGO-LAYOUT-006. Date: 2026-12-25.
+
+USR-018: Size the graphics viewport to the browser window height with a small buffer, as with its width.
+
+LAY-014: Replace LAY-007's earlier partial-window canvas height with a graphics area that fills the visible window below the header, leaving approximately 12 pixels at the bottom.
+Adapt this height when the browser window changes. Retain a minimum graphics area height of 240 pixels for very short windows, where page scrolling is allowed.
+Keep the editor and controls below the graphics area. They can require page scrolling.
+Retain the full available graphics width, centered origin, equal drawing scales, coordinate range, and drawing preservation on resize.
+This supersedes the earlier 48-percent viewport height and 640-pixel maximum. Editor height and scrolling requirements remain unchanged.
+
+## Fit the complete workspace to the window
+
+Change ID: LOGO-LAYOUT-007. Date: 2026-12-25.
+
+USR-019: Fit the graphics viewport, program editor, and both button columns within the browser window height together.
+
+LAY-015: Replace LAY-014's graphics-only window height. Size the complete main workspace to the available window height with 12-pixel outer margins.
+Reserve space for the header, position, compact editor and controls, status, and collapsed command help. Give the remaining height to the graphics viewport.
+At window sizes of at least 640 by 480 CSS pixels, show the entire workspace without page scrolling when help is collapsed.
+Below those dimensions, allow page scrolling to retain access to controls. Expanded help can also require scrolling.
+Retain equal editor and button-area heights, the flexible editor width, two button columns, Clear Prg, editor scrollbars, and Run/Stop behavior.
+Keep the graphics area at least 120 pixels high. This replaces the earlier 240-pixel graphics minimum.
+Resize the complete workspace with the browser window, preserving drawing, turtle state, and source.
+
+## HOME increment
+
+Change ID: LOGO-HOME-001. Date: 2026-12-25.
+
+USR-020: Implement HOME.
+
+HOM-001: HOME takes no inputs. Set x and y to zero and heading to zero.
+Retain the pen state and existing drawing. When the pen is down, draw a straight segment from the previous position to the origin. When the pen is up, move without drawing.
+Source: supplied AIM-313, PDF page 54, section 13.4. HOME is equivalent to SETT [0 0 0]. SETT draws if the pen is down. This implements the HOME portion of A74-017.
+
+HOM-002: Accept HOME in main source, procedures, and REPEAT bodies. Reserve HOME as a primitive name. Yield after executing it through the existing cancelable execution interface.
+Extend the finite implementation inventory in SCOPE-002 with HOME. Retain all other incremental and platform obligations.
+
+## Complete manual command request
+
+Change ID: LOGO-ALL-001. Date: 2026-12-25.
+
+USR-021: Implement all commands in the supplied AIM-313 manual.
+The user made this request after requesting HOME. The scope of the earlier physical-device and PDP-11 operation exclusions requires clarification.
+Do not silently interpret this request as permission to invent browser simulations.
+
+ALL-001: Account for each primitive and indexed subcommand in manual-command-inventory.md. Retain aliases, source locators, implementation status, and unresolved source conflicts.
+The inventory is a coverage checklist. It does not replace command semantics or establish implementation correctness.
+
+ALL-002: Before each implementation group, resolve its source contract, validate the revised requirements, and test its value, side effect, error, and control-flow behavior as applicable.
+Do not mark a name implemented because it parses or produces a generic unsupported-command message.
+Keep the existing browser UI, files, platform, source protection, and user-requested extensions.
+Report incomplete full-command coverage explicitly. Scope-dependent device and system behavior remains pending clarification.
+
+ALL-003: The user confirmed that the earlier exclusions remain. Implement all remaining language and graphics commands. Retain SCOPE-001's exclusion of physical devices and PDP-11 file operations. Do not implement browser simulations for excluded operations.
+Source contracts for each remaining group still require validation. Command-index presence does not settle its semantics.
+
+Scope checkpoint: LOGO-ALL-002 records the confirmed exclusions after the earlier LOGO-ALL-001 checkpoint. ALL-003 is authoritative for the expanded task.
+
+## Elementary graphics increment
+
+GFX-001: Add SETX, SETY, SETXY, SETHEADING, HIDETURTLE/HT and SHOWTURTLE/ST. Sources: A74-017 and AIM-313 PDF pages 52, 54–55.
+GFX-002: SETX changes only x. SETY changes only y. SETXY takes x then y. These commands draw from the previous position when the pen is down. They retain heading and pen state. NOWRAP errors leave the position and drawing unchanged.
+GFX-003: SETHEADING sets clockwise heading from north. Normalize it to [0,360). Do not move or draw. HT/ST change only turtle visibility. A hidden turtle still draws. New state starts visible. HOME, CS and WC retain visibility.
+GFX-004: This increment retains integer literal/input-reference parsing and existing numeric/boundary limits. It does not claim the manual's full floating-point, value-reporter, or WRAP support. Those remain required by ALL-001–003. New primitive names and aliases are reserved. Preserve cancellation between commands and procedure/REPEAT use.
+
+## Highlighted and expanded program editor
+
+USR-022: Add syntax highlighting in the program window. Add a button that opens a larger rectangular overlay with the full program. Add a Minimize button that closes the overlay. Show example Logo programs for different functions in the overlay.
+EDT-001: Keep source text editable and exact. Highlight supported commands, procedure names, control words, input references, numbers and brackets. Highlighting is visual only. Do not execute, rewrite or validate source through highlighting. Treat source as text, including HTML characters.
+EDT-002: Add Expand beside the program label. Open a modal overlay with a larger editable source area. Show the same complete source in both views. Synchronize edits immediately. Minimize and Escape close the overlay without losing edits. Restore focus to Expand. Scroll long lines and programs in both views. Retain the compact editor height and existing canvas layout.
+EDT-003: Provide named examples with short descriptions for movement, procedures with inputs, nested REPEAT, pen controls, absolute position, visibility, and the Christmas tree. Selecting an example does not execute or replace the program. An explicit Use Example action protects unsaved source with the existing Save/Discard/Cancel flow. Cancellation retains the full source in both views. Loaded examples remain unsaved source until export confirmation. Do not clear the drawing on example selection or insertion.
+EDT-004: Use the existing source for Run and Save in both views. Keep editors read-only during execution and replacement transactions. Keep example insertion disabled then. Provide Run/Stop in the overlay. Existing Stop, file errors, dirty tracking, Load/Save, and console state remain unchanged. Native keyboard textarea editing and modal focus containment remain available. Highlight layers are hidden from assistive technology.
+EDT-005: Use static assets with relative paths and no new network dependency. Each example must compile and finish within the existing NOWRAP boundary and current command profile. Retain Windows/Linux browser and build requirements. Browser evidence on Linux alone does not establish Windows acceptance.
+
+USR-023: The overlay program editor must support automatic indentation, completion of language constructs, and syntax hints.
+EDT-006: On Enter in the overlay, indent two spaces per open procedure or instruction-list level. Handle a closing bracket after the caret on its own dedented line. Dedent a standalone END or closing bracket from its preceding context. Tab indents two spaces and Shift+Tab removes up to two leading spaces, including selected lines. Do not reformat loaded files or unrelated lines automatically.
+EDT-007: Show completion suggestions for supported commands, aliases, procedure names and colon input references. Typed prefixes filter suggestions. Ctrl+Space opens suggestions explicitly. Up/Down selects, Tab accepts, and Escape dismisses suggestions before closing the overlay. Pointer selection also accepts. Do not use Enter to accept suggestions. Insert TO and REPEAT templates with editable placeholders. Completion does not execute source or imply support for unimplemented primitives.
+EDT-008: Show syntax signatures and short input/behavior hints near the overlay editor for the token at the caret and selected completion. Retain native textarea keyboard editing and source synchronization. Suggestions and hint text must be accessible. Keep assistance inactive when read-only and during input-method composition. Minimize/Escape and all EDT-001–005 requirements remain in effect. Assistance changes are normal unsaved edits. Keep this assistance scoped to the overlay.
+
+
+## Values and expression increment
+
+Change LOGO-VALUES-001 implements an independently sourced part of ALL-001–003. This does not close the full language target. Retain all earlier accepted file, interface, cancellation, platform and scope clauses. Numeric movement inputs remain integers in their existing range. The integer-only argument parser restriction is replaced by expression evaluation for these inputs. Retain literal-integer syntax validation for movement and REPEAT where possible. Full floating-point execution, arithmetic overflow behavior, negative division and duplicate LOCAL semantics remain unresolved and are not implemented by this increment.
+
+VAL-001: Words, integer values and nested lists are distinct from executable command bodies. A quote introduces a literal word through the next whitespace or bracket. Numbers are words as in AIM-313 PDF20 §5.8. Bracketed list literals preserve nested structure and do not evaluate their elements. Empty word and empty list differ. Words are case-insensitive in this profile. PDF10–12 §§4.1–4.3.
+
+VAL-002: Support COUNT, FIRST/F, LAST/L, BUTFIRST/BF, BUTLAST/BL, WORD, SENTENCE/SE, LIST, FPUT and LPUT. FIRST/LAST/BUTFIRST/BUTLAST reject empty words/lists. COUNT counts outer elements or characters. WORD concatenates words. SENTENCE flattens only the outer list level and treats a word as one element. LIST retains each input as one element. FPUT/LPUT require a list as their second input. Support parenthesized variable-input WORD, SENTENCE and LIST. Resolve minimum counts from main text before implementing them. PDF12–14 §§4.3–4.5, PDF62–64 §15.
+
+VAL-003: Support WORDP, LISTP, EMPTYP and EQUAL. Return the Logo words TRUE or FALSE. EQUAL compares nested structure and word content, not JavaScript array identity. Numbers remain words. Do not infer unsupported numeric coercion or floating precision equivalence. PDF17 §5.4, PDF20 §5.8, PDF30–31 §9.1.
+
+VAL-004: Support expression composition for the above reporters, including passing reporter results as procedure inputs or movement/REPEAT inputs. A reporter used as a command must be rejected. A command used where a value is required must be rejected. Compile known syntax errors before drawing. Retain dynamic input lookup, depth limits and cancellation between executable commands. Unimplemented expressions remain explicit errors.
+
+VAL-005: PRINT/PR emits its input and a newline. TYPE emits it without a newline. PRINT/TYPE omit only the outer list brackets and retain nested brackets. FPRINT prints list brackets. A percent sign in a word prints as a space. These behaviors come from PDF10–15 §§4.1–4.5. This corrects the earlier A74-005 description of FPRINT as a format-directive interpreter. The inspected main text defines Full PRINT, with no such format-directive contract. Preserve the earlier wording as history. Show output in an accessible expandable console that does not alter the initial collapsed workspace fit. Output must be text, never HTML. Clear Prg retains output and drawing. Future interactive input and full console controls remain open.
+
+VAL-006: This increment does not implement MAKE/LOCAL, OUTPUT, arrays, general arithmetic, complete input or debugging. It establishes the word/list evaluation boundary used by their later increments. The full core target remains required. Retain integer-literal and safe REPEAT count constraints for existing programs. Host limits and output-resource limits must be explicit rather than causing unbounded browser DOM growth.
+
+
+VAL-007 (LOGO-VALUES-002 clarification): For this increment, parenthesized WORD, SENTENCE, LIST, FPUT and LPUT accept two or more inputs. Parenthesized PRINT and TYPE accept one or more inputs, separated by a printed space, with one trailing newline only for PRINT. The manual examples establish these cases (PDF14 §4.4, PDF62–63 §15). Smaller variable-input cases remain unresolved historical coverage. This is an explicit partial implementation boundary, not a claim that the manual rejects smaller forms. Preserve VAL-002's historical obligation for any later sourced cases. Limit expression/list nesting to 128. Keep at most the latest 100000 output characters in the browser console and show that older output was removed. This resource policy does not alter the interpreter's emitted text events.
+
+
+LOGO-VALUES-003 carries VAL-001–007 unchanged after a failed workflow checkpoint. LOGO-VALUES-002 rejected a premature work-plan file before validation. No runtime code was changed. Keep that failure record. The new checkpoint includes those existing artifacts as its starting state. Requirement consistency and the implementation boundary remain unchanged.

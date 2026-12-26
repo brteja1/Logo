@@ -1,0 +1,46 @@
+{
+  "id": "LOGO-REVIEW",
+  "kind": "outcome",
+  "stage": "sdd-validate-spec",
+  "artifact": "sdd-docs/reviews/logo.md",
+  "summary": "Whole-set semantic validation inconclusive",
+  "suppliedRequirements": [
+    "USR-001",
+    "USR-002",
+    "USR-003",
+    "USR-004",
+    "USR-005",
+    "USR-006"
+  ],
+  "assumedRequirements": [
+    "UI-001",
+    "UI-002",
+    "UI-003",
+    "UI-004",
+    "UI-005",
+    "UI-006",
+    "UI-007",
+    "UI-008",
+    "UI-009",
+    "UI-010",
+    "UI-011",
+    "UI-012"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/requirements/sources.md",
+    "sdd-docs/reviews/logo.md"
+  ],
+  "dependsOn": [
+    "LOGO-REQ"
+  ],
+  "dependencyComplete": false,
+  "status": "blocked",
+  "gaps": [
+    "GAP-01",
+    "GAP-02",
+    "GAP-03",
+    "GAP-04"
+  ],
+  "next": "Acquire complete primary historical sources before design"
+}

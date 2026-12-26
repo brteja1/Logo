@@ -1,0 +1,10 @@
+{
+  "name": "aim313-logo-core",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/logo.test.js && node tests/editor.test.js && node tests/values.test.js && node tests/build.test.js",
+    "build": "node scripts/build.mjs"
+  },
+  "engines": { "node": ">=22" }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "LOGO-PLAN",
+  "kind": "plan",
+  "stage": "sdd-plan",
+  "artifact": "sdd-docs/plans/logo.md",
+  "summary": "Conditional backlog; no architecture or implementation",
+  "suppliedRequirements": [
+    "USR-001",
+    "USR-002",
+    "USR-003",
+    "USR-004",
+    "USR-005",
+    "USR-006"
+  ],
+  "assumedRequirements": [
+    "UI-001",
+    "UI-002",
+    "UI-003",
+    "UI-004",
+    "UI-005",
+    "UI-006",
+    "UI-007",
+    "UI-008",
+    "UI-009",
+    "UI-010",
+    "UI-011",
+    "UI-012"
+  ],
+  "inputs": [
+    "PLAN.md",
+    "sdd-docs/plans/logo.md",
+    "sdd-docs/reviews/logo.md"
+  ],
+  "dependsOn": [
+    "LOGO-REQ",
+    "LOGO-REVIEW"
+  ],
+  "dependencyComplete": false,
+  "status": "draft",
+  "gaps": [
+    "Design gate unresolved"
+  ],
+  "next": "Acquire complete primary historical sources before design"
+}

@@ -1,0 +1,18 @@
+{
+  "sdd-docs/requirements/logo.md": "9acd3f8d97472ac081b2376df0169603ed6d9139b8534bd0c2af4ea05e338cb0",
+  "sdd-docs/architecture/values.md": "cb527efd8fbbf1a2bf8f1c72a797e679d2e229cd3e0c1ac67c09d019020fb3f1",
+  "sdd-docs/plans/values.md": "e51d89b03c9516ae054ff5c537a5dd7e09b2fc45b809e2d8b5ffcd13101e3186",
+  "src/logo.js": "ec9f704ec71b3e8b05581ddcdf9be2888c0e26732b3763f112baee1957f90dc6",
+  "src/app.js": "685986129114f5e9663c7564c087bcfb66ec8a705e069880efe5779ff11973a4",
+  "src/assist.js": "7345923d7587cc7233193b4897e36a9e137482424421040212178dff8afe8e38",
+  "src/highlight.js": "6692b808359abdce4a4cb9a8c27056f8cdeca6985019415e24f441933df5dd86",
+  "index.html": "a6329aa4e0f990b645f41ac02c8ea4736d54376b197d3e0283607f2fc7b65667",
+  "style.css": "335a69df490b0e44e7ad2c83c2cf238d97284fb93045a28ca903bfbd59c0a4d3",
+  "tests/values.test.js": "4e4a43e5d406f83bdf017fecb16f3202ee2a0a6ccd2bd47fc9cfd0d989a10c61",
+  "package.json": "e31bb6c08baa0685baa0c16e6bf9fc19a7460ed0467b2fca4a4125e5def175f2",
+  "sdd-docs/formal-reasoning/logo/values/tests.txt": "a5bc3f9c9bbcb7d086b2803debc0fd667451c5b5607bd07438a6452eba04089b",
+  "sdd-docs/formal-reasoning/logo/values/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+  "sdd-docs/formal-reasoning/logo/values/browser-result.txt": "ad8a235a22d049e971b4ad7471ac74830cd59cb305b453e69e58cfcc540a4cff",
+  "sdd-docs/formal-reasoning/logo/values/browser-check.html": "8b6350b207c6107b0dc4808de66b8f3eaf197ff3e4a54296f26cd71511acc33e",
+  "sdd-docs/formal-reasoning/logo/values/browser-run.py": "608b18b25239eae86934461e4b70201643623d04a4b9d2714256befe95fd94d5"
+}

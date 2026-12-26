@@ -1,0 +1,45 @@
+{
+  "id": "LOGO-EDITOR-IMPL",
+  "kind": "implementation",
+  "stage": "sdd-implement",
+  "artifact": "sdd-docs/implementation/editor.md",
+  "summary": "Highlighted compact editor and modal program editor, six protected examples, indentation, completion and hints. 31 automated checks and 48 focused Linux browser checks passed.",
+  "suppliedRequirements": [
+    "USR-022",
+    "USR-023"
+  ],
+  "assumedRequirements": [
+    "EDT-001",
+    "EDT-002",
+    "EDT-003",
+    "EDT-004",
+    "EDT-005",
+    "EDT-006",
+    "EDT-007",
+    "EDT-008"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/plans/editor.md",
+    "index.html",
+    "style.css",
+    "src/app.js",
+    "src/highlight.js",
+    "src/assist.js",
+    "src/examples.js",
+    "scripts/build.mjs",
+    "tests/editor.test.js",
+    "sdd-docs/formal-reasoning/logo/editor/tests.txt",
+    "sdd-docs/formal-reasoning/logo/editor/browser-result.txt"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Windows unrun",
+    "Complete accessibility and browser acceptance incomplete",
+    "Full historical command set incomplete",
+    "Retrospective stage record; no new live implementation telemetry"
+  ],
+  "next": "Windows and broader accessibility acceptance; remaining language commands are tracked separately"
+}

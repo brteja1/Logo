@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "0afc9b831150da12a8876c165a39abdea270a69ab903210417e8f412bf5f421c"
+  },
+  "method": "Direct whole-set comparison with explicit correction precedence and a constructive shared-row and scrolling witness.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/layout-005-consistency.md"
+  ],
+  "blockingGaps": []
+}

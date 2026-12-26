@@ -1,0 +1,55 @@
+PASS 52 checks
+compact editor matches controls
+workspace fits browser height
+compact syntax highlighting
+Expand opens overlay
+full source synchronized on open
+overlay editor is larger
+procedure automatic indentation
+nested list indentation
+END automatically dedents
+paired bracket indentation
+typed prefix opens suggestions
+Tab accepts completion
+completion synchronizes source
+REPEAT template insertion
+template selects count
+TO template insertion
+template selects name
+procedure completion includes signature
+Ctrl+Space suggestions survive keyup
+arrow navigation
+Escape first dismisses suggestions
+Tab indents without suggestions
+Shift+Tab removes indentation
+syntax hint follows command
+highlight safely escapes markup
+highlight preserves displayed source
+vertical highlight scrolling
+horizontal highlight scrolling
+example selection is inert
+editor interactions retain drawing
+example insertion protects unsaved source
+Cancel preserves both source views
+Discard inserts selected example
+example insertion does not clear drawing
+overlay Run executes example
+running locks both editors and examples
+assistance does not modify read-only source
+overlay Stop cancels execution
+Minimize retains edited source
+Minimize returns focus
+reopen retains source
+composition bypasses assistance
+Save exports exact overlay source
+compact edits synchronize overlay source
+Clear updates both source views
+Clear updates highlighting
+browser displays PRINT TYPE and FPRINT
+output starts collapsed
+output is inert text
+large output program finishes
+output buffer is bounded and reports truncation
+output console can be opened
+PASS native Escape closes overlay
+PASS overlay fits 640x480 with usable editor: {"height": 211.640625, "box": {"x": 19.203125, "y": 24, "width": 601.59375, "height": 432, "top": 24, "right": 620.796875, "bottom": 456, "left": 19.203125}}

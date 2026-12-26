@@ -1,0 +1,25 @@
+{
+  "specification": [
+    {
+      "id": "manual",
+      "title": "Supplied AIM-313",
+      "explanation": "The source register identifies the manual and page references.",
+      "source": "sdd-docs/requirements/sources.md"
+    }
+  ],
+  "review": [],
+  "implemented": [
+    {
+      "id": "access",
+      "title": "Local source access",
+      "explanation": "The supplied scan is available. Earlier source-access failures remain in history."
+    }
+  ],
+  "pending": [
+    {
+      "id": "coverage",
+      "title": "Semantic gaps",
+      "explanation": "Some historical numeric, grammar and command questions remain unresolved. Source access does not prove complete extraction."
+    }
+  ]
+}

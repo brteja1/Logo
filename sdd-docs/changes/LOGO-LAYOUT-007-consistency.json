@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "c407423b7d2d735a44bc821c921e8841abc74c19d015400b7edf61d71390b27e"
+  },
+  "method": "Whole-set comparison, explicit replacement and constructive complete-workspace witness.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/layout-007-consistency.md"
+  ],
+  "blockingGaps": []
+}

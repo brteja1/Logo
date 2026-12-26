@@ -1,0 +1,43 @@
+{
+  "specification": [
+    {
+      "id": "baseline",
+      "title": "AIM-313, December 1974",
+      "explanation": "The user selected this baseline. Physical devices and PDP-11 file operations are excluded. Browser Load and Save remain required.",
+      "source": "sdd-docs/requirements/logo.md"
+    },
+    {
+      "id": "project-docs",
+      "title": "Project specification and architecture",
+      "explanation": "spec.md summarizes the approved contract. architecture.md describes current code and future design limits. The attached requirements remain the authoritative detailed clauses.",
+      "source": "spec.md; architecture.md"
+    }
+  ],
+  "review": [],
+  "implemented": [
+    {
+      "id": "partial",
+      "title": "Validated increments",
+      "explanation": "Movement, integer procedure inputs, REPEAT, HOME, elementary graphics and editor features have scoped test evidence.",
+      "source": "sdd-docs/implementation/editor.md"
+    },
+    {
+      "id": "values",
+      "title": "Words, lists and output",
+      "explanation": "VAL-001\u2013007 have 38 automated tests and 54 focused Linux browser checks. The current design includes the first core and value increments. The mapping attachment covers Sequence data only.",
+      "source": "sdd-docs/implementation/values.md"
+    }
+  ],
+  "pending": [
+    {
+      "id": "full",
+      "title": "Complete manual coverage",
+      "explanation": "Remaining language commands, numeric semantics and full compatibility remain open. The attached design and mapping cover the first core increment only."
+    },
+    {
+      "id": "assurance",
+      "title": "Acceptance limits",
+      "explanation": "Windows is unavailable, as confirmed by the user. Broad accessibility and full STE dictionary checks remain incomplete. Earlier changed-input stage outcomes remain stale."
+    }
+  ]
+}

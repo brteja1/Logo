@@ -1,0 +1,29 @@
+{
+  "id": "LOGO-LAYOUT-005-IMPL",
+  "kind": "implementation",
+  "stage": "sdd-implement",
+  "artifact": "sdd-docs/implementation/layout-005.md",
+  "summary": "Restored flexible editor width; editor height matches button area; scrollbars work. Build and 17 Linux browser checks pass.",
+  "suppliedRequirements": [
+    "USR-017"
+  ],
+  "assumedRequirements": [
+    "LAY-012",
+    "LAY-013"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/formal-reasoning/logo/layout-005-consistency.md",
+    "style.css",
+    "sdd-docs/formal-reasoning/logo/layout-005/browser-result.txt"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Windows checks unrun",
+    "Full browser acceptance incomplete",
+    "No new live telemetry"
+  ],
+  "next": "Windows and full browser acceptance"
+}

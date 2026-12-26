@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "c661afc59e3cbae378a0516f13350529d9f4b8bb2269538263a3b062ef94a5ef"
+  },
+  "method": "Direct whole-set comparison with explicit precedence and constructive layout and control-state witnesses. No formal proof claim.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/layout-003-consistency.md"
+  ],
+  "blockingGaps": []
+}

@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "9acd3f8d97472ac081b2376df0169603ed6d9139b8534bd0c2af4ea05e338cb0"
+  },
+  "method": "Direct comparison of the revised incremental contract and retained guarantees; constructive witnesses; no full historical conformance proof.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/values/consistency.md"
+  ],
+  "blockingGaps": []
+}

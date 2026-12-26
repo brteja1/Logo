@@ -1,0 +1,49 @@
+{
+  "id": "LOGO-VALUES-IMPL",
+  "kind": "implementation",
+  "stage": "sdd-implement",
+  "artifact": "sdd-docs/implementation/values.md",
+  "summary": "Restricted word/list reporters and text output. 38 automated tests, production build and 54 focused Linux Chrome checks pass.",
+  "suppliedRequirements": [
+    "USR-012",
+    "USR-013",
+    "ALL-003"
+  ],
+  "assumedRequirements": [
+    "VAL-001",
+    "VAL-002",
+    "VAL-003",
+    "VAL-004",
+    "VAL-005",
+    "VAL-006",
+    "VAL-007"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/architecture/values.md",
+    "sdd-docs/plans/values.md",
+    "src/logo.js",
+    "src/app.js",
+    "src/assist.js",
+    "src/highlight.js",
+    "index.html",
+    "style.css",
+    "tests/values.test.js",
+    "package.json",
+    "sdd-docs/formal-reasoning/logo/values/tests.txt",
+    "sdd-docs/formal-reasoning/logo/values/build.txt",
+    "sdd-docs/formal-reasoning/logo/values/browser-result.txt",
+    "sdd-docs/formal-reasoning/logo/values/browser-check.html",
+    "sdd-docs/formal-reasoning/logo/values/browser-run.py"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Windows unavailable; not checked",
+    "Full historical grammar and numeric semantics incomplete",
+    "Full historical core remains pending",
+    "Earlier changed-input outcomes remain stale; this is a scoped result"
+  ],
+  "next": "Resolve remaining source contracts and implement later validated increments"
+}

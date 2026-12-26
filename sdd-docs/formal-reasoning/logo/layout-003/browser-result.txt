@@ -1,0 +1,1 @@
+PASS ["Idle shows Run","Running shows enabled Stop","Source protected while running","Stop restores Run and editing","Completion restores Run","Resize preserves turtle state","Resize updates canvas resolution","File controls occupy second column at narrow width","Smaller editor and button text","Runtime error restores Run","Syntax error retains Run"]

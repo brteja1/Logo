@@ -1,0 +1,34 @@
+{
+  "id": "LOGO-GFX-IMPL",
+  "kind": "implementation",
+  "stage": "sdd-implement",
+  "artifact": "sdd-docs/implementation/gfx.md",
+  "summary": "Six additional elementary graphics commands and aliases; 26 automated checks and 10 focused Linux browser checks passed. Full command set remains incomplete.",
+  "suppliedRequirements": [
+    "USR-021",
+    "ALL-003"
+  ],
+  "assumedRequirements": [
+    "GFX-001",
+    "GFX-002",
+    "GFX-003",
+    "GFX-004"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "src/logo.js",
+    "src/app.js",
+    "tests/logo.test.js",
+    "sdd-docs/formal-reasoning/logo/gfx/browser-result.txt"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Complete command implementation remains open",
+    "Restricted integer inputs",
+    "Windows and full browser acceptance unrun",
+    "Retrospective record; no new live telemetry"
+  ],
+  "next": "Continue the remaining validated language and graphics increments in sdd-docs/plans/all-commands.md"
+}

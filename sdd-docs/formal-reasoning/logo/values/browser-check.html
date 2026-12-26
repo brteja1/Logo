@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><iframe src="./index.html" width="1200" height="850"></iframe><pre id="result">Pending</pre><script>
+const frame=document.querySelector('iframe');frame.onload=()=>setTimeout(async()=>{
+const checks=[];const check=(v,m)=>{if(!v)throw Error(m);checks.push(m)};const pause=(ms=30)=>new Promise(r=>setTimeout(r,ms));
+try {
+const w=frame.contentWindow,d=frame.contentDocument,$=id=>d.getElementById(id),small=$('program'),big=$('expanded-source'),dialog=$('expanded-program');
+const event=(node,type)=>node.dispatchEvent(new w.Event(type,{bubbles:true}));
+const set=(node,text)=>{node.value=text;node.setSelectionRange(text.length,text.length);event(node,'input')};
+const key=(name,extra={})=>big.dispatchEvent(new w.KeyboardEvent('keydown',{key:name,code:name===' '?'Space':name,bubbles:true,cancelable:true,...extra}));
+const before=$('screen').toDataURL();
+check(Math.abs(small.getBoundingClientRect().height-d.querySelector('.controls').getBoundingClientRect().height)<2,'compact editor matches controls');
+check(d.documentElement.scrollHeight<=850,'workspace fits browser height');
+set(small,'TO WALK :N\nFD :N\nEND\nWALK 10');check($('program-highlight').querySelector('.syntax-input'),'compact syntax highlighting');
+$('expand').click();check(dialog.open,'Expand opens overlay');check(big.value===small.value,'full source synchronized on open');check(big.getBoundingClientRect().height>small.getBoundingClientRect().height*3,'overlay editor is larger');
+set(big,'TO BOX :N');key('Enter');check(big.value==='TO BOX :N\n  ','procedure automatic indentation');
+set(big,'TO BOX\n  REPEAT 4 [');key('Enter');check(big.value.endsWith('\n    '),'nested list indentation');
+set(big,'TO BOX\n  FD 10\n  END');check(big.value.endsWith('\nEND'),'END automatically dedents');
+set(big,'REPEAT 4 []');big.setSelectionRange(10,10);key('Enter');check(big.value==='REPEAT 4 [\n  \n]','paired bracket indentation');
+set(big,'for');check($('completion-list').children.length>0,'typed prefix opens suggestions');key('Tab');check(big.value==='FORWARD','Tab accepts completion');check(small.value===big.value,'completion synchronizes source');
+set(big,'REPEAT');key('Tab');check(big.value==='REPEAT 4 [FD 40 RT 90]','REPEAT template insertion');check(big.value.slice(big.selectionStart,big.selectionEnd)==='4','template selects count');
+set(big,'TO');key('Tab');check(big.value.includes('\n  FD :SIZE\nEND'),'TO template insertion');check(big.value.slice(big.selectionStart,big.selectionEnd)==='NAME','template selects name');
+set(big,'TO BRANCH :SIZE\nFD :SIZE\nEND\nBR');check($('completion-list').textContent.includes('BRANCH :SIZE'),'procedure completion includes signature');
+set(big,'');key(' ',{ctrlKey:true});big.dispatchEvent(new w.KeyboardEvent('keyup',{key:' ',code:'Space',bubbles:true}));check($('completion-list').children.length>10,'Ctrl+Space suggestions survive keyup');key('ArrowDown');check($('completion-list').children[1].getAttribute('aria-selected')==='true','arrow navigation');key('Escape');check(!$('completion-list').children.length&&dialog.open,'Escape first dismisses suggestions');
+set(big,'FD 10');big.setSelectionRange(0,0);key('Tab');check(big.value==='  FD 10','Tab indents without suggestions');key('Tab',{shiftKey:true});check(big.value==='FD 10','Shift+Tab removes indentation');
+set(big,'SETXY ');check($('syntax-hint').textContent.includes('SETXY x y'),'syntax hint follows command');
+set(big,'<img src=x onerror="alert(1)">');check(!$('expanded-highlight').querySelector('img'),'highlight safely escapes markup');check($('expanded-highlight').textContent.trim()===big.value,'highlight preserves displayed source');
+set(big,('FD 1 '+ ' '.repeat(5)).repeat(100)+'\n'+Array(80).fill('FD 1').join('\n'));big.scrollTop=100;big.scrollLeft=100;event(big,'scroll');check($('expanded-highlight').scrollTop===big.scrollTop,'vertical highlight scrolling');check($('expanded-highlight').scrollLeft===big.scrollLeft,'horizontal highlight scrolling');
+const unchanged=big.value;$('example-select').value='1';event($('example-select'),'change');check(big.value===unchanged,'example selection is inert');check($('screen').toDataURL()===before,'editor interactions retain drawing');
+$('use-example').click();await pause();check($('unsaved').open,'example insertion protects unsaved source');d.querySelector('#unsaved button[value=cancel]').click();await pause();check(big.value===unchanged&&small.value===unchanged,'Cancel preserves both source views');
+$('use-example').click();await pause();d.querySelector('#unsaved button[value=discard]').click();await pause();check(big.value.startsWith('TO SQUARE')&&small.value===big.value,'Discard inserts selected example');check($('screen').toDataURL()===before,'example insertion does not clear drawing');
+$('expanded-run').click();check($('expanded-message').textContent==='Finished.','overlay Run executes example');
+set(big,'REPEAT 1000000000 []');$('expanded-run').click();check(big.readOnly&&small.readOnly&&$('use-example').disabled,'running locks both editors and examples');const running=big.value;key('Enter');check(big.value===running,'assistance does not modify read-only source');$('expanded-run').click();check(!big.readOnly&&$('expanded-message').textContent.startsWith('Stopped.'),'overlay Stop cancels execution');
+set(big,'FD 12');$('minimize').click();await pause();check(!dialog.open&&small.value==='FD 12','Minimize retains edited source');check(d.activeElement===$('expand'),'Minimize returns focus');
+$('expand').click();check(big.value==='FD 12','reopen retains source');
+big.dispatchEvent(new w.CompositionEvent('compositionstart',{bubbles:true}));const composing=big.value;key('Enter');check(big.value===composing,'composition bypasses assistance');big.dispatchEvent(new w.CompositionEvent('compositionend',{bubbles:true}));
+let blob;w.URL.createObjectURL=value=>{blob=value;return 'blob:test'};w.URL.revokeObjectURL=()=>{};w.HTMLAnchorElement.prototype.click=function(){};$('save').click();check(await blob.text()===big.value,'Save exports exact overlay source');
+set(small,'CS\nFD 15');$('minimize').click();check(big.value===small.value,'compact edits synchronize overlay source');
+$('clear').click();await pause();d.querySelector('#unsaved button[value=discard]').click();await pause();check(!small.value&&!big.value,'Clear updates both source views');check($('program-highlight').textContent.trim()==='','Clear updates highlighting');
+set(small,'PRINT [[A B] C] FPRINT [] TYPE "X');$('run').click();await pause(150);
+check($('output').textContent==='[A B] C\n[]\nX','browser displays PRINT TYPE and FPRINT');
+check(!$('console').open,'output starts collapsed');
+set(small,'PRINT "<IMG%SRC=X%ONERROR=BOOM>');$('run').click();await pause(150);
+check(!$('output').querySelector('img')&&$('output').textContent.includes('<IMG SRC=X ONERROR=BOOM>'),'output is inert text');
+set(small,'REPEAT 4 [PRINT "'+ 'A'.repeat(30000)+']');$('run').click();for(let n=0;n<400 && small.readOnly;n++) await pause(25);
+check(!small.readOnly&&$('run').textContent.trim()==='Run','large output program finishes');
+check($('output').textContent.length<=100000&&!$('output-limit').hidden,'output buffer is bounded and reports truncation');
+$('console').open=true;check($('output').scrollHeight>0,'output console can be opened');$('console').open=false;
+document.getElementById('result').textContent='PASS '+checks.length+' checks\n'+checks.join('\n');
+}catch(e){document.getElementById('result').textContent='FAIL after '+checks.length+' checks: '+e.stack+'\n'+checks.join('\n')}
+},200);
+</script>

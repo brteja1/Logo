@@ -1,0 +1,32 @@
+{
+  "id": "LOGO-LAYOUT-003-IMPL",
+  "kind": "implementation",
+  "stage": "sdd-implement",
+  "artifact": "sdd-docs/implementation/layout-003.md",
+  "summary": "Wide responsive canvas, two control columns, combined Run/Stop and smaller text. 18 tests and 11 focused Linux browser checks pass.",
+  "suppliedRequirements": [
+    "USR-015"
+  ],
+  "assumedRequirements": [
+    "LAY-007",
+    "LAY-008",
+    "LAY-009"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/formal-reasoning/logo/layout-003-consistency.md",
+    "src/app.js",
+    "style.css",
+    "index.html",
+    "sdd-docs/formal-reasoning/logo/layout-003/browser-result.txt"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Windows acceptance unrun",
+    "Full browser acceptance incomplete",
+    "No new live work telemetry"
+  ],
+  "next": "Windows and full browser acceptance"
+}

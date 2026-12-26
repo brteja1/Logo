@@ -1,0 +1,97 @@
+
+> test
+> node tests/logo.test.js && node tests/build.test.js
+
+TAP version 13
+# Subtest: all movement aliases have matching effects
+ok 1 - all movement aliases have matching effects
+  ---
+  duration_ms: 7.373686
+  type: 'test'
+  ...
+# Subtest: four procedure calls make a square
+ok 2 - four procedure calls make a square
+  ---
+  duration_ms: 0.973895
+  type: 'test'
+  ...
+# Subtest: caller input is visible dynamically and callee input shadows it
+ok 3 - caller input is visible dynamically and callee input shadows it
+  ---
+  duration_ms: 1.32617
+  type: 'test'
+  ...
+# Subtest: STOP exits just the current procedure
+ok 4 - STOP exits just the current procedure
+  ---
+  duration_ms: 0.279229
+  type: 'test'
+  ...
+# Subtest: pen up moves without drawing
+ok 5 - pen up moves without drawing
+  ---
+  duration_ms: 0.241698
+  type: 'test'
+  ...
+# Subtest: WC retains location and heading; CS resets both
+ok 6 - WC retains location and heading; CS resets both
+  ---
+  duration_ms: 0.274809
+  type: 'test'
+  ...
+# Subtest: boundary failure does not commit invalid movement
+ok 7 - boundary failure does not commit invalid movement
+  ---
+  duration_ms: 0.317549
+  type: 'test'
+  ...
+# Subtest: range and syntax errors are explicit
+ok 8 - range and syntax errors are explicit
+  ---
+  duration_ms: 0.616897
+  type: 'test'
+  ...
+# Subtest: CRLF, lower case, unnumbered procedures and negative movement
+ok 9 - CRLF, lower case, unnumbered procedures and negative movement
+  ---
+  duration_ms: 0.649951
+  type: 'test'
+  ...
+# Subtest: recursion uses an explicit host limit and can be canceled
+ok 10 - recursion uses an explicit host limit and can be canceled
+  ---
+  duration_ms: 1.834598
+  type: 'test'
+  ...
+# Subtest: syntax failure prevents starting execution
+ok 11 - syntax failure prevents starting execution
+  ---
+  duration_ms: 0.476221
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41.054011
+TAP version 13
+Built static site in dist/.
+# Subtest: production assets resolve at a project directory
+ok 1 - production assets resolve at a project directory
+  ---
+  duration_ms: 25.244921
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 41.656122

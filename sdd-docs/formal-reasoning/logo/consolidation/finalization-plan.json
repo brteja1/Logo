@@ -1,0 +1,16 @@
+[
+  {
+    "id": "review",
+    "label": "Save scoped review and fresh SDD outcomes",
+    "requires": [],
+    "skill": "ai/skills/sdd-review/SKILL.md"
+  },
+  {
+    "id": "delivery",
+    "label": "Commit current source, generated build and evidence",
+    "requires": [
+      "review"
+    ],
+    "skill": "ai/skills/sdd-maintain/SKILL.md"
+  }
+]

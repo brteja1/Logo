@@ -1,0 +1,31 @@
+{
+  "id": "LOGO-HOME-IMPL",
+  "kind": "implementation",
+  "stage": "sdd-implement",
+  "artifact": "sdd-docs/implementation/home.md",
+  "summary": "HOME follows AIM-313 section 13.4. 21 tests and build pass. All-command expansion remains open.",
+  "suppliedRequirements": [
+    "USR-020"
+  ],
+  "assumedRequirements": [
+    "HOM-001",
+    "HOM-002"
+  ],
+  "inputs": [
+    "sdd-docs/requirements/logo.md",
+    "sdd-docs/formal-reasoning/logo/home-consistency.md",
+    "src/logo.js",
+    "tests/logo.test.js",
+    "index.html",
+    "README.md"
+  ],
+  "dependsOn": [],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [
+    "Browser/Windows HOME acceptance unrun",
+    "All manual commands not implemented",
+    "No new live telemetry"
+  ],
+  "next": "Resolve expanded scope and remaining command contracts"
+}
