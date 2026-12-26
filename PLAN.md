@@ -156,3 +156,7 @@ Names and scope, 2026-12-27: BND-001–006 implemented. Read sdd-docs/reviews/bi
 RES-001–007 and TUR-001–004 cover the new commands. See the results and
 graphics-commands plans and reviews under sdd-docs. Drawing snapshots and
 display-device commands remain separate work. Windows acceptance remains open.
+
+Drawing snapshots: implemented SNP-001–005 after gate LOGO-SNAPSHOTS-001.
+See sdd-docs/plans/snapshots.md and sdd-docs/reviews/snapshots.md.
+Linux tests, build, and the local Chromium check passed.

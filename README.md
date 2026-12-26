@@ -7,7 +7,7 @@ All execution happens locally in JavaScript with no server-side runtime.
 [Open Logo](https://brteja1.github.io/Logo/).
 
 This environment implements a subset of the December 1974 MIT AIM-313 Logo manual.
-Arrays, drawing snapshots, and other commands remain open.
+Arrays and other commands remain open.
 Read the [AIM-313 manual at MIT](https://dspace.mit.edu/entities/publication/b3a67090-ad15-42da-98f4-df0a568c559b).
 The PDF is not included in this repository.
 
@@ -111,6 +111,7 @@ Commands and procedure names are case-insensitive.
 | Position and heading | `HOME`, `SETX`, `SETY`, `SETXY`, `SETHEADING`, `SETTURTLE` (`SETT`), `XCOR`, `YCOR`, `HEADING`, `HERE` |
 | Pen state and boundary modes | `PENP`, `WRAP`, `NOWRAP` |
 | Names and scope | `MAKE`, `THING`, `:NAME`, `LOCAL` |
+| Drawing snapshots | `SNAP`, `DISPLAY`, `WIPE`, `NEWSNAP` |
 | Turtle visibility | `HIDETURTLE` (`HT`), `SHOWTURTLE` (`ST`) |
 | Procedures, loops, and conditionals | `TO ... END`, `STOP`, `OUTPUT`, `GO`, `TOPLEVEL`, `REPEAT`, `IF`, `THEN`, `ELSE`, `TEST`, `IFTRUE` (`IFT`), `IFFALSE` (`IFF`) |
 | Words and lists | `COUNT`, `FIRST` (`F`), `LAST` (`L`), `BUTFIRST` (`BF`), `BUTLAST` (`BL`), `WORD`, `SENTENCE` (`SE`), `LIST`, `FPUT`, `LPUT`, `WORDP`, `LISTP`, `EMPTYP`, `EQUAL` |

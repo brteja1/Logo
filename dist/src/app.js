@@ -8,11 +8,11 @@ const editor = element('expanded-source');
 const prompt = element('prompt');
 const overlay = element('expanded-program');
 const session = new Session(editor.value);
-const state = createState();
+let state = createState();
 element('wrap').addEventListener('change', event => { setWrap(state, event.target.checked); render(); });
 const screen = element('screen');
 const ctx = screen.getContext('2d');
-const lines = [];
+const lines = new Set();
 let runner = null, generation = 0, busy = false;
 let editorAssistance;
 let saveNotice = null;
@@ -92,8 +92,12 @@ function render() {
 }
 function emit(event) {
   if (event.type === 'text') { transcript(event.text); return; }
-  if (event.type === 'clear') { lines.length = 0; return; }
-  lines.push(event);
+  if (event.type === 'clear') { lines.clear(); return; }
+  if (event.type === 'remove-lines') {
+    for (const line of event.lines) lines.delete(line);
+    return;
+  }
+  lines.add(event);
 }
 
 function finish(text) { runner = null; controls(); render(); message(text); }
@@ -213,8 +217,8 @@ element('file').onchange = () => transaction(async () => {
 element('reset').onclick = () => transaction(async () => {
   if (!await protect()) return;
   generation++; runner?.return(); runner = null;
-  saveNotice = null; session.reset(); Object.assign(state, createState(), { wrap: state.wrap, globals: new Map() });
-  lines.length = 0;
+  saveNotice = null; session.reset(); state = { ...createState(), wrap: state.wrap };
+  lines.clear();
   prompt.value = ''; editor.value = ''; editor.setSelectionRange(0, 0);
   editor.scrollTop = editor.scrollLeft = 0;
   prompt.setSelectionRange(0, 0); prompt.scrollTop = 0;

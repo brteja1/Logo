@@ -186,3 +186,8 @@ See logo/results and logo/graphics-commands for evidence. A74-010 and
 A74-016–017 supply the historical basis. The program uses browser diagnostics
 for unsupported operations. The exact manual diagnostics remain open.
 Drawing snapshots and Windows acceptance remain open.
+
+Drawing snapshots: LOGO-SNAPSHOTS-001 validated SNP-001–005. See
+logo/snapshots for the contract review, catalog result, and test evidence.
+The user selected independent captures, whole-picture translation, and
+the CS and WC origin rules. Windows acceptance remains open.

@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "e722906baca75a0b523e63195e2d08f7b9aa8ddf136ac0c5960100616e8c4574"
+  },
+  "method": "Direct clause review and transition witness",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/snapshots/consistency.md"
+  ],
+  "blockingGaps": []
+}

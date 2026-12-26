@@ -38,6 +38,7 @@ The [command inventory](../sdd-docs/requirements/manual-command-inventory.md) re
 | --- | --- |
 | Movement | FORWARD/FD, BACK/BK/BACKWARD, RIGHT/RT, LEFT/LT |
 | Pen and display clearing | PENUP/PU, PENDOWN/PD, CLEARSCREEN/CS, WIPECLEAN/WC |
+| Drawing snapshots | SNAP, DISPLAY, WIPE, NEWSNAP |
 | Position and direction | HOME, SETX, SETY, SETXY, SETHEADING, SETTURTLE/SETT, XCOR, YCOR, HEADING, HERE |
 | Pen state and boundary modes | PENP, WRAP, NOWRAP |
 | Names and scope | MAKE, THING, colon references, LOCAL |
@@ -144,3 +145,11 @@ The [compact toolbar contract](../sdd-docs/requirements/toolbar.md) replaces the
 Read [the consolidation review](../sdd-docs/reviews/implementation-consolidation.md) for fresh Linux evidence. TBC-001–002 replace the earlier desktop inline toolbar rule. EDX-001–003 replace overlay execution buttons. Windows, real mobile, broad accessibility and complete historical acceptance remain open.
 
 The editor overlay has an Apply button. Apply validates and installs the draft without running it or closing the editor. It does not mark the draft as saved. Invalid source retains the previous active definitions and the editable draft. Apply is disabled during execution and source transactions.
+
+`SNAP` returns a reference to the visible drawing since the last `NEWSNAP`
+or screen clear. `DISPLAY` places a copy at the turtle and moves it to the
+end of the copy. The display clips the drawing at the viewport in every
+movement mode. `WIPE` removes the captured marks and direct copies. A
+separate snapshot keeps its captured picture. `NEWSNAP` starts a new
+capture at the current position. `CS` resets the capture origin to the
+center. `WC` keeps the origin.

@@ -957,3 +957,39 @@ and clears the NOWRAP override. CS and WC retain the active motion mode.
 The checkbox default remains offscreen motion. These are browser integration
 rules. VWP-001–004 still define the two checkbox choices. TUR-003 replaces
 the earlier restriction against language WRAP and NOWRAP.
+
+## Drawing snapshots
+
+Change LOGO-SNAPSHOTS-001. Source: AIM-313, PDF pages
+51 and 53–54, sections 13.1 and 13.3. The local copy in Downloads
+matches the SHA-256 in SRC-10.
+
+- SNP-001. SNAP takes no inputs. It returns a reference to the drawing
+  on the display at the time of the call. The default start point is the
+  center. A program can assign the reference to a name and use it later.
+- SNP-002. DISPLAY takes one snapshot reference. It draws a copy at the
+  current turtle position and moves the turtle to the end of that copy.
+  Keep the orientation of the original drawing. The user selected whole-picture
+  translation in all movement modes. Clip the copy at the viewport. Do not
+  wrap or reject the drawing when a copy crosses an edge.
+- SNP-003. WIPE takes one snapshot reference and removes all appearances
+  of that snapshot from the display.
+- SNP-004. NEWSNAP takes no inputs. It keeps the current drawing visible,
+  excludes that drawing from future snapshots, and sets their start point
+  to the current turtle position. The user selected these rules after
+  clearing the display. CLEARSCREEN resets the start point to the center.
+  WIPECLEAN keeps the current start point.
+- SNP-005. Lists can contain snapshot references. SENTENCE can introduce
+  a snapshot as one element. A snapshot reference cannot be printed as
+  text, including when it occurs in a list. See PDF pages 63–64. Browser Load and Save continue to use source
+  text. AIM-313 WRITE is outside the implementation scope.
+
+A snapshot keeps its captured picture independently. WIPE A removes the
+original marks captured by A and direct copies of A. It leaves copies
+of other snapshots intact, including snapshots that captured copies of A.
+DISPLAY draws with either pen state and retains heading, pen state,
+visibility, and movement mode. Its endpoint may be outside the viewport.
+If the next motion uses WRAP, normalize the start point before applying
+that motion. Capture only the part of each line inside the display.
+Reset clears drawing, snapshot origin, and bindings. Reject non-snapshot
+inputs to DISPLAY and WIPE before either command changes the drawing.

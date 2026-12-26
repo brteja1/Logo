@@ -13,11 +13,21 @@ const reporters = { COUNT: 1, FIRST: 1, LAST: 1, BUTFIRST: 1, BUTLAST: 1,
 Object.assign(arity, { PRINT: 1, TYPE: 1, FPRINT: 1 });
 const variable = new Set(['WORD', 'SENTENCE', 'LIST', 'FPUT', 'LPUT', 'PRINT', 'TYPE', 'SUM', 'PRODUCT']);
 const oneOrMore = new Set(['SUM', 'PRODUCT']);
-Object.assign(arity, { MAKE: 2, LOCAL: 1, OUTPUT: 1, GO: 1, TOPLEVEL: 0, SETTURTLE: 1, WRAP: 0, NOWRAP: 0 });
-Object.assign(reporters, { THING: 1, XCOR: 0, YCOR: 0, HEADING: 0, HERE: 0, PENP: 0 });
+Object.assign(arity, { MAKE: 2, LOCAL: 1, OUTPUT: 1, GO: 1, TOPLEVEL: 0, SETTURTLE: 1, WRAP: 0, NOWRAP: 0, DISPLAY: 1, WIPE: 1, NEWSNAP: 0 });
+Object.assign(reporters, { THING: 1, XCOR: 0, YCOR: 0, HEADING: 0, HERE: 0, PENP: 0, SNAP: 0 });
 const UNASSIGNED = Symbol('unassigned local');
 const MAX_INT = 2147483647;
-const word = value => !Array.isArray(value);
+class Snapshot {
+  constructor(marks, segments, displacement) {
+    this.id = Symbol('snapshot');
+    this.marks = marks;
+    this.segments = segments;
+    this.displacement = displacement;
+  }
+}
+const word = value => typeof value === 'string' || typeof value === 'number';
+const containsSnapshot = value => value instanceof Snapshot ||
+  (Array.isArray(value) && value.some(containsSnapshot));
 const textOf = value => String(value);
 function parseLogoNumber(value) {
   if (typeof value === 'number') return Number.isInteger(value) && Math.abs(value) <= MAX_INT ? { value, isFloat: false } : null;
@@ -46,6 +56,7 @@ function requireIntegerResult(n, line) {
 }
 const equal = (a, b) => {
   if (Array.isArray(a)) return Array.isArray(b) && a.length === b.length && a.every((v, i) => equal(v, b[i]));
+  if (a instanceof Snapshot || b instanceof Snapshot) return a === b;
   if (!word(b)) return false;
   const na = parseLogoNumber(a), nb = parseLogoNumber(b);
   if (na && nb) return na.value === nb.value;
@@ -68,7 +79,7 @@ function report(name, args, line) {
     fail(`${name} inputs must be TRUE or FALSE.`, line);
   };
   if (name === 'WORDP') return truth(word(first));
-  if (name === 'LISTP') return truth(!word(first));
+  if (name === 'LISTP') return truth(Array.isArray(first));
   if (name === 'NUMBERP') return truth(parseLogoNumber(first) !== null);
   if (name === 'EMPTYP') return truth(seq.length === 0);
   if (name === 'EQUAL') return truth(equal(first, args[1]));
@@ -116,8 +127,12 @@ function report(name, args, line) {
     }
     return a.isFloat || b.isFloat ? formatFloat(a.value / b.value, line) : requireIntegerResult(Math.trunc(a.value / b.value), line);
   }
-  if (name === 'COUNT') return seq.length;
+  if (name === 'COUNT') {
+    if (first instanceof Snapshot) fail('COUNT needs a word or list.', line);
+    return seq.length;
+  }
   if (['FIRST', 'LAST', 'BUTFIRST', 'BUTLAST'].includes(name)) {
+    if (first instanceof Snapshot) fail(`${name} needs a word or list.`, line);
     if (!seq.length) fail(`${name} needs a nonempty word or list.`, line);
     if (name === 'FIRST') return seq[0];
     if (name === 'LAST') return seq.at(-1);
@@ -128,7 +143,7 @@ function report(name, args, line) {
     return args.map(textOf).join('');
   }
   if (name === 'LIST') return args.slice();
-  if (name === 'SENTENCE') return args.flatMap(v => word(v) ? [v] : v);
+  if (name === 'SENTENCE') return args.flatMap(v => Array.isArray(v) ? v : [v]);
   const last = args.at(-1);
   if (!Array.isArray(last)) fail(`${name} last input must be a list.`, line);
   return name === 'FPUT' ? [...args.slice(0, -1), ...last] : [...last, ...args.slice(0, -1)];
@@ -372,14 +387,40 @@ export function compile(source, active = new Map()) {
   return { main: commands(main), procedures };
 }
 
+const drawings = new WeakMap();
+
+// Intersect a line segment with both axis intervals of the viewport.
+function clipSegment({ from, to }) {
+  let start = 0, end = 1;
+  const delta = to.map((value, axis) => value - from[axis]);
+  for (let axis = 0; axis < 2; axis++) {
+    if (delta[axis] === 0) {
+      if (Math.abs(from[axis]) > 200) return null;
+      continue;
+    }
+    const a = (-200 - from[axis]) / delta[axis];
+    const b = (200 - from[axis]) / delta[axis];
+    start = Math.max(start, Math.min(a, b));
+    end = Math.min(end, Math.max(a, b));
+    if (start > end) return null;
+  }
+  const point = fraction => from.map((value, axis) => value + fraction * delta[axis]);
+  return [point(start), point(end)];
+}
+const wrappedCoordinate = value => ((value + 200) % 400 + 400) % 400 - 200;
+function normalizeMotionStart(state) {
+  if (!state.wrap) return;
+  if (Math.abs(state.x) > 200) state.x = wrappedCoordinate(state.x);
+  if (Math.abs(state.y) > 200) state.y = wrappedCoordinate(state.y);
+}
 export function createState() { return { x: 0, y: 0, heading: 0, penDown: true, visible: true, wrap: false, bounded: false }; }
 export function setWrap(state, enabled) {
   const wasWrapped = state.wrap;
   state.wrap = enabled;
   state.bounded = false;
   if (enabled && !wasWrapped) {
-    state.x = ((state.x + 200) % 400 + 400) % 400 - 200;
-    state.y = ((state.y + 200) % 400 + 400) % 400 - 200;
+    state.x = wrappedCoordinate(state.x);
+    state.y = wrappedCoordinate(state.y);
   }
 }
 function moveTo(state, x, y, emit, sourceLine) {
@@ -410,6 +451,23 @@ function moveTo(state, x, y, emit, sourceLine) {
   }
 }
 export function* execute(program, state = createState(), emit = () => {}) {
+  if (!drawings.has(state)) drawings.set(state, { marks: new Map(), pending: new Set(), origin: [0, 0] });
+  const drawing = drawings.get(state);
+  const draw = (event, snapshotId = null) => {
+    drawing.marks.set(event, snapshotId);
+    drawing.pending.add(event);
+    emit(event);
+  };
+  const capture = () => {
+    const marks = new Set(), segments = [];
+    for (const mark of drawing.pending) {
+      const segment = clipSegment(mark);
+      if (!segment) continue;
+      marks.add(mark);
+      segments.push(segment.map(point => point.map((value, axis) => value - drawing.origin[axis])));
+    }
+    return new Snapshot(marks, segments, [state.x - drawing.origin[0], state.y - drawing.origin[1]]);
+  };
   const frames = [{ body: program.main, pc: 0, inputs: new Map(), kind: 'call', testBox: false }];
   if (!state.globals) Object.defineProperty(state, 'globals', { value: new Map(), writable: true });
   const bindingName = (value, line) => {
@@ -474,6 +532,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
         case 'YCOR': return turtleNumber(state.y);
         case 'HEADING': return turtleNumber(state.heading);
         case 'HERE': return [state.x, state.y, state.heading].map(turtleNumber);
+        case 'SNAP': return capture();
         case 'PENP': return state.penDown ? 'TRUE' : 'FALSE';
         default: return report(arg.reporter, values, line);
       }
@@ -542,7 +601,30 @@ export function* execute(program, state = createState(), emit = () => {}) {
         frames.length = base + 1;
         call.pc = next;
       } else if (['PRINT', 'TYPE', 'FPRINT'].includes(name)) {
+        if (args.some(containsSnapshot)) fail(`${name} cannot print a snapshot.`, line);
         emit({ type: 'text', text: args.map(value => format(value, name === 'FPRINT')).join(' ') + (name === 'TYPE' ? '' : '\n') });
+      } else if (name === 'NEWSNAP') {
+        drawing.origin = [state.x, state.y];
+        drawing.pending.clear();
+      } else if (name === 'DISPLAY' || name === 'WIPE') {
+        const snapshot = args[0];
+        if (!(snapshot instanceof Snapshot)) fail(`${name} needs a snapshot.`, line);
+        if (name === 'DISPLAY') {
+          const translate = ([x, y]) => [state.x + x, state.y + y];
+          for (const [from, to] of snapshot.segments) {
+            draw({ type: 'line', from: translate(from), to: translate(to) }, snapshot.id);
+          }
+          [state.x, state.y] = translate(snapshot.displacement);
+        } else {
+          const removed = [];
+          for (const [mark, source] of drawing.marks) {
+            if (source !== snapshot.id && !snapshot.marks.has(mark)) continue;
+            drawing.marks.delete(mark);
+            drawing.pending.delete(mark);
+            removed.push(mark);
+          }
+          if (removed.length) emit({ type: 'remove-lines', lines: removed });
+        }
       } else if (name === 'WRAP') setWrap(state, true);
       else if (name === 'NOWRAP') {
         setWrap(state, false);
@@ -554,7 +636,8 @@ export function* execute(program, state = createState(), emit = () => {}) {
         if (values.some(n => !n)) fail('SETTURTLE needs a list of three numbers.', line);
         if (values.some(n => n.value < -32768 || n.value > 32767)) fail('SETTURTLE inputs must be between -32768 and 32767.', line);
         const [x, y, heading] = values.map(n => n.value);
-        moveTo(state, x, y, emit, line);
+        normalizeMotionStart(state);
+        moveTo(state, x, y, draw, line);
         state.heading = ((heading % 360) + 360) % 360;
       } else if (name === 'PENUP') state.penDown = false;
       else if (name === 'PENDOWN') state.penDown = true;
@@ -564,26 +647,33 @@ export function* execute(program, state = createState(), emit = () => {}) {
         if (args.some(value => value < -32768 || value > 32767)) fail(`${name} input must be between -32768 and 32767.`, line);
         if (name === 'SETHEADING') state.heading = ((args[0] % 360) + 360) % 360;
         else {
+          normalizeMotionStart(state);
           const x = name === 'SETY' ? state.x : args[0];
           const y = name === 'SETX' ? state.y : name === 'SETY' ? args[0] : args[1];
-          moveTo(state, x, y, emit, line);
+          moveTo(state, x, y, draw, line);
         }
       } else if (name === 'HOME') {
-        if (state.penDown) emit({ type: 'line', from: [state.x, state.y], to: [0, 0] });
+        if (state.penDown) draw({ type: 'line', from: [state.x, state.y], to: [0, 0] });
         Object.assign(state, { x: 0, y: 0, heading: 0 });
       } else if (name === 'CLEARSCREEN' || name === 'WIPECLEAN') {
-        if (name === 'CLEARSCREEN') Object.assign(state, { x: 0, y: 0, heading: 0 });
+        if (name === 'CLEARSCREEN') {
+          Object.assign(state, { x: 0, y: 0, heading: 0 });
+          drawing.origin = [0, 0];
+        }
+        drawing.marks.clear();
+        drawing.pending.clear();
         emit({ type: 'clear' });
       } else {
         const amount = args[0];
         if (amount < -32768 || amount > 32767) fail(`${name} input must be between -32768 and 32767.`, line);
         if (name === 'RIGHT' || name === 'LEFT') state.heading = ((state.heading + (name === 'RIGHT' ? amount : -amount)) % 360 + 360) % 360;
         else {
+          normalizeMotionStart(state);
           const distance = name === 'BACK' ? -amount : amount;
           const angle = state.heading * Math.PI / 180;
-          let x = state.x + distance * Math.sin(angle);
-          let y = state.y + distance * Math.cos(angle);
-          moveTo(state, x, y, emit, line);
+          const x = state.x + distance * Math.sin(angle);
+          const y = state.y + distance * Math.cos(angle);
+          moveTo(state, x, y, draw, line);
         }
       }
       yield { ...state };

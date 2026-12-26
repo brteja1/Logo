@@ -1,0 +1,4 @@
+The first run failed with listen EPERM on 127.0.0.1 in the sandbox.
+The permitted loopback run returned:
+{"url":"http://127.0.0.1:40367/","chromium":"159.0.8154.112","pixels":[14,14,220],"result":"pass"}
+The script closed Chromium and the loopback server.

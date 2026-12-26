@@ -292,3 +292,52 @@ test('language boundary modes switch between wrap and atomic rejection', () => {
   assert.equal(state.y, -190);
   assert.equal(state.wrap, true);
 });
+
+test('WIPE removes direct appearances and preserves independent captures', () => {
+  const { events, state } = run(`
+    FD 10 MAKE "A SNAP
+    PU SETXY 20 0 NEWSNAP DISPLAY :A MAKE "B SNAP
+    SETXY 40 0 DISPLAY :B WIPE :A
+    SETXY 60 0 DISPLAY FIRST SENTENCE :B [OTHER]
+  `);
+  const marks = events.filter(event => event.type === 'line');
+  const removal = events.find(event => event.type === 'remove-lines');
+  assert.deepEqual(removal.lines, marks.slice(0, 2));
+  assert.deepEqual(marks.slice(2).map(mark => [mark.from, mark.to]), [
+    [[40, 0], [40, 10]], [[60, 0], [60, 10]]
+  ]);
+  assert.deepEqual([state.x, state.y, state.heading, state.penDown], [60, 10, 0, false]);
+});
+
+test('WC preserves the capture origin and CS restores it', () => {
+  const { events } = run(`
+    PU SETXY 30 40 NEWSNAP WC PD FD 10 MAKE "A SNAP
+    CS PU DISPLAY :A PRINT HERE
+    CS PD FD 5 MAKE "B SNAP PU SETXY 10 0 DISPLAY :B PRINT HERE
+  `);
+  assert.deepEqual(events.filter(event => event.type === 'text').map(event => event.text),
+    ['0 10 0\n', '10 5 0\n']);
+});
+
+test('SNAP clips visible geometry and DISPLAY translates through the boundary', () => {
+  const { events } = run(`
+    FD 210 MAKE "A SNAP PU WRAP SETXY 10 100
+    DISPLAY :A PRINT HERE FD 10 PRINT HERE
+    CS NOWRAP SETXY 10 100 DISPLAY :A PRINT HERE
+  `);
+  const lines = events.filter(event => event.type === 'line');
+  assert.deepEqual(lines.slice(1).map(line => [line.from, line.to]), [
+    [[10, 100], [10, 300]], [[10, 100], [10, 300]]
+  ]);
+  assert.deepEqual(events.filter(event => event.type === 'text').map(event => event.text),
+    ['10 310 0\n', '10 -80 0\n', '10 310 0\n']);
+});
+
+test('snapshot references keep their type and fail text conversion', () => {
+  assert.deepEqual(run('MAKE "A SNAP PRINT WORDP :A PRINT LISTP :A PRINT EQUAL :A :A')
+    .events.map(event => event.text), ['FALSE\n', 'FALSE\n', 'TRUE\n']);
+  for (const source of ['DISPLAY [1 2]', 'WIPE "A']) {
+    assert.throws(() => run(source), /needs a snapshot/);
+  }
+  assert.throws(() => run('MAKE "A SNAP PRINT LIST "PICTURE :A'), /cannot print a snapshot/);
+});

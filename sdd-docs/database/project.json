@@ -20048,6 +20048,266 @@
       "suppliedRequirements": [
         "USR-045"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/snapshots.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "e722906baca75a0b523e63195e2d08f7b9aa8ddf136ac0c5960100616e8c4574",
+        "sdd-docs/requirements/snapshots.md": "a6510578738685642c5fdecdf891b716406612fd8ce50d333bd35d87dfe67c0e",
+        "src/logo.js": "8029da69bc88476459e054fce94316bbdb5b7c24b104f6cf53f3f9f6e23c43e2",
+        "tests/logo.test.js": "880c41eb0117736714c2d2a75562220609acafc7868357efd11f10706d95a837"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-SNAPSHOTS-STAGE-001",
+      "inputs": [
+        "sdd-docs/requirements/snapshots.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "draft",
+      "summary": "clause review in formal-reasoning/logo/snapshots.",
+      "suppliedRequirements": [
+        "SNP-001",
+        "SNP-002",
+        "SNP-003",
+        "SNP-004",
+        "SNP-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/abstractions/snapshots.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/abstractions/snapshots.md": "0cef8631260b657e446d3ba247326fc451d762d846500479d76583dc8cd22d49",
+        "sdd-docs/requirements/logo.md": "e722906baca75a0b523e63195e2d08f7b9aa8ddf136ac0c5960100616e8c4574",
+        "src/logo.js": "8029da69bc88476459e054fce94316bbdb5b7c24b104f6cf53f3f9f6e23c43e2",
+        "tests/logo.test.js": "880c41eb0117736714c2d2a75562220609acafc7868357efd11f10706d95a837"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-SNAPSHOTS-STAGE-002",
+      "inputs": [
+        "sdd-docs/abstractions/snapshots.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "draft",
+      "summary": "editorial basis review and supplies no implementation proof.",
+      "suppliedRequirements": [
+        "SNP-001",
+        "SNP-002",
+        "SNP-003",
+        "SNP-004",
+        "SNP-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/snapshots.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/architecture/snapshots.md": "8612a25046286b6301831b921bd9f014a3231d03e5963effb918b19ad63c844c",
+        "sdd-docs/requirements/logo.md": "e722906baca75a0b523e63195e2d08f7b9aa8ddf136ac0c5960100616e8c4574",
+        "src/logo.js": "8029da69bc88476459e054fce94316bbdb5b7c24b104f6cf53f3f9f6e23c43e2",
+        "tests/logo.test.js": "880c41eb0117736714c2d2a75562220609acafc7868357efd11f10706d95a837"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-SNAPSHOTS-STAGE-003",
+      "inputs": [
+        "sdd-docs/architecture/snapshots.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "draft",
+      "summary": "state and transition structure. It supplies no proof of the implementation.",
+      "suppliedRequirements": [
+        "SNP-001",
+        "SNP-002",
+        "SNP-003",
+        "SNP-004",
+        "SNP-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/snapshots.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/plans/snapshots.md": "ce45c604591bb5219aa3dce0065f5eb378f83591759204e0ea3bea6cb7a463b0",
+        "sdd-docs/requirements/logo.md": "e722906baca75a0b523e63195e2d08f7b9aa8ddf136ac0c5960100616e8c4574",
+        "src/logo.js": "8029da69bc88476459e054fce94316bbdb5b7c24b104f6cf53f3f9f6e23c43e2",
+        "tests/logo.test.js": "880c41eb0117736714c2d2a75562220609acafc7868357efd11f10706d95a837"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-SNAPSHOTS-STAGE-004",
+      "inputs": [
+        "sdd-docs/plans/snapshots.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "draft",
+      "summary": "   Record Windows acceptance separately.",
+      "suppliedRequirements": [
+        "SNP-001",
+        "SNP-002",
+        "SNP-003",
+        "SNP-004",
+        "SNP-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/snapshots.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/implementation/snapshots.md": "b00c059c5e563229005cec48c013da8ae56e2b9ff05e54c16c57a56821dcae6f",
+        "sdd-docs/requirements/logo.md": "e722906baca75a0b523e63195e2d08f7b9aa8ddf136ac0c5960100616e8c4574",
+        "src/logo.js": "8029da69bc88476459e054fce94316bbdb5b7c24b104f6cf53f3f9f6e23c43e2",
+        "tests/logo.test.js": "880c41eb0117736714c2d2a75562220609acafc7868357efd11f10706d95a837"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-SNAPSHOTS-STAGE-005",
+      "inputs": [
+        "sdd-docs/implementation/snapshots.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "draft",
+      "summary": "a snapshot before it emits text.",
+      "suppliedRequirements": [
+        "SNP-001",
+        "SNP-002",
+        "SNP-003",
+        "SNP-004",
+        "SNP-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/snapshots.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "e722906baca75a0b523e63195e2d08f7b9aa8ddf136ac0c5960100616e8c4574",
+        "sdd-docs/tests/snapshots.md": "41a1883708ff9e232f1439d600a3bfa41f28e793201bfff206747c24386804fc",
+        "src/logo.js": "8029da69bc88476459e054fce94316bbdb5b7c24b104f6cf53f3f9f6e23c43e2",
+        "tests/logo.test.js": "880c41eb0117736714c2d2a75562220609acafc7868357efd11f10706d95a837"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-SNAPSHOTS-STAGE-006",
+      "inputs": [
+        "sdd-docs/tests/snapshots.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "draft",
+      "summary": "formal-reasoning/logo/snapshots. Windows acceptance remains open.",
+      "suppliedRequirements": [
+        "SNP-001",
+        "SNP-002",
+        "SNP-003",
+        "SNP-004",
+        "SNP-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/snapshots.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "e722906baca75a0b523e63195e2d08f7b9aa8ddf136ac0c5960100616e8c4574",
+        "sdd-docs/reviews/snapshots.md": "5a3a0c7a26341b92054cc4b11697871c17f174309220b9e1c0ae1ff62d499b14",
+        "src/logo.js": "8029da69bc88476459e054fce94316bbdb5b7c24b104f6cf53f3f9f6e23c43e2",
+        "tests/logo.test.js": "880c41eb0117736714c2d2a75562220609acafc7868357efd11f10706d95a837"
+      },
+      "gaps": [
+        "Windows acceptance pending",
+        "Exact historical error behavior open"
+      ],
+      "id": "LOGO-SNAPSHOTS-STAGE-007",
+      "inputs": [
+        "sdd-docs/reviews/snapshots.md",
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js"
+      ],
+      "kind": "outcome",
+      "next": "Review retained acceptance limits",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "draft",
+      "summary": "Exact AIM-313 edge cases and Windows acceptance remain open.",
+      "suppliedRequirements": [
+        "SNP-001",
+        "SNP-002",
+        "SNP-003",
+        "SNP-004",
+        "SNP-005"
+      ]
     }
   ],
   "schemaVersion": 1
