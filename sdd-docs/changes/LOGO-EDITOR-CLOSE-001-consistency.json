@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "886525e34e479d0a1b69c9d30b2d251686be70cf38a3d516b8a3c55c925eccf3"
+  },
+  "method": "Manual requirement consistency, precedence, and nonvacuity review for overlay close icon and Save file picker",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/editor-close/consistency.md"
+  ],
+  "blockingGaps": []
+}

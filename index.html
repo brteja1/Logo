@@ -20,7 +20,7 @@
 <div id="prompt-completions" class="completions" role="listbox" aria-label="Prompt completion suggestions"></div>
 <p id="prompt-hint" class="hint" role="status"></p><p id="position"></p></div><span id="pane-resize-help" class="sr-only">Use arrow keys to resize this edge. Home restores the compact pane.</span></section>
 <dialog id="expanded-program" aria-labelledby="expanded-title">
-<div class="expanded-header"><div><h2 id="expanded-title">Program</h2><p id="editor-state"></p></div><div class="editor-actions"><button id="apply">Apply</button><button id="expanded-run">Run</button><button id="expanded-stop">Stop</button><button id="minimize" aria-label="Close program editor">Close</button></div></div>
+<div class="expanded-header"><div><h2 id="expanded-title">Program</h2><p id="editor-state"></p></div><div class="editor-actions"><button id="minimize" title="Close program editor" aria-label="Close program editor"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div></div>
 <div class="expanded-body"><div class="expanded-editor"><label class="sr-only" for="expanded-source">Full program</label><div class="code-editor"><pre id="expanded-highlight" aria-hidden="true"></pre><textarea aria-describedby="syntax-hint editor-keys" aria-controls="completion-list" aria-autocomplete="list" id="expanded-source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">TO TIER :LEFT :RIGHT :TOP :BASE
 PU SETXY 0 :TOP PD
 SETXY :LEFT :BASE
@@ -72,4 +72,5 @@ HT</textarea></div><div id="completion-list" class="completions" role="listbox" 
 </div><p id="expanded-message" role="status" aria-live="polite"></p></dialog>
 <dialog id="unsaved"><form method="dialog"><h2>Unsaved program</h2><p>Save the program, discard changes, or cancel.</p><button value="save">Save</button><button value="discard">Discard</button><button value="cancel" autofocus>Cancel</button></form></dialog>
 <dialog id="retained"><form method="dialog"><h2>Check your saved file</h2><p>Confirm that you saved the exported file.</p><button value="yes">I saved the file</button><button value="cancel" autofocus>Cancel</button></form></dialog>
+<dialog id="save-as"><form method="dialog"><h2>Save program</h2><p><label for="save-name">Filename</label></p><p><input id="save-name" type="text" autocomplete="off" spellcheck="false"></p><button value="save">Save</button><button value="cancel" formnovalidate>Cancel</button></form></dialog>
 </main><script type="module" src="./src/app.js"></script></body></html>

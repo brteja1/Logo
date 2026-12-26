@@ -91,3 +91,7 @@ Gate LOGO-MATH-001 validates USR-032 and MTH-001–006. Implements AIM-313 integ
 ## Conditional branching
 
 Gate LOGO-COND-001 validates USR-033 and CND-001–004. Implements AIM-313 line-based `IF` / `THEN` / `ELSE`, `(IF ...)`, and procedure-local `TEST` / `IFTRUE` (`IFT`) / `IFFALSE` (`IFF`). Read `sdd-docs/reviews/cond.md` and `sdd-docs/formal-reasoning/logo/cond/consistency.md`. Linux: 62 automated tests and build pass. Windows acceptance remains open. No commit or push authorized.
+
+## Overlay close icon and Save file picker
+
+Gate LOGO-EDITOR-CLOSE-001 validates USR-034 and EDX-001–003. Overlay `.editor-actions` has only `#minimize` with an `X` SVG icon. `#save` uses `window.showSaveFilePicker` when supported, falling back to blob download + `#retained`. Read `sdd-docs/reviews/editor-close.md` and `sdd-docs/formal-reasoning/logo/editor-close/consistency.md`. Linux: 62 automated tests, build, and 5 Chrome checks pass. Windows acceptance remains open. No commit or push authorized.

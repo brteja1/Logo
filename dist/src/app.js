@@ -44,8 +44,7 @@ editor.addEventListener('input', changed);
 editor.addEventListener('scroll', paintSource);
 function controls() {
   const locked = !!runner || busy;
-  for (const id of ['expanded-run', 'apply', 'load']) element(id).disabled = locked;
-  for (const id of ['expanded-stop']) element(id).disabled = !runner || busy;
+  element('load').disabled = locked;
   for (const id of ['reset', 'save', 'minimize']) element(id).disabled = busy;
   const execution = element('run');
   execution.disabled = busy;
@@ -120,14 +119,7 @@ function openEditor(selection) {
 }
 element('minimize').onclick = () => overlay.close();
 overlay.addEventListener('close', () => { editorAssistance?.hide(); prompt.focus(); });
-element('apply').onclick = () => {
-  if (runner || busy) return;
-  try { session.apply(); sourceStatus(); promptAssistance.hide(); message('Changes applied.'); }
-  catch (error) { failure(error); }
-};
 element('run').onclick = () => { if (!busy) { if (runner) stop(); else run(); } };
-element('expanded-run').onclick = run;
-element('expanded-stop').onclick = stop;
 function ask(id) {
   const dialog = element(id);
   return new Promise(resolve => {
@@ -139,16 +131,34 @@ async function save() {
   const source = session.draft;
   let url;
   try {
+    if (typeof window.showSaveFilePicker === 'function') {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: session.filename || 'program.logo',
+        types: [{ description: 'Logo program', accept: { 'text/plain': ['.logo', '.txt'] } }]
+      });
+      const writable = await handle.createWritable();
+      await writable.write(source);
+      await writable.close();
+      session.confirmSaved(source);
+      if (handle.name) session.filename = handle.name;
+      sourceStatus();
+      message(session.unapplied ? `Saved ${handle.name || 'program'} with unapplied edits.` : `Saved ${handle.name || 'program'}.`);
+      return true;
+    }
+    element('save-name').value = session.filename || 'program.logo';
+    if (await ask('save-as') !== 'save') return false;
+    const chosen = element('save-name').value.trim() || session.filename || 'program.logo';
     url = URL.createObjectURL(new Blob([source], { type: 'text/plain;charset=utf-8' }));
     const link = document.createElement('a');
-    link.href = url; link.download = session.filename || 'program.logo'; document.body.append(link); link.click(); link.remove();
+    link.href = url; link.download = chosen; document.body.append(link); link.click(); link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
     element('retained').querySelector('p').textContent = session.unapplied ? 'This export contains changes not applied to the interpreter. Confirm that you saved the file.' : 'Confirm that you saved the exported file.';
     message(session.unapplied ? 'Export prepared with unapplied edits. Check the saved file.' : 'Export prepared. Check the saved file.');
     if (await ask('retained') !== 'yes') return false;
-    session.confirmSaved(source); sourceStatus(); return true;
+    session.confirmSaved(source); session.filename = chosen; sourceStatus(); return true;
   } catch (error) {
     if (url) URL.revokeObjectURL(url);
+    if (error?.name === 'AbortError') return false;
     failure(new Error(`Save failed: ${error.message}`)); return false;
   }
 }
@@ -207,7 +217,7 @@ async function submit() {
     try {
       const selection = edit[1] ? session.editSelection(edit[1].toUpperCase()) : undefined;
       openEditor(selection);
-      message(edit[1] && !selection ? 'The active definition is absent from this draft.' : 'Edit the draft, then Apply.');
+      message(edit[1] && !selection ? 'The active definition is absent from this draft.' : '');
       prompt.value = '';
     } catch (error) { failure(error); }
     return;
@@ -219,7 +229,7 @@ async function submit() {
       session.draft = source; syncDraft(); prompt.value = ''; accepted = true;
       // The transaction blocks edits until it completes; opening follows below.
     });
-    if (accepted) { openEditor(); message('Definition draft. Apply when it is valid.'); }
+    if (accepted) { openEditor(); message(''); }
     return;
   }
   try { const program = session.command(source); prompt.value = ''; promptAssistance.hide(); start(program); }

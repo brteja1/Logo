@@ -1,0 +1,37 @@
+{
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "results": [
+    {
+      "check": "overlay open with only one close icon button in .editor-actions",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "minimize closes overlay, retains draft, and focuses prompt",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Save AbortError cancels cleanly and keeps dirty status",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Save via showSaveFilePicker writes draft, updates filename and clears Unsaved changes",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Save falls back to #save-as filename dialog when showSaveFilePicker is unavailable",
+      "pass": true,
+      "value": true
+    },
+    {
+      "check": "Confirming #save-as opens #retained confirmation dialog",
+      "pass": true,
+      "value": true
+    }
+  ]
+}

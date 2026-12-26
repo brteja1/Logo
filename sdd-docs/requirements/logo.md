@@ -754,3 +754,13 @@ CND-003: Reserve `IF`, `THEN`, `ELSE`, `TEST`, `IFTRUE`, `IFT`, `IFFALSE`, and `
 CND-004: Check `IF` / `ELSE` / `THEN`, stacked `IF`–`ELSE` pairs, `(IF ...)` parenthesized forms, `TEST` / `IFTRUE` / `IFFALSE` default `FALSE`, subprocedure test-box isolation, `STOP` inside a conditional branch, and non-boolean error cases in automated tests and build. Windows acceptance remains required and open.
 
 Precedence: USR-033 and CND-001–004 extend CORE-001–003 and MTH-001–006 with AIM-313 conditional execution. Retain all active UI, file, session, excluded-device/file, and platform requirements.
+
+## Overlay close icon and Save file picker
+
+USR-034: Keep only one Close icon button in the right corner of the overlay editor, and open a file browser on Save to choose a filename and folder.
+
+EDX-001: Remove `Apply`, `Run`, and `Stop` buttons from the overlay editor header (`.editor-actions`), leaving only the `#minimize` Close button with an `X` SVG icon (`title="Close program editor"`, `aria-label="Close program editor"`). Retain `Escape` and `#minimize` closing the overlay without applying changes, and retain the main toolbar `Run / Stop` button for applying and running the draft.
+EDX-002: When `#save` is activated, use `window.showSaveFilePicker` when available so the user can choose a filename and folder (`suggestedName` defaults to `session.filename || 'program.logo'`). Write `session.draft` to the chosen handle, confirm the saved baseline and update `session.filename` on completion, and treat `AbortError` cancellation as a clean cancel. When `window.showSaveFilePicker` is unavailable, fall back to blob download and the `#retained` confirmation dialog.
+EDX-003: Check in automated tests, build, and Linux Chrome that `.editor-actions` contains only `#minimize` with an SVG icon, that closing retains the draft, and that `#save` uses `showSaveFilePicker` when available and falls back when absent. Windows acceptance remains required and open.
+
+Precedence: USR-034 and EDX-001–003 replace the overlay `Apply`, `Run`, and `Stop` buttons in SES-006 and TBR-001, and extend SES-008 and TBR-003 for native file-picker saving when supported. Retain all other active UI, file, session, language, and platform requirements.

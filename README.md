@@ -67,10 +67,7 @@ The workspace shows the drawing canvas, a header with your filename and status, 
 Type `EDIT` or `ED` at the prompt to open the full-program editor overlay.
 Type `EDIT name` or `ED name` to open the editor at an active procedure.
 
-- **Apply**: validates and installs your procedure definitions without running top-level commands. If there is an error, your previous active program stays intact.
-- **Run**: applies your draft and executes its top-level commands.
-- **Stop**: stops a running program and keeps any drawing and output completed so far.
-- **Close** (or **Esc**): closes the editor and keeps your unapplied draft.
+- **Close** (`X` icon or **Esc**): closes the editor and keeps your unapplied draft. Click **Run** in the main toolbar to apply and run your program.
 
 The editor provides syntax colors, automatic indentation, **Tab** / **Shift+Tab** indentation, and completion (**Ctrl+Space**).
 
@@ -80,7 +77,7 @@ Four buttons in the top-right corner manage your session (on narrow screens, the
 
 - **Run / Stop** (play or stop icon): applies the draft and runs top-level commands, or stops execution while running.
 - **Import** (folder icon): loads a local UTF-8 `.logo` or `.txt` file into the editor and active workspace. It does not run commands or clear the canvas.
-- **Export** (disk icon): downloads your current draft under the loaded filename, or `program.logo`. Confirming the save updates your saved baseline.
+- **Export** (disk icon): opens a file browser (when supported by your browser) to choose a folder and filename to save your current draft, or downloads the file as `program.logo` with a save confirmation.
 - **Reset** (circular arrow icon): stops execution and clears the program, canvas, output, and command history. It restores the turtle to the center. If you have unsaved changes, it asks you to save, discard, or cancel.
 
 Your program content stays in the browser.
