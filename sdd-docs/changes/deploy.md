@@ -14,3 +14,10 @@ No knowledge-base write, catalog edit, external listener, or optional work log i
 Repository creation was rejected by automatic approval review because public
 visibility was not explicit in the request. The concrete local implementation
 is committed. Publication awaits the user's visibility choice. No remote exists.
+
+The user then explicitly approved public visibility and PDF exclusion.
+Gate LOGO-DEPLOY-002 records that revision. The PDF was removed from main history;
+a recovery bundle is retained under /tmp. Commit IDs changed during filtering.
+Earlier commit IDs in historical evidence describe the earlier local history.
+The current app and workflow bytes did not change. Existing local test results
+therefore remain applicable to those exact inputs. A new remote run is still required.

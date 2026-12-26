@@ -9,10 +9,10 @@
     "DEP-002",
     "DEP-003",
     "DEP-004",
-    "DEP-005"
+    "DEP-005",
+    "DEP-006"
   ],
   "assumedRequirements": [
-    "A-DEP-001",
     "A-DEP-002",
     "A-DEP-003"
   ],
@@ -27,8 +27,11 @@
     "sdd-docs/formal-reasoning/logo/deploy/evidence/build.txt",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json",
     "sdd-docs/formal-reasoning/logo/deploy/evidence/local-checks.json",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+    "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
     "sdd-docs/plans/deploy.md",
     "sdd-docs/requirements/deploy.md",
+    "sdd-docs/requirements/sources.md",
     "src/app.js",
     "src/assist.js",
     "src/examples.js",
@@ -45,9 +48,8 @@
   "dependencyComplete": false,
   "status": "blocked",
   "gaps": [
-    "Public repository creation blocked by automatic approval review; explicit visibility choice pending.",
-    "Remote Windows/Linux and hosted checks are not run."
+    "Remote platform checks and hosted acceptance pending."
   ],
-  "next": "Wait for the visibility decision, then create, push and inspect the Actions run.",
+  "next": "Push the filtered main history and inspect GitHub Actions.",
   "evidenceKind": "review"
 }

@@ -10,6 +10,11 @@ Refresh results if the workflow, build, browser checker, or app changes.
 Optional observability remains disabled. Earlier no-publication notes are historical.
 The deployment does not establish full historical or platform acceptance.
 
+Current delivery gate: LOGO-DEPLOY-002. The user approved a public repository
+and excluded the manual PDF. Unpublished history was filtered; earlier recorded
+commit IDs remain historical. Read logo/deploy/evidence/pdf-exclusion.json.
+Use the MIT source link; do not add the PDF back to the repository.
+
 The user authorized core language implementation in increments.
 Physical devices and PDP-11 file operations are excluded. Browser Load and Save remain required.
 Baseline: AIM-313, December 1974. Direction: JavaScript static site for GitHub Pages.

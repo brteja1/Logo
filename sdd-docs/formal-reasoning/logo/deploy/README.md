@@ -34,6 +34,7 @@ Queries: use rg -n 'DEP-004|TEST-DEP-003' sdd-docs/ or inspect the deployment
 database records with sdd_store.py query LOGO-DEPLOY-TEST.
 Passing finite checks do not prove full compatibility or service availability.
 
-Current delivery state: local implementation is complete. Automatic approval review
-blocked public repository creation. The visibility question is pending. No push
-or publication has occurred. See the review for the rejection reason and next action.
+Current delivery state: the user explicitly approved public visibility and excluded
+the PDF. The public repository exists. Gate LOGO-DEPLOY-002 is current.
+The PDF is absent from all history prepared for push; see evidence/pdf-exclusion.json.
+Remote platform tests and publication remain pending.

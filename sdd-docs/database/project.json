@@ -17155,6 +17155,509 @@
         "DEP-004",
         "DEP-005"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/deploy.md",
+      "assumedRequirements": [
+        "A-DEP-002",
+        "A-DEP-003"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json": "0ca53a81c074b5ddc3962045239af7887d78b57dcbc710725359a4b5c5591139",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md": "82a0da49dafb9fb07fd554c5d30b8061ffbd2738e9a2224a2502155ce6a729b9",
+        "sdd-docs/requirements/deploy.md": "e817eb801686ee57971837fb0f5645d4723ebf5d647462433f8c7b465966c762",
+        "sdd-docs/requirements/sources.md": "9450131cd7c168cb27834b5562a01702ef63afabfbaaaf6985f9f329b67d02fe"
+      },
+      "gaps": [],
+      "id": "LOGO-DEPLOY-REQ",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
+        "sdd-docs/requirements/deploy.md",
+        "sdd-docs/requirements/sources.md"
+      ],
+      "kind": "requirement",
+      "next": "Execute and inspect GitHub delivery.",
+      "revision": 3,
+      "stage": "sdd-specify",
+      "status": "complete",
+      "summary": "DEP-001\u2013005: define repository creation and Pages delivery.",
+      "suppliedRequirements": [
+        "DEP-001",
+        "DEP-002",
+        "DEP-003",
+        "DEP-004",
+        "DEP-005",
+        "DEP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/deploy.md",
+      "assumedRequirements": [
+        "A-DEP-002",
+        "A-DEP-003"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEPLOY-REQ": 3
+      },
+      "dependsOn": [
+        "LOGO-DEPLOY-REQ"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json": "0ca53a81c074b5ddc3962045239af7887d78b57dcbc710725359a4b5c5591139",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md": "82a0da49dafb9fb07fd554c5d30b8061ffbd2738e9a2224a2502155ce6a729b9",
+        "sdd-docs/requirements/deploy.md": "e817eb801686ee57971837fb0f5645d4723ebf5d647462433f8c7b465966c762",
+        "sdd-docs/requirements/sources.md": "9450131cd7c168cb27834b5562a01702ef63afabfbaaaf6985f9f329b67d02fe"
+      },
+      "gaps": [],
+      "id": "LOGO-DEPLOY-VALIDATION",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
+        "sdd-docs/requirements/deploy.md",
+        "sdd-docs/requirements/sources.md"
+      ],
+      "kind": "outcome",
+      "next": "Execute and inspect GitHub delivery.",
+      "revision": 3,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Review the deployment contract and enumerate its permission inputs.",
+      "suppliedRequirements": [
+        "DEP-001",
+        "DEP-002",
+        "DEP-003",
+        "DEP-004",
+        "DEP-005",
+        "DEP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/deploy.md",
+      "assumedRequirements": [
+        "A-DEP-002",
+        "A-DEP-003"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEPLOY-VALIDATION": 3
+      },
+      "dependsOn": [
+        "LOGO-DEPLOY-VALIDATION"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/deploy.md": "e9dc17b9d6de7c5f50e1a794d1d58f5d178c1f74fd2ab80370312f825d2cf9fa",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json": "0ca53a81c074b5ddc3962045239af7887d78b57dcbc710725359a4b5c5591139",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md": "82a0da49dafb9fb07fd554c5d30b8061ffbd2738e9a2224a2502155ce6a729b9",
+        "sdd-docs/plans/deploy.md": "9b7ce4cd8ad28846485277b16c9f23bf5a75ec2abe7b1eaf0d69215a9cbba16e",
+        "sdd-docs/requirements/deploy.md": "e817eb801686ee57971837fb0f5645d4723ebf5d647462433f8c7b465966c762",
+        "sdd-docs/requirements/sources.md": "9450131cd7c168cb27834b5562a01702ef63afabfbaaaf6985f9f329b67d02fe"
+      },
+      "gaps": [],
+      "id": "LOGO-DEPLOY-DESIGN",
+      "inputs": [
+        "sdd-docs/architecture/deploy.md",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
+        "sdd-docs/plans/deploy.md",
+        "sdd-docs/requirements/deploy.md",
+        "sdd-docs/requirements/sources.md"
+      ],
+      "kind": "outcome",
+      "next": "Execute and inspect GitHub delivery.",
+      "revision": 3,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map platform checks, Pages jobs, trusted APIs and repository delivery.",
+      "suppliedRequirements": [
+        "DEP-001",
+        "DEP-002",
+        "DEP-003",
+        "DEP-004",
+        "DEP-005",
+        "DEP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/deploy.md",
+      "assumedRequirements": [
+        "A-DEP-002",
+        "A-DEP-003"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEPLOY-DESIGN": 3
+      },
+      "dependsOn": [
+        "LOGO-DEPLOY-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/deploy.md": "e9dc17b9d6de7c5f50e1a794d1d58f5d178c1f74fd2ab80370312f825d2cf9fa",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json": "0ca53a81c074b5ddc3962045239af7887d78b57dcbc710725359a4b5c5591139",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md": "82a0da49dafb9fb07fd554c5d30b8061ffbd2738e9a2224a2502155ce6a729b9",
+        "sdd-docs/plans/deploy.md": "9b7ce4cd8ad28846485277b16c9f23bf5a75ec2abe7b1eaf0d69215a9cbba16e",
+        "sdd-docs/requirements/deploy.md": "e817eb801686ee57971837fb0f5645d4723ebf5d647462433f8c7b465966c762",
+        "sdd-docs/requirements/sources.md": "9450131cd7c168cb27834b5562a01702ef63afabfbaaaf6985f9f329b67d02fe"
+      },
+      "gaps": [],
+      "id": "LOGO-DEPLOY-PLAN",
+      "inputs": [
+        "sdd-docs/architecture/deploy.md",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
+        "sdd-docs/plans/deploy.md",
+        "sdd-docs/requirements/deploy.md",
+        "sdd-docs/requirements/sources.md"
+      ],
+      "kind": "outcome",
+      "next": "Execute and inspect GitHub delivery.",
+      "revision": 3,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Review task order and requirement coverage before implementation.",
+      "suppliedRequirements": [
+        "DEP-001",
+        "DEP-002",
+        "DEP-003",
+        "DEP-004",
+        "DEP-005",
+        "DEP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/deploy.md",
+      "assumedRequirements": [
+        "A-DEP-002",
+        "A-DEP-003"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEPLOY-PLAN": 3
+      },
+      "dependsOn": [
+        "LOGO-DEPLOY-PLAN"
+      ],
+      "fingerprints": {
+        ".github/workflows/pages.yml": "c125aacc67ed62a8539779c9883350eec7acbfeca8c1c963ff37c4d40f583ff5",
+        "index.html": "10534588ef7c1fa10b21a697793d6d591a2486dee5320fbec609916803fd15f3",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/architecture/deploy.md": "e9dc17b9d6de7c5f50e1a794d1d58f5d178c1f74fd2ab80370312f825d2cf9fa",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json": "d3fff28ec187135d219cc9506b13c11ec51e2e4c6d398102a2d6dcbdfeee1d5a",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json": "0ca53a81c074b5ddc3962045239af7887d78b57dcbc710725359a4b5c5591139",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md": "82a0da49dafb9fb07fd554c5d30b8061ffbd2738e9a2224a2502155ce6a729b9",
+        "sdd-docs/implementation/deploy.md": "c8fac04440185cade78e29a92ff4181d518c00b504ce93299934f60bf098f402",
+        "sdd-docs/plans/deploy.md": "9b7ce4cd8ad28846485277b16c9f23bf5a75ec2abe7b1eaf0d69215a9cbba16e",
+        "sdd-docs/requirements/deploy.md": "e817eb801686ee57971837fb0f5645d4723ebf5d647462433f8c7b465966c762",
+        "sdd-docs/requirements/sources.md": "9450131cd7c168cb27834b5562a01702ef63afabfbaaaf6985f9f329b67d02fe",
+        "src/app.js": "6fb3407bfd3473a4246ba67de9eb9752b8edcddf2b6a8ce82e6335e38f6696d9",
+        "src/assist.js": "b1183ae8723cb70a1091a017412fe7a7630c768fcbb9fac5b5b0657596a0a48f",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "ee4673e55c17716f9fdf051b4a42d5856090b6cd24a9270126cbfd9d1def01d3",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "0b929aefe44770d15174ff3b437b0b763bb83a026f671b77cdd4daeeeffe75ea",
+        "style.css": "97737eb22e9aedeb6bc6ea4b0011c3e3d2be33ea311e08279ef8c5c7fee70705",
+        "tests/pages-smoke.mjs": "ea9ac83eab4127f70116bed852818d356d5d3bc0f510a704c5f193838845ca3f"
+      },
+      "gaps": [],
+      "id": "LOGO-DEPLOY-IMPL",
+      "inputs": [
+        ".github/workflows/pages.yml",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/architecture/deploy.md",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
+        "sdd-docs/plans/deploy.md",
+        "sdd-docs/requirements/deploy.md",
+        "sdd-docs/requirements/sources.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "style.css",
+        "tests/pages-smoke.mjs"
+      ],
+      "kind": "outcome",
+      "next": "Execute and inspect GitHub delivery.",
+      "revision": 3,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Add the workflow and browser smoke check.",
+      "suppliedRequirements": [
+        "DEP-001",
+        "DEP-002",
+        "DEP-003",
+        "DEP-004",
+        "DEP-005",
+        "DEP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/deploy.md",
+      "assumedRequirements": [
+        "A-DEP-002",
+        "A-DEP-003"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEPLOY-IMPL": 3
+      },
+      "dependsOn": [
+        "LOGO-DEPLOY-IMPL"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        ".github/workflows/pages.yml": "c125aacc67ed62a8539779c9883350eec7acbfeca8c1c963ff37c4d40f583ff5",
+        "index.html": "10534588ef7c1fa10b21a697793d6d591a2486dee5320fbec609916803fd15f3",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/architecture/deploy.md": "e9dc17b9d6de7c5f50e1a794d1d58f5d178c1f74fd2ab80370312f825d2cf9fa",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/automated.txt": "d1b35d1242f807dd9cdf328ea64c24809de5c3ec35e48461b3b470e718b5595f",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/browser-local.json": "3b0d1f4cc068334d908511e0efe482b9b457db740350f3ce39075d0a2ba26f2a",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json": "d3fff28ec187135d219cc9506b13c11ec51e2e4c6d398102a2d6dcbdfeee1d5a",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/local-checks.json": "a1ac719caff3bd27f031d1a524bba3fb8efc51f54f3a96467ab418f3392449e5",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json": "0ca53a81c074b5ddc3962045239af7887d78b57dcbc710725359a4b5c5591139",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md": "82a0da49dafb9fb07fd554c5d30b8061ffbd2738e9a2224a2502155ce6a729b9",
+        "sdd-docs/plans/deploy.md": "9b7ce4cd8ad28846485277b16c9f23bf5a75ec2abe7b1eaf0d69215a9cbba16e",
+        "sdd-docs/requirements/deploy.md": "e817eb801686ee57971837fb0f5645d4723ebf5d647462433f8c7b465966c762",
+        "sdd-docs/requirements/sources.md": "9450131cd7c168cb27834b5562a01702ef63afabfbaaaf6985f9f329b67d02fe",
+        "sdd-docs/tests/deploy.md": "ab2846f242bf6b478ccbc4a8332d5f87c0cc6a9d98477de4dac313e2b4594d03",
+        "src/app.js": "6fb3407bfd3473a4246ba67de9eb9752b8edcddf2b6a8ce82e6335e38f6696d9",
+        "src/assist.js": "b1183ae8723cb70a1091a017412fe7a7630c768fcbb9fac5b5b0657596a0a48f",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "ee4673e55c17716f9fdf051b4a42d5856090b6cd24a9270126cbfd9d1def01d3",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "0b929aefe44770d15174ff3b437b0b763bb83a026f671b77cdd4daeeeffe75ea",
+        "style.css": "97737eb22e9aedeb6bc6ea4b0011c3e3d2be33ea311e08279ef8c5c7fee70705",
+        "tests/pages-smoke.mjs": "ea9ac83eab4127f70116bed852818d356d5d3bc0f510a704c5f193838845ca3f"
+      },
+      "gaps": [
+        "Remote platform checks and hosted acceptance pending."
+      ],
+      "id": "LOGO-DEPLOY-TEST",
+      "inputs": [
+        ".github/workflows/pages.yml",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/architecture/deploy.md",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/automated.txt",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/browser-local.json",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/build.txt",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/local-checks.json",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
+        "sdd-docs/plans/deploy.md",
+        "sdd-docs/requirements/deploy.md",
+        "sdd-docs/requirements/sources.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "style.css",
+        "tests/pages-smoke.mjs"
+      ],
+      "kind": "test",
+      "next": "Push the filtered main history and inspect GitHub Actions.",
+      "revision": 3,
+      "stage": "sdd-test",
+      "status": "blocked",
+      "summary": "Local 66 tests, build and browser check pass; remote checks pending.",
+      "suppliedRequirements": [
+        "DEP-001",
+        "DEP-002",
+        "DEP-003",
+        "DEP-004",
+        "DEP-005",
+        "DEP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/deploy.md",
+      "assumedRequirements": [
+        "A-DEP-002",
+        "A-DEP-003"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEPLOY-TEST": 3
+      },
+      "dependsOn": [
+        "LOGO-DEPLOY-TEST"
+      ],
+      "evidenceKind": "review",
+      "fingerprints": {
+        ".github/workflows/pages.yml": "c125aacc67ed62a8539779c9883350eec7acbfeca8c1c963ff37c4d40f583ff5",
+        "index.html": "10534588ef7c1fa10b21a697793d6d591a2486dee5320fbec609916803fd15f3",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/architecture/deploy.md": "e9dc17b9d6de7c5f50e1a794d1d58f5d178c1f74fd2ab80370312f825d2cf9fa",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/automated.txt": "d1b35d1242f807dd9cdf328ea64c24809de5c3ec35e48461b3b470e718b5595f",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/browser-local.json": "3b0d1f4cc068334d908511e0efe482b9b457db740350f3ce39075d0a2ba26f2a",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json": "d3fff28ec187135d219cc9506b13c11ec51e2e4c6d398102a2d6dcbdfeee1d5a",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/local-checks.json": "a1ac719caff3bd27f031d1a524bba3fb8efc51f54f3a96467ab418f3392449e5",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json": "0ca53a81c074b5ddc3962045239af7887d78b57dcbc710725359a4b5c5591139",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md": "82a0da49dafb9fb07fd554c5d30b8061ffbd2738e9a2224a2502155ce6a729b9",
+        "sdd-docs/plans/deploy.md": "9b7ce4cd8ad28846485277b16c9f23bf5a75ec2abe7b1eaf0d69215a9cbba16e",
+        "sdd-docs/requirements/deploy.md": "e817eb801686ee57971837fb0f5645d4723ebf5d647462433f8c7b465966c762",
+        "sdd-docs/requirements/sources.md": "9450131cd7c168cb27834b5562a01702ef63afabfbaaaf6985f9f329b67d02fe",
+        "sdd-docs/reviews/deploy.md": "d3540ec3e0ba74e7fa9b5fd03f85d6c31a23633ffadc366e444ad602eb2a65ff",
+        "src/app.js": "6fb3407bfd3473a4246ba67de9eb9752b8edcddf2b6a8ce82e6335e38f6696d9",
+        "src/assist.js": "b1183ae8723cb70a1091a017412fe7a7630c768fcbb9fac5b5b0657596a0a48f",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "ee4673e55c17716f9fdf051b4a42d5856090b6cd24a9270126cbfd9d1def01d3",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "0b929aefe44770d15174ff3b437b0b763bb83a026f671b77cdd4daeeeffe75ea",
+        "style.css": "97737eb22e9aedeb6bc6ea4b0011c3e3d2be33ea311e08279ef8c5c7fee70705",
+        "tests/pages-smoke.mjs": "ea9ac83eab4127f70116bed852818d356d5d3bc0f510a704c5f193838845ca3f"
+      },
+      "gaps": [
+        "Remote platform checks and hosted acceptance pending."
+      ],
+      "id": "LOGO-DEPLOY-REVIEW",
+      "inputs": [
+        ".github/workflows/pages.yml",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/architecture/deploy.md",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/automated.txt",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/browser-local.json",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/build.txt",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/local-checks.json",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
+        "sdd-docs/plans/deploy.md",
+        "sdd-docs/requirements/deploy.md",
+        "sdd-docs/requirements/sources.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "style.css",
+        "tests/pages-smoke.mjs"
+      ],
+      "kind": "outcome",
+      "next": "Push the filtered main history and inspect GitHub Actions.",
+      "revision": 3,
+      "stage": "sdd-review",
+      "status": "blocked",
+      "summary": "Local review passes; external delivery remains pending.",
+      "suppliedRequirements": [
+        "DEP-001",
+        "DEP-002",
+        "DEP-003",
+        "DEP-004",
+        "DEP-005",
+        "DEP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/deploy.md",
+      "assumedRequirements": [
+        "A-DEP-002",
+        "A-DEP-003"
+      ],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEPLOY-REVIEW": 3
+      },
+      "dependsOn": [
+        "LOGO-DEPLOY-REVIEW"
+      ],
+      "evidenceKind": "review",
+      "fingerprints": {
+        ".github/workflows/pages.yml": "c125aacc67ed62a8539779c9883350eec7acbfeca8c1c963ff37c4d40f583ff5",
+        "index.html": "10534588ef7c1fa10b21a697793d6d591a2486dee5320fbec609916803fd15f3",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/architecture/deploy.md": "e9dc17b9d6de7c5f50e1a794d1d58f5d178c1f74fd2ab80370312f825d2cf9fa",
+        "sdd-docs/changes/deploy.md": "0009e23da24f169450420b2b6fc4efb79b72e6c9aad98dc5a643db932a7dd41f",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/automated.txt": "d1b35d1242f807dd9cdf328ea64c24809de5c3ec35e48461b3b470e718b5595f",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/browser-local.json": "3b0d1f4cc068334d908511e0efe482b9b457db740350f3ce39075d0a2ba26f2a",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json": "d3fff28ec187135d219cc9506b13c11ec51e2e4c6d398102a2d6dcbdfeee1d5a",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/local-checks.json": "a1ac719caff3bd27f031d1a524bba3fb8efc51f54f3a96467ab418f3392449e5",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json": "0ca53a81c074b5ddc3962045239af7887d78b57dcbc710725359a4b5c5591139",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md": "82a0da49dafb9fb07fd554c5d30b8061ffbd2738e9a2224a2502155ce6a729b9",
+        "sdd-docs/plans/deploy.md": "9b7ce4cd8ad28846485277b16c9f23bf5a75ec2abe7b1eaf0d69215a9cbba16e",
+        "sdd-docs/requirements/deploy.md": "e817eb801686ee57971837fb0f5645d4723ebf5d647462433f8c7b465966c762",
+        "sdd-docs/requirements/sources.md": "9450131cd7c168cb27834b5562a01702ef63afabfbaaaf6985f9f329b67d02fe",
+        "src/app.js": "6fb3407bfd3473a4246ba67de9eb9752b8edcddf2b6a8ce82e6335e38f6696d9",
+        "src/assist.js": "b1183ae8723cb70a1091a017412fe7a7630c768fcbb9fac5b5b0657596a0a48f",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "ee4673e55c17716f9fdf051b4a42d5856090b6cd24a9270126cbfd9d1def01d3",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "0b929aefe44770d15174ff3b437b0b763bb83a026f671b77cdd4daeeeffe75ea",
+        "style.css": "97737eb22e9aedeb6bc6ea4b0011c3e3d2be33ea311e08279ef8c5c7fee70705",
+        "tests/pages-smoke.mjs": "ea9ac83eab4127f70116bed852818d356d5d3bc0f510a704c5f193838845ca3f"
+      },
+      "gaps": [],
+      "id": "LOGO-DEPLOY-CHANGE",
+      "inputs": [
+        ".github/workflows/pages.yml",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/architecture/deploy.md",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/automated.txt",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/browser-local.json",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/build.txt",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/input-hashes.json",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/local-checks.json",
+        "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+        "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
+        "sdd-docs/plans/deploy.md",
+        "sdd-docs/requirements/deploy.md",
+        "sdd-docs/requirements/sources.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "style.css",
+        "tests/pages-smoke.mjs"
+      ],
+      "kind": "change",
+      "next": "Execute and inspect GitHub delivery.",
+      "revision": 4,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record delivery scope and preserve stale historical evidence.",
+      "suppliedRequirements": [
+        "DEP-001",
+        "DEP-002",
+        "DEP-003",
+        "DEP-004",
+        "DEP-005",
+        "DEP-006"
+      ]
     }
   ],
   "schemaVersion": 1

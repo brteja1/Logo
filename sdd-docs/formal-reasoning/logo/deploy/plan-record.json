@@ -9,17 +9,20 @@
     "DEP-002",
     "DEP-003",
     "DEP-004",
-    "DEP-005"
+    "DEP-005",
+    "DEP-006"
   ],
   "assumedRequirements": [
-    "A-DEP-001",
     "A-DEP-002",
     "A-DEP-003"
   ],
   "inputs": [
     "sdd-docs/architecture/deploy.md",
+    "sdd-docs/formal-reasoning/logo/deploy/evidence/pdf-exclusion.json",
+    "sdd-docs/formal-reasoning/logo/deploy/pdf-consistency.md",
     "sdd-docs/plans/deploy.md",
-    "sdd-docs/requirements/deploy.md"
+    "sdd-docs/requirements/deploy.md",
+    "sdd-docs/requirements/sources.md"
   ],
   "dependsOn": [
     "LOGO-DEPLOY-DESIGN"

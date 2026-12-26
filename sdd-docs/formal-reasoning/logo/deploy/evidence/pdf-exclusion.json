@@ -1,0 +1,10 @@
+{
+  "result": "pass",
+  "branch": "main",
+  "checkedCommit": "3b5ece9ff795b91761592f0bb06d92e85c5f2083",
+  "pdfBlob": "7b8cc3a3c7bd234bfdb285b1451b5a1e027330c6",
+  "reachableObjectCount": 1097,
+  "pdfPathReachable": false,
+  "pdfBlobReachable": false,
+  "recoveryBundle": "/tmp/logo-before-pdf-exclusion.bundle"
+}

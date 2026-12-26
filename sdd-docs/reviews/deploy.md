@@ -1,6 +1,6 @@
 # Pages delivery review
 
-Review type: same-agent source review and finite tests. Gate: LOGO-DEPLOY-001.
+Review type: same-agent source review and finite tests. Current gate: LOGO-DEPLOY-002.
 
 DEP-001: The authenticated account is brteja1. Logo does not exist at the initial check.
 Repository creation and remote commit verification are pending.
@@ -33,3 +33,14 @@ including docs/AIM-313.pdf and SDD history. No repository or remote was created.
 The user was asked to approve public delivery or choose a private repository.
 Do not retry public creation before the user answers. Account plan information
 was unavailable, so private Pages availability is not established.
+
+## Public visibility approved and PDF excluded
+
+The user then explicitly requested a publicly visible repository and excluded
+the PDF. Gate LOGO-DEPLOY-002 validates DEP-006. The public repository is now
+https://github.com/brteja1/Logo. The unpublished history was filtered before push.
+The PDF path and original PDF blob are absent from all objects reachable from main.
+The recovery bundle is outside the repository under /tmp and is not pushed.
+The README and current specification link to the MIT source page.
+Evidence: ../formal-reasoning/logo/deploy/evidence/pdf-exclusion.json.
+Remote tests, push verification, and publication remain pending.
