@@ -1,0 +1,25 @@
+{
+  "id": "LOGO-DEFAULT-TREE-VALIDATION",
+  "kind": "outcome",
+  "stage": "sdd-validate-spec",
+  "artifact": "sdd-docs/requirements/default-tree.md",
+  "summary": "Use the confirmed recursive tree as the initial program; retain existing language rules.",
+  "suppliedRequirements": [
+    "DFT-001",
+    "DFT-002",
+    "DFT-003"
+  ],
+  "assumedRequirements": [],
+  "inputs": [
+    "sdd-docs/requirements/default-tree.md",
+    "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json",
+    "sdd-docs/formal-reasoning/logo/default-tree/consistency.md"
+  ],
+  "dependsOn": [
+    "LOGO-DEFAULT-TREE-REQ"
+  ],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [],
+  "next": "Refresh affected evidence if the initial program or runtime changes."
+}

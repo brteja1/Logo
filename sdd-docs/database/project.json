@@ -167,6 +167,14 @@
         "PLAN.md": "14f0a2e972cadfd467ab965368726eefa86266489cf356374b367f3e9cb42667",
         "README.md": "fa4fc32cfac990987673d922fb41d28cace55c5afa4b80383329c55763f0a9ce"
       }
+    },
+    {
+      "change": "LOGO-DEFAULT-TREE-CHANGE",
+      "files": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "2548a374720c057bdc9ddcf43f068a2c98f3f9342705ac474dc6a4220f5ae3fe",
+        "README.md": "53f600a18ebcf1d38548c3049da3f635cdc5a3b6ff36dd95628ed3c20ece3b21"
+      }
     }
   ],
   "includes": [
@@ -204,6 +212,14 @@
     "LOGO-CORE-REQ",
     "LOGO-CORE-REVIEW",
     "LOGO-CORE-TEST",
+    "LOGO-DEPLOY-CHANGE",
+    "LOGO-DEPLOY-DESIGN",
+    "LOGO-DEPLOY-IMPL",
+    "LOGO-DEPLOY-PLAN",
+    "LOGO-DEPLOY-REQ",
+    "LOGO-DEPLOY-REVIEW",
+    "LOGO-DEPLOY-TEST",
+    "LOGO-DEPLOY-VALIDATION",
     "LOGO-DOC-PATHS-001",
     "LOGO-EDITOR-HINT-CHANGE",
     "LOGO-EDITOR-HINT-IMPL",
@@ -18260,6 +18276,412 @@
         "DEP-004",
         "DEP-005",
         "DEP-006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/default-tree.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "PLAN.md": "2548a374720c057bdc9ddcf43f068a2c98f3f9342705ac474dc6a4220f5ae3fe",
+        "README.md": "53f600a18ebcf1d38548c3049da3f635cdc5a3b6ff36dd95628ed3c20ece3b21",
+        "dist/index.html": "a8dcdf3add9bc4ca37f5078a733460c75775e5f1e13fb79ccd82acc4c1362755",
+        "index.html": "a8dcdf3add9bc4ca37f5078a733460c75775e5f1e13fb79ccd82acc4c1362755",
+        "sdd-docs/changes/default-tree.md": "abfab34d22bb805818aa029fffc54b197d6cda39def0d6010f12048d066f9037",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/input-hashes.json": "6137e906368d9bf7a56b0cd5e9e2e8eab4879af058b1a862923f976b43b02ee9",
+        "sdd-docs/requirements/default-tree.md": "8e7fa2add91f7634636dea78d33a24d83e4bc3792edde72178cea40b92ff9c73"
+      },
+      "gaps": [],
+      "id": "LOGO-DEFAULT-TREE-CHANGE",
+      "inputs": [
+        "index.html",
+        "dist/index.html",
+        "README.md",
+        "PLAN.md",
+        "sdd-docs/requirements/default-tree.md",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/input-hashes.json"
+      ],
+      "kind": "change",
+      "next": "Retain local changes; refresh affected checks before future publication.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Replace the startup program with the selected recursive tree; retain integer semantics.",
+      "suppliedRequirements": [
+        "DFT-001",
+        "DFT-002",
+        "DFT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/default-tree.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json": "da3568177c060cf1a6793c35e35e6a0b43284f357992266fdbdd06d9fd4e4dc4",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md": "48736b306add9462d45113161477e36e149f759375530340c0f17389a8c13bd9",
+        "sdd-docs/requirements/default-tree.md": "8e7fa2add91f7634636dea78d33a24d83e4bc3792edde72178cea40b92ff9c73"
+      },
+      "gaps": [],
+      "id": "LOGO-DEFAULT-TREE-REQ",
+      "inputs": [
+        "sdd-docs/requirements/default-tree.md",
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md"
+      ],
+      "kind": "requirement",
+      "next": "Refresh affected evidence if the initial program or runtime changes.",
+      "revision": 1,
+      "stage": "sdd-specify",
+      "status": "complete",
+      "summary": "Use the confirmed recursive tree as the initial program; retain existing language rules.",
+      "suppliedRequirements": [
+        "DFT-001",
+        "DFT-002",
+        "DFT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/default-tree.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEFAULT-TREE-REQ": 1
+      },
+      "dependsOn": [
+        "LOGO-DEFAULT-TREE-REQ"
+      ],
+      "fingerprints": {
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json": "da3568177c060cf1a6793c35e35e6a0b43284f357992266fdbdd06d9fd4e4dc4",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md": "48736b306add9462d45113161477e36e149f759375530340c0f17389a8c13bd9",
+        "sdd-docs/requirements/default-tree.md": "8e7fa2add91f7634636dea78d33a24d83e4bc3792edde72178cea40b92ff9c73"
+      },
+      "gaps": [],
+      "id": "LOGO-DEFAULT-TREE-VALIDATION",
+      "inputs": [
+        "sdd-docs/requirements/default-tree.md",
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md"
+      ],
+      "kind": "outcome",
+      "next": "Refresh affected evidence if the initial program or runtime changes.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Use the confirmed recursive tree as the initial program; retain existing language rules.",
+      "suppliedRequirements": [
+        "DFT-001",
+        "DFT-002",
+        "DFT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/default-tree.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEFAULT-TREE-VALIDATION": 1
+      },
+      "dependsOn": [
+        "LOGO-DEFAULT-TREE-VALIDATION"
+      ],
+      "fingerprints": {
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json": "da3568177c060cf1a6793c35e35e6a0b43284f357992266fdbdd06d9fd4e4dc4",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md": "48736b306add9462d45113161477e36e149f759375530340c0f17389a8c13bd9",
+        "sdd-docs/plans/default-tree.md": "338b73e4f30af8cf5898774e227a31de14e80298c6fc6cd37822edbdc0b8e41f",
+        "sdd-docs/requirements/default-tree.md": "8e7fa2add91f7634636dea78d33a24d83e4bc3792edde72178cea40b92ff9c73"
+      },
+      "gaps": [],
+      "id": "LOGO-DEFAULT-TREE-PLAN",
+      "inputs": [
+        "sdd-docs/requirements/default-tree.md",
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md"
+      ],
+      "kind": "outcome",
+      "next": "Refresh affected evidence if the initial program or runtime changes.",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Use the confirmed recursive tree as the initial program; retain existing language rules.",
+      "suppliedRequirements": [
+        "DFT-001",
+        "DFT-002",
+        "DFT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/default-tree.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEFAULT-TREE-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-DEFAULT-TREE-PLAN"
+      ],
+      "fingerprints": {
+        "PLAN.md": "2548a374720c057bdc9ddcf43f068a2c98f3f9342705ac474dc6a4220f5ae3fe",
+        "README.md": "53f600a18ebcf1d38548c3049da3f635cdc5a3b6ff36dd95628ed3c20ece3b21",
+        "dist/index.html": "a8dcdf3add9bc4ca37f5078a733460c75775e5f1e13fb79ccd82acc4c1362755",
+        "index.html": "a8dcdf3add9bc4ca37f5078a733460c75775e5f1e13fb79ccd82acc4c1362755",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json": "da3568177c060cf1a6793c35e35e6a0b43284f357992266fdbdd06d9fd4e4dc4",
+        "sdd-docs/formal-reasoning/logo/default-tree/browser-check.mjs": "4cbc4a3246ea30284c534a99328844f6303d5f8dd92545c7e3fc6061dee7da21",
+        "sdd-docs/formal-reasoning/logo/default-tree/check-program.mjs": "8b1962865f5515e26c24197aa353f2b7329dfa4437df09d84a4eb4ecee1942ab",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md": "48736b306add9462d45113161477e36e149f759375530340c0f17389a8c13bd9",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/automated.txt": "a00540704c4f25f117643955f14f96e7de850b3744a68ec56092d6dc58d20cd8",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/browser-check.json": "232debbac41554b2cc1761a8c1ea0b51e22cdc9b1a343a1d1421dfc0b2358080",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/input-hashes.json": "6137e906368d9bf7a56b0cd5e9e2e8eab4879af058b1a862923f976b43b02ee9",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/program-check.json": "6d90a61551bcf849a7124d554feba1ec2f80534b63169b45ec997bc64d9c0e44",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/summary.json": "dfdbbdac2a09a95f8b01add3c28fb227f5aff49d97ded61fde2710014fa82ace",
+        "sdd-docs/implementation/default-tree.md": "dabc9e61ae953770107ff498b1a16f18955dafd5f6cf75da3b046813173d6344",
+        "sdd-docs/requirements/default-tree.md": "8e7fa2add91f7634636dea78d33a24d83e4bc3792edde72178cea40b92ff9c73",
+        "src/app.js": "6fb3407bfd3473a4246ba67de9eb9752b8edcddf2b6a8ce82e6335e38f6696d9",
+        "src/logo.js": "ee4673e55c17716f9fdf051b4a42d5856090b6cd24a9270126cbfd9d1def01d3",
+        "src/session.js": "0b929aefe44770d15174ff3b437b0b763bb83a026f671b77cdd4daeeeffe75ea"
+      },
+      "gaps": [],
+      "id": "LOGO-DEFAULT-TREE-IMPL",
+      "inputs": [
+        "sdd-docs/requirements/default-tree.md",
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md",
+        "index.html",
+        "dist/index.html",
+        "README.md",
+        "PLAN.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/session.js",
+        "scripts/build.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/check-program.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/input-hashes.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/program-check.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/browser-check.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/automated.txt",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/build.txt",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/summary.json"
+      ],
+      "kind": "outcome",
+      "next": "Refresh affected evidence if the initial program or runtime changes.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Use the confirmed recursive tree as the initial program; retain existing language rules.",
+      "suppliedRequirements": [
+        "DFT-001",
+        "DFT-002",
+        "DFT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/default-tree.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEFAULT-TREE-IMPL": 1
+      },
+      "dependsOn": [
+        "LOGO-DEFAULT-TREE-IMPL"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "PLAN.md": "2548a374720c057bdc9ddcf43f068a2c98f3f9342705ac474dc6a4220f5ae3fe",
+        "README.md": "53f600a18ebcf1d38548c3049da3f635cdc5a3b6ff36dd95628ed3c20ece3b21",
+        "dist/index.html": "a8dcdf3add9bc4ca37f5078a733460c75775e5f1e13fb79ccd82acc4c1362755",
+        "index.html": "a8dcdf3add9bc4ca37f5078a733460c75775e5f1e13fb79ccd82acc4c1362755",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json": "da3568177c060cf1a6793c35e35e6a0b43284f357992266fdbdd06d9fd4e4dc4",
+        "sdd-docs/formal-reasoning/logo/default-tree/browser-check.mjs": "4cbc4a3246ea30284c534a99328844f6303d5f8dd92545c7e3fc6061dee7da21",
+        "sdd-docs/formal-reasoning/logo/default-tree/check-program.mjs": "8b1962865f5515e26c24197aa353f2b7329dfa4437df09d84a4eb4ecee1942ab",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md": "48736b306add9462d45113161477e36e149f759375530340c0f17389a8c13bd9",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/automated.txt": "a00540704c4f25f117643955f14f96e7de850b3744a68ec56092d6dc58d20cd8",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/browser-check.json": "232debbac41554b2cc1761a8c1ea0b51e22cdc9b1a343a1d1421dfc0b2358080",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/input-hashes.json": "6137e906368d9bf7a56b0cd5e9e2e8eab4879af058b1a862923f976b43b02ee9",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/program-check.json": "6d90a61551bcf849a7124d554feba1ec2f80534b63169b45ec997bc64d9c0e44",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/summary.json": "dfdbbdac2a09a95f8b01add3c28fb227f5aff49d97ded61fde2710014fa82ace",
+        "sdd-docs/requirements/default-tree.md": "8e7fa2add91f7634636dea78d33a24d83e4bc3792edde72178cea40b92ff9c73",
+        "sdd-docs/tests/default-tree.md": "1714b3d78dd5d821bba040a75c1ee37f59149fd95795e1707d573526a68300fb",
+        "src/app.js": "6fb3407bfd3473a4246ba67de9eb9752b8edcddf2b6a8ce82e6335e38f6696d9",
+        "src/logo.js": "ee4673e55c17716f9fdf051b4a42d5856090b6cd24a9270126cbfd9d1def01d3",
+        "src/session.js": "0b929aefe44770d15174ff3b437b0b763bb83a026f671b77cdd4daeeeffe75ea"
+      },
+      "gaps": [],
+      "id": "LOGO-DEFAULT-TREE-TEST",
+      "inputs": [
+        "sdd-docs/requirements/default-tree.md",
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md",
+        "index.html",
+        "dist/index.html",
+        "README.md",
+        "PLAN.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/session.js",
+        "scripts/build.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/check-program.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/input-hashes.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/program-check.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/browser-check.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/automated.txt",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/build.txt",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/summary.json"
+      ],
+      "kind": "test",
+      "next": "Refresh affected evidence if the initial program or runtime changes.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Use the confirmed recursive tree as the initial program; retain existing language rules.",
+      "suppliedRequirements": [
+        "DFT-001",
+        "DFT-002",
+        "DFT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/default-tree.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEFAULT-TREE-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-DEFAULT-TREE-TEST"
+      ],
+      "evidenceKind": "review",
+      "fingerprints": {
+        "PLAN.md": "2548a374720c057bdc9ddcf43f068a2c98f3f9342705ac474dc6a4220f5ae3fe",
+        "README.md": "53f600a18ebcf1d38548c3049da3f635cdc5a3b6ff36dd95628ed3c20ece3b21",
+        "dist/index.html": "a8dcdf3add9bc4ca37f5078a733460c75775e5f1e13fb79ccd82acc4c1362755",
+        "index.html": "a8dcdf3add9bc4ca37f5078a733460c75775e5f1e13fb79ccd82acc4c1362755",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json": "da3568177c060cf1a6793c35e35e6a0b43284f357992266fdbdd06d9fd4e4dc4",
+        "sdd-docs/formal-reasoning/logo/default-tree/browser-check.mjs": "4cbc4a3246ea30284c534a99328844f6303d5f8dd92545c7e3fc6061dee7da21",
+        "sdd-docs/formal-reasoning/logo/default-tree/check-program.mjs": "8b1962865f5515e26c24197aa353f2b7329dfa4437df09d84a4eb4ecee1942ab",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md": "48736b306add9462d45113161477e36e149f759375530340c0f17389a8c13bd9",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/automated.txt": "a00540704c4f25f117643955f14f96e7de850b3744a68ec56092d6dc58d20cd8",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/browser-check.json": "232debbac41554b2cc1761a8c1ea0b51e22cdc9b1a343a1d1421dfc0b2358080",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/input-hashes.json": "6137e906368d9bf7a56b0cd5e9e2e8eab4879af058b1a862923f976b43b02ee9",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/program-check.json": "6d90a61551bcf849a7124d554feba1ec2f80534b63169b45ec997bc64d9c0e44",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/summary.json": "dfdbbdac2a09a95f8b01add3c28fb227f5aff49d97ded61fde2710014fa82ace",
+        "sdd-docs/requirements/default-tree.md": "8e7fa2add91f7634636dea78d33a24d83e4bc3792edde72178cea40b92ff9c73",
+        "sdd-docs/reviews/default-tree.md": "7aa59998b260d28d32d148ae7584f9c09cc909c0c2773584702f2ed8b3217af8",
+        "src/app.js": "6fb3407bfd3473a4246ba67de9eb9752b8edcddf2b6a8ce82e6335e38f6696d9",
+        "src/logo.js": "ee4673e55c17716f9fdf051b4a42d5856090b6cd24a9270126cbfd9d1def01d3",
+        "src/session.js": "0b929aefe44770d15174ff3b437b0b763bb83a026f671b77cdd4daeeeffe75ea"
+      },
+      "gaps": [],
+      "id": "LOGO-DEFAULT-TREE-REVIEW",
+      "inputs": [
+        "sdd-docs/requirements/default-tree.md",
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md",
+        "index.html",
+        "dist/index.html",
+        "README.md",
+        "PLAN.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/session.js",
+        "scripts/build.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/check-program.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/input-hashes.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/program-check.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/browser-check.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/automated.txt",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/build.txt",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/summary.json"
+      ],
+      "kind": "outcome",
+      "next": "Refresh affected evidence if the initial program or runtime changes.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Use the confirmed recursive tree as the initial program; retain existing language rules.",
+      "suppliedRequirements": [
+        "DFT-001",
+        "DFT-002",
+        "DFT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/default-tree.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-DEFAULT-TREE-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-DEFAULT-TREE-REVIEW"
+      ],
+      "fingerprints": {
+        "PLAN.md": "2548a374720c057bdc9ddcf43f068a2c98f3f9342705ac474dc6a4220f5ae3fe",
+        "README.md": "53f600a18ebcf1d38548c3049da3f635cdc5a3b6ff36dd95628ed3c20ece3b21",
+        "dist/index.html": "a8dcdf3add9bc4ca37f5078a733460c75775e5f1e13fb79ccd82acc4c1362755",
+        "index.html": "a8dcdf3add9bc4ca37f5078a733460c75775e5f1e13fb79ccd82acc4c1362755",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json": "da3568177c060cf1a6793c35e35e6a0b43284f357992266fdbdd06d9fd4e4dc4",
+        "sdd-docs/changes/default-tree.md": "abfab34d22bb805818aa029fffc54b197d6cda39def0d6010f12048d066f9037",
+        "sdd-docs/formal-reasoning/logo/default-tree/browser-check.mjs": "4cbc4a3246ea30284c534a99328844f6303d5f8dd92545c7e3fc6061dee7da21",
+        "sdd-docs/formal-reasoning/logo/default-tree/check-program.mjs": "8b1962865f5515e26c24197aa353f2b7329dfa4437df09d84a4eb4ecee1942ab",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md": "48736b306add9462d45113161477e36e149f759375530340c0f17389a8c13bd9",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/automated.txt": "a00540704c4f25f117643955f14f96e7de850b3744a68ec56092d6dc58d20cd8",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/browser-check.json": "232debbac41554b2cc1761a8c1ea0b51e22cdc9b1a343a1d1421dfc0b2358080",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/input-hashes.json": "6137e906368d9bf7a56b0cd5e9e2e8eab4879af058b1a862923f976b43b02ee9",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/program-check.json": "6d90a61551bcf849a7124d554feba1ec2f80534b63169b45ec997bc64d9c0e44",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/summary.json": "dfdbbdac2a09a95f8b01add3c28fb227f5aff49d97ded61fde2710014fa82ace",
+        "sdd-docs/requirements/default-tree.md": "8e7fa2add91f7634636dea78d33a24d83e4bc3792edde72178cea40b92ff9c73",
+        "src/app.js": "6fb3407bfd3473a4246ba67de9eb9752b8edcddf2b6a8ce82e6335e38f6696d9",
+        "src/logo.js": "ee4673e55c17716f9fdf051b4a42d5856090b6cd24a9270126cbfd9d1def01d3",
+        "src/session.js": "0b929aefe44770d15174ff3b437b0b763bb83a026f671b77cdd4daeeeffe75ea"
+      },
+      "gaps": [],
+      "id": "LOGO-DEFAULT-TREE-CHANGE",
+      "inputs": [
+        "sdd-docs/requirements/default-tree.md",
+        "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/consistency.md",
+        "index.html",
+        "dist/index.html",
+        "README.md",
+        "PLAN.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/session.js",
+        "scripts/build.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/check-program.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/input-hashes.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/program-check.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/browser-check.json",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/automated.txt",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/build.txt",
+        "sdd-docs/formal-reasoning/logo/default-tree/evidence/summary.json"
+      ],
+      "kind": "change",
+      "next": "Refresh affected evidence if the initial program or runtime changes.",
+      "revision": 2,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Use the confirmed recursive tree as the initial program; retain existing language rules.",
+      "suppliedRequirements": [
+        "DFT-001",
+        "DFT-002",
+        "DFT-003"
       ]
     }
   ],

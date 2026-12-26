@@ -1,5 +1,13 @@
 # Logo task plan
 
+## Recursive tree default, 2026-12-26
+
+Gate LOGO-DEFAULT-TREE-001 validates DFT-001–003. The selected initial program
+uses the confirmed /3 correction, retraces integer forward distances, and starts
+at (0, -100) to fit the display. Read sdd-docs/plans/default-tree.md and
+sdd-docs/reviews/default-tree.md. Linux checks pass. The change remains local;
+no commit or publication was requested. Existing deployment evidence predates it.
+
 ## Pages delivery, 2026-12-26
 
 The user authorized a new Logo repository, a commit, push, and Pages deployment.

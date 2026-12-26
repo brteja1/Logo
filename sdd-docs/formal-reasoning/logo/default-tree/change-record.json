@@ -1,0 +1,41 @@
+{
+  "id": "LOGO-DEFAULT-TREE-CHANGE",
+  "kind": "change",
+  "stage": "sdd-maintain",
+  "artifact": "sdd-docs/changes/default-tree.md",
+  "summary": "Use the confirmed recursive tree as the initial program; retain existing language rules.",
+  "suppliedRequirements": [
+    "DFT-001",
+    "DFT-002",
+    "DFT-003"
+  ],
+  "assumedRequirements": [],
+  "inputs": [
+    "sdd-docs/requirements/default-tree.md",
+    "sdd-docs/changes/LOGO-DEFAULT-TREE-001-consistency.json",
+    "sdd-docs/formal-reasoning/logo/default-tree/consistency.md",
+    "index.html",
+    "dist/index.html",
+    "README.md",
+    "PLAN.md",
+    "src/logo.js",
+    "src/app.js",
+    "src/session.js",
+    "scripts/build.mjs",
+    "sdd-docs/formal-reasoning/logo/default-tree/check-program.mjs",
+    "sdd-docs/formal-reasoning/logo/default-tree/browser-check.mjs",
+    "sdd-docs/formal-reasoning/logo/default-tree/evidence/input-hashes.json",
+    "sdd-docs/formal-reasoning/logo/default-tree/evidence/program-check.json",
+    "sdd-docs/formal-reasoning/logo/default-tree/evidence/browser-check.json",
+    "sdd-docs/formal-reasoning/logo/default-tree/evidence/automated.txt",
+    "sdd-docs/formal-reasoning/logo/default-tree/evidence/build.txt",
+    "sdd-docs/formal-reasoning/logo/default-tree/evidence/summary.json"
+  ],
+  "dependsOn": [
+    "LOGO-DEFAULT-TREE-REVIEW"
+  ],
+  "dependencyComplete": false,
+  "status": "complete",
+  "gaps": [],
+  "next": "Refresh affected evidence if the initial program or runtime changes."
+}

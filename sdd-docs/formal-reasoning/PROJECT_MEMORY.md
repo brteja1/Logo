@@ -1,5 +1,15 @@
 # Task navigation
 
+## Recursive tree startup source
+
+Gate LOGO-DEFAULT-TREE-001 validates DFT-001–003. Read logo/default-tree/README.md
+and sdd-docs/reviews/default-tree.md before changing the initial program.
+The user confirmed /3 and a working return-distance correction. The tree starts
+at (0, -100); Run completes with the turtle at that base. Linux checks pass.
+No interpreter rule changes. Existing deployment evidence predates this local
+source change. No commit or publication was requested. Refresh source, build,
+direct-execution and browser evidence when the program or runtime changes.
+
 ## Pages delivery, 2026-12-26
 
 The current request authorizes repository creation, commit, push, and publication.

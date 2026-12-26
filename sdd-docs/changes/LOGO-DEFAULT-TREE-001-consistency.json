@@ -1,0 +1,14 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/default-tree.md": "8e7fa2add91f7634636dea78d33a24d83e4bc3792edde72178cea40b92ff9c73"
+  },
+  "method": "Complete startup-contract review and execution of the exact selected source against retained language requirements; no language semantics change.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/default-tree/consistency.md",
+    "sdd-docs/formal-reasoning/logo/default-tree/check-program.mjs",
+    "sdd-docs/formal-reasoning/logo/default-tree/evidence/program-check.json"
+  ],
+  "blockingGaps": []
+}

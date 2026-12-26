@@ -1,5 +1,8 @@
 # SDD records
 
+- [Default recursive tree](requirements/default-tree.md), [plan](plans/default-tree.md),
+  [review](reviews/default-tree.md), and [evidence](formal-reasoning/logo/default-tree/README.md).
+
 - [Pages requirements](requirements/deploy.md), [design](architecture/deploy.md),
   [plan](plans/deploy.md), and [review](reviews/deploy.md): repository and site delivery.
   Detailed checks are in [the evidence index](formal-reasoning/logo/deploy/README.md).

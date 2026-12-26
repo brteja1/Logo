@@ -47,8 +47,10 @@ for actual results and acceptance limits.
 
 ## Your first drawing
 
-When you open the page, a starter program is already loaded.
+When you open the page, a recursive tree program is already loaded.
 Click the **Run** button in the top-right corner to draw it, or type commands directly at the `?` prompt at the bottom.
+The tree starts below the center to fit the canvas. It retraces each forward
+distance on return because this Logo subset uses integer division.
 
 Try defining a procedure and drawing a square:
 

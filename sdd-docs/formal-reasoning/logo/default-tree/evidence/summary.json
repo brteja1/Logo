@@ -1,0 +1,12 @@
+{
+  "result": "pass",
+  "automatedTests": 66,
+  "automatedFailures": 0,
+  "build": "pass",
+  "approvedSourceMatchesSourceAndBuild": true,
+  "allNineAssetsMatchSource": true,
+  "runtimeCodeChanged": false,
+  "browserRun": "pass",
+  "publication": "not requested; local change only",
+  "node": "v22.22.1"
+}
