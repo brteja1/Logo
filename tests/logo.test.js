@@ -1,11 +1,68 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { compile, execute, createState } from '../src/logo.js';
 function run(source) {
   const state = createState(), events = [];
   for (const _ of execute(compile(source), state, event => events.push(event))) { /* exhaust */ }
   return { state, events };
 }
+test('REPCOUNT and # follow the innermost active loop through calls and RUN', () => {
+  const { events } = run(`TO CURRENTCOUNT
+OUTPUT REPCOUNT
+END
+TO EXITLOOP
+REPEAT 3 [STOP]
+END
+PRINT #
+REPEAT 0 [PRINT "SKIPPED]
+REPEAT 2 [
+  REPEAT 2 [PRINT CURRENTCOUNT]
+  EXITLOOP
+  PRINT RUN [#]
+]
+PRINT REPCOUNT`);
+  assert.equal(events.map(event => event.text).join(''), '-1\n1\n2\n1\n1\n2\n2\n-1\n');
+});
+
+test('LABEL draws at the current position with a retained height and no transcript', () => {
+  const state = createState(), events = [];
+  const step = source => [...execute(compile(source), state, event => events.push(event))];
+  step('PU HT SETXY -20 30 SETHEADING 90 LABEL "FIRST');
+  step('SETLABELHEIGHT 28 LABEL [MIXED [NESTED]]');
+  for (const invalid of ['0', '-2', '1.5', '[10]', '2147483648']) {
+    assert.throws(() => step('SETLABELHEIGHT ' + invalid), /positive integer/);
+  }
+  step('MAKE "S SNAP');
+  assert.throws(() => step('LABEL LIST "DRAW :S'), /cannot print a snapshot/);
+  step('WC LABEL "SECOND CS LABEL "THIRD');
+  assert.deepEqual(events.filter(event => event.type !== 'clear'), [
+    { type: 'label', at: [-20, 30], height: 15, text: 'FIRST' },
+    { type: 'label', at: [-20, 30], height: 28, text: 'MIXED [NESTED]' },
+    { type: 'label', at: [-20, 30], height: 28, text: 'SECOND' },
+    { type: 'label', at: [0, 0], height: 28, text: 'THIRD' }
+  ]);
+  assert.deepEqual([state.x, state.y, state.heading, state.penDown, state.visible], [0, 0, 0, false, false]);
+});
+
+test('snapshots preserve label geometry, clipping and removal with line marks', () => {
+  const { events, state } = run(`PU SETXY 190 20 NEWSNAP
+LABEL "EDGE PD FD 10 PU MAKE "S SNAP
+SETXY -50 -30 SETLABELHEIGHT 25 DISPLAY :S WIPE :S`);
+  assert.deepEqual(events[2], { type: 'label', at: [-50, -30], text: 'EDGE',
+    height: 15, clip: [-440, -250, -40, 150] });
+  assert.deepEqual(events[3], { type: 'line', from: [-50, -30], to: [-50, -20] });
+  assert.deepEqual(events[4], { type: 'remove-marks', marks: events.slice(0, 4) });
+  assert.deepEqual([state.x, state.y], [-50, -20]);
+});
+
+test('both Berkeley example files finish within the bounded display', () => {
+  for (const [file, count] of [['numbered-ring.logo', 12], ['label-spiral.logo', 40]]) {
+    const source = readFileSync(new URL('../examples/' + file, import.meta.url), 'utf8');
+    const { events } = run('NOWRAP\n' + source);
+    assert.equal(events.filter(event => event.type === 'label').length, count);
+  }
+});
 const near = (a, b) => assert.ok(Math.abs(a - b) < 1e-8, `${a} differs from ${b}`);
 test('all movement aliases have matching effects', () => {
   for (const [a, b] of [['FD', 'FORWARD'], ['BK', 'BACK'], ['BACKWARD', 'BACK'], ['RT', 'RIGHT'], ['LT', 'LEFT']]) {

@@ -27936,6 +27936,273 @@
         "PED-001",
         "PED-002"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/logo.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-BERKELEY-EXTENSIONS-002.json": "df5cf3ba6da68f2c6aa332e28871cd315babd798b577c7eab615109b8ef5996f",
+        "sdd-docs/requirements/logo.md": "a5736808bf10586ddeaa9cf2751a457069071e0af3c201328119f62512b11e38"
+      },
+      "gaps": [],
+      "id": "LOGO-BERKELEY-EXTENSIONS-002-SPEC",
+      "inputs": [
+        "sdd-docs/database/requirement-gates/LOGO-BERKELEY-EXTENSIONS-002.json"
+      ],
+      "kind": "requirement",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-req",
+      "status": "complete",
+      "summary": "Specify the approved repeat count, label operations, drawing rules, and examples.",
+      "suppliedRequirements": [
+        "BER-001",
+        "BER-002",
+        "BER-003",
+        "BER-004",
+        "BER-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/berkeley-extensions/example-review.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-BERKELEY-EXTENSIONS-002-SPEC": 1
+      },
+      "dependsOn": [
+        "LOGO-BERKELEY-EXTENSIONS-002-SPEC"
+      ],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-BERKELEY-EXTENSIONS-002.json": "df5cf3ba6da68f2c6aa332e28871cd315babd798b577c7eab615109b8ef5996f",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/contract.md": "0bd9431fa5f2da302d8c455376aee38b1557876b5e5ab4fe20fd47939a5e428f",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/example-review.md": "c41ee919f134dbe630b7a46208850cea073cb2890155f22f0ab07a1a3aa662c7",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/validation-002.json": "96019ddec37a875882b350013099d4d4cea4f567cc558514915e7b1420841447",
+        "sdd-docs/requirements/logo.md": "a5736808bf10586ddeaa9cf2751a457069071e0af3c201328119f62512b11e38"
+      },
+      "gaps": [],
+      "id": "LOGO-BERKELEY-EXTENSIONS-002-CONTRACT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/database/requirement-gates/LOGO-BERKELEY-EXTENSIONS-002.json",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/contract.md",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/validation-002.json"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Validate the full revision and record the use of Import for example files.",
+      "suppliedRequirements": [
+        "BER-001",
+        "BER-002",
+        "BER-003",
+        "BER-004",
+        "BER-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/berkeley-extensions/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-BERKELEY-EXTENSIONS-002-CONTRACT": 1
+      },
+      "dependsOn": [
+        "LOGO-BERKELEY-EXTENSIONS-002-CONTRACT"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/catalog-lookup.md": "001a93c695bd6013733548e9add2a3aae08042b6664842947b1ed50e12662cfa",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/design.md": "c48e0beb3a6a3c8305d2d6af3bb8d271a7fa726f745405a3e321e6d964299ebb"
+      },
+      "gaps": [],
+      "id": "LOGO-BERKELEY-EXTENSIONS-002-DESIGN",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/catalog-lookup.md"
+      ],
+      "kind": "architecture",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map the repeat count to the active frame and labels to drawing marks.",
+      "suppliedRequirements": [
+        "BER-001",
+        "BER-002",
+        "BER-003",
+        "BER-004",
+        "BER-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/berkeley-extensions/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-BERKELEY-EXTENSIONS-002-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-BERKELEY-EXTENSIONS-002-DESIGN"
+      ],
+      "fingerprints": {
+        "dist/src/app.js": "42ed5cdeeb16bb19a1a7daa5387d7f38ead59db74a677e6659c1f8a126975104",
+        "dist/src/assist.js": "a08215044d9a72c7b094faf4a5b561d982c3f699c3c471e61ef54c83bf7b41cc",
+        "dist/src/logo.js": "7c15a8aa2a97e2aa6b3dc1c156ecb1d7ca1a2e4e8505c6bf1cbfb1a654dad9b2",
+        "examples/README.md": "736b7092a78ce212757dc7ca460fbf6f9c079378209845454059b4e92ef73499",
+        "examples/label-spiral.logo": "c63de29936317cd5ca32837534c289d263e33626576f4f240145fd1bc32b9cc0",
+        "examples/numbered-ring.logo": "fbc9940b867db19a335ae203c90e579cba57a77570897d3f955b77fe38a3b985",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/design.md": "c48e0beb3a6a3c8305d2d6af3bb8d271a7fa726f745405a3e321e6d964299ebb",
+        "src/app.js": "42ed5cdeeb16bb19a1a7daa5387d7f38ead59db74a677e6659c1f8a126975104",
+        "src/assist.js": "a08215044d9a72c7b094faf4a5b561d982c3f699c3c471e61ef54c83bf7b41cc",
+        "src/logo.js": "7c15a8aa2a97e2aa6b3dc1c156ecb1d7ca1a2e4e8505c6bf1cbfb1a654dad9b2"
+      },
+      "gaps": [],
+      "id": "LOGO-BERKELEY-EXTENSIONS-002-IMPL",
+      "inputs": [
+        "src/logo.js",
+        "src/app.js",
+        "src/assist.js",
+        "dist/src/logo.js",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "examples/numbered-ring.logo",
+        "examples/label-spiral.logo",
+        "examples/README.md"
+      ],
+      "kind": "implementation",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Implement the operations in the interpreter and browser. Add the source examples.",
+      "suppliedRequirements": [
+        "BER-001",
+        "BER-002",
+        "BER-003",
+        "BER-004",
+        "BER-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/berkeley-extensions.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-BERKELEY-EXTENSIONS-002-IMPL": 1
+      },
+      "dependsOn": [
+        "LOGO-BERKELEY-EXTENSIONS-002-IMPL"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/.assurance/observability/attempts.jsonl": "db390b82fdc95432b7ec31417aa23aa5ac5cb8f6549e6784c003f8356028ec93",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/.assurance/observability/receipts/264585c795fbc0b02077b08e8b3215f328ad06a6b964a30efc1d2bd153f7f108.json": "264585c795fbc0b02077b08e8b3215f328ad06a6b964a30efc1d2bd153f7f108",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/.assurance/observability/receipts/37b854072fa9a46cca0a93a6ec3bc30b0540a34c671ef40ac108b5c8a890540b.json": "37b854072fa9a46cca0a93a6ec3bc30b0540a34c671ef40ac108b5c8a890540b",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/.assurance/observability/receipts/4f8d216b343973c95bf0fbf23cdac34be48b0f871a7ab75071a02167f359daa1.json": "4f8d216b343973c95bf0fbf23cdac34be48b0f871a7ab75071a02167f359daa1",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/.assurance/observability/receipts/ff051be3f003f26dd1ff4ccf45b71e674dbee941f92b6b17e9746c511daa4ad9.json": "ff051be3f003f26dd1ff4ccf45b71e674dbee941f92b6b17e9746c511daa4ad9",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/browser-check.mjs": "1f80255b55ab4476e3ae87253abd39148d77c353949576204d8aea75638368d8",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/check.sh": "32ee181b4651e3e82f41aecf8762346b5670bbdb890163b15afaa1fe7e4d83b1",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/inputs.sha256": "4e516bcd0aa5e076170e9dc998a9e931a01fc1a13535ccc9b4a8e581f7adcc65",
+        "sdd-docs/reviews/berkeley-extensions.md": "6f9ba1e8d41193c541bd98a4d65c06e1c08e5b7239b16de673201dab7940a287"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-BERKELEY-EXTENSIONS-002-TEST",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/inputs.sha256",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/check.sh",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/.assurance/observability/attempts.jsonl",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/.assurance/observability/receipts/4f8d216b343973c95bf0fbf23cdac34be48b0f871a7ab75071a02167f359daa1.json",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/.assurance/observability/receipts/37b854072fa9a46cca0a93a6ec3bc30b0540a34c671ef40ac108b5c8a890540b.json",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/.assurance/observability/receipts/264585c795fbc0b02077b08e8b3215f328ad06a6b964a30efc1d2bd153f7f108.json",
+        "sdd-docs/formal-reasoning/logo/berkeley-extensions/.assurance/observability/receipts/ff051be3f003f26dd1ff4ccf45b71e674dbee941f92b6b17e9746c511daa4ad9.json"
+      ],
+      "kind": "test",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-verify",
+      "status": "complete",
+      "summary": "Verify the gate, 118 automated tests, static build and Linux Chrome behavior.",
+      "suppliedRequirements": [
+        "BER-001",
+        "BER-002",
+        "BER-003",
+        "BER-004",
+        "BER-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/berkeley-extensions.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-BERKELEY-EXTENSIONS-002-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-BERKELEY-EXTENSIONS-002-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/berkeley-extensions-navigation.html": "369224f8e3a3a9c2decca6549d2659984be1d46f0f78bff00b276b82169bb615",
+        "sdd-docs/reviews/berkeley-extensions.md": "6f9ba1e8d41193c541bd98a4d65c06e1c08e5b7239b16de673201dab7940a287"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-BERKELEY-EXTENSIONS-002-REVIEW",
+      "inputs": [
+        "sdd-docs/berkeley-extensions-navigation.html"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review requirement coverage, the eight attempts, and three navigator attachments.",
+      "suppliedRequirements": [
+        "BER-001",
+        "BER-002",
+        "BER-003",
+        "BER-004",
+        "BER-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/berkeley-extensions.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-BERKELEY-EXTENSIONS-002-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-BERKELEY-EXTENSIONS-002-REVIEW"
+      ],
+      "fingerprints": {
+        "sdd-docs/reviews/berkeley-extensions.md": "6f9ba1e8d41193c541bd98a4d65c06e1c08e5b7239b16de673201dab7940a287"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-BERKELEY-EXTENSIONS-002-CHANGE",
+      "inputs": [],
+      "kind": "change",
+      "next": "Check Windows acceptance when a runtime is available.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the approved extensions and the open Windows acceptance check.",
+      "suppliedRequirements": [
+        "BER-001",
+        "BER-002",
+        "BER-003",
+        "BER-004",
+        "BER-005"
+      ]
     }
   ],
   "schemaVersion": 1

@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 1,
+  "name": "Berkeley Logo extensions",
+  "dependencyGraphComplete": false,
+  "decisions": [],
+  "artifacts": [
+    {
+      "id": "contract",
+      "path": "contract.md",
+      "role": "requirement"
+    },
+    {
+      "id": "examples",
+      "path": "example-review.md",
+      "role": "requirement"
+    },
+    {
+      "id": "design",
+      "path": "design.md",
+      "role": "environment"
+    },
+    {
+      "id": "catalog",
+      "path": "catalog-lookup.md",
+      "role": "environment"
+    },
+    {
+      "id": "runner",
+      "path": "check.sh",
+      "role": "checker"
+    },
+    {
+      "id": "inputs",
+      "path": "inputs.sha256",
+      "role": "environment"
+    },
+    {
+      "id": "chrome",
+      "path": "browser-check.mjs",
+      "role": "checker"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "BER-001",
+      "statement": "Report the iteration of the innermost active REPEAT.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "BER-001",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "The scoped requirement review found compatible state and input rules."
+      }
+    },
+    {
+      "id": "BER-002",
+      "statement": "Draw horizontal text at the turtle position.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "BER-002",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "The scoped requirement review found compatible state and input rules."
+      }
+    },
+    {
+      "id": "BER-003",
+      "statement": "Set the target height of subsequent labels.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "BER-003",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "The scoped requirement review found compatible state and input rules."
+      }
+    },
+    {
+      "id": "BER-004",
+      "statement": "Include label marks in picture operations.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "BER-004",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "The scoped requirement review found compatible state and input rules."
+      }
+    },
+    {
+      "id": "BER-005",
+      "statement": "Provide two runnable example files.",
+      "origin": "derived",
+      "source": "examples",
+      "locator": "BER-005",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "The scoped requirement review found compatible state and input rules."
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "BER",
+      "statement": "Check the approved Berkeley operations and examples.",
+      "requirements": [
+        "BER-001",
+        "BER-002",
+        "BER-003",
+        "BER-004",
+        "BER-005"
+      ],
+      "artifacts": [
+        "contract",
+        "examples",
+        "design",
+        "catalog",
+        "runner",
+        "inputs",
+        "chrome"
+      ],
+      "dependsOn": [],
+      "assumptions": [
+        "Linux with Node, npm, Python, Playwright and Chrome."
+      ],
+      "catalog": [
+        {
+          "id": "urn:csabs:concept/TransitionSystem",
+          "mapping": {
+            "carrier": "Ordered repeat frames, turtle state, label height, drawing marks and source text.",
+            "equality": "Compare report values, position, marks, height and clipping by value.",
+            "operations": "Enter and exit loops, draw labels, set height, and capture, translate or remove drawings.",
+            "assumptions": "The retained Logo input and viewport rules apply.",
+            "scope": "BER-001 to BER-004 and their state transitions.",
+            "limitations": "Executable and review evidence on Linux. Windows acceptance is open."
+          }
+        }
+      ],
+      "evidenceRequired": [
+        "test"
+      ],
+      "checks": [
+        {
+          "id": "gate",
+          "kind": "test",
+          "scope": "Check the revised specification gate.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "gate"
+          ]
+        },
+        {
+          "id": "suite",
+          "kind": "test",
+          "scope": "Run the automated suite on Linux.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "suite"
+          ]
+        },
+        {
+          "id": "build",
+          "kind": "test",
+          "scope": "Build the static application and compare the changed modules.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "build"
+          ]
+        },
+        {
+          "id": "browser",
+          "kind": "test",
+          "scope": "Check label pixels, clipping, reset and both imports in Chrome.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "browser"
+          ]
+        }
+      ]
+    }
+  ]
+}

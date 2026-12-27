@@ -81,3 +81,8 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
   inputs and nested instruction lists. [Completion coverage](reviews/completion-coverage.md)
   covers the overlay and prompt. The [task navigator](parser-consolidation-navigation.html)
   shows both tasks and their check attempts.
+
+- [Berkeley Logo extensions](reviews/berkeley-extensions.md) covers
+  REPCOUNT, LABEL, SETLABELHEIGHT, and the two examples.
+  The [task navigator](berkeley-extensions-navigation.html) shows the
+  specification, design, and check attempts.

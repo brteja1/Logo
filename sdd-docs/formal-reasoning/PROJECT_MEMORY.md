@@ -314,3 +314,12 @@ The overlay uses current primitive names and aliases with syntax hints.
 The prompt uses the parser to complete workspace selectors. See the
 [review](../reviews/completion-coverage.md). Both Tab handlers passed in
 Linux Chrome. Windows acceptance remains open.
+
+## Berkeley Logo extensions
+
+BER-001–005 add REPCOUNT and #, LABEL, SETLABELHEIGHT, and two
+example files. Gate LOGO-BERKELEY-EXTENSIONS-002 passed. See the
+[review](../reviews/berkeley-extensions.md) and
+[task navigator](../berkeley-extensions-navigation.html). The Linux
+suite, static build, and Chrome check passed. Windows acceptance
+remains open.

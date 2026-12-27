@@ -2,7 +2,8 @@ const clockOrigin = performance.now();
 const aliases = {
   FD: 'FORWARD', BK: 'BACK', BACKWARD: 'BACK', RT: 'RIGHT', LT: 'LEFT',
   PU: 'PENUP', PD: 'PENDOWN', CS: 'CLEARSCREEN', WC: 'WIPECLEAN', HT: 'HIDETURTLE', ST: 'SHOWTURTLE', PR: 'PRINT', F: 'FIRST', L: 'LAST', BF: 'BUTFIRST', BL: 'BUTLAST', SE: 'SENTENCE',
-  IFT: 'IFTRUE', IFF: 'IFFALSE', SETT: 'SETTURTLE', DEFAR: 'DEFINEARRAY', PO: 'PRINTOUT', ER: 'ERASE', CO: 'CONTINUE', ED: 'EDIT'
+  IFT: 'IFTRUE', IFF: 'IFFALSE', SETT: 'SETTURTLE', DEFAR: 'DEFINEARRAY', PO: 'PRINTOUT', ER: 'ERASE', CO: 'CONTINUE', ED: 'EDIT',
+  '#': 'REPCOUNT'
 };
 const arity = { FORWARD: 1, BACK: 1, RIGHT: 1, LEFT: 1,
   PENUP: 0, PENDOWN: 0, CLEARSCREEN: 0, WIPECLEAN: 0, STOP: 0, REPEAT: 1, HOME: 0, SETX: 1, SETY: 1, SETXY: 2, SETHEADING: 1,
@@ -11,11 +12,11 @@ const reporters = { COUNT: 1, FIRST: 1, LAST: 1, BUTFIRST: 1, BUTLAST: 1,
   WORD: 2, SENTENCE: 2, LIST: 2, FPUT: 2, LPUT: 2, WORDP: 1, LISTP: 1, EMPTYP: 1, EQUAL: 2,
   SUM: 2, DIFFERENCE: 2, PRODUCT: 2, QUOTIENT: 2, REMAINDER: 2, GREATER: 2, LESS: 2,
   RANDOM: 0, INTEGER: 1, NUMBERP: 1, BOTH: 2, EITHER: 2, NOT: 1, SIN: 1, COS: 1 };
-Object.assign(arity, { PRINT: 1, TYPE: 1, FPRINT: 1 });
+Object.assign(arity, { PRINT: 1, TYPE: 1, FPRINT: 1, LABEL: 1, SETLABELHEIGHT: 1 });
 const variable = new Set(['WORD', 'SENTENCE', 'LIST', 'FPUT', 'LPUT', 'PRINT', 'TYPE', 'SUM', 'PRODUCT']);
 const oneOrMore = new Set(['SUM', 'PRODUCT']);
 Object.assign(arity, { MAKE: 2, LOCAL: 1, OUTPUT: 1, GO: 1, TOPLEVEL: 0, SETTURTLE: 1, WRAP: 0, NOWRAP: 0, DISPLAY: 1, WIPE: 1, NEWSNAP: 0 });
-Object.assign(reporters, { THING: 1, XCOR: 0, YCOR: 0, HEADING: 0, HERE: 0, PENP: 0, SNAP: 0 });
+Object.assign(reporters, { THING: 1, XCOR: 0, YCOR: 0, HEADING: 0, HERE: 0, PENP: 0, SNAP: 0, REPCOUNT: 0 });
 Object.assign(arity, { DEFINEARRAY: 3, STORE: 3 });
 Object.assign(reporters, { GET: 2, ASIZE: 1, CONTENTS: 0, TEXT: 1, BURIED: 0, REQUEST: 0, TYPEIN: 0, CLOCK: 0, DATE: 0, TIME: 0, LEVEL: 0, RUN: 1, ERLIN: 0, ERPRO: 0 });
 Object.assign(arity, { PRINTOUT: 1, ERASE: 1, BURY: 1, POTS: 0, SETASIZE: 1, WAIT: 1, HELLO: 0, GOODBYE: 0, RUN: 1, TRACE: 1, STEP: 1, PAUSE: 0, CONTINUE: 0, DEBUG: 0, ERSET: 1, ERCLR: 0, ERRET: 1, EDIT: 1, ERL: 1, POL: 1, POT: 0 });
@@ -55,12 +56,24 @@ const numericSpelling = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EN]\d+)?$/i;
 const relativeMotion = new Set(['FORWARD', 'BACK', 'RIGHT', 'LEFT']);
 const integerCommands = new Set(['SETX', 'SETY', 'SETXY', 'SETHEADING', 'REPEAT']);
 class Snapshot {
-  constructor(marks, segments, displacement) {
+  constructor(marks, picture, displacement) {
     this.id = Symbol('snapshot');
     this.marks = marks;
-    this.segments = segments;
+    this.picture = picture;
     this.displacement = displacement;
   }
+}
+const viewport = [-200, -200, 200, 200];
+function clipLabel(mark) {
+  if (!mark.clip) return viewport;
+  const [left, bottom, right, top] = mark.clip;
+  const clipped = [Math.max(-200, left), Math.max(-200, bottom),
+    Math.min(200, right), Math.min(200, top)];
+  return clipped[0] < clipped[2] && clipped[1] < clipped[3] ? clipped : null;
+}
+function translateLabel(mark, x, y, clip) {
+  return { ...mark, at: [mark.at[0] + x, mark.at[1] + y],
+    clip: [clip[0] + x, clip[1] + y, clip[2] + x, clip[3] + y] };
 }
 class FloatWord {
   constructor(value, text) {
@@ -743,7 +756,9 @@ function moveTo(state, x, y, emit, sourceLine) {
   }
 }
 export function* execute(program, state = createState(), emit = () => {}) {
-  if (!drawings.has(state)) drawings.set(state, { marks: new Map(), pending: new Set(), origin: [0, 0] });
+  if (!drawings.has(state)) drawings.set(state, {
+    marks: new Map(), pending: new Set(), origin: [0, 0], labelHeight: 15
+  });
   const drawing = drawings.get(state);
   const draw = (event, snapshotId = null) => {
     drawing.marks.set(event, snapshotId);
@@ -751,14 +766,22 @@ export function* execute(program, state = createState(), emit = () => {}) {
     emit(event);
   };
   const capture = () => {
-    const marks = new Set(), segments = [];
+    const marks = new Set(), picture = [];
+    const [x, y] = drawing.origin;
     for (const mark of drawing.pending) {
-      const segment = clipSegment(mark);
-      if (!segment) continue;
+      if (mark.type === 'label') {
+        const clip = clipLabel(mark);
+        if (!clip) continue;
+        picture.push(translateLabel(mark, -x, -y, clip));
+      } else {
+        const segment = clipSegment(mark);
+        if (!segment) continue;
+        const [[fx, fy], [tx, ty]] = segment;
+        picture.push({ type: 'line', from: [fx - x, fy - y], to: [tx - x, ty - y] });
+      }
       marks.add(mark);
-      segments.push(segment.map(point => point.map((value, axis) => value - drawing.origin[axis])));
     }
-    return new Snapshot(marks, segments, [state.x - drawing.origin[0], state.y - drawing.origin[1]]);
+    return new Snapshot(marks, picture, [state.x - x, state.y - y]);
   };
   const frames = [{ body: program.main, pc: 0, inputs: new Map(), kind: 'call', testBox: false }];
   if (!state.globals) Object.defineProperty(state, 'globals', { value: new Map(), writable: true });
@@ -923,6 +946,10 @@ export function* execute(program, state = createState(), emit = () => {}) {
       if (arg.reporter === 'THING') return readBinding(bindingName(values[0], line), line);
       const turtleNumber = n => Number.isInteger(n) && Math.abs(n) <= MAX_INT ? n : formatFloat(n, line);
       switch (arg.reporter) {
+        case 'REPCOUNT': {
+          const repeat = frames.findLast(frame => frame.kind === 'repeat');
+          return repeat ? turtleNumber(repeat.count - repeat.remaining + 1) : -1;
+        }
         case 'RUN': {
           checkExecutionDepth(frames.length + runValueDepth, line);
           const expression = compile(runSource(values[0], line), procedures, 'value');
@@ -1239,7 +1266,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
         if (!Number.isSafeInteger(count) || count < 0) fail('REPEAT count must be a nonnegative safe integer.', line);
         if (count > 0) {
           checkExecutionDepth(frames.length, line);
-          pushBlockFrame({ body: command.body, kind: 'repeat', remaining: count });
+          pushBlockFrame({ body: command.body, kind: 'repeat', count, remaining: count });
         }
       } else if (!own(arity, name)) {
         yield* invoke(name, args, line, false);
@@ -1265,6 +1292,14 @@ export function* execute(program, state = createState(), emit = () => {}) {
       } else if (['PRINT', 'TYPE', 'FPRINT'].includes(name)) {
         if (args.some(containsSnapshot)) fail(`${name} cannot print a snapshot.`, line);
         emit({ type: 'text', text: args.map(value => format(value, name === 'FPRINT')).join(' ') + (name === 'TYPE' ? '' : '\n') });
+      } else if (name === 'LABEL') {
+        if (containsSnapshot(args[0])) fail('LABEL cannot print a snapshot.', line);
+        const text = format(args[0]);
+        if (text) draw({ type: 'label', at: [state.x, state.y], text, height: drawing.labelHeight });
+      } else if (name === 'SETLABELHEIGHT') {
+        const height = parseLogoNumber(args[0]);
+        if (!height || height.isFloat || height.value <= 0) fail('SETLABELHEIGHT needs a positive integer.', line);
+        drawing.labelHeight = height.value;
       } else if (name === 'NEWSNAP') {
         drawing.origin = [state.x, state.y];
         drawing.pending.clear();
@@ -1273,8 +1308,9 @@ export function* execute(program, state = createState(), emit = () => {}) {
         if (!(snapshot instanceof Snapshot)) fail(`${name} needs a snapshot.`, line);
         if (name === 'DISPLAY') {
           const translate = ([x, y]) => [state.x + x, state.y + y];
-          for (const [from, to] of snapshot.segments) {
-            draw({ type: 'line', from: translate(from), to: translate(to) }, snapshot.id);
+          for (const mark of snapshot.picture) {
+            if (mark.type === 'label') draw(translateLabel(mark, state.x, state.y, mark.clip), snapshot.id);
+            else draw({ type: 'line', from: translate(mark.from), to: translate(mark.to) }, snapshot.id);
           }
           [state.x, state.y] = translate(snapshot.displacement);
         } else {
@@ -1285,7 +1321,8 @@ export function* execute(program, state = createState(), emit = () => {}) {
             drawing.pending.delete(mark);
             removed.push(mark);
           }
-          if (removed.length) emit({ type: 'remove-lines', lines: removed });
+          if (removed.some(mark => mark.type === 'label')) emit({ type: 'remove-marks', marks: removed });
+          else if (removed.length) emit({ type: 'remove-lines', lines: removed });
         }
       } else if (name === 'WRAP') setWrap(state, true);
       else if (name === 'NOWRAP') {

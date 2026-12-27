@@ -994,6 +994,40 @@ that motion. Capture only the part of each line inside the display.
 Reset clears drawing, snapshot origin, and bindings. Reject non-snapshot
 inputs to DISPLAY and WIPE before either command changes the drawing.
 
+## Berkeley Logo extensions
+
+Change LOGO-BERKELEY-EXTENSIONS-001. The user approved these three
+operations and examples. See [Berkeley Logo 6.2](https://people.eecs.berkeley.edu/~bh/docs/html/usermanual.html)
+under REPCOUNT, LABEL, and SETLABELHEIGHT. The wxWidgets implementation
+in `graphics.c`, `wxTurtleGraphics.cpp`, and `wxterm.c` gives the drawing
+position, orientation, pen color, and initial height.
+
+- BER-001. REPCOUNT and its alias `#` take no inputs. They report the
+  current iteration of the innermost active REPEAT, starting at 1.
+  Procedure calls and RUN can read the active count. When an inner loop
+  ends, the outer count applies again. With no active loop, report -1.
+  REPEAT with count 0 does not execute its body.
+- BER-002. LABEL takes one word or list. It uses PRINT text formatting
+  without a final newline or transcript output. It draws horizontal text
+  in the pen color, with its lower left at the turtle position. It works
+  with either pen state and keeps the turtle state. A snapshot reference
+  in the input gives an error before the command draws.
+- BER-003. SETLABELHEIGHT takes one positive integer. It sets the target
+  font height, including descenders, in turtle steps for later labels.
+  Reject other inputs before changing the height. The initial height is
+  15. CLEARSCREEN and WIPECLEAN keep the height. Reset restores 15.
+- BER-004. Draw labels in the viewport and clip at its edges. Use a
+  browser monospace font. Include visible label portions in SNAP.
+  DISPLAY keeps their text, height, orientation, and captured clipping.
+  WIPE, NEWSNAP, CLEARSCREEN, and WIPECLEAN apply the snapshot and
+  drawing rules in SNP-001–005 to labels.
+- BER-005. Include two runnable example files and list them with the
+  other example programs. Open them with Import. Show the loop count
+  in one and varying label height in the other.
+
+The base profile remains AIM-313. These extensions use its REPEAT
+control flow and the browser graphics display.
+
 ## Array data
 
 Change LOGO-ARRAYS-001. AIM-313 PDF pages 21–24, chapter 6, refine A74-008.

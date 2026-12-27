@@ -4,6 +4,8 @@
 
 Logo is a browser app for writing Logo programs and drawing with a turtle.
 It implements a subset of the December 1974 MIT Logo manual (AIM-313).
+It also supports the Berkeley Logo extensions `REPCOUNT` (`#`),
+`LABEL`, and `SETLABELHEIGHT`.
 
 **[Open Logo on GitHub Pages](https://brteja1.github.io/Logo/)**
 

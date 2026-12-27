@@ -13,6 +13,8 @@ for each example. Read the printed results in the command pane.
 | [Math and logic](math-and-logic.logo) | Prefix and infix arithmetic, grouping, floating-point numbers, trigonometry, random digits, comparisons, and Boolean logic. | The first line shows 14 and 20. The last line shows a digit from 0 to 9. |
 | [Snapshot stamps](snapshot-stamps.logo) | `NEWSNAP`, `SNAP`, `DISPLAY`, `WIPE`, and `WC`. | Two copies of a triangle form a new picture. The program removes the original and its direct copies, clears the screen, and draws the saved pair again. |
 | [Christmas tree](christmas-tree.logo) | Several drawing procedures with inputs, pen moves, and loops. | The tree has ornaments, a star, and presents. |
+| [Numbered ring](numbered-ring.logo) | The Berkeley Logo alias `#` and the `LABEL` command. | The numbers 1 to 12 form a ring. |
+| [Label spiral](label-spiral.logo) | The Berkeley Logo extensions `REPCOUNT`, `LABEL`, and `SETLABELHEIGHT`. | The text gets larger as the turtle moves out from the center. |
 
 [Debug pause](debug-pause.logo) starts with DEBUG off. Run it once in a
 fresh workspace. The missing variable causes an error and opens the

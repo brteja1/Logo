@@ -15,7 +15,7 @@ let state = createState();
 element('wrap').addEventListener('change', event => { setWrap(state, event.target.checked); render(); });
 const screen = element('screen');
 const ctx = screen.getContext('2d');
-const lines = new Set();
+const marks = new Set();
 let waitTimer;
 let runner = null, generation = 0, busy = false, waitingForInput = false;
 let editorAssistance;
@@ -97,10 +97,35 @@ function render() {
   const scale = size / 400;
   ctx.save();
   ctx.beginPath(); ctx.rect((width-size)/2, (height-size)/2, size, size); ctx.clip();
-  ctx.strokeStyle = '#a9dcb4'; ctx.lineWidth = scale;
-  for (const event of lines) {
-    ctx.beginPath(); ctx.moveTo(width/2 + event.from[0]*scale, height/2 - event.from[1]*scale);
-    ctx.lineTo(width/2 + event.to[0]*scale, height/2 - event.to[1]*scale); ctx.stroke();
+  ctx.fillStyle = ctx.strokeStyle = '#a9dcb4';
+  ctx.lineWidth = scale;
+  const x = value => width / 2 + value * scale;
+  const y = value => height / 2 - value * scale;
+  let fontMetrics;
+  for (const event of marks) {
+    if (event.type === 'line') {
+      ctx.beginPath();
+      ctx.moveTo(x(event.from[0]), y(event.from[1]));
+      ctx.lineTo(x(event.to[0]), y(event.to[1]));
+      ctx.stroke();
+      continue;
+    }
+    ctx.save();
+    if (event.clip) {
+      const [left, bottom, right, top] = event.clip;
+      ctx.beginPath();
+      ctx.rect(x(left), y(top), (right - left) * scale, (top - bottom) * scale);
+      ctx.clip();
+    }
+    ctx.font = '100px monospace';
+    ctx.textBaseline = 'alphabetic';
+    fontMetrics ??= ctx.measureText('Mg');
+    const { fontBoundingBoxAscent: ascent, fontBoundingBoxDescent: descent } = fontMetrics;
+    const fontScale = event.height * scale / (ascent + descent);
+    ctx.translate(x(event.at[0]), y(event.at[1]));
+    ctx.scale(fontScale, fontScale);
+    ctx.fillText(event.text, 0, -descent);
+    ctx.restore();
   }
   if (state.visible) {
     ctx.save(); ctx.translate(width / 2 + state.x * scale, height / 2 - state.y * scale);
@@ -114,12 +139,16 @@ function render() {
 }
 function emit(event) {
   if (event.type === 'text') { transcript(event.text); return; }
-  if (event.type === 'clear') { lines.clear(); return; }
+  if (event.type === 'clear') { marks.clear(); return; }
   if (event.type === 'remove-lines') {
-    for (const line of event.lines) lines.delete(line);
+    for (const line of event.lines) marks.delete(line);
     return;
   }
-  lines.add(event);
+  if (event.type === 'remove-marks') {
+    for (const mark of event.marks) marks.delete(mark);
+    return;
+  }
+  marks.add(event);
 }
 
 function finish(text) {
@@ -267,7 +296,7 @@ element('reset').onclick = () => transaction(async () => {
   clearTimeout(waitTimer);
   generation++; runner?.return(); runner = null; waitingForInput = false;
   saveNotice = null; session.reset(); state = { ...createState(), wrap: state.wrap };
-  lines.clear();
+  marks.clear();
   prompt.value = ''; editor.value = ''; editor.setSelectionRange(0, 0);
   editor.scrollTop = editor.scrollLeft = 0;
   prompt.setSelectionRange(0, 0); prompt.scrollTop = 0;

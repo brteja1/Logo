@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "obligation": "BER",
+  "check": "build",
+  "kind": "test",
+  "scope": "Build the static application and compare the changed modules.",
+  "inputs": {
+    "contract": "42a5a5d22ba8743e6daaaac0cc496eb0d59d1cffae46da41b4a0adeca96bd404",
+    "artifacts": {
+      "catalog": "001a93c695bd6013733548e9add2a3aae08042b6664842947b1ed50e12662cfa",
+      "chrome": "1f80255b55ab4476e3ae87253abd39148d77c353949576204d8aea75638368d8",
+      "contract": "0bd9431fa5f2da302d8c455376aee38b1557876b5e5ab4fe20fd47939a5e428f",
+      "design": "c48e0beb3a6a3c8305d2d6af3bb8d271a7fa726f745405a3e321e6d964299ebb",
+      "examples": "c41ee919f134dbe630b7a46208850cea073cb2890155f22f0ab07a1a3aa662c7",
+      "inputs": "bf60c88ec9ad88b63f52513df1bd726e163d9bac41ca5234d9d9076edda1e291",
+      "runner": "32ee181b4651e3e82f41aecf8762346b5670bbdb890163b15afaa1fe7e4d83b1"
+    },
+    "inventory": [
+      "browser-check.mjs",
+      "catalog-lookup.md",
+      "check.sh",
+      "contract.md",
+      "design.md",
+      "example-review.md",
+      "inputs.sha256",
+      "validation-002.json",
+      "validation.json"
+    ],
+    "unmappedInputs": {
+      "validation-002.json": "96019ddec37a875882b350013099d4d4cea4f567cc558514915e7b1420841447",
+      "validation.json": "0557a0b020e3d9a0652954c4875500be31c2559f15fd8368bafd1a3be485ed46"
+    },
+    "catalog": {
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 0,
+  "output": "\n> build\n> node scripts/build.mjs\n\nBuilt static site in dist/.\n",
+  "checkedAt": "2026-12-27T07:37:31.240277+00:00"
+}

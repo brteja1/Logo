@@ -1,0 +1,13 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "a5736808bf10586ddeaa9cf2751a457069071e0af3c201328119f62512b11e38"
+  },
+  "method": "Agent requirement review with state model and scenario witnesses",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/berkeley-extensions/contract.md",
+    "sdd-docs/formal-reasoning/logo/berkeley-extensions/example-review.md"
+  ],
+  "blockingGaps": []
+}
