@@ -1,0 +1,7 @@
+[
+  {"id":"contract","label":"Review the three interface requirements","skill":"ai/skills/sdd-validate-spec/SKILL.md"},
+  {"id":"design","label":"Map controls to parser and session state","skill":"ai/skills/sdd-design/SKILL.md","requires":["contract"]},
+  {"id":"implementation","label":"Implement the three interface changes","skill":"ai/skills/sdd-implement/SKILL.md","requires":["design"]},
+  {"id":"verification","label":"Verify automated and browser behavior","skill":"ai/skills/sdd-test/SKILL.md","requires":["implementation"]},
+  {"id":"review","label":"Review results and record input hashes","skill":"ai/skills/sdd-review/SKILL.md","requires":["verification"]}
+]

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { highlight } from '../src/highlight.js';
 import { suggestions, newlineEdit, indentEdit, depthAt, tokenAt } from '../src/assist.js';
 import { examples } from '../src/examples.js';
-import { compile, createState, execute } from '../src/logo.js';
+import { compile, createState, execute, promptCompletion } from '../src/logo.js';
 const edit = (source, action) => source.slice(0, action.start) + action.text + source.slice(action.end);
 test('highlight escapes source without turning it into markup', () => {
   const source = '<img src=x onerror="alert(1)"> & \' TO A :N\n REPEAT 4 [FD :N]\nEND';
@@ -42,5 +42,37 @@ test('all six examples compile and finish within NOWRAP bounds', () => {
     const state = createState(); let ticks = 0;
     for (const _ of execute(compile(example.source), state)) assert.ok(++ticks < 5000, example.name);
     assert.ok(Math.abs(state.x) <= 200 && Math.abs(state.y) <= 200, example.name);
+  }
+});
+test('prompt completion uses syntax and preserves source outside the name', () => {
+  const { procedures } = compile('TO WANDER :STEP\nEND');
+  const globals = new Map([['VALUE', 12]]);
+  const complete = (source, caret = source.length) => {
+    const action = promptCompletion(source, caret, procedures, globals);
+    return action && edit(source, action);
+  };
+  const changes = [
+    ['forw 10', 'FORWARD 10', 4],
+    ['FORWZ 10', 'FORWARD 10', 4],
+    ['PRINT COU', 'PRINT COUNT'],
+    ['PRINT (COU', 'PRINT (COUNT'],
+    ['PD\nREPEAT 2 [FO', 'PD\nREPEAT 2 [FORWARD'],
+    ['IF "TRUE TH', 'IF "TRUE THEN'],
+    ['IF "TRUE PRINT 1 EL', 'IF "TRUE PRINT 1 ELSE'],
+    ['PRINT :va', 'PRINT :VALUE'],
+    ['wan', 'WANDER'],
+    ['EDIT WAN', 'EDIT WANDER'],
+    ['PRINT WAN', 'PRINT WANDER'],
+    ['PRINTOUT TI', 'PRINTOUT TITLE'],
+    ['PEN', 'PEN'],
+    ['PRIN', 'PRINT'],
+  ];
+  for (const [source, expected, caret] of changes) {
+    assert.equal(complete(source, caret) ?? source, expected, source);
+  }
+  for (const source of ['COU', 'PRINT FORW', '(FORW', 'PRINT [FO', 'PRINT "FO',
+    'PRINT 1 ! FO', 'PRINT :ST', ':VA', 'FO!', 'FORWARD', 'PRINT CO',
+    'TO WAN', 'EDIT\nWAN', 'IF "TRUE PRINT 1\nEL']) {
+    assert.equal(complete(source), null, source);
   }
 });

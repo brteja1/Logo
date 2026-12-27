@@ -1279,3 +1279,74 @@ motion effect.
 FMO-003: Check fractional literals and evaluated inputs, the shared
 integer domain, and invalid inputs. Check fractional edge crossings
 under WRAP and NOWRAP. Check the browser path on Linux and Windows.
+
+## Editor line numbers, prompt completion and Wrap status
+
+Change LOGO-PROMPT-UI-001 specifies browser interface behavior.
+
+PUI-001: Show a line number for each source row in the editor overlay.
+Start at 1. Count empty rows and a final empty row. Keep the numbers
+aligned during vertical scrolling and visible during horizontal
+scrolling. Keep the numbers out of the source and selection.
+
+PUI-002: At the idle ? prompt, use unmodified Tab to complete a
+partially entered name at the caret. Match names without case
+sensitivity. Use supported instruction and value names in their
+syntax positions, active procedure names in call and procedure-name
+positions, and current global variable names for colon references in
+value positions. Offer TO and EDIT at the start of the prompt.
+Do not use inactive editor text or local variables. Leave literal
+words, literal lists, comments and input responses alone. An
+instruction list uses instruction syntax.
+
+PUI-003: A unique match replaces the name through its end and keeps
+the text outside it. Multiple matches can extend the typed prefix to
+the longest common prefix. If Tab cannot change the text, use native
+focus navigation. Shift+Tab uses native focus navigation. Keep
+documented execution, newline, history, composition, and editor
+behavior. Completion does not submit or change the active program.
+
+PUI-004: Show Wrap on or off in the status bar at the bottom of the
+command widget. Identify bounded NOWRAP when it is active. Track the
+same state as the turtle and the checkbox after command execution,
+checkbox changes and Reset.
+
+PUI-005: Check row alignment, prompt syntax and name lifetime,
+keyboard navigation and input guards, and each Wrap state. Run
+automated tests and the build. Check the browser on Linux and Windows.
+
+Precedence: PUI-002 and PUI-003 replace the ban on prompt completion
+and the unconditional Tab rule in NPC-001. They also replace the
+corresponding checks in NPC-002. Keep the other NPC provisions.
+PUI-004 reports the modes in VWP and TUR. It does not change motion.
+
+## Top-right controls
+
+TBM-001: Show three buttons at the top right at all supported window
+sizes. In order, show Edit program with a pencil, Run program with a play
+triangle or Stop execution with a stop square, and More actions with
+three dots. Keep each button target at least 32 by 32 CSS pixels.
+Keep accessible names, tooltips, visible focus and keyboard access.
+
+TBM-002: More actions opens a list below the top-right controls. The list
+starts closed. In order, show Import, Export, Wrap and Reset session.
+Separate Reset session with a divider. Use a checkbox and paired edges
+with two arrows in the same direction for Wrap. Show the current
+checkbox state when the list opens. Keep the bottom Wrap status.
+
+TBM-003: More actions, Escape and outside pointer input close the list.
+Escape returns focus to More actions. Tab reaches the available
+controls. Selecting Import, Export or Reset session closes the list.
+Changing Wrap keeps the list open so the user can see its new state.
+
+TBM-004: Edit program opens the same editor as EDIT without a name
+input. Keep the editor's source, lock state and draft rules. Keep the
+existing execution, file, Wrap and Reset rules. Keep the LOGO heading
+visible. Check controls, focus, state and retained operations with the
+automated suite, build and Linux browser. Windows acceptance applies.
+
+Precedence: TBM-001–004 replace TBR-002's Edit removal and the toolbar
+layout and access rules in TBR-001, TBR-004, HDR-002–003 and TBC-001–002.
+They retain the minimum button size, execution and file rules, HDR-001,
+the applicable viewport checks, and PUI-004. All Logo language rules
+continue to apply.

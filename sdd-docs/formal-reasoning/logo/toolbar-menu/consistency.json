@@ -1,0 +1,1 @@
+{"result": "consistent", "scope": "complete-revised-set", "specHashes": {"sdd-docs/requirements/logo.md": "8b13f842e13b20c30ae000b066635664352817971fef230c9756236f2dc3fe4a"}, "method": "Clause comparison, input review and concrete examples for the revised toolbar contract", "evidence": ["sdd-docs/formal-reasoning/logo/toolbar-menu/consistency.md"], "blockingGaps": []}

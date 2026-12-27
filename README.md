@@ -80,14 +80,21 @@ arithmetic, and snapshots.
 
 ## Using the workspace
 
-The workspace shows the drawing canvas, a header with your filename and status, an expandable toolbar, and a translucent command pane.
+The workspace shows the drawing canvas, a header with your filename and status, a toolbar, and a translucent command pane.
+
+The top-right toolbar has three buttons.
+
+- **Edit program** opens the editor. Its icon is a pencil.
+- **Run / Stop** applies and runs the program, or stops the current execution.
+- **More actions** opens Import, Export, Wrap and Reset session. Its icon has three dots. Press **Escape** to close the list and return to the button.
 
 ### Command prompt (`?`)
 
 - Press **Enter** to run the command using your active procedures and current turtle state.
 - Press **Shift+Enter** to insert a new line.
 - Press **Up** or **Down** at the boundary of the prompt to recall previous commands (up to 100 entries).
-- Command completion is disabled at the prompt. **Tab** moves keyboard focus.
+- Press **Tab** to complete a command, reporter, active procedure or `:variable` where the syntax allows it. If there is no text to add, **Tab** moves focus. **Shift+Tab** moves focus back.
+- The status bar shows **Wrap on**, **Wrap off** or **Wrap off (NOWRAP)**. NOWRAP keeps the turtle within the bounds for subsequent moves.
 - Drag any edge or corner of the command pane to resize it. With an edge focused, use **Arrow** keys to resize or **Home** to restore its compact size.
 
 ### Program editor (`EDIT` or `ED`)
@@ -97,7 +104,7 @@ Type `EDIT name` or `ED name` to open the editor at an active procedure.
 
 - **Close** (`X` icon or **Esc**): closes the editor and keeps your unapplied draft. Click **Run** in the main toolbar to apply and run your program.
 
-The editor provides syntax colors, automatic indentation, **Tab** / **Shift+Tab** indentation, and completion (**Ctrl+Space**).
+The editor shows line numbers and syntax colors. It provides automatic indentation, **Tab** / **Shift+Tab** indentation, and completion (**Ctrl+Space**).
 
 ### Import, export, and reset
 
@@ -141,7 +148,7 @@ Commands and procedure names are case-insensitive.
 ### Drawing and language rules
 
 - **Canvas coordinates**: the drawing area is 400 by 400 units (`-200` to `200` on X and Y). The center is `(0, 0)`, and heading `0` points up.
-- **Wrap**: open Session controls to change the Wrap checkbox. Off is the default: movement continues beyond the viewport. On crosses each edge to the opposite edge of the 400-unit square. The setting stays selected during Reset. Use `NOWRAP` in a program to reject motion past an edge. Use `WRAP` to cross to the opposite edge.
+- **Wrap**: open More actions to change the Wrap checkbox. Off is the default: movement continues beyond the viewport. On crosses each edge to the opposite edge of the 400-unit square. The setting stays selected during Reset. Use `NOWRAP` in a program to reject motion past an edge. Use `WRAP` to cross to the opposite edge.
 - **Numeric inputs**: `FORWARD`, `BACK`, `RIGHT`, and `LEFT` accept integers and fractions from `-32768` through `32767`. `SETTURTLE` accepts three numbers in that range. The individual setter commands require integers. `REPEAT` counts must be nonnegative safe integers.
 - **Limits**: instruction-list nesting is limited to 128, execution frames to 256, and output to the latest 100000 characters.
 - **Browser extensions**: `REPEAT`, bracketed `IF`, `BACKWARD`, unnumbered procedure lines, and `EDIT` / `ED` modal editing are browser extensions beyond the December 1974 AIM-313 manual. Physical devices and PDP-11 file operations are outside scope.

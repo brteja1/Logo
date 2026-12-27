@@ -116,7 +116,7 @@ Requirement groups: A74-016–017, HOM-001–002, GFX-001–004, VWP-001–004, 
 
 ## Workspace and execution controls
 
-One continuous canvas fills the workspace. One toggle at the top right opens four compact controls: one Run/Stop button, import, export and Reset. The shared button shows Run while idle and Stop during execution. Import uses a folder icon and export uses a disk icon. The filename and separate source-state labels occupy another corner. The LOGO title stays visible at the top left. The toolbar starts collapsed at every window size. Its actions open as a floating row below the toggle. Toggle, Escape and outside input close it. The lower `?` prompt and translucent command pane remain over the canvas. Pane edges support pointer and keyboard resizing; output scrolls inside the pane. Controls have accessible names. Toolbar buttons have 32 CSS pixel hit areas and 18 CSS pixel glyphs. Other controls retain their earlier sizes. At 640 by 480, required controls remain reachable. Resize retains drawing and interpreter state.
+One continuous canvas fills the workspace. The top-right toolbar shows Edit, Run or Stop, and More actions. The More actions button opens Import, Export, Wrap and Reset session below the toolbar. Toggle, Escape and outside pointer input close the list. The LOGO title, filename and source-state labels stay at the top left. The lower `?` prompt and translucent command pane stay over the canvas. Pane edges support pointer and keyboard resizing. Output scrolls inside the pane. Toolbar buttons have accessible names and targets of at least 32 CSS pixels. Resize retains drawing and interpreter state.
 
 Enter executes the complete prompt against active procedures. Shift+Enter inserts a newline. Run first applies the draft, then executes its top-level commands. Neither action implicitly clears the drawing. Stop cancels execution and retains completed effects and procedures. Invalid compilation has no execution effects. Runtime errors retain earlier completed effects.
 
@@ -148,11 +148,13 @@ AIM-313 supports named EDIT/ED. Bare EDIT/ED, modal source selection, Apply and 
 
 The modal has slight transparency and backdrop blur. Text remains sharp. Opaque fallback applies when blur is unavailable or reduced transparency is requested. Native focus containment and Escape dismissal apply. Close retains the draft. Apply and the Close icon appear in its header. Main-toolbar Run applies and runs the draft. The source editor uses the full overlay width; there is no example selector.
 
-The editor provides syntax colors, indentation, Tab/Shift+Tab, draft procedure/input completion and TO/REPEAT templates. The prompt has no completion suggestions or syntax hints under NPC-001. Native Enter executes, Shift+Enter inserts a newline, and Tab moves focus. Composition and read-only guards retain exact input. Editor completion and hints remain available.
+The editor shows one-based line numbers next to the source and scrolls them vertically with the source. It provides syntax colors, indentation, Tab/Shift+Tab, draft procedure and input completion, and TO and REPEAT templates.
+
+At the idle prompt, Tab can complete a name that fits the syntax at the caret. It reads active procedures and current global variables. Tab keeps native focus navigation when it cannot add text. Shift+Tab moves focus back. Enter executes and Shift+Enter inserts a newline. Composition, read-only and response guards protect the input. The bottom status bar reports Wrap and shows the bounded NOWRAP mode when it is active.
 
 The transcript retains at most 100000 characters with a truncation notice. Internal scrolling and pane resizing show older retained output. Prompt history retains at most 100 entries. With a caret and no selection, press Up at the start of the prompt or Down at the end to move through history. Editor suggestions and output use safe text.
 
-Requirement groups: retained EDT-001,003,005–008 and SES-004–009, as replaced in part by TBR-001–004.
+Requirement groups: retained EDT-001,003,005–008 and SES-004–009, as replaced in part by TBR-001–004, and PUI-001–005.
 
 ## Verification and remaining work
 
@@ -170,7 +172,7 @@ UIF-001–004 keep the prompt at one visible line plus a small buffer. Multiline
 
 PAN-001–004 add a translucent command pane with opaque preference fallbacks. The Output button is removed. Edge or corner dragging and keyboard controls change the pane size within the window. The initial message is `Ready. Enter a command.` Read [the pane contract](../sdd-docs/requirements/pane.md).
 
-The [compact toolbar contract](../sdd-docs/requirements/toolbar.md) replaces the earlier separate top-right controls. Busy source confirmations disable the shared button. Completion, Stop, errors and approved Reset restore Run. APL-001 restores Apply beside Close. Overlay Run and Stop remain absent; main-toolbar Run applies and runs the draft.
+TBM-001–004 define the top-right controls in the [Logo requirements](../sdd-docs/requirements/logo.md#top-right-controls). Busy source confirmations disable the shared button. Completion, Stop, errors and approved Reset restore Run. APL-001 restores Apply beside Close. Overlay Run and Stop remain absent; main-toolbar Run applies and runs the draft.
 
 ## Additional language behavior
 

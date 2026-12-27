@@ -21,6 +21,10 @@ Object.assign(reporters, { GET: 2, ASIZE: 1, CONTENTS: 0, TEXT: 1, BURIED: 0, RE
 Object.assign(arity, { PRINTOUT: 1, ERASE: 1, BURY: 1, POTS: 0, SETASIZE: 1, WAIT: 1, HELLO: 0, GOODBYE: 0, RUN: 1, TRACE: 1, STEP: 1, PAUSE: 0, CONTINUE: 0, DEBUG: 0, ERSET: 1, ERCLR: 0, ERRET: 1, EDIT: 1, ERL: 1, POL: 1, POT: 0 });
 const workspaceCommands = new Set(['PRINTOUT', 'ERASE', 'BURY', 'POTS', 'TRACE', 'STEP']);
 const groupedArrays = { DEFINEARRAY: [3, 5], STORE: [3, 5], GET: [2, 4] };
+const longCommands = {
+  'ERASE LINE': 'ERL', 'PRINTOUT LINE': 'POL', 'PRINTOUT TITLE': 'POT'
+};
+const supportsCommandGrouping = name => ['IF', 'PRINT', 'TYPE'].includes(name) || own(groupedArrays, name);
 function checkArrayArity(name, count, line) {
   const [min, max] = groupedArrays[name];
   if (count < min || count > max) fail(`${name} needs ${min} to ${max} inputs.`, line);
@@ -248,8 +252,54 @@ function numericOperand(spelling) {
   return number && !number.isFloat ? { number: number.value || 0 } : { literal: spelling };
 }
 
+export function promptCompletion(source, caret, procedures, globals) {
+  const rows = maskComments(source).split('\n').map((text, index) => ({ text, line: index + 1 }));
+  const beforeCaret = source.slice(0, caret).split('\n');
+  const line = beforeCaret.length;
+  const column = beforeCaret.at(-1).length;
+  const token = tokenize(rows).find(part => part.line === line && part.start < column && column <= part.end);
+  if (!token || !/^:?[a-z][a-z0-9_]*$/i.test(token.text)) return null;
+
+  const offset = caret - column;
+  const start = offset + token.start;
+  const end = offset + token.end;
+  const prefix = source.slice(start, caret).toUpperCase();
+  const probe = { line, start: rows[line - 1].text.slice(0, token.start).toUpperCase().length };
+  try {
+    // The parser stops at the name before it tries to resolve the partial spelling.
+    compile(source.slice(0, end), procedures, 'commands', probe);
+  } catch (error) {
+    if (error !== probe && !(error instanceof LogoError)) throw error;
+  }
+  const procedureNames = [...procedures.keys()];
+  let names;
+  if (prefix.startsWith(':')) {
+    if (probe.kind !== 'value') return null;
+    names = Array.from(globals ?? [], ([name]) => ':' + name);
+  } else if (probe.kind === 'value') {
+    names = [...procedureNames, ...Object.keys(reporters),
+      ...Object.keys(aliases).filter(name => own(reporters, aliases[name]))];
+  } else if (probe.kind === 'selector') {
+    names = [...procedureNames, ...probe.extra];
+  } else if (probe.kind === 'instruction') {
+    names = [...Object.keys(arity).filter(name => name !== 'ELSE'),
+      ...Object.keys(aliases).filter(name => own(arity, aliases[name]))];
+    if (probe.grouped) names = names.filter(name => supportsCommandGrouping(aliases[name] ?? name));
+    else names.push(...procedureNames);
+    names.push(...probe.extra);
+    if (!maskComments(source.slice(0, start)).trim()) names.push('TO');
+  } else return null;
+
+  const matches = names.filter(name => name.startsWith(prefix));
+  if (!matches.length) return null;
+  let text = matches[0];
+  while (!matches.every(name => name.startsWith(text))) text = text.slice(0, -1);
+  if (text === token.text.toUpperCase() || (matches.length > 1 && text === prefix)) return null;
+  return { start, end, text };
+}
+
 // Compilation is separate from execution so syntax errors have no drawing effects.
-export function compile(source, active = new Map(), runMode) {
+export function compile(source, active = new Map(), runMode, completion) {
   // Copy records so prompt compilation cannot mutate the active program.
   const procedures = runMode ? active : new Map([...active].map(([name, procedure]) => [name, { ...procedure }]));
   const main = [];
@@ -298,6 +348,12 @@ export function compile(source, active = new Map(), runMode) {
     const definitions = new Map(rows.filter(row => row.definition).map(row => [row.line, row.text]));
     const tokens = tokenize(rows);
     let cursor = 0;
+    function complete(token, kind, extra = [], grouped = false) {
+      if (completion && token?.line === completion.line && token?.start === completion.start) {
+        Object.assign(completion, { kind, extra, grouped });
+        throw completion;
+      }
+    }
     const canBinarySign = () => {
       const op = tokens[cursor], prev = tokens[cursor - 1], next = tokens[cursor + 1];
       if (!op || !['+', '-'].includes(op.text)) return false;
@@ -305,8 +361,11 @@ export function compile(source, active = new Map(), runMode) {
       const tightAfter = next && next.line === op.line && op.end === next.start;
       return !(spaceBefore && tightAfter && numericSpelling.test(next.text));
     };
-    function procedureSelector(line) {
+    function procedureSelector(line, command = '') {
       const token = tokens[cursor++];
+      const extra = completion ? Object.keys(longCommands)
+        .filter(form => form.startsWith(command + ' ')).map(form => form.split(' ')[1]) : [];
+      if (token?.line === line) complete(token, 'selector', extra);
       const name = token?.text.replace(/^"/, '');
       if (!name || token.line !== line || !namePattern.test(name)) fail('Expected a literal workspace name.', line);
       return { literal: name };
@@ -316,6 +375,7 @@ export function compile(source, active = new Map(), runMode) {
       const line = token?.line ?? tokens.at(-1)?.line ?? 1;
       if (depth >= 128) fail('Host expression nesting limit reached (128).', line);
       if (!token) fail('Missing value input.', line);
+      complete(token, 'value');
       const value = token.text;
       if (value.startsWith('"')) return { literal: value.slice(1) };
       if (/^:[A-Z][A-Z0-9_]*$/.test(value)) return { ref: value.slice(1) };
@@ -416,9 +476,12 @@ export function compile(source, active = new Map(), runMode) {
           result.push({ name: 'define-row', args: [], line: sourceLine, source: definitions.get(sourceLine) });
           continue;
         }
-        let { text: token, line } = tokens[cursor++];
+        const instruction = tokens[cursor++];
+        let { text: token, line } = instruction;
         const grouped = token === '(';
-        if (grouped) token = tokens[cursor++]?.text;
+        const commandName = grouped ? tokens[cursor++] : instruction;
+        complete(commandName, 'instruction', stop.onElse && !grouped ? ['ELSE'] : [], grouped);
+        token = commandName?.text;
         if (token === ']') {
           if (!depth) fail('Unexpected closing bracket.', line);
           return result;
@@ -428,9 +491,7 @@ export function compile(source, active = new Map(), runMode) {
         const part = tokens[cursor];
         if (part?.line === line) {
           const longName = token + ' ' + part.text;
-          const shortName = {
-            'ERASE LINE': 'ERL', 'PRINTOUT LINE': 'POL', 'PRINTOUT TITLE': 'POT'
-          }[longName];
+          const shortName = longCommands[longName];
           if (shortName) {
             token = shortName;
             cursor++;
@@ -444,21 +505,23 @@ export function compile(source, active = new Map(), runMode) {
           if (name === 'IF') {
             args.push(expression());
           } else {
-            if (!['PRINT', 'TYPE'].includes(name) && !own(groupedArrays, name)) fail(`${name} does not support command grouping.`, line);
+            if (!supportsCommandGrouping(name)) fail(`${name} does not support command grouping.`, line);
             while (cursor < tokens.length && tokens[cursor].text !== ')') args.push(expression());
             if (!args.length || tokens[cursor++]?.text !== ')') fail('Missing command input or closing parenthesis.', line);
             if (own(groupedArrays, name)) checkArrayArity(name, args.length, line);
           }
         } else if (name === 'EDIT') {
           const target = tokens[cursor++];
+          if (target?.line === line) complete(target, 'selector');
           if (target?.line !== line || !namePattern.test(target.text)) fail('EDIT needs an unquoted procedure name.', line);
           args.push({ literal: target.text });
         } else if (name === 'ERSET') {
           const token = tokens[cursor++];
+          if (token?.line === line) complete(token, 'selector');
           if (token?.line !== line || !namePattern.test(token.text)) fail('ERSET needs an unquoted procedure name.', line);
           args.push({ literal: token.text });
         } else if (workspaceCommands.has(name) && name !== 'POTS') {
-          args.push(procedureSelector(line));
+          args.push(procedureSelector(line, token));
           const selector = args[0].literal;
           if (name === 'ERASE' && ['BURY', 'TRACE', 'STEP'].includes(selector)) args.push(procedureSelector(line));
           if ((name === 'ERASE' && selector === 'NAME') || (name !== 'BURY' && selector === 'ARRAY')) {
@@ -471,6 +534,9 @@ export function compile(source, active = new Map(), runMode) {
         if (integerCommands.has(name) && args.some(a => 'literal' in a && (Array.isArray(a.literal) || !integerSpelling.test(a.literal) || !Number.isSafeInteger(Number(a.literal))))) fail('Numeric commands require integer inputs.', line);
         const command = { name, args, line };
         if (name === 'IF') {
+          const branchStart = tokens[cursor];
+          const onConditionLine = branchStart?.line === (tokens[cursor - 1]?.line ?? line);
+          complete(branchStart, 'instruction', grouped || onConditionLine ? ['THEN', 'ELSE'] : ['THEN']);
           if (tokens[cursor]?.text === 'THEN') cursor++;
           if (tokens[cursor]?.text === '[') {
             cursor++;

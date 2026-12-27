@@ -1,0 +1,6 @@
+PASS Wrap status follows commands and checkbox
+PASS Tab uses syntax, active procedures, and global variables without disturbing history
+PASS Logical line numbers align on both scroll axes and preserve the selection
+PASS Tab preserves selected text, composition, reverse focus, and REQUEST responses
+PASS Reset clears names and bounded NOWRAP and preserves the Wrap checkbox state
+linux Node v22.22.1 Chrome 159.0.8154.112

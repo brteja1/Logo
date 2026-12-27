@@ -1,0 +1,5 @@
+[
+  {"id":"implementation","label":"Implement TBM-001 through TBM-004","skill":"ai/skills/sdd-implement/SKILL.md"},
+  {"id":"verification","label":"Check the built controls and existing behavior","skill":"ai/skills/sdd-test/SKILL.md","requires":["implementation"]},
+  {"id":"review","label":"Review the evidence and record input hashes","skill":"ai/skills/sdd-review/SKILL.md","requires":["verification"]}
+]

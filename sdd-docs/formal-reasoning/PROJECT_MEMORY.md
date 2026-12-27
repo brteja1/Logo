@@ -278,3 +278,18 @@ profile. See the [review](../reviews/grammar-numbers.md) for test results
 and source limits. Obtain edition-matched evidence for exact PDP-11
 rounding, underflow and ambiguous syntax before a historical
 compatibility claim.
+
+## Editor and prompt controls
+
+Gate LOGO-PROMPT-UI-001 validates PUI-001 through PUI-005.
+See the [review and evidence](logo/prompt-ui/README.md). The editor
+shows line numbers. Prompt Tab uses active names in their syntax
+positions. The bottom status shows the current Wrap mode. Windows
+acceptance remains open.
+
+## Top-right toolbar
+
+Gate LOGO-TOOLBAR-MENU-001 validates TBM-001 through TBM-004. The
+toolbar shows Edit, Run or Stop, and More actions. The list holds
+Import, Export, Wrap and Reset session. See the [toolbar review and
+evidence](logo/toolbar-menu/README.md). Windows acceptance remains open.

@@ -5,13 +5,15 @@
 <canvas id="screen" width="800" height="800" aria-label="Logo drawing canvas">Use the position status to read the turtle coordinates.</canvas>
 <div class="workspace-header"><header class="identity"><h1>LOGO <span>AIM-313 subset</span></h1><p id="filename">Untitled</p><p id="source-status" role="status"></p><p id="save-status" role="status" aria-live="polite"></p></header>
 <nav class="toolbar" aria-label="Session controls">
-<button id="toolbar-toggle" type="button" aria-expanded="false" aria-controls="toolbar-actions" title="Session controls" aria-label="Session controls"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<div id="toolbar-actions" class="toolbar-actions">
-<label><input id="wrap" type="checkbox"> Wrap</label>
+<button id="edit" type="button" title="Edit program" aria-label="Edit program"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 20 5-1 11-11-4-4L5 15zM13 7l4 4"/></svg></button>
 <button id="run" class="accent" data-action="run" title="Run program" aria-label="Run program"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4 21 12 7 20Z" fill="currentColor" stroke="none"/></svg></button>
-<button id="load" title="Import program" aria-label="Import program"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10V5h6l2 2h10v3M3 10h19l-4 10H3Z"/></svg></button>
-<button id="save" title="Export program" aria-label="Export program"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h14l3 3v15H3V3Z"/><path d="M8 3v6h8V3M7 21v-8h10v8"/></svg></button>
-<button id="reset" title="Reset session" aria-label="Reset session"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11a8 8 0 1 1 1.6 6M4 4v7h7"/></svg></button>
+<button id="toolbar-toggle" type="button" aria-expanded="false" aria-controls="toolbar-actions" title="More actions" aria-label="More actions"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3.5"/></svg></button>
+<div id="toolbar-actions" class="toolbar-actions" hidden>
+<button id="load" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 10V5h6l2 2h10v3M3 10h19l-4 10H3Z"/></svg>Import</button>
+<button id="save" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 3h14l3 3v15H3V3Z"/><path d="M8 3v6h8V3M7 21v-8h10v8"/></svg>Export</button>
+<label><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4v4m0 8v4M19 4v4m0 8v4M2 12h7m-3-3 3 3-3 3m8-3h8m-3-3 3 3-3 3"/></svg>Wrap<input id="wrap" type="checkbox"></label>
+<hr>
+<button id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11a8 8 0 1 1 1.6 6M4 4v7h7"/></svg>Reset session</button>
 </div>
 <input id="file" type="file" accept=".logo,.txt,text/plain" hidden></nav></div>
 <section class="terminal" aria-label="Logo prompt and output">
@@ -22,7 +24,7 @@
 <p id="position"></p></div><span id="pane-resize-help" class="sr-only">Use arrow keys to resize this edge. Home restores the compact pane.</span></section>
 <dialog id="expanded-program" aria-labelledby="expanded-title">
 <div class="expanded-header"><div><h2 id="expanded-title">Program</h2><p id="editor-state"></p></div><div class="editor-actions"><button id="apply" type="button" title="Apply program" aria-label="Apply program"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12 4 4L19 6"/></svg></button><button id="minimize" title="Close program editor" aria-label="Close program editor"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6 18 18M18 6 6 18"/></svg></button></div></div>
-<div class="expanded-body"><div class="expanded-editor"><label class="sr-only" for="expanded-source">Full program</label><div class="code-editor"><pre id="expanded-highlight" aria-hidden="true"></pre><textarea aria-describedby="syntax-hint" aria-controls="completion-list" aria-autocomplete="list" id="expanded-source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">to tree :size
+<div class="expanded-body"><div class="expanded-editor"><label class="sr-only" for="expanded-source">Full program</label><div class="code-editor"><div class="line-gutter" aria-hidden="true"><pre id="line-numbers"></pre></div><div class="code-source"><pre id="expanded-highlight" aria-hidden="true"></pre><textarea aria-describedby="syntax-hint" aria-controls="completion-list" aria-autocomplete="list" id="expanded-source" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off">to tree :size
    if :size < 5 [forward :size back :size stop]
    forward :size/3
    left 30 tree :size*2/3 right 30
@@ -37,7 +39,7 @@ clearscreen
 penup
 setxy 0 -100
 pendown
-tree 150</textarea></div><div id="completion-list" class="completions" role="listbox" aria-label="Editor completion suggestions"></div><p id="syntax-hint" class="hint" role="status" aria-live="polite"></p></div>
+tree 150</textarea></div></div><div id="completion-list" class="completions" role="listbox" aria-label="Editor completion suggestions"></div><p id="syntax-hint" class="hint" role="status" aria-live="polite"></p></div>
 </div><p id="expanded-message" role="status" aria-live="polite"></p></dialog>
 <dialog id="unsaved"><form method="dialog"><h2>Unsaved program</h2><p>Save the program, discard changes, or cancel.</p><button value="save">Save</button><button value="discard">Discard</button><button value="cancel" autofocus>Cancel</button></form></dialog>
 <dialog id="save-as"><form method="dialog"><h2>Save program</h2><p><label for="save-name">Filename</label></p><p><input id="save-name" type="text" autocomplete="off" spellcheck="false"></p><button value="save">Save</button><button value="cancel" formnovalidate>Cancel</button></form></dialog>

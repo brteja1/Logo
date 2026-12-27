@@ -88,7 +88,7 @@ The backing store is raster data. This design does not retain a vector scene or 
 
 Session owns the exact-text draft, active source, saved baseline, compiled program, filename and history. The modal textarea edits that draft. Apply compiles before assignment. Load first prepares a compiled candidate, then commits all source and definition fields after protection succeeds. Prompt compilation reads active procedures without installing definitions. History retains at most 100 entries.
 
-The highlighter escapes source markup. A transparent native textarea overlays the syntax layer. Assistance uses draft vocabulary in the editor. The prompt has no assistance instance; direct guarded key handling submits Enter and retains native Shift+Enter and history. Prompt Enter executes; editor Enter indents. Composition and read-only states suppress assistance. EDIT selects source in this same textarea; it does not create another procedure buffer.
+The highlighter escapes source markup. A transparent native textarea overlays the syntax layer. The application aligns both layers and scrolls the line number gutter with the textarea. Editor assistance uses the draft. A guarded prompt key handler asks the tokenizer and parser for the name class at the caret. Completion reads the active procedure and global maps. Prompt Enter executes. Editor Enter indents. Composition and read-only states suppress assistance. EDIT selects source in this same textarea.
 
 A native modal covers the canvas with slight transparency and backdrop blur. CSS feature and reduced-transparency checks select an opaque fallback. The underlying drawing remains in its backing canvas. No pan or zoom is part of this increment.
 
@@ -124,15 +124,12 @@ The [remaining command plan](../sdd-docs/plans/all-commands.md) governs later in
 
 The parser now builds literal, reference and reporter expression nodes. Finite nested arrays represent lists. Strings and numeric values represent words. Reporter evaluation produces command inputs before effects. Text events go to the compact transcript over the canvas. It retains the last 100000 characters with a notice. See [the value design and Sequence mapping](../sdd-docs/architecture/values.md). This mapping is not a proof.
 
-The [UI fit design](../sdd-docs/architecture/ui-fit.md) maps UIF-001–004. A viewport flex column bounds the header and terminal. The toolbar toggle keeps controls reachable at all widths. Its action row floats below the toggle when expanded. See the [window repair](../sdd-docs/changes/viewport-repair.md). The one-line prompt scrolls its text. The editor dialog has one source column and no example controls. The initial example text and execution state remain.
+The [UI fit design](../sdd-docs/architecture/ui-fit.md) maps UIF-001–004. A viewport flex column bounds the header and terminal. More actions opens a list below the toolbar. The list scrolls when space is limited. See the [window repair](../sdd-docs/changes/viewport-repair.md). The one-line prompt scrolls its text. The editor dialog has one source column and no example controls. The initial example text and execution state remain.
 
 The [pane design](../sdd-docs/architecture/pane.md) maps PAN-001–004. `src/pane.js` owns bounded rectangle transitions and pointer or keyboard controls. Manual resizing uses an absolute rectangle below the header. The initial compact pane retains the flex layout. Output expansion uses pane size.
 
-The [compact toolbar design](../sdd-docs/architecture/toolbar.md) maps TBR-001–004. controls() derives the shared execution button action, glyph, label and disabled state from runner and busy. Its click handler invokes the existing Run or Stop action. Editor access uses EDIT/ED or definition entry. The four 32-pixel buttons use 18-pixel SVG glyphs, including the selected folder and disk drawings.
+The [toolbar design](../sdd-docs/formal-reasoning/logo/toolbar-menu/design.md) maps TBM-001–004. `controls()` sets the execution button action, icon, name and lock from `runner` and `busy`. Edit uses the editor entry for EDIT. Each of the three visible buttons is 32 pixels square. The More actions button reports the list state with `aria-expanded`. The list uses native buttons and a checkbox.
 
-
-The toolbar uses one expanded class and matching aria-expanded state at every width.
-The previous 480-pixel inline-mode listener is removed under TBC-001.
 The modal header has Apply and Close under APL-001 and API-001.
 Main-toolbar Run also uses the Apply transaction.
 
@@ -148,6 +145,6 @@ Bracketed IF uses the existing instruction-list parser for thenBody and an empty
 
 APL-001 puts `#apply` beside Close. Its guarded handler calls `Session.apply` to install the draft for later execution. It updates the source status. Apply is disabled during execution and source transactions. See [the Apply design](../sdd-docs/architecture/apply.md).
 
-NPC-001 uses direct key handlers for the prompt. The editor alone installs assistance. It uses the draft for suggestions and syntax hints.
+The prompt uses direct key handlers for submission, history and Tab. The editor uses its own assistance handlers for draft suggestions and syntax hints. The status bar and Wrap checkbox read the current turtle mode during render.
 
 SAV-001–003 use #save-status in the top-left identity header. A source-associated notice clears after edits or session replacement. Native completed writes show Saved; fallback initiation shows Download started without saved-baseline mutation.

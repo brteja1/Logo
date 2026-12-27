@@ -1,0 +1,757 @@
+
+> test
+> node tests/logo.test.js && node tests/editor.test.js && node tests/values.test.js && node tests/session.test.js && node tests/pane.test.js && node tests/math.test.js && node tests/cond.test.js && node tests/build.test.js
+
+TAP version 13
+# Subtest: all movement aliases have matching effects
+ok 1 - all movement aliases have matching effects
+  ---
+  duration_ms: 5.429601
+  type: 'test'
+  ...
+# Subtest: four procedure calls make a square
+ok 2 - four procedure calls make a square
+  ---
+  duration_ms: 0.783042
+  type: 'test'
+  ...
+# Subtest: caller input is visible dynamically and callee input shadows it
+ok 3 - caller input is visible dynamically and callee input shadows it
+  ---
+  duration_ms: 4.072865
+  type: 'test'
+  ...
+# Subtest: STOP exits just the current procedure
+ok 4 - STOP exits just the current procedure
+  ---
+  duration_ms: 0.426522
+  type: 'test'
+  ...
+# Subtest: pen up moves without drawing
+ok 5 - pen up moves without drawing
+  ---
+  duration_ms: 0.313522
+  type: 'test'
+  ...
+# Subtest: WC retains location and heading; CS resets both
+ok 6 - WC retains location and heading; CS resets both
+  ---
+  duration_ms: 0.52823
+  type: 'test'
+  ...
+# Subtest: offscreen movement continues
+ok 7 - offscreen movement continues
+  ---
+  duration_ms: 0.250607
+  type: 'test'
+  ...
+# Subtest: range and syntax errors are explicit
+ok 8 - range and syntax errors are explicit
+  ---
+  duration_ms: 0.80399
+  type: 'test'
+  ...
+# Subtest: FMO-001–002: relative motion accepts fractional Logo numbers
+ok 9 - FMO-001–002: relative motion accepts fractional Logo numbers
+  ---
+  duration_ms: 2.032651
+  type: 'test'
+  ...
+# Subtest: FMO-001–003: range and boundary rejection precede motion
+ok 10 - FMO-001–003: range and boundary rejection precede motion
+  ---
+  duration_ms: 1.788765
+  type: 'test'
+  ...
+# Subtest: CRLF, lower case, unnumbered procedures and negative movement
+ok 11 - CRLF, lower case, unnumbered procedures and negative movement
+  ---
+  duration_ms: 0.393171
+  type: 'test'
+  ...
+# Subtest: recursion uses an explicit host limit and can be canceled
+ok 12 - recursion uses an explicit host limit and can be canceled
+  ---
+  duration_ms: 20.422149
+  type: 'test'
+  ...
+# Subtest: syntax failure prevents starting execution
+ok 13 - syntax failure prevents starting execution
+  ---
+  duration_ms: 0.314904
+  type: 'test'
+  ...
+# Subtest: REPEAT draws a square and accepts adjacent brackets
+ok 14 - REPEAT draws a square and accepts adjacent brackets
+  ---
+  duration_ms: 0.258989
+  type: 'test'
+  ...
+# Subtest: nested multiline loops use dynamic procedure inputs
+ok 15 - nested multiline loops use dynamic procedure inputs
+  ---
+  duration_ms: 0.248429
+  type: 'test'
+  ...
+# Subtest: STOP in a loop leaves the current procedure and its loop frames
+ok 16 - STOP in a loop leaves the current procedure and its loop frames
+  ---
+  duration_ms: 0.212284
+  type: 'test'
+  ...
+# Subtest: REPEAT rejects malformed lists and inputs before body effects
+ok 17 - REPEAT rejects malformed lists and inputs before body effects
+  ---
+  duration_ms: 0.4909
+  type: 'test'
+  ...
+# Subtest: large loops yield and can be canceled without expanding bodies
+ok 18 - large loops yield and can be canceled without expanding bodies
+  ---
+  duration_ms: 0.365249
+  type: 'test'
+  ...
+# Subtest: instruction list nesting has an explicit host limit
+ok 19 - instruction list nesting has an explicit host limit
+  ---
+  duration_ms: 1.242639
+  type: 'test'
+  ...
+# Subtest: HOME returns to the origin, faces up, and draws without clearing
+ok 20 - HOME returns to the origin, faces up, and draws without clearing
+  ---
+  duration_ms: 0.264642
+  type: 'test'
+  ...
+# Subtest: HOME retains pen up and works in procedures and repeat bodies
+ok 21 - HOME retains pen up and works in procedures and repeat bodies
+  ---
+  duration_ms: 0.550535
+  type: 'test'
+  ...
+# Subtest: HOME is a reserved zero-input command and can be canceled after execution
+ok 22 - HOME is a reserved zero-input command and can be canceled after execution
+  ---
+  duration_ms: 0.213783
+  type: 'test'
+  ...
+# Subtest: coordinate setters retain heading and pen, draw each destination
+ok 23 - coordinate setters retain heading and pen, draw each destination
+  ---
+  duration_ms: 0.192677
+  type: 'test'
+  ...
+# Subtest: absolute heading normalizes without moving or drawing
+ok 24 - absolute heading normalizes without moving or drawing
+  ---
+  duration_ms: 0.108954
+  type: 'test'
+  ...
+# Subtest: turtle visibility does not control ink or reset with HOME/CS/WC
+ok 25 - turtle visibility does not control ink or reset with HOME/CS/WC
+  ---
+  duration_ms: 0.202835
+  type: 'test'
+  ...
+# Subtest: setter failure is atomic and reports both coordinate ranges
+ok 26 - setter failure is atomic and reports both coordinate ranges
+  ---
+  duration_ms: 0.298697
+  type: 'test'
+  ...
+# Subtest: graphics commands use procedure inputs and yield for cancellation
+ok 27 - graphics commands use procedure inputs and yield for cancellation
+  ---
+  duration_ms: 0.314094
+  type: 'test'
+  ...
+# Subtest: wrap splits crossings and retains exact edge endpoints
+ok 28 - wrap splits crossings and retains exact edge endpoints
+  ---
+  duration_ms: 0.271286
+  type: 'test'
+  ...
+# Subtest: wrap mode switch normalizes without a line and retains flags
+ok 29 - wrap mode switch normalizes without a line and retains flags
+  ---
+  duration_ms: 0.382867
+  type: 'test'
+  ...
+# Subtest: MAKE and THING share globals across executions
+ok 30 - MAKE and THING share globals across executions
+  ---
+  duration_ms: 0.334257
+  type: 'test'
+  ...
+# Subtest: LOCAL shadows inputs and globals and MAKE updates caller locals
+ok 31 - LOCAL shadows inputs and globals and MAKE updates caller locals
+  ---
+  duration_ms: 0.216948
+  type: 'test'
+  ...
+# Subtest: repeated LOCAL hides the prior value and rejects unassigned reads
+ok 32 - repeated LOCAL hides the prior value and rejects unassigned reads
+  ---
+  duration_ms: 0.315186
+  type: 'test'
+  ...
+# Subtest: locals disappear after STOP and unbound MAKE in a call creates a global
+ok 33 - locals disappear after STOP and unbound MAKE in a call creates a global
+  ---
+  duration_ms: 0.187845
+  type: 'test'
+  ...
+# Subtest: recursive OUTPUT supplies a value and keeps caller scope
+ok 34 - recursive OUTPUT supplies a value and keeps caller scope
+  ---
+  duration_ms: 0.356717
+  type: 'test'
+  ...
+# Subtest: procedure results require a matching use
+ok 35 - procedure results require a matching use
+  ---
+  duration_ms: 0.382797
+  type: 'test'
+  ...
+# Subtest: GO jumps out of a loop to the first instruction on a numbered line
+ok 36 - GO jumps out of a loop to the first instruction on a numbered line
+  ---
+  duration_ms: 0.293702
+  type: 'test'
+  ...
+# Subtest: TOPLEVEL unwinds a value call and preserves completed effects
+ok 37 - TOPLEVEL unwinds a value call and preserves completed effects
+  ---
+  duration_ms: 0.125016
+  type: 'test'
+  ...
+# Subtest: recursive value calls yield and obey the shared frame limit
+ok 38 - recursive value calls yield and obey the shared frame limit
+  ---
+  duration_ms: 13.494818
+  type: 'test'
+  ...
+# Subtest: turtle reporters read fractional pose and pen state
+ok 39 - turtle reporters read fractional pose and pen state
+  ---
+  duration_ms: 0.611399
+  type: 'test'
+  ...
+# Subtest: SETTURTLE rejects invalid lists and bounded targets before drawing
+ok 40 - SETTURTLE rejects invalid lists and bounded targets before drawing
+  ---
+  duration_ms: 0.551322
+  type: 'test'
+  ...
+# Subtest: language boundary modes switch between wrap and atomic rejection
+ok 41 - language boundary modes switch between wrap and atomic rejection
+  ---
+  duration_ms: 0.32457
+  type: 'test'
+  ...
+# Subtest: WIPE removes direct appearances and preserves independent captures
+ok 42 - WIPE removes direct appearances and preserves independent captures
+  ---
+  duration_ms: 0.572646
+  type: 'test'
+  ...
+# Subtest: WC preserves the capture origin and CS restores it
+ok 43 - WC preserves the capture origin and CS restores it
+  ---
+  duration_ms: 0.502021
+  type: 'test'
+  ...
+# Subtest: SNAP clips visible geometry and DISPLAY translates through the boundary
+ok 44 - SNAP clips visible geometry and DISPLAY translates through the boundary
+  ---
+  duration_ms: 0.321205
+  type: 'test'
+  ...
+# Subtest: snapshot references keep their type and fail text conversion
+ok 45 - snapshot references keep their type and fail text conversion
+  ---
+  duration_ms: 0.494763
+  type: 'test'
+  ...
+# Subtest: arrays retain independent cells for all ranks and types
+ok 46 - arrays retain independent cells for all ranks and types
+  ---
+  duration_ms: 0.516968
+  type: 'test'
+  ...
+# Subtest: array errors preserve cells and budget across executions
+ok 47 - array errors preserve cells and budget across executions
+  ---
+  duration_ms: 0.604968
+  type: 'test'
+  ...
+# Subtest: workspace inspection and erase respect burial and named access
+ok 48 - workspace inspection and erase respect burial and named access
+  ---
+  duration_ms: 0.993281
+  type: 'test'
+  ...
+# Subtest: SETASIZE clears the workspace after validation and stops the run
+ok 49 - SETASIZE clears the workspace after validation and stops the run
+  ---
+  duration_ms: 0.714071
+  type: 'test'
+  ...
+# Subtest: console input suspends nested evaluation and consumes data without execution
+ok 50 - console input suspends nested evaluation and consumes data without execution
+  ---
+  duration_ms: 0.358914
+  type: 'test'
+  ...
+# Subtest: console input handles blank lines, malformed data and cancellation
+ok 51 - console input handles blank lines, malformed data and cancellation
+  ---
+  duration_ms: 0.325553
+  type: 'test'
+  ...
+# Subtest: environment commands report call depth and signal a cancellable wait
+ok 52 - environment commands report call depth and signal a cancellable wait
+  ---
+  duration_ms: 0.279965
+  type: 'test'
+  ...
+# Subtest: HELLO and GOODBYE clear the active workspace and exit
+ok 53 - HELLO and GOODBYE clear the active workspace and exit
+  ---
+  duration_ms: 0.182914
+  type: 'test'
+  ...
+# Subtest: RUN evaluates computed code, preserves quotes and shares procedure control
+ok 54 - RUN evaluates computed code, preserves quotes and shares procedure control
+  ---
+  duration_ms: 1.201654
+  type: 'test'
+  ...
+# Subtest: TRACE reports values and STEP suspends once per direct source line
+ok 55 - TRACE reports values and STEP suspends once per direct source line
+  ---
+  duration_ms: 0.36175
+  type: 'test'
+  ...
+# Subtest: PAUSE reads call locals, survives prompt errors and resumes on the next line
+ok 56 - PAUSE reads call locals, survives prompt errors and resumes on the next line
+  ---
+  duration_ms: 0.51292
+  type: 'test'
+  ...
+# Subtest: DEBUG pauses the failing call and retains its caller
+ok 57 - DEBUG pauses the failing call and retains its caller
+  ---
+  duration_ms: 0.466352
+  type: 'test'
+  ...
+# Subtest: ERSET can recover a numbered row with the failing call bindings
+ok 58 - ERSET can recover a numbered row with the failing call bindings
+  ---
+  duration_ms: 0.545321
+  type: 'test'
+  ...
+# Subtest: error handlers can replace or retain diagnostics without recursion
+ok 59 - error handlers can replace or retain diagnostics without recursion
+  ---
+  duration_ms: 0.420125
+  type: 'test'
+  ...
+# Subtest: numbered rows and RUN can generate procedures in the active workspace
+ok 60 - numbered rows and RUN can generate procedures in the active workspace
+  ---
+  duration_ms: 0.640361
+  type: 'test'
+  ...
+# Subtest: an invalid or unfinished definition does not publish a procedure
+ok 61 - an invalid or unfinished definition does not publish a procedure
+  ---
+  duration_ms: 0.257671
+  type: 'test'
+  ...
+# Subtest: programmatic editing preserves the installed procedure until END
+ok 62 - programmatic editing preserves the installed procedure until END
+  ---
+  duration_ms: 0.39805
+  type: 'test'
+  ...
+# Subtest: failed, abandoned, and conflicting edits never publish a candidate
+ok 63 - failed, abandoned, and conflicting edits never publish a candidate
+  ---
+  duration_ms: 0.525459
+  type: 'test'
+  ...
+# Subtest: a procedure edit preserves the body of a call already in progress
+ok 64 - a procedure edit preserves the body of a call already in progress
+  ---
+  duration_ms: 0.270747
+  type: 'test'
+  ...
+# Subtest: line and title commands also use a pending TO definition
+ok 65 - line and title commands also use a pending TO definition
+  ---
+  duration_ms: 0.21764
+  type: 'test'
+  ...
+# Subtest: source comments ignore delimiters and preserve physical diagnostic lines
+ok 66 - source comments ignore delimiters and preserve physical diagnostic lines
+  ---
+  duration_ms: 0.201141
+  type: 'test'
+  ...
+# Subtest: RUN and generated procedures ignore comments in evaluated source
+ok 67 - RUN and generated procedures ignore comments in evaluated source
+  ---
+  duration_ms: 0.186287
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 67
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 97.736823
+TAP version 13
+# Subtest: highlight escapes source without turning it into markup
+ok 1 - highlight escapes source without turning it into markup
+  ---
+  duration_ms: 1.46686
+  type: 'test'
+  ...
+# Subtest: newlines indent procedure and nested instruction lists
+ok 2 - newlines indent procedure and nested instruction lists
+  ---
+  duration_ms: 0.41932
+  type: 'test'
+  ...
+# Subtest: indent and outdent preserve selected source and line boundaries
+ok 3 - indent and outdent preserve selected source and line boundaries
+  ---
+  duration_ms: 0.249592
+  type: 'test'
+  ...
+# Subtest: completion filters commands and discovers procedures and inputs
+ok 4 - completion filters commands and discovers procedures and inputs
+  ---
+  duration_ms: 1.628623
+  type: 'test'
+  ...
+# Subtest: all six examples compile and finish within NOWRAP bounds
+ok 5 - all six examples compile and finish within NOWRAP bounds
+  ---
+  duration_ms: 6.53224
+  type: 'test'
+  ...
+# Subtest: prompt completion uses syntax and preserves source outside the name
+ok 6 - prompt completion uses syntax and preserves source outside the name
+  ---
+  duration_ms: 1.556876
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19.961159
+TAP version 13
+# Subtest: manual word/list examples preserve nested structure and outer brackets
+ok 1 - manual word/list examples preserve nested structure and outer brackets
+  ---
+  duration_ms: 4.427059
+  type: 'test'
+  ...
+# Subtest: empty word/list, value equality and predicates remain distinct
+ok 2 - empty word/list, value equality and predicates remain distinct
+  ---
+  duration_ms: 1.341673
+  type: 'test'
+  ...
+# Subtest: constructors preserve inputs and flatten only the outer level
+ok 3 - constructors preserve inputs and flatten only the outer level
+  ---
+  duration_ms: 0.537502
+  type: 'test'
+  ...
+# Subtest: literal data never executes and word punctuation is retained
+ok 4 - literal data never executes and word punctuation is retained
+  ---
+  duration_ms: 0.371797
+  type: 'test'
+  ...
+# Subtest: reporters compose with dynamic input, movement and repeat
+ok 5 - reporters compose with dynamic input, movement and repeat
+  ---
+  duration_ms: 0.999613
+  type: 'test'
+  ...
+# Subtest: printing adds only specified separators and never changes drawing state
+ok 6 - printing adds only specified separators and never changes drawing state
+  ---
+  duration_ms: 1.193353
+  type: 'test'
+  ...
+# Subtest: expression syntax, nesting and reserved names fail before drawing
+ok 7 - expression syntax, nesting and reserved names fail before drawing
+  ---
+  duration_ms: 2.228339
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19.132198
+TAP version 13
+# Subtest: prompt calls retain procedures and turtle without replaying main
+ok 1 - prompt calls retain procedures and turtle without replaying main
+  ---
+  duration_ms: 4.103751
+  type: 'test'
+  ...
+# Subtest: invalid Apply retains active definitions and saved state; valid Apply replaces all
+ok 2 - invalid Apply retains active definitions and saved state; valid Apply replaces all
+  ---
+  duration_ms: 1.104663
+  type: 'test'
+  ...
+# Subtest: prompt compilation cannot mutate active bodies on success or failure
+ok 3 - prompt compilation cannot mutate active bodies on success or failure
+  ---
+  duration_ms: 0.428854
+  type: 'test'
+  ...
+# Subtest: Load validation precedes atomic commit and leaves existing state on failure
+ok 4 - Load validation precedes atomic commit and leaves existing state on failure
+  ---
+  duration_ms: 1.377312
+  type: 'test'
+  ...
+# Subtest: saved draft and active definitions have separate exact text baselines
+ok 5 - saved draft and active definitions have separate exact text baselines
+  ---
+  duration_ms: 0.211497
+  type: 'test'
+  ...
+# Subtest: named EDIT selects the same draft and reports absent or invalid names
+ok 6 - named EDIT selects the same draft and reports absent or invalid names
+  ---
+  duration_ms: 0.570019
+  type: 'test'
+  ...
+# Subtest: named EDIT locates the original commented title
+ok 7 - named EDIT locates the original commented title
+  ---
+  duration_ms: 0.239506
+  type: 'test'
+  ...
+# Subtest: history is bounded; Reset produces an empty clean session
+ok 8 - history is bounded; Reset produces an empty clean session
+  ---
+  duration_ms: 0.311167
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17.565632
+TAP version 13
+# Subtest: left and top resizing retain the opposite edges
+ok 1 - left and top resizing retain the opposite edges
+  ---
+  duration_ms: 2.128773
+  type: 'test'
+  ...
+# Subtest: right and bottom resizing retain the origin
+ok 2 - right and bottom resizing retain the origin
+  ---
+  duration_ms: 0.11002
+  type: 'test'
+  ...
+# Subtest: each edge saturates at bounds and minimum size for large drags
+ok 3 - each edge saturates at bounds and minimum size for large drags
+  ---
+  duration_ms: 0.404135
+  type: 'test'
+  ...
+# Subtest: a smaller viewport contains a previously large pane
+ok 4 - a smaller viewport contains a previously large pane
+  ---
+  duration_ms: 0.105517
+  type: 'test'
+  ...
+# Subtest: zero space and repeated clamping have finite stable results
+ok 5 - zero space and repeated clamping have finite stable results
+  ---
+  duration_ms: 0.158928
+  type: 'test'
+  ...
+# Subtest: resize transitions leave input rectangles unchanged
+ok 6 - resize transitions leave input rectangles unchanged
+  ---
+  duration_ms: 0.086885
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10.851902
+TAP version 13
+# Subtest: infix arithmetic, unary minus, and AIM-313 precedence
+ok 1 - infix arithmetic, unary minus, and AIM-313 precedence
+  ---
+  duration_ms: 4.350866
+  type: 'test'
+  ...
+# Subtest: prefix arithmetic and parenthesized variable-arity SUM and PRODUCT
+ok 2 - prefix arithmetic and parenthesized variable-arity SUM and PRODUCT
+  ---
+  duration_ms: 0.573134
+  type: 'test'
+  ...
+# Subtest: floating-point notation, INTEGER, SIN, COS, RANDOM, and numbers as words
+ok 3 - floating-point notation, INTEGER, SIN, COS, RANDOM, and numbers as words
+  ---
+  duration_ms: 1.254795
+  type: 'test'
+  ...
+# Subtest: numeric comparisons, NUMBERP, and logical BOTH/EITHER/NOT
+ok 4 - numeric comparisons, NUMBERP, and logical BOTH/EITHER/NOT
+  ---
+  duration_ms: 0.562776
+  type: 'test'
+  ...
+# Subtest: arithmetic integrates with movement and rejects invalid operations
+ok 5 - arithmetic integrates with movement and rejects invalid operations
+  ---
+  duration_ms: 2.300964
+  type: 'test'
+  ...
+# Subtest: GRN-001 quoted parentheses and list punctuation survive grouping and RUN
+ok 6 - GRN-001 quoted parentheses and list punctuation survive grouping and RUN
+  ---
+  duration_ms: 0.68083
+  type: 'test'
+  ...
+# Subtest: GRN-002–003 numeric spellings and signed bounds
+ok 7 - GRN-002–003 numeric spellings and signed bounds
+  ---
+  duration_ms: 1.437402
+  type: 'test'
+  ...
+# Subtest: GRN-004 calculated floats keep their numeric value and format their text
+ok 8 - GRN-004 calculated floats keep their numeric value and format their text
+  ---
+  duration_ms: 1.248523
+  type: 'test'
+  ...
+# Subtest: BOTH and EITHER validate both Boolean inputs
+ok 9 - BOTH and EITHER validate both Boolean inputs
+  ---
+  duration_ms: 2.409935
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23.792268
+TAP version 13
+# Subtest: AIM-313 IF, ELSE, and optional THEN noise word
+ok 1 - AIM-313 IF, ELSE, and optional THEN noise word
+  ---
+  duration_ms: 4.538123
+  type: 'test'
+  ...
+# Subtest: stacked and parenthesized IF-ELSE pairs (AIM-313 BETTERCHECK)
+ok 2 - stacked and parenthesized IF-ELSE pairs (AIM-313 BETTERCHECK)
+  ---
+  duration_ms: 0.908036
+  type: 'test'
+  ...
+# Subtest: TEST, IFTRUE (IFT), and IFFALSE (IFF) with procedure-local test box
+ok 3 - TEST, IFTRUE (IFT), and IFFALSE (IFF) with procedure-local test box
+  ---
+  duration_ms: 0.371097
+  type: 'test'
+  ...
+# Subtest: STOP inside IF or IFTRUE exits the enclosing procedure and REPEAT
+ok 4 - STOP inside IF or IFTRUE exits the enclosing procedure and REPEAT
+  ---
+  duration_ms: 0.500018
+  type: 'test'
+  ...
+# Subtest: conditional syntax and runtime validation errors
+ok 5 - conditional syntax and runtime validation errors
+  ---
+  duration_ms: 0.778789
+  type: 'test'
+  ...
+# Subtest: bracketed IF bounds execution and supports nested multiline bodies
+ok 6 - bracketed IF bounds execution and supports nested multiline bodies
+  ---
+  duration_ms: 0.278971
+  type: 'test'
+  ...
+# Subtest: bracketed IF retains procedure STOP and rejects malformed inputs
+ok 7 - bracketed IF retains procedure STOP and rejects malformed inputs
+  ---
+  duration_ms: 0.426969
+  type: 'test'
+  ...
+# Subtest: bracketed IF retains depth bounds and yields for cancellation
+ok 8 - bracketed IF retains depth bounds and yields for cancellation
+  ---
+  duration_ms: 2.468132
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 24.173068
+TAP version 13
+Built static site in dist/.
+# Subtest: production assets resolve at a project directory
+ok 1 - production assets resolve at a project directory
+  ---
+  duration_ms: 19.024847
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 23.960697

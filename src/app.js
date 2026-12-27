@@ -1,10 +1,12 @@
 import { installPane } from './pane.js';
-import { createState, execute, maskComments, setWrap } from './logo.js';
+import { createState, execute, maskComments, promptCompletion, setWrap } from './logo.js';
 import { Session } from './session.js';
 import { highlight } from './highlight.js';
 import { installAssistance } from './assist.js';
 const element = id => document.getElementById(id);
 const editor = element('expanded-source');
+const highlightLayer = element('expanded-highlight');
+const lineNumbers = element('line-numbers');
 const prompt = element('prompt');
 const promptMarker = document.querySelector('label[for="prompt"]');
 const overlay = element('expanded-program');
@@ -37,19 +39,29 @@ function sourceStatus() {
   element('save-status').textContent = saveNotice?.source === session.draft ? saveNotice.text : '';
 }
 function paintSource() {
-  const layer = element('expanded-highlight');
-  layer.innerHTML = highlight(editor.value) + '\n';
-  layer.scrollTop = editor.scrollTop; layer.scrollLeft = editor.scrollLeft;
+  highlightLayer.innerHTML = highlight(editor.value) + '\n';
+  const rowCount = editor.value.split('\n').length;
+  lineNumbers.textContent = Array.from({ length: rowCount }, (_, index) => index + 1).join('\n');
+  scrollSource();
+}
+function scrollSource() {
+  highlightLayer.style.width = editor.clientWidth + 'px';
+  highlightLayer.style.height = editor.clientHeight + 'px';
+  highlightLayer.scrollTop = editor.scrollTop;
+  highlightLayer.scrollLeft = editor.scrollLeft;
+  lineNumbers.style.transform = `translateY(${-editor.scrollTop}px)`;
 }
 function changed() { session.draft = editor.value; paintSource(); sourceStatus(); }
 function syncDraft() { editor.value = session.draft; paintSource(); sourceStatus(); editorAssistance?.hide(); }
 editor.addEventListener('input', changed);
-editor.addEventListener('scroll', paintSource);
+editor.addEventListener('scroll', scrollSource);
+new ResizeObserver(scrollSource).observe(editor);
 function controls() {
   const locked = !!runner || busy;
   element('wrap').disabled = locked;
   element('load').disabled = locked;
   element('apply').disabled = locked;
+  element('edit').disabled = busy;
   for (const id of ['reset', 'save', 'minimize']) element(id).disabled = busy;
   const execution = element('run');
   execution.disabled = busy;
@@ -94,7 +106,8 @@ function render() {
     ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(8, 8); ctx.lineTo(0, 4); ctx.lineTo(-8, 8); ctx.closePath(); ctx.stroke(); ctx.restore();
   }
   ctx.restore();
-  element('position').textContent = `X ${state.x.toFixed(2)} · Y ${state.y.toFixed(2)} · Heading ${state.heading}° · Pen ${state.penDown ? 'down' : 'up'}`;
+  const wrapStatus = state.wrap ? 'on' : state.bounded ? 'off (NOWRAP)' : 'off';
+  element('position').textContent = `X ${state.x.toFixed(2)} · Y ${state.y.toFixed(2)} · Heading ${state.heading}° · Pen ${state.penDown ? 'down' : 'up'} · Wrap ${wrapStatus}`;
 }
 function emit(event) {
   if (event.type === 'text') { transcript(event.text); return; }
@@ -166,7 +179,12 @@ element('apply').onclick = () => {
 };
 element('minimize').onclick = () => overlay.close();
 overlay.addEventListener('close', () => { editorAssistance?.hide(); prompt.focus(); });
-element('run').onclick = () => { if (!busy) { if (runner) stop(); else run(); } };
+element('edit').onclick = () => { setToolbarExpanded(false); openEditor(); };
+element('run').onclick = () => {
+  if (busy) return;
+  setToolbarExpanded(false);
+  if (runner) stop(); else run();
+};
 function ask(id) {
   const dialog = element(id);
   return new Promise(resolve => {
@@ -303,6 +321,14 @@ async function submit() {
 editorAssistance = installAssistance(editor, element('completion-list'), element('syntax-hint'), changed);
 prompt.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || prompt.readOnly) return;
+  if (event.key === 'Tab' && !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey &&
+      !waitingForInput && prompt.selectionStart === prompt.selectionEnd) {
+    const edit = promptCompletion(prompt.value, prompt.selectionStart, session.program.procedures, state.globals);
+    if (edit) {
+      event.preventDefault();
+      prompt.setRangeText(edit.text, edit.start, edit.end, 'end');
+    }
+  }
   if (event.key === 'Enter' && (!event.shiftKey || waitingForInput)) {
     event.preventDefault();
     submit();
@@ -322,16 +348,22 @@ prompt.addEventListener('keydown', event => {
 });
 const toolbar = document.querySelector('.toolbar');
 const toolbarToggle = element('toolbar-toggle');
+const toolbarActions = element('toolbar-actions');
 function setToolbarExpanded(open) {
-  toolbar.classList.toggle('expanded', open);
+  toolbarActions.hidden = !open;
   toolbarToggle.setAttribute('aria-expanded', String(open));
 }
-toolbarToggle.onclick = () => setToolbarExpanded(!toolbar.classList.contains('expanded'));
+toolbarToggle.onclick = () => setToolbarExpanded(toolbarActions.hidden);
+toolbarActions.addEventListener('click', event => {
+  if (!event.target.closest('button')) return;
+  setToolbarExpanded(false);
+  toolbarToggle.focus();
+}, { capture: true });
 document.addEventListener('pointerdown', event => {
-  if (toolbar.classList.contains('expanded') && !toolbar.contains(event.target)) setToolbarExpanded(false);
+  if (!toolbarActions.hidden && !toolbar.contains(event.target)) setToolbarExpanded(false);
 });
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && toolbar.classList.contains('expanded') && !overlay.open) {
+  if (event.key === 'Escape' && !toolbarActions.hidden && !overlay.open) {
     event.preventDefault();
     setToolbarExpanded(false);
     toolbarToggle.focus();

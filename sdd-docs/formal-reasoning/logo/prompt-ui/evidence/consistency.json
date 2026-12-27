@@ -1,0 +1,13 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "f7ba51a4ed190a2c26358f9c1787d83b58f9013bef77046c601c7c2ccaf3ace0"
+  },
+  "method": "Clause comparison over revised and retained requirements, with inputs and concrete witnesses for the changed behaviors.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/prompt-ui/consistency.md",
+    "sdd-docs/formal-reasoning/logo/prompt-ui/catalog-lookups.md"
+  ],
+  "blockingGaps": []
+}

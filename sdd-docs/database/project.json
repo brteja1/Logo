@@ -199,6 +199,22 @@
         "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
         "README.md": "3e15d47cd3dfffe3be1a2ae686f03e2b529d466ee6bc4ee32908ac38dff01f1b"
       }
+    },
+    {
+      "change": "LOGO-PROMPT-UI-001",
+      "files": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
+        "README.md": "e1799faf9b73550c0e578abf8bdd9fa3840e10dd59de3db6e387cfe5161533f9"
+      }
+    },
+    {
+      "change": "LOGO-TOOLBAR-MENU-001",
+      "files": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
+        "README.md": "59830c40edb0851fe3af61c13cdd0f0c2e25d5e81e3cc259a708d6f4830be85b"
+      }
     }
   ],
   "includes": [
@@ -279,6 +295,12 @@
     "LOGO-DEPLOY-TEST",
     "LOGO-DEPLOY-VALIDATION",
     "LOGO-DOC-PATHS-001",
+    "LOGO-EDITOR-ASSIST-CONSOLIDATION-CONTRACT",
+    "LOGO-EDITOR-ASSIST-CONSOLIDATION-DESIGN",
+    "LOGO-EDITOR-ASSIST-CONSOLIDATION-IMPLEMENT",
+    "LOGO-EDITOR-ASSIST-CONSOLIDATION-PLAN",
+    "LOGO-EDITOR-ASSIST-CONSOLIDATION-REVIEW",
+    "LOGO-EDITOR-ASSIST-CONSOLIDATION-TEST",
     "LOGO-EDITOR-HINT-CHANGE",
     "LOGO-EDITOR-HINT-IMPL",
     "LOGO-EDITOR-HINT-REVIEW",
@@ -314,6 +336,12 @@
     "LOGO-GENERATED_PROCEDURES-STAGE-006",
     "LOGO-GENERATED_PROCEDURES-STAGE-007",
     "LOGO-GFX-IMPL",
+    "LOGO-GRAMMAR-NUMBERS-001",
+    "LOGO-GRAMMAR-NUMBERS-IMPLEMENT",
+    "LOGO-GRAMMAR-NUMBERS-PLAN",
+    "LOGO-GRAMMAR-NUMBERS-REVIEW",
+    "LOGO-GRAMMAR-NUMBERS-TEST",
+    "LOGO-GRAMMAR-NUMBERS-VALIDATE",
     "LOGO-GRAPHICS-COMMANDS-STAGE-001",
     "LOGO-GRAPHICS-COMMANDS-STAGE-002",
     "LOGO-GRAPHICS-COMMANDS-STAGE-003",
@@ -390,6 +418,13 @@
     "LOGO-PROMPT-FOCUS-REVIEW",
     "LOGO-PROMPT-FOCUS-TEST",
     "LOGO-PROMPT-FOCUS-VALIDATION",
+    "LOGO-PROMPT-UI-001",
+    "LOGO-PROMPT-UI-001-CONTRACT",
+    "LOGO-PROMPT-UI-001-DESIGN",
+    "LOGO-PROMPT-UI-001-IMPLEMENT",
+    "LOGO-PROMPT-UI-001-PLAN",
+    "LOGO-PROMPT-UI-001-REVIEW",
+    "LOGO-PROMPT-UI-001-TEST",
     "LOGO-REPEAT-IMPL",
     "LOGO-REPO-EXAMPLES-001",
     "LOGO-REQ",
@@ -25307,6 +25342,742 @@
         "EDT-006",
         "EDT-007",
         "EDT-008"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-ui/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-PROMPT-UI-001.json": "3415ffeb78e853f0dd5e9a9388b7d327ef446489343279a4e54f892867c16372",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/catalog-lookups.md": "f43caa27edac72237eabbb903e5075e69fdad98bea09754a78bd973966dcfee5",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/consistency.md": "43e1c21799cabce5cf2be9058d03f044b441e5e7e98b258aa2cf9204c7758b4e",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/evidence/consistency.json": "22660457df1a4862d93f599913a64f905ea8eadd2990903860b7037ad0f73a95",
+        "sdd-docs/requirements/logo.md": "f7ba51a4ed190a2c26358f9c1787d83b58f9013bef77046c601c7c2ccaf3ace0"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-UI-001-CONTRACT",
+      "inputs": [
+        "sdd-docs/database/requirement-gates/LOGO-PROMPT-UI-001.json",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/catalog-lookups.md",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/evidence/consistency.json",
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "outcome",
+      "next": "Run the Windows acceptance checks when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Review the accepted interface clauses and their precedence.",
+      "suppliedRequirements": [
+        "PUI-001",
+        "PUI-002",
+        "PUI-003",
+        "PUI-004",
+        "PUI-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-ui/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-UI-001-CONTRACT": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-UI-001-CONTRACT"
+      ],
+      "fingerprints": {
+        "index.html": "3d4c7c76259c4985398e0ac38b75f92659b693cd22faeabf9cfe2d4b1661270a",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/design.md": "f2b57fe4a708aec029d515f561d4db530c94e2b949838f71abc9b7bc1e550a1d",
+        "sdd-docs/requirements/logo.md": "f7ba51a4ed190a2c26358f9c1787d83b58f9013bef77046c601c7c2ccaf3ace0",
+        "src/app.js": "f203040573603900732eae2870cde78b30b77fab8e7adbf046d0635dfe37c4fe",
+        "src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "style.css": "4cc83e89cb7009aef4d52276b8bc4e948d7d2bd4c5894153eb9cd1bc6fbfbd35"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-UI-001-DESIGN",
+      "inputs": [
+        "index.html",
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "style.css"
+      ],
+      "kind": "architecture",
+      "next": "Run the Windows acceptance checks when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map the controls to the parser, source field, and turtle state.",
+      "suppliedRequirements": [
+        "PUI-001",
+        "PUI-002",
+        "PUI-003",
+        "PUI-004",
+        "PUI-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-ui/work-plan.json",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-UI-001-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-UI-001-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/prompt-ui/design.md": "f2b57fe4a708aec029d515f561d4db530c94e2b949838f71abc9b7bc1e550a1d",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/work-plan.json": "2ae18dfcd67cca21cdbb450c732dd942868a98429e00b27cfb458aeb9ed346d3",
+        "sdd-docs/requirements/logo.md": "f7ba51a4ed190a2c26358f9c1787d83b58f9013bef77046c601c7c2ccaf3ace0"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-UI-001-PLAN",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/prompt-ui/design.md",
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "plan",
+      "next": "Run the Windows acceptance checks when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Record the work and acceptance checks.",
+      "suppliedRequirements": [
+        "PUI-001",
+        "PUI-002",
+        "PUI-003",
+        "PUI-004",
+        "PUI-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-ui/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-UI-001-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-UI-001-PLAN"
+      ],
+      "fingerprints": {
+        "README.md": "e1799faf9b73550c0e578abf8bdd9fa3840e10dd59de3db6e387cfe5161533f9",
+        "dist/index.html": "3d4c7c76259c4985398e0ac38b75f92659b693cd22faeabf9cfe2d4b1661270a",
+        "dist/src/app.js": "f203040573603900732eae2870cde78b30b77fab8e7adbf046d0635dfe37c4fe",
+        "dist/src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "dist/src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "dist/src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "dist/src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "dist/src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "dist/src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "dist/style.css": "4cc83e89cb7009aef4d52276b8bc4e948d7d2bd4c5894153eb9cd1bc6fbfbd35",
+        "docs/architecture.md": "b547e3fdd9e3b88c70872a71fb85d6fff29e3e1340d4c351977f0bbc0c3cecf2",
+        "docs/spec.md": "8937639411ce7dd545ad493b293311be8ea027920f80b175c0525705b3bc10b7",
+        "index.html": "3d4c7c76259c4985398e0ac38b75f92659b693cd22faeabf9cfe2d4b1661270a",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/design.md": "f2b57fe4a708aec029d515f561d4db530c94e2b949838f71abc9b7bc1e550a1d",
+        "src/app.js": "f203040573603900732eae2870cde78b30b77fab8e7adbf046d0635dfe37c4fe",
+        "src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "style.css": "4cc83e89cb7009aef4d52276b8bc4e948d7d2bd4c5894153eb9cd1bc6fbfbd35"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-UI-001-IMPLEMENT",
+      "inputs": [
+        "README.md",
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/examples.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/src/pane.js",
+        "dist/src/session.js",
+        "dist/style.css",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "style.css"
+      ],
+      "kind": "implementation",
+      "next": "Run the Windows acceptance checks when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Implement the line numbers, prompt Tab edit and Wrap status.",
+      "suppliedRequirements": [
+        "PUI-001",
+        "PUI-002",
+        "PUI-003",
+        "PUI-004",
+        "PUI-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-ui/evidence/browser.txt",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-UI-001-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-UI-001-IMPLEMENT"
+      ],
+      "evidenceKind": "Automated tests, production build and Linux Chrome checks",
+      "fingerprints": {
+        "dist/index.html": "3d4c7c76259c4985398e0ac38b75f92659b693cd22faeabf9cfe2d4b1661270a",
+        "dist/src/app.js": "f203040573603900732eae2870cde78b30b77fab8e7adbf046d0635dfe37c4fe",
+        "dist/src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "dist/src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "dist/src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "dist/src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "dist/src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "dist/src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "dist/style.css": "4cc83e89cb7009aef4d52276b8bc4e948d7d2bd4c5894153eb9cd1bc6fbfbd35",
+        "index.html": "3d4c7c76259c4985398e0ac38b75f92659b693cd22faeabf9cfe2d4b1661270a",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/browser-check.mjs": "7349eba44a567d3545195ccaef0ea99365fe9796512ba41cdbaec7b0ad0c4b20",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/evidence/browser.txt": "fa0d95cddb3476ec08caab6fc97b5fd87a4d67e25198c9e5c59445c38cd860b1",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/evidence/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/evidence/tests.txt": "43aa5ff6ee70400978d4eb6b0785f599584c6878025e5729b3fa4f370bdbd8bd",
+        "src/app.js": "f203040573603900732eae2870cde78b30b77fab8e7adbf046d0635dfe37c4fe",
+        "src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "style.css": "4cc83e89cb7009aef4d52276b8bc4e948d7d2bd4c5894153eb9cd1bc6fbfbd35",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/cond.test.js": "4cca4dc57a0414c44e093b0facc21d05df3e90ddf9d02dca1359c817eb1645cb",
+        "tests/editor.test.js": "95f856d2111b47a2ba59323fd18cbf99724e91bbe4e6fad7fb4bb2a3b7649bd8",
+        "tests/logo.test.js": "2791b68974f99ab164033ba1001dcc6bc7c97fddaf6271ae8466c6dc67303e4b",
+        "tests/math.test.js": "168673ca1721034beecb70baa07fe7e9d707d1dfadd44913c5fcda01e988b9d5",
+        "tests/pane.test.js": "3a9fd92b786df70cd80900b0ce483f9fddcf10e245c2035082bfbfa83bf7a2d2",
+        "tests/session.test.js": "54458930fed575028d1d2186be49f4871cf6c38f85726f869a57680246e2c69f",
+        "tests/values.test.js": "50cf74387669235b07e4f26466c758029eb6dc65db57eaaf9187f466e5774881"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-UI-001-TEST",
+      "inputs": [
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/examples.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/src/pane.js",
+        "dist/src/session.js",
+        "dist/style.css",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/evidence/browser.txt",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/evidence/build.txt",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/evidence/tests.txt",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "style.css",
+        "tests/build.test.js",
+        "tests/cond.test.js",
+        "tests/editor.test.js",
+        "tests/logo.test.js",
+        "tests/math.test.js",
+        "tests/pane.test.js",
+        "tests/session.test.js",
+        "tests/values.test.js"
+      ],
+      "kind": "test",
+      "next": "Run the Windows acceptance checks when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Pass the build, 112 automated tests and the Linux Chrome checks.",
+      "suppliedRequirements": [
+        "PUI-001",
+        "PUI-002",
+        "PUI-003",
+        "PUI-004",
+        "PUI-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-ui/README.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-UI-001-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-UI-001-TEST"
+      ],
+      "fingerprints": {
+        "docs/architecture.md": "b547e3fdd9e3b88c70872a71fb85d6fff29e3e1340d4c351977f0bbc0c3cecf2",
+        "docs/spec.md": "8937639411ce7dd545ad493b293311be8ea027920f80b175c0525705b3bc10b7",
+        "sdd-docs/database/technical-vocabulary.md": "24d908794dfbe371640180c7063d2f67d63a8d758dff39ae67e0a0d452380aaa",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/README.md": "a0b696ffacca966e0751b301931a9457482870bacb15a3122613619dbf6cce53",
+        "sdd-docs/requirements/logo.md": "f7ba51a4ed190a2c26358f9c1787d83b58f9013bef77046c601c7c2ccaf3ace0"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-UI-001-REVIEW",
+      "inputs": [
+        "docs/architecture.md",
+        "docs/spec.md",
+        "sdd-docs/database/technical-vocabulary.md",
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "review",
+      "next": "Run the Windows acceptance checks when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review the requirements, results and remaining platform acceptance.",
+      "suppliedRequirements": [
+        "PUI-001",
+        "PUI-002",
+        "PUI-003",
+        "PUI-004",
+        "PUI-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-ui/README.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-UI-001-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-UI-001-REVIEW"
+      ],
+      "fingerprints": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
+        "README.md": "e1799faf9b73550c0e578abf8bdd9fa3840e10dd59de3db6e387cfe5161533f9",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "90c9f422289b12ceb4656732bab490ee1d86ea6fc73470d518df18ec97b0a516",
+        "sdd-docs/formal-reasoning/logo/prompt-ui/README.md": "a0b696ffacca966e0751b301931a9457482870bacb15a3122613619dbf6cce53"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-UI-001",
+      "inputs": [
+        "AGENTS.md",
+        "PLAN.md",
+        "README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md"
+      ],
+      "kind": "change",
+      "next": "Run the Windows acceptance checks when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the interface change and Windows acceptance gap.",
+      "suppliedRequirements": [
+        "PUI-001",
+        "PUI-002",
+        "PUI-003",
+        "PUI-004",
+        "PUI-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/toolbar-menu/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-TOOLBAR-MENU-001.json": "954f6bbdfa152aa083092574ab76a8105873811b947a6795a20a0ff28fbd7192",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/consistency.json": "e122ea4cbcb79a1d5c5440c24608154d04f19816556e69be30e27dcc55f353e0",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/consistency.md": "d2bcfb9d7cfbc28ead0c6db86d775f5e85e2d8ac1f62cf67d3745c1facac18e4",
+        "sdd-docs/requirements/logo.md": "8b13f842e13b20c30ae000b066635664352817971fef230c9756236f2dc3fe4a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-TOOLBAR-MENU-001-CONTRACT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/consistency.json",
+        "sdd-docs/database/requirement-gates/LOGO-TOOLBAR-MENU-001.json"
+      ],
+      "kind": "outcome",
+      "next": "Run Windows acceptance when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Review the toolbar clauses and precedence.",
+      "suppliedRequirements": [
+        "TBM-001",
+        "TBM-002",
+        "TBM-003",
+        "TBM-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/toolbar-menu/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TOOLBAR-MENU-001-CONTRACT": 1
+      },
+      "dependsOn": [
+        "LOGO-TOOLBAR-MENU-001-CONTRACT"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/design.md": "43b50e09a5691bd9e4ba5baca8e6449a6650ab00b9a111e48f7a04d273c66942",
+        "sdd-docs/requirements/logo.md": "8b13f842e13b20c30ae000b066635664352817971fef230c9756236f2dc3fe4a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-TOOLBAR-MENU-001-DESIGN",
+      "inputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "architecture",
+      "next": "Run Windows acceptance when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map toolbar controls to existing actions.",
+      "suppliedRequirements": [
+        "TBM-001",
+        "TBM-002",
+        "TBM-003",
+        "TBM-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/toolbar-menu/work-plan.json",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TOOLBAR-MENU-001-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-TOOLBAR-MENU-001-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/design.md": "43b50e09a5691bd9e4ba5baca8e6449a6650ab00b9a111e48f7a04d273c66942",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/work-plan.json": "01de69457b45e9bb83520bb41a8a2a7446659c406b360207b9855cb633ea4a72",
+        "sdd-docs/requirements/logo.md": "8b13f842e13b20c30ae000b066635664352817971fef230c9756236f2dc3fe4a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-TOOLBAR-MENU-001-PLAN",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/design.md"
+      ],
+      "kind": "plan",
+      "next": "Run Windows acceptance when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Record the implementation and checks.",
+      "suppliedRequirements": [
+        "TBM-001",
+        "TBM-002",
+        "TBM-003",
+        "TBM-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/toolbar-menu/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TOOLBAR-MENU-001-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-TOOLBAR-MENU-001-PLAN"
+      ],
+      "fingerprints": {
+        "README.md": "59830c40edb0851fe3af61c13cdd0f0c2e25d5e81e3cc259a708d6f4830be85b",
+        "dist/index.html": "025ca3e0b6d2ccf2094ea0067d419bdba65b11fc61a3f1203d9b7391efb67307",
+        "dist/src/app.js": "edda6a0ea02897142deb4240c3e24ad83723b81d7a59d3fb1a45b70652b5f888",
+        "dist/src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "dist/src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "dist/src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "dist/src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "dist/src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "dist/src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "dist/style.css": "64eb43b59859233889004cd69b6abd54d8976c92c8af9091f07241566d77d9a8",
+        "docs/architecture.md": "e006ef9c6ded1ea0857b52d7b66589e8a73c047e3accc00e6abdbd332e2505b5",
+        "docs/spec.md": "0e73eeb8b15f792add0e285fe0d8fab0e311f632b6902a36a5eea7fc8bb08b37",
+        "index.html": "025ca3e0b6d2ccf2094ea0067d419bdba65b11fc61a3f1203d9b7391efb67307",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/design.md": "43b50e09a5691bd9e4ba5baca8e6449a6650ab00b9a111e48f7a04d273c66942",
+        "src/app.js": "edda6a0ea02897142deb4240c3e24ad83723b81d7a59d3fb1a45b70652b5f888",
+        "src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "style.css": "64eb43b59859233889004cd69b6abd54d8976c92c8af9091f07241566d77d9a8"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-TOOLBAR-MENU-001-IMPLEMENT",
+      "inputs": [
+        "index.html",
+        "style.css",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "dist/index.html",
+        "dist/style.css",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/examples.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/src/pane.js",
+        "dist/src/session.js",
+        "README.md",
+        "docs/spec.md",
+        "docs/architecture.md"
+      ],
+      "kind": "implementation",
+      "next": "Run Windows acceptance when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Implement the visible controls and More actions list.",
+      "suppliedRequirements": [
+        "TBM-001",
+        "TBM-002",
+        "TBM-003",
+        "TBM-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/toolbar-menu/evidence/browser.txt",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TOOLBAR-MENU-001-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-TOOLBAR-MENU-001-IMPLEMENT"
+      ],
+      "evidenceKind": "Automated tests, production build and Linux Chrome checks",
+      "fingerprints": {
+        "dist/index.html": "025ca3e0b6d2ccf2094ea0067d419bdba65b11fc61a3f1203d9b7391efb67307",
+        "dist/src/app.js": "edda6a0ea02897142deb4240c3e24ad83723b81d7a59d3fb1a45b70652b5f888",
+        "dist/src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "dist/src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "dist/src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "dist/src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "dist/src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "dist/src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "dist/style.css": "64eb43b59859233889004cd69b6abd54d8976c92c8af9091f07241566d77d9a8",
+        "index.html": "025ca3e0b6d2ccf2094ea0067d419bdba65b11fc61a3f1203d9b7391efb67307",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/browser-check.mjs": "0b74f6bfa2c82fb03935c8fd234acd3926e4c3ba4b245cad9a2080273fb18dc1",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/evidence/browser.txt": "f534c80343bda3341f996bfa98fc43ba093dd487acc241608982840890a62008",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/evidence/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/evidence/tests.txt": "a9416a6e3390ec7264f037b4a98e370533315e2b68e51553fd422213625223cf",
+        "src/app.js": "edda6a0ea02897142deb4240c3e24ad83723b81d7a59d3fb1a45b70652b5f888",
+        "src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "style.css": "64eb43b59859233889004cd69b6abd54d8976c92c8af9091f07241566d77d9a8",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/cond.test.js": "4cca4dc57a0414c44e093b0facc21d05df3e90ddf9d02dca1359c817eb1645cb",
+        "tests/editor.test.js": "95f856d2111b47a2ba59323fd18cbf99724e91bbe4e6fad7fb4bb2a3b7649bd8",
+        "tests/logo.test.js": "2791b68974f99ab164033ba1001dcc6bc7c97fddaf6271ae8466c6dc67303e4b",
+        "tests/math.test.js": "168673ca1721034beecb70baa07fe7e9d707d1dfadd44913c5fcda01e988b9d5",
+        "tests/pane.test.js": "3a9fd92b786df70cd80900b0ce483f9fddcf10e245c2035082bfbfa83bf7a2d2",
+        "tests/session.test.js": "54458930fed575028d1d2186be49f4871cf6c38f85726f869a57680246e2c69f",
+        "tests/values.test.js": "50cf74387669235b07e4f26466c758029eb6dc65db57eaaf9187f466e5774881"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-TOOLBAR-MENU-001-TEST",
+      "inputs": [
+        "index.html",
+        "style.css",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "dist/index.html",
+        "dist/style.css",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/examples.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/src/pane.js",
+        "dist/src/session.js",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/evidence/build.txt",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/evidence/tests.txt",
+        "tests/build.test.js",
+        "tests/cond.test.js",
+        "tests/editor.test.js",
+        "tests/logo.test.js",
+        "tests/math.test.js",
+        "tests/pane.test.js",
+        "tests/session.test.js",
+        "tests/values.test.js"
+      ],
+      "kind": "test",
+      "next": "Run Windows acceptance when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Pass the build, 112 tests and seven Linux Chrome viewport checks.",
+      "suppliedRequirements": [
+        "TBM-001",
+        "TBM-002",
+        "TBM-003",
+        "TBM-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/toolbar-menu/README.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TOOLBAR-MENU-001-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-TOOLBAR-MENU-001-TEST"
+      ],
+      "fingerprints": {
+        "README.md": "59830c40edb0851fe3af61c13cdd0f0c2e25d5e81e3cc259a708d6f4830be85b",
+        "docs/architecture.md": "e006ef9c6ded1ea0857b52d7b66589e8a73c047e3accc00e6abdbd332e2505b5",
+        "docs/spec.md": "0e73eeb8b15f792add0e285fe0d8fab0e311f632b6902a36a5eea7fc8bb08b37",
+        "sdd-docs/database/technical-vocabulary.md": "24d908794dfbe371640180c7063d2f67d63a8d758dff39ae67e0a0d452380aaa",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/README.md": "0a9fbec8f7a73b9402ca08849c07da942485b284e70a78707ffe5cf82c255063",
+        "sdd-docs/requirements/logo.md": "8b13f842e13b20c30ae000b066635664352817971fef230c9756236f2dc3fe4a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-TOOLBAR-MENU-001-REVIEW",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "README.md",
+        "docs/spec.md",
+        "docs/architecture.md",
+        "sdd-docs/database/technical-vocabulary.md"
+      ],
+      "kind": "review",
+      "next": "Run Windows acceptance when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review the verified scope and remaining Windows check.",
+      "suppliedRequirements": [
+        "TBM-001",
+        "TBM-002",
+        "TBM-003",
+        "TBM-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/toolbar-menu/README.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TOOLBAR-MENU-001-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-TOOLBAR-MENU-001-REVIEW"
+      ],
+      "fingerprints": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
+        "README.md": "59830c40edb0851fe3af61c13cdd0f0c2e25d5e81e3cc259a708d6f4830be85b",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "3eecbed45976b115f7958b89298099917d2080b38c544626899f303567624fcd",
+        "sdd-docs/formal-reasoning/logo/toolbar-menu/README.md": "0a9fbec8f7a73b9402ca08849c07da942485b284e70a78707ffe5cf82c255063"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-TOOLBAR-MENU-001",
+      "inputs": [
+        "AGENTS.md",
+        "PLAN.md",
+        "README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md"
+      ],
+      "kind": "change",
+      "next": "Run Windows acceptance when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the toolbar change and platform gap.",
+      "suppliedRequirements": [
+        "TBM-001",
+        "TBM-002",
+        "TBM-003",
+        "TBM-004"
       ]
     }
   ],
