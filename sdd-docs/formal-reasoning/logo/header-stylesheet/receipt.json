@@ -1,0 +1,14 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/deploy.md": "3aca2b46336077b1155008665deb8960af7bd7906284177c24af8393865b9e3d",
+    "sdd-docs/requirements/header-stylesheet.md": "2a2ffcd84cbbed57a2d3627b9854efc36fff29bd682342d8d9d2b747966e5263",
+    "sdd-docs/requirements/turtle-icon.md": "e5559b2fccffd30312037fc7ee9b31f1051fb946a56d7ffce484f9c307443e6e"
+  },
+  "method": "Direct review of the stylesheet URL and retained icon and deployment requirements.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/header-stylesheet/consistency.md"
+  ],
+  "blockingGaps": []
+}

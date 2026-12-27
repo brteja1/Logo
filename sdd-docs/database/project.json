@@ -27077,6 +27077,176 @@
         "ART-002",
         "ART-003"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/header-stylesheet.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/header-stylesheet.md": "2a2ffcd84cbbed57a2d3627b9854efc36fff29bd682342d8d9d2b747966e5263"
+      },
+      "gaps": [],
+      "id": "LOGO-HEADER-STYLESHEET-001-SPEC",
+      "inputs": [],
+      "kind": "requirement",
+      "next": "Continue the header fix.",
+      "revision": 1,
+      "stage": "sdd-specify",
+      "status": "complete",
+      "summary": "Require the local header layout and a distinct stylesheet URL.",
+      "suppliedRequirements": [
+        "HCS-001",
+        "HCS-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/header-stylesheet/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-HEADER-STYLESHEET-001-SPEC": 1
+      },
+      "dependsOn": [
+        "LOGO-HEADER-STYLESHEET-001-SPEC"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/header-stylesheet/consistency.md": "411b0e672e4d326f9ac72897091628d1e08601ea70d3082e4a6a07daa26a2ed5",
+        "sdd-docs/formal-reasoning/logo/header-stylesheet/receipt.json": "0309f8d713d3b686922e7e25bf9a826d440550f9b603651bffd6be664dc400da",
+        "sdd-docs/requirements/deploy.md": "3aca2b46336077b1155008665deb8960af7bd7906284177c24af8393865b9e3d",
+        "sdd-docs/requirements/header-stylesheet.md": "2a2ffcd84cbbed57a2d3627b9854efc36fff29bd682342d8d9d2b747966e5263",
+        "sdd-docs/requirements/turtle-icon.md": "e5559b2fccffd30312037fc7ee9b31f1051fb946a56d7ffce484f9c307443e6e"
+      },
+      "gaps": [],
+      "id": "LOGO-HEADER-STYLESHEET-001-VAL",
+      "inputs": [
+        "sdd-docs/requirements/header-stylesheet.md",
+        "sdd-docs/formal-reasoning/logo/header-stylesheet/receipt.json",
+        "sdd-docs/requirements/turtle-icon.md",
+        "sdd-docs/requirements/deploy.md"
+      ],
+      "kind": "outcome",
+      "next": "Continue the header fix.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Check the alignment and URL requirements against the existing contract.",
+      "suppliedRequirements": [
+        "HCS-001",
+        "HCS-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/header-stylesheet/review.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-HEADER-STYLESHEET-001-VAL": 1
+      },
+      "dependsOn": [
+        "LOGO-HEADER-STYLESHEET-001-VAL"
+      ],
+      "fingerprints": {
+        "dist/index.html": "e8ff379ec834ef501292e8533e892764e85e875d0ef8d8c2961adff782b95572",
+        "dist/style.css": "da202178482935657b5c804375b5beece4b340c16aa2c4661bd6d0b6ee51d7c3",
+        "index.html": "e8ff379ec834ef501292e8533e892764e85e875d0ef8d8c2961adff782b95572",
+        "sdd-docs/formal-reasoning/logo/header-stylesheet/review.md": "6baf3aed5292aba0fc002385dd8898b2be3ef22ce472119fca93debfcd1d37ce",
+        "style.css": "da202178482935657b5c804375b5beece4b340c16aa2c4661bd6d0b6ee51d7c3"
+      },
+      "gaps": [],
+      "id": "LOGO-HEADER-STYLESHEET-001-IMPL",
+      "inputs": [
+        "index.html",
+        "style.css",
+        "dist/index.html",
+        "dist/style.css"
+      ],
+      "kind": "implementation",
+      "next": "Continue the header fix.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Use a distinct relative URL for the current stylesheet.",
+      "suppliedRequirements": [
+        "HCS-001",
+        "HCS-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/header-stylesheet/review.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-HEADER-STYLESHEET-001-IMPL": 1
+      },
+      "dependsOn": [
+        "LOGO-HEADER-STYLESHEET-001-IMPL"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/header-stylesheet/cache-result.json": "78228b331f6eb8507fd648b27a7a6093e27b3ecec484a8d676a568a345985034",
+        "sdd-docs/formal-reasoning/logo/header-stylesheet/review.md": "6baf3aed5292aba0fc002385dd8898b2be3ef22ce472119fca93debfcd1d37ce",
+        "sdd-docs/formal-reasoning/logo/header-stylesheet/smoke-result.json": "8682c730966449fb742fbcb1db601b1f171b12598aa9bd8668eeecb1e7928971",
+        "tests/build.test.js": "e3aef1426a38716c61414248d7c7efc6ae6b2d70630fe288a4f09f10accd7415",
+        "tests/pages-smoke.mjs": "35b9199ac66830a4d558fe2e58970567087d7d050c032dffd564f4e2f62dacef"
+      },
+      "gaps": [
+        "Windows and publication of the fix remain open."
+      ],
+      "id": "LOGO-HEADER-STYLESHEET-001-TEST",
+      "inputs": [
+        "tests/build.test.js",
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/header-stylesheet/cache-result.json",
+        "sdd-docs/formal-reasoning/logo/header-stylesheet/smoke-result.json"
+      ],
+      "kind": "test",
+      "next": "Continue the header fix.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Compare the stale and fixed stylesheets and check the site build in Linux Chrome.",
+      "suppliedRequirements": [
+        "HCS-001",
+        "HCS-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/header-stylesheet/review.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-HEADER-STYLESHEET-001-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-HEADER-STYLESHEET-001-TEST"
+      ],
+      "fingerprints": {
+        "dist/index.html": "e8ff379ec834ef501292e8533e892764e85e875d0ef8d8c2961adff782b95572",
+        "index.html": "e8ff379ec834ef501292e8533e892764e85e875d0ef8d8c2961adff782b95572",
+        "sdd-docs/formal-reasoning/logo/header-stylesheet/review.md": "6baf3aed5292aba0fc002385dd8898b2be3ef22ce472119fca93debfcd1d37ce",
+        "sdd-docs/requirements/header-stylesheet.md": "2a2ffcd84cbbed57a2d3627b9854efc36fff29bd682342d8d9d2b747966e5263"
+      },
+      "gaps": [
+        "Windows and publication of the fix remain open."
+      ],
+      "id": "LOGO-HEADER-STYLESHEET-001",
+      "inputs": [
+        "sdd-docs/requirements/header-stylesheet.md",
+        "index.html",
+        "dist/index.html"
+      ],
+      "kind": "change",
+      "next": "Check the published header after deployment.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the verified local stylesheet URL change.",
+      "suppliedRequirements": [
+        "HCS-001",
+        "HCS-002"
+      ]
     }
   ],
   "schemaVersion": 1

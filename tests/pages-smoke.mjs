@@ -95,6 +95,15 @@ try {
     ].map(element => element.boundingBox()));
     const size = `${width}x${height}`;
     assert.ok(titleBox && iconBox && filenameBox && identityBox && toolbarBox, size);
+    const titleText = await heading.evaluate(element => {
+      const title = [...element.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim() === 'LOGO');
+      const range = document.createRange();
+      range.selectNodeContents(title);
+      const box = range.getBoundingClientRect();
+      return { left: box.left, centerY: (box.top + box.bottom) / 2 };
+    });
+    assert.ok(Math.abs(titleText.left - (iconBox.x + iconBox.width) - 6) < 1, `Title gap differs at ${size}`);
+    assert.ok(Math.abs(titleText.centerY - (iconBox.y + iconBox.height / 2)) < 1, `Title and icon are misaligned at ${size}`);
     assert.ok(titleBox.x + titleBox.width <= toolbarBox.x, `Title and toolbar overlap at ${size}`);
     assert.ok(iconBox.y + iconBox.height <= filenameBox.y, `Icon and filename overlap at ${size}`);
     assert.ok(filenameBox.y + filenameBox.height <= identityBox.y + identityBox.height, `Filename clips at ${size}`);
