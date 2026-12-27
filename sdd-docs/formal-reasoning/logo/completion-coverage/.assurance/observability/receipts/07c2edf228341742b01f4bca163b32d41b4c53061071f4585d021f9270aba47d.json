@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "obligation": "COMPLETION",
+  "check": "focused",
+  "kind": "test",
+  "scope": "Check overlay vocabulary, workspace selectors and prompt syntax.",
+  "inputs": {
+    "contract": "138296f525692c694db88439bd5af977337f1acba07efa8b12b9a98b56221aba",
+    "artifacts": {
+      "chrome": "d83637b2f5d6c452309bf7d1b8a90fe3e0c2c3e28bd48594cee80ea9a79cd97b",
+      "contract": "7d20ad82f5182cdc2d61167a59d81ce35297a86946d044dc5607c598635923a0",
+      "design": "7750cd7bb35ce52a30f12127a8a71321096a4caa4b74fd0c471af092185628d6",
+      "inputs": "96c478b3f73a2b24d92bff1fa22119e47bad4ef686765e23550b91dbaa0eb51b",
+      "runner": "fd52c9fe22cf15075e53e25d14fbfdcc9d63b5e79f0558d8394113305a37c545"
+    },
+    "inventory": [
+      "browser-check.mjs",
+      "check.sh",
+      "contract.md",
+      "design.md",
+      "inputs.sha256"
+    ],
+    "unmappedInputs": {},
+    "catalog": {
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 1,
+  "output": "TAP version 13\n# Subtest: highlight escapes source without turning it into markup\nok 1 - highlight escapes source without turning it into markup\n  ---\n  duration_ms: 3.320211\n  type: 'test'\n  ...\n# Subtest: newlines indent procedure and nested instruction lists\nok 2 - newlines indent procedure and nested instruction lists\n  ---\n  duration_ms: 0.862165\n  type: 'test'\n  ...\n# Subtest: indent and outdent preserve selected source and line boundaries\nok 3 - indent and outdent preserve selected source and line boundaries\n  ---\n  duration_ms: 0.46971\n  type: 'test'\n  ...\n# Subtest: completion filters commands and discovers procedures and inputs\nok 4 - completion filters commands and discovers procedures and inputs\n  ---\n  duration_ms: 3.251154\n  type: 'test'\n  ...\n# Subtest: all six examples compile and finish within NOWRAP bounds\nok 5 - all six examples compile and finish within NOWRAP bounds\n  ---\n  duration_ms: 5.615019\n  type: 'test'\n  ...\n# Subtest: prompt completion uses syntax and preserves source outside the name\nok 6 - prompt completion uses syntax and preserves source outside the name\n  ---\n  duration_ms: 1.717818\n  type: 'test'\n  ...\n# Subtest: overlay completion covers later commands, aliases, reporters and selector forms\nok 7 - overlay completion covers later commands, aliases, reporters and selector forms\n  ---\n  duration_ms: 0.601414\n  type: 'test'\n  ...\n# Subtest: prompt completion covers workspace selectors and recent constructs in context\nnot ok 8 - prompt completion covers workspace selectors and recent constructs in context\n  ---\n  duration_ms: 1.013509\n  type: 'test'\n  location: '/linuxdev/localgit/Logo/tests/editor.test.js:91:1'\n  failureType: 'testCodeFailure'\n  error: '(DEF'\n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: true\n  actual: ~\n  operator: '=='\n  stack: |-\n    TestContext.<anonymous> (file:///linuxdev/localgit/Logo/tests/editor.test.js:102:12)\n    Test.runInAsyncScope (node:async_hooks:214:14)\n    Test.run (node:internal/test_runner/test:1047:25)\n    Test.processPendingSubtests (node:internal/test_runner/test:744:18)\n    Test.postRun (node:internal/test_runner/test:1173:19)\n    Test.run (node:internal/test_runner/test:1101:12)\n    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)\n  ...\n1..8\n# tests 8\n# suites 0\n# pass 7\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 31.113552\n",
+  "checkedAt": "2026-12-27T06:40:06.732712+00:00"
+}

@@ -24,6 +24,22 @@ const groupedArrays = { DEFINEARRAY: [3, 5], STORE: [3, 5], GET: [2, 4] };
 const longCommands = {
   'ERASE LINE': 'ERL', 'PRINTOUT LINE': 'POL', 'PRINTOUT TITLE': 'POT'
 };
+const workspaceSelectors = {
+  PRINTOUT: ['ALL', 'ARRAY', 'ARRAYS', 'NAMES', 'PROCEDURES', 'TITLES'],
+  ERASE: ['ALL', 'ARRAY', 'ARRAYS', 'BURY', 'NAME', 'NAMES', 'PROCEDURES', 'STEP', 'TRACE'],
+  BURY: ['ALL'], STEP: ['ALL'], TRACE: ['ALL'],
+  'ERASE BURY': ['ALL'], 'ERASE STEP': ['ALL'], 'ERASE TRACE': ['ALL']
+};
+export const primitiveNames = Object.freeze({
+  ...Object.fromEntries([...Object.keys(arity), ...Object.keys(reporters)].map(name => [name, name])),
+  ...aliases
+});
+export function selectorNames(command) {
+  const [head, ...tail] = command.split(' ');
+  const form = [primitiveNames[head] ?? head, ...tail].join(' ');
+  return [...(Object.hasOwn(workspaceSelectors, form) ? workspaceSelectors[form] : []),
+    ...Object.keys(longCommands).filter(name => name.startsWith(form + ' ')).map(name => name.split(' ')[1])];
+}
 const supportsCommandGrouping = name => ['IF', 'PRINT', 'TYPE'].includes(name) || own(groupedArrays, name);
 function checkArrayArity(name, count, line) {
   const [min, max] = groupedArrays[name];
@@ -190,6 +206,7 @@ function report(name, args, line) {
 }
 const own = (object, key) => Object.hasOwn(object, key);
 const namePattern = /^[A-Z][A-Z0-9_]*$/;
+const lineBreak = /\r\n?|\n/;
 export class LogoError extends Error {
   constructor(message, line) { super(`Line ${line}: ${message}`); this.line = line; }
 }
@@ -253,8 +270,8 @@ function numericOperand(spelling) {
 }
 
 export function promptCompletion(source, caret, procedures, globals) {
-  const rows = maskComments(source).split('\n').map((text, index) => ({ text, line: index + 1 }));
-  const beforeCaret = source.slice(0, caret).split('\n');
+  const rows = maskComments(source).split(lineBreak).map((text, index) => ({ text, line: index + 1 }));
+  const beforeCaret = source.slice(0, caret).split(lineBreak);
   const line = beforeCaret.length;
   const column = beforeCaret.at(-1).length;
   const token = tokenize(rows).find(part => part.line === line && part.start < column && column <= part.end);
@@ -277,20 +294,18 @@ export function promptCompletion(source, caret, procedures, globals) {
     if (probe.kind !== 'value') return null;
     names = Array.from(globals ?? [], ([name]) => ':' + name);
   } else if (probe.kind === 'value') {
-    names = [...procedureNames, ...Object.keys(reporters),
-      ...Object.keys(aliases).filter(name => own(reporters, aliases[name]))];
+    names = [...procedureNames, ...Object.keys(primitiveNames).filter(name => own(reporters, primitiveNames[name]))];
   } else if (probe.kind === 'selector') {
     names = [...procedureNames, ...probe.extra];
   } else if (probe.kind === 'instruction') {
-    names = [...Object.keys(arity).filter(name => name !== 'ELSE'),
-      ...Object.keys(aliases).filter(name => own(arity, aliases[name]))];
+    names = Object.keys(primitiveNames).filter(name => name !== 'ELSE' && own(arity, primitiveNames[name]));
     if (probe.grouped) names = names.filter(name => supportsCommandGrouping(aliases[name] ?? name));
     else names.push(...procedureNames);
     names.push(...probe.extra);
     if (!maskComments(source.slice(0, start)).trim()) names.push('TO');
   } else return null;
 
-  const matches = names.filter(name => name.startsWith(prefix));
+  const matches = [...new Set(names)].filter(name => name.startsWith(prefix));
   if (!matches.length) return null;
   let text = matches[0];
   while (!matches.every(name => name.startsWith(text))) text = text.slice(0, -1);
@@ -305,7 +320,7 @@ export function compile(source, active = new Map(), runMode, completion) {
   const main = [];
   let current = null;
   let brackets = 0;
-  const lines = maskComments(source).replace(/\r\n?/g, '\n').split('\n');
+  const lines = maskComments(source).split(lineBreak);
   for (let index = 0; !runMode && index < lines.length; index++) {
     let text = lines[index].trim().toUpperCase();
     const line = index + 1;
@@ -363,8 +378,7 @@ export function compile(source, active = new Map(), runMode, completion) {
     };
     function procedureSelector(line, command = '') {
       const token = tokens[cursor++];
-      const extra = completion ? Object.keys(longCommands)
-        .filter(form => form.startsWith(command + ' ')).map(form => form.split(' ')[1]) : [];
+      const extra = completion && command ? selectorNames(command) : [];
       if (token?.line === line) complete(token, 'selector', extra);
       const name = token?.text.replace(/^"/, '');
       if (!name || token.line !== line || !namePattern.test(name)) fail('Expected a literal workspace name.', line);
@@ -404,8 +418,7 @@ export function compile(source, active = new Map(), runMode, completion) {
         let result;
         if ((variable.has(next) || next === 'GET') && own(reporters, next)) {
           cursor++;
-          const args = [];
-          while (cursor < tokens.length && tokens[cursor].text !== ')') args.push(expression(depth + 1));
+          const args = groupedInputs(depth + 1);
           const min = oneOrMore.has(next) ? 1 : 2;
           if (next === 'GET') checkArrayArity(next, args.length, line);
           else if (args.length < min) fail(`${next} currently needs at least ${min === 1 ? 'one input' : 'two inputs'}.`, line);
@@ -462,7 +475,13 @@ export function compile(source, active = new Map(), runMode, completion) {
       }
       return left;
     }
+    function groupedInputs(depth = 0) {
+      const args = [];
+      while (cursor < tokens.length && tokens[cursor].text !== ')') args.push(expression(depth));
+      return args;
+    }
     function body(depth = 0, openingLine = 1, stop = {}) {
+      if (depth > 128) fail('Host instruction-list nesting limit reached (128).', openingLine);
       const result = [];
       let activeLine = stop.line ?? null;
       while (cursor < tokens.length) {
@@ -500,13 +519,13 @@ export function compile(source, active = new Map(), runMode, completion) {
         const name = aliases[token] ?? token;
         const count = own(arity, name) ? arity[name] : procedures.get(name)?.inputs.length;
         if (count === undefined) fail(`Unknown command ${token}.`, line);
-        const args = [];
+        let args = [];
         if (grouped) {
           if (name === 'IF') {
             args.push(expression());
           } else {
             if (!supportsCommandGrouping(name)) fail(`${name} does not support command grouping.`, line);
-            while (cursor < tokens.length && tokens[cursor].text !== ')') args.push(expression());
+            args = groupedInputs();
             if (!args.length || tokens[cursor++]?.text !== ')') fail('Missing command input or closing parenthesis.', line);
             if (own(groupedArrays, name)) checkArrayArity(name, args.length, line);
           }
@@ -521,9 +540,11 @@ export function compile(source, active = new Map(), runMode, completion) {
           if (token?.line !== line || !namePattern.test(token.text)) fail('ERSET needs an unquoted procedure name.', line);
           args.push({ literal: token.text });
         } else if (workspaceCommands.has(name) && name !== 'POTS') {
-          args.push(procedureSelector(line, token));
+          args.push(procedureSelector(line, name));
           const selector = args[0].literal;
-          if (name === 'ERASE' && ['BURY', 'TRACE', 'STEP'].includes(selector)) args.push(procedureSelector(line));
+          if (name === 'ERASE' && ['BURY', 'TRACE', 'STEP'].includes(selector)) {
+            args.push(procedureSelector(line, `ERASE ${selector}`));
+          }
           if ((name === 'ERASE' && selector === 'NAME') || (name !== 'BURY' && selector === 'ARRAY')) {
             args.push(expression());
           }
@@ -538,34 +559,28 @@ export function compile(source, active = new Map(), runMode, completion) {
           const onConditionLine = branchStart?.line === (tokens[cursor - 1]?.line ?? line);
           complete(branchStart, 'instruction', grouped || onConditionLine ? ['THEN', 'ELSE'] : ['THEN']);
           if (tokens[cursor]?.text === 'THEN') cursor++;
+          let elseBody = [];
           if (tokens[cursor]?.text === '[') {
             cursor++;
-            if (depth >= 128) fail('Host instruction-list nesting limit reached (128).', line);
             command.thenBody = body(depth + 1, line);
-            command.elseBody = [];
-            if (grouped && tokens[cursor++]?.text !== ')') fail('Missing closing parenthesis.', line);
-            if (activeLine !== null) activeLine = tokens[cursor - 1]?.line ?? activeLine;
-            result.push(command);
-            continue;
+          } else {
+            const branchLine = grouped ? null : (tokens[cursor - 1]?.line ?? line);
+            command.thenBody = body(depth + 1, line, { line: branchLine, onElse: true, onParen: grouped });
+            if (tokens[cursor]?.text === 'ELSE' && (branchLine === null || tokens[cursor].line === (tokens[cursor - 1]?.line ?? branchLine))) {
+              cursor++;
+              const elseLine = grouped ? null : (tokens[cursor - 1]?.line ?? line);
+              elseBody = body(depth + 1, line, { line: elseLine, onElse: stop.onElse, onParen: grouped });
+            }
           }
-          const branchLine = grouped ? null : (tokens[cursor - 1]?.line ?? line);
-          if (depth >= 128) fail('Host instruction-list nesting limit reached (128).', line);
-          command.thenBody = body(depth + 1, line, { line: branchLine, onElse: true, onParen: grouped });
-          if (tokens[cursor]?.text === 'ELSE' && (branchLine === null || tokens[cursor].line === (tokens[cursor - 1]?.line ?? branchLine))) {
-            cursor++;
-            const elseLine = grouped ? null : (tokens[cursor - 1]?.line ?? line);
-            command.elseBody = body(depth + 1, line, { line: elseLine, onElse: stop.onElse, onParen: grouped });
-          } else command.elseBody = [];
+          command.elseBody = elseBody;
           if (grouped && tokens[cursor++]?.text !== ')') fail('Missing closing parenthesis.', line);
           if (activeLine !== null) activeLine = tokens[cursor - 1]?.line ?? activeLine;
         } else if (name === 'IFTRUE' || name === 'IFFALSE') {
           const branchLine = stop.onParen ? null : (tokens[cursor - 1]?.line ?? line);
-          if (depth >= 128) fail('Host instruction-list nesting limit reached (128).', line);
           command.body = body(depth + 1, line, { line: branchLine, onElse: stop.onElse, onParen: stop.onParen });
           if (activeLine !== null) activeLine = tokens[cursor - 1]?.line ?? activeLine;
         } else if (name === 'REPEAT') {
           if (tokens[cursor++]?.text !== '[') fail('REPEAT needs a bracketed instruction list.', line);
-          if (depth >= 128) fail('Host instruction-list nesting limit reached (128).', line);
           command.body = body(depth + 1, line);
           if (activeLine !== null) activeLine = tokens[cursor - 1]?.line ?? activeLine;
         }

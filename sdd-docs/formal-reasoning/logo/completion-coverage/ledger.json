@@ -1,0 +1,125 @@
+{
+  "schemaVersion": 1,
+  "name": "Logo completion coverage",
+  "dependencyGraphComplete": false,
+  "decisions": [],
+  "artifacts": [
+    {
+      "id": "contract",
+      "path": "contract.md",
+      "role": "requirement"
+    },
+    {
+      "id": "design",
+      "path": "design.md",
+      "role": "environment"
+    },
+    {
+      "id": "runner",
+      "path": "check.sh",
+      "role": "checker"
+    },
+    {
+      "id": "inputs",
+      "path": "inputs.sha256",
+      "role": "environment"
+    },
+    {
+      "id": "chrome",
+      "path": "browser-check.mjs",
+      "role": "checker"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "COMPLETION",
+      "statement": "Use the current Logo vocabulary in the overlay and prompt.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "Completion coverage contract",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "The current editor and prompt clauses require these cases."
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "COMPLETION",
+      "statement": "Check completion coverage and keyboard behavior.",
+      "requirements": [
+        "COMPLETION"
+      ],
+      "artifacts": [
+        "contract",
+        "design",
+        "runner",
+        "inputs",
+        "chrome"
+      ],
+      "dependsOn": [],
+      "assumptions": [
+        "Use Node, npm, Playwright and Chrome on Linux."
+      ],
+      "evidenceRequired": [
+        "test"
+      ],
+      "checks": [
+        {
+          "id": "focused",
+          "kind": "test",
+          "scope": "Check overlay vocabulary, workspace selectors and prompt syntax.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "focused"
+          ]
+        },
+        {
+          "id": "suite",
+          "kind": "test",
+          "scope": "Run the full Node suite.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "suite"
+          ]
+        },
+        {
+          "id": "build",
+          "kind": "test",
+          "scope": "Build the static browser application.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "build"
+          ]
+        },
+        {
+          "id": "browser",
+          "kind": "test",
+          "scope": "Check completion and history in Linux Chrome.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "browser"
+          ]
+        }
+      ],
+      "catalog": [
+        {
+          "id": "urn:csabs:concept/TransitionSystem",
+          "mapping": {
+            "carrier": "Source, token cursor, syntax position and candidate names.",
+            "equality": "Compare prefix, candidate names and replacement ranges by value.",
+            "operations": "Advance the parser and select names with the typed prefix.",
+            "assumptions": "Use the same source position and workspace for each comparison.",
+            "scope": "Overlay names and prompt syntax probes.",
+            "limitations": "Finite cases and source review. Windows remains open."
+          }
+        }
+      ]
+    }
+  ]
+}

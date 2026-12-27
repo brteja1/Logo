@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { highlight } from '../src/highlight.js';
 import { suggestions, newlineEdit, indentEdit, depthAt, tokenAt } from '../src/assist.js';
 import { examples } from '../src/examples.js';
-import { compile, createState, execute, promptCompletion } from '../src/logo.js';
+import { compile, createState, execute, primitiveNames, promptCompletion } from '../src/logo.js';
 const edit = (source, action) => source.slice(0, action.start) + action.text + source.slice(action.end);
 test('highlight escapes source without turning it into markup', () => {
   const source = '<img src=x onerror="alert(1)"> & \' TO A :N\n REPEAT 4 [FD :N]\nEND';
@@ -74,5 +74,41 @@ test('prompt completion uses syntax and preserves source outside the name', () =
     'PRINT 1 ! FO', 'PRINT :ST', ':VA', 'FO!', 'FORWARD', 'PRINT CO',
     'TO WAN', 'EDIT\nWAN', 'IF "TRUE PRINT 1\nEL']) {
     assert.equal(complete(source), null, source);
+  }
+});
+
+test('overlay completion covers later commands, aliases, reporters and selector forms', () => {
+  const all = new Map(suggestions('', 0, true).map(item => [item.name, item]));
+  for (const name of Object.keys(primitiveNames)) {
+    assert.ok(all.get(name)?.hint, name);
+  }
+  for (const [source, name] of [
+    ['DEF', 'DEFINEARRAY'], ['DEFA', 'DEFAR'], ['PRINT SN', 'SNAP'],
+    ['ERS', 'ERSET'], ['ERL', 'ERL'], ['PRINTOUT TITL', 'TITLE'],
+    ['ERASE TR', 'TRACE'], ['ERASE TRACE AL', 'ALL'], ['TH', 'THEN'],
+  ]) {
+    const item = suggestions(source, source.length).find(item => item.name === name);
+    assert.ok(item?.signature && item.hint, source);
+  }
+  assert.equal(suggestions('PO TITL', 7)[0].name, 'TITLE');
+});
+
+test('prompt completion covers workspace selectors and recent constructs in context', () => {
+  const procedures = new Map();
+  for (const [source, expected] of [
+    ['PO TITL', 'PO TITLE'], ['ER NAM', 'ER NAME'], ['ERASE ARRA', 'ERASE ARRAY'],
+    ['TRACE AL', 'TRACE ALL'], ['STEP AL', 'STEP ALL'], ['BURY AL', 'BURY ALL'],
+    ['ERASE TRACE AL', 'ERASE TRACE ALL'], ['ER BURY AL', 'ER BURY ALL'],
+    ['IF 1 = 1 [NEW', 'IF 1 = 1 [NEWSNAP'], ['PRINT (GE', 'PRINT (GET'],
+    ['(DEFI', '(DEFINEARRAY'], ['PRINT 1\rER NAM', 'PRINT 1\rER NAME'],
+    ['PRINT 1\r\nPO TITL', 'PRINT 1\r\nPO TITLE'],
+  ]) {
+    const action = promptCompletion(source, source.length, procedures);
+    assert.ok(action, source);
+    assert.equal(edit(source, action), expected);
+  }
+  for (const source of ['PRINT [DEFA', 'PRINT "DEFA', 'PRINT 1 ! DEFA',
+    'PRINT ERS', '(NEW', '(DEF', 'ERASE "ARRA', 'ERSET AL', 'TEXT AL']) {
+    assert.equal(promptCompletion(source, source.length, procedures), null, source);
   }
 });

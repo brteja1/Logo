@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "obligation": "COMPLETION",
+  "check": "browser",
+  "kind": "test",
+  "scope": "Check completion and history in Linux Chrome.",
+  "inputs": {
+    "contract": "138296f525692c694db88439bd5af977337f1acba07efa8b12b9a98b56221aba",
+    "artifacts": {
+      "chrome": "1cdc68ccf72092f3688311a2bacae958d1a16b287bede6faa7c4bf8106f502f1",
+      "contract": "7d20ad82f5182cdc2d61167a59d81ce35297a86946d044dc5607c598635923a0",
+      "design": "7750cd7bb35ce52a30f12127a8a71321096a4caa4b74fd0c471af092185628d6",
+      "inputs": "a4710a93b3fecf416e197cadbf0168b80df0b8598ab544fe8678823f44c417de",
+      "runner": "fd52c9fe22cf15075e53e25d14fbfdcc9d63b5e79f0558d8394113305a37c545"
+    },
+    "inventory": [
+      "browser-check.mjs",
+      "check.sh",
+      "contract.md",
+      "design.md",
+      "inputs.sha256"
+    ],
+    "unmappedInputs": {},
+    "catalog": {
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 1,
+  "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'PO TITLES'\n- 'PO TITLE'\n           ^\n\n    at file:///linuxdev/localgit/Logo/sdd-docs/formal-reasoning/logo/completion-coverage/browser-check.mjs:73:12 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 'PO TITLES',\n  expected: 'PO TITLE',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.22.1\n",
+  "checkedAt": "2026-12-27T06:40:53.672830+00:00"
+}

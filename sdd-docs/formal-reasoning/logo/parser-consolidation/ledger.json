@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 1,
+  "name": "Logo parser consolidation",
+  "dependencyGraphComplete": false,
+  "decisions": [],
+  "artifacts": [
+    {
+      "id": "contract",
+      "path": "contract.md",
+      "role": "requirement"
+    },
+    {
+      "id": "design",
+      "path": "design.md",
+      "role": "environment"
+    },
+    {
+      "id": "runner",
+      "path": "check.sh",
+      "role": "checker"
+    },
+    {
+      "id": "baseline",
+      "path": "baseline.sha256",
+      "role": "environment"
+    },
+    {
+      "id": "inputs",
+      "path": "inputs.sha256",
+      "role": "environment"
+    },
+    {
+      "id": "compare",
+      "path": "compare.mjs",
+      "role": "checker"
+    },
+    {
+      "id": "chrome",
+      "path": "browser-check.mjs",
+      "role": "checker"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "PARSER",
+      "statement": "Preserve grouped inputs, nested instruction bodies and prompt completion.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "Parser contract review",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Retain the selected active requirements."
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "PARSER",
+      "statement": "Check the parser consolidation against the retained contract.",
+      "requirements": [
+        "PARSER"
+      ],
+      "artifacts": [
+        "contract",
+        "design",
+        "runner",
+        "baseline",
+        "inputs",
+        "compare",
+        "chrome"
+      ],
+      "dependsOn": [],
+      "assumptions": [
+        "Use Node, npm, Playwright and Chrome on Linux."
+      ],
+      "catalog": [
+        {
+          "id": "urn:csabs:concept/TransitionSystem",
+          "mapping": {
+            "carrier": "Compiler states include tokens, cursor, depth and completion observations.",
+            "equality": "Use value equality for ordered trees, diagnostics and completion results.",
+            "operations": "Parse expressions and instruction bodies and consume their delimiters.",
+            "assumptions": "Use the same input and workspace for both implementations.",
+            "scope": "Grouped inputs and nested instruction bodies.",
+            "limitations": "Finite checks and source review. Windows acceptance remains open."
+          }
+        }
+      ],
+      "evidenceRequired": [
+        "test"
+      ],
+      "checks": [
+        {
+          "id": "baseline",
+          "kind": "test",
+          "scope": "Run the full suite on the original compiler.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "baseline"
+          ]
+        },
+        {
+          "id": "differential",
+          "kind": "test",
+          "scope": "Compare compile results, diagnostics and prompt completion.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "differential"
+          ]
+        },
+        {
+          "id": "automated",
+          "kind": "test",
+          "scope": "Run the full suite on the consolidated compiler.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "automated"
+          ]
+        },
+        {
+          "id": "build",
+          "kind": "test",
+          "scope": "Build static assets and compare the published interpreter with the source.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "build"
+          ]
+        },
+        {
+          "id": "browser",
+          "kind": "test",
+          "scope": "Check prompt completion, grouping and branch execution in Linux Chrome.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "browser"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -27398,6 +27398,544 @@
         "HCS-001",
         "HCS-002"
       ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/parser-consolidation/contract.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/contract.md": "de3c43820dcd478fb94b846ddf949a139683132740f343ed395ed26edd9a4e09",
+        "sdd-docs/requirements/logo.md": "460795dd830120b16c47bdd53d6ccc2a195f17b528937be62b3f6054cdd49d1a"
+      },
+      "gaps": [],
+      "id": "LOGO-PARSER-CONSOLIDATION-001-CONTRACT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-req",
+      "status": "complete",
+      "summary": "Validate the existing requirement clauses for the change.",
+      "suppliedRequirements": [
+        "CND-001",
+        "CND-002",
+        "BIF-001",
+        "BIF-002",
+        "REP-001",
+        "REP-002",
+        "MTH-002",
+        "ARR-001",
+        "ARR-002",
+        "GRN-001",
+        "PUI-002",
+        "PUI-003",
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/parser-consolidation/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PARSER-CONSOLIDATION-001-CONTRACT": 1
+      },
+      "dependsOn": [
+        "LOGO-PARSER-CONSOLIDATION-001-CONTRACT"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/design.md": "8cf56d9f06e5dc97164efa12c9fb0931341b35ed55986b7630d2dc3ca546b267",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/ledger.json": "39cbf0d62d5d89f4d8522b52efb4bb4563911ac616c18de6f40783580a2c2bdd"
+      },
+      "gaps": [],
+      "id": "LOGO-PARSER-CONSOLIDATION-001-DESIGN",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/ledger.json"
+      ],
+      "kind": "architecture",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map parser and completion operations to the retained contract.",
+      "suppliedRequirements": [
+        "CND-001",
+        "CND-002",
+        "BIF-001",
+        "BIF-002",
+        "REP-001",
+        "REP-002",
+        "MTH-002",
+        "ARR-001",
+        "ARR-002",
+        "GRN-001",
+        "PUI-002",
+        "PUI-003",
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/parser-consolidation/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PARSER-CONSOLIDATION-001-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-PARSER-CONSOLIDATION-001-DESIGN"
+      ],
+      "fingerprints": {
+        "dist/src/logo.js": "7a90094849e4f2f1a88f8eae0abc847d91b9b6a80ce4189face049bdd73273f5",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/design.md": "8cf56d9f06e5dc97164efa12c9fb0931341b35ed55986b7630d2dc3ca546b267",
+        "src/logo.js": "7a90094849e4f2f1a88f8eae0abc847d91b9b6a80ce4189face049bdd73273f5"
+      },
+      "gaps": [],
+      "id": "LOGO-PARSER-CONSOLIDATION-001-IMPL",
+      "inputs": [
+        "src/logo.js",
+        "dist/src/logo.js"
+      ],
+      "kind": "implementation",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Share the grouped input scan, body depth check and IF close step.",
+      "suppliedRequirements": [
+        "CND-001",
+        "CND-002",
+        "BIF-001",
+        "BIF-002",
+        "REP-001",
+        "REP-002",
+        "MTH-002",
+        "ARR-001",
+        "ARR-002",
+        "GRN-001",
+        "PUI-002",
+        "PUI-003",
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/parser-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PARSER-CONSOLIDATION-001-IMPL": 1
+      },
+      "dependsOn": [
+        "LOGO-PARSER-CONSOLIDATION-001-IMPL"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/.assurance/observability/receipts/5fba68d00a48731be0e1c22532389a019aaa60d5552b1684c3d1369a3ead3a14.json": "5fba68d00a48731be0e1c22532389a019aaa60d5552b1684c3d1369a3ead3a14",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/.assurance/observability/receipts/876782c4d92e4dc6c7ccd4d7408e98d518bfbed15de267102b79645754478143.json": "876782c4d92e4dc6c7ccd4d7408e98d518bfbed15de267102b79645754478143",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/.assurance/observability/receipts/941ad174ce420d37844e9f52dea333643023caf0895fe5d9e248bb701cfd4d51.json": "941ad174ce420d37844e9f52dea333643023caf0895fe5d9e248bb701cfd4d51",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/.assurance/observability/receipts/b229c2a47587494fdcf7d143e351df207da538c2650e58f23f9713d2cbe28efa.json": "b229c2a47587494fdcf7d143e351df207da538c2650e58f23f9713d2cbe28efa",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/check.sh": "ebcee19ec61ec45f209725fd544b4deb120b0f8b078bdfd51d6b4a1b0295df2c",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/inputs.sha256": "a588f22f409b797527b2191ec05254c0e3a50dd41be081551f0bde64f170a382",
+        "sdd-docs/reviews/parser-consolidation.md": "b8c4e94a3e6212d0f76e5bdac183d228be99dd9641f86f77c09c1d8979080df4"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PARSER-CONSOLIDATION-001-TEST",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/inputs.sha256",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/check.sh",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/.assurance/observability/receipts/876782c4d92e4dc6c7ccd4d7408e98d518bfbed15de267102b79645754478143.json",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/.assurance/observability/receipts/5fba68d00a48731be0e1c22532389a019aaa60d5552b1684c3d1369a3ead3a14.json",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/.assurance/observability/receipts/b229c2a47587494fdcf7d143e351df207da538c2650e58f23f9713d2cbe28efa.json",
+        "sdd-docs/formal-reasoning/logo/parser-consolidation/.assurance/observability/receipts/941ad174ce420d37844e9f52dea333643023caf0895fe5d9e248bb701cfd4d51.json"
+      ],
+      "kind": "test",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Verify the selected cases on Linux and retain the check receipts.",
+      "suppliedRequirements": [
+        "CND-001",
+        "CND-002",
+        "BIF-001",
+        "BIF-002",
+        "REP-001",
+        "REP-002",
+        "MTH-002",
+        "ARR-001",
+        "ARR-002",
+        "GRN-001",
+        "PUI-002",
+        "PUI-003",
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/parser-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PARSER-CONSOLIDATION-001-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-PARSER-CONSOLIDATION-001-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/parser-consolidation-navigation.html": "ffcc1639651833f10617cf1240fa955e4d74639aeb217627cbc92646a0ad17ac",
+        "sdd-docs/reviews/parser-consolidation.md": "b8c4e94a3e6212d0f76e5bdac183d228be99dd9641f86f77c09c1d8979080df4"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PARSER-CONSOLIDATION-001-REVIEW",
+      "inputs": [
+        "sdd-docs/parser-consolidation-navigation.html"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Record test coverage and verify the navigator attachments.",
+      "suppliedRequirements": [
+        "CND-001",
+        "CND-002",
+        "BIF-001",
+        "BIF-002",
+        "REP-001",
+        "REP-002",
+        "MTH-002",
+        "ARR-001",
+        "ARR-002",
+        "GRN-001",
+        "PUI-002",
+        "PUI-003",
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/parser-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PARSER-CONSOLIDATION-001-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-PARSER-CONSOLIDATION-001-REVIEW"
+      ],
+      "fingerprints": {
+        "sdd-docs/reviews/parser-consolidation.md": "b8c4e94a3e6212d0f76e5bdac183d228be99dd9641f86f77c09c1d8979080df4"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PARSER-CONSOLIDATION-001",
+      "inputs": [],
+      "kind": "change",
+      "next": "Check Windows acceptance when a runtime is available.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the verified local change and its acceptance limit.",
+      "suppliedRequirements": [
+        "CND-001",
+        "CND-002",
+        "BIF-001",
+        "BIF-002",
+        "REP-001",
+        "REP-002",
+        "MTH-002",
+        "ARR-001",
+        "ARR-002",
+        "GRN-001",
+        "PUI-002",
+        "PUI-003",
+        "RUN-001",
+        "RUN-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/completion-coverage/contract.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/completion-coverage/contract.md": "7d20ad82f5182cdc2d61167a59d81ce35297a86946d044dc5607c598635923a0",
+        "sdd-docs/requirements/logo.md": "460795dd830120b16c47bdd53d6ccc2a195f17b528937be62b3f6054cdd49d1a"
+      },
+      "gaps": [],
+      "id": "LOGO-COMPLETION-COVERAGE-001-CONTRACT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-req",
+      "status": "complete",
+      "summary": "Validate the existing requirement clauses for the change.",
+      "suppliedRequirements": [
+        "EDT-007",
+        "EDT-008",
+        "USR-023",
+        "PUI-002",
+        "PUI-003",
+        "PHK-001",
+        "PHK-002",
+        "PHK-003",
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "TRC-001",
+        "PED-001",
+        "PED-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/completion-coverage/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-COMPLETION-COVERAGE-001-CONTRACT": 1
+      },
+      "dependsOn": [
+        "LOGO-COMPLETION-COVERAGE-001-CONTRACT"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/completion-coverage/design.md": "7750cd7bb35ce52a30f12127a8a71321096a4caa4b74fd0c471af092185628d6",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/ledger.json": "0dd2681cfc778a07ef8b9d7b104f1d5deee09f3a2e1ad0419fbea3ea268b7fc8"
+      },
+      "gaps": [],
+      "id": "LOGO-COMPLETION-COVERAGE-001-DESIGN",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/completion-coverage/ledger.json"
+      ],
+      "kind": "architecture",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map parser and completion operations to the retained contract.",
+      "suppliedRequirements": [
+        "EDT-007",
+        "EDT-008",
+        "USR-023",
+        "PUI-002",
+        "PUI-003",
+        "PHK-001",
+        "PHK-002",
+        "PHK-003",
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "TRC-001",
+        "PED-001",
+        "PED-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/completion-coverage/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-COMPLETION-COVERAGE-001-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-COMPLETION-COVERAGE-001-DESIGN"
+      ],
+      "fingerprints": {
+        "dist/src/assist.js": "bdd02b6715c091c309dfa0b982ddb56016f2d79d8cb9c90b9e232341011be3c4",
+        "dist/src/logo.js": "7a90094849e4f2f1a88f8eae0abc847d91b9b6a80ce4189face049bdd73273f5",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/design.md": "7750cd7bb35ce52a30f12127a8a71321096a4caa4b74fd0c471af092185628d6",
+        "src/assist.js": "bdd02b6715c091c309dfa0b982ddb56016f2d79d8cb9c90b9e232341011be3c4",
+        "src/logo.js": "7a90094849e4f2f1a88f8eae0abc847d91b9b6a80ce4189face049bdd73273f5"
+      },
+      "gaps": [],
+      "id": "LOGO-COMPLETION-COVERAGE-001-IMPL",
+      "inputs": [
+        "src/logo.js",
+        "src/assist.js",
+        "dist/src/logo.js",
+        "dist/src/assist.js"
+      ],
+      "kind": "implementation",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Share the supported primitive names and complete workspace selectors.",
+      "suppliedRequirements": [
+        "EDT-007",
+        "EDT-008",
+        "USR-023",
+        "PUI-002",
+        "PUI-003",
+        "PHK-001",
+        "PHK-002",
+        "PHK-003",
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "TRC-001",
+        "PED-001",
+        "PED-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/completion-coverage.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-COMPLETION-COVERAGE-001-IMPL": 1
+      },
+      "dependsOn": [
+        "LOGO-COMPLETION-COVERAGE-001-IMPL"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/completion-coverage/.assurance/observability/receipts/03afc2cbb5d2bb915815951b2cd73f00e94af1e52e812efb76b9a5c454ec6215.json": "03afc2cbb5d2bb915815951b2cd73f00e94af1e52e812efb76b9a5c454ec6215",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/.assurance/observability/receipts/47e54f22e4ec1d0fef6bf849d1e4616254d0da9f6bb2c1b68ccdb03fb83baffc.json": "47e54f22e4ec1d0fef6bf849d1e4616254d0da9f6bb2c1b68ccdb03fb83baffc",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/.assurance/observability/receipts/9a6ab1c1d2beacbb2c3d89bd292ad23e096a4761de0b65c1eaca86c81dd4bc7e.json": "9a6ab1c1d2beacbb2c3d89bd292ad23e096a4761de0b65c1eaca86c81dd4bc7e",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/.assurance/observability/receipts/af8fcf43f4640ca9625e5869aca3c5f5ce5ae44aac5f437ea1c608a01492ff9f.json": "af8fcf43f4640ca9625e5869aca3c5f5ce5ae44aac5f437ea1c608a01492ff9f",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/check.sh": "fd52c9fe22cf15075e53e25d14fbfdcc9d63b5e79f0558d8394113305a37c545",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/inputs.sha256": "7de7394ed26fdd7ffc853889a67f20c4820c5fab8c6a7cc010df7158cc15a2b8",
+        "sdd-docs/reviews/completion-coverage.md": "9f1944f5f28d9016fc5c8a35dd1ae51b6c1a53f1d524df6d22e96932837715b3"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMPLETION-COVERAGE-001-TEST",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/completion-coverage/inputs.sha256",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/check.sh",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/.assurance/observability/receipts/47e54f22e4ec1d0fef6bf849d1e4616254d0da9f6bb2c1b68ccdb03fb83baffc.json",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/.assurance/observability/receipts/03afc2cbb5d2bb915815951b2cd73f00e94af1e52e812efb76b9a5c454ec6215.json",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/.assurance/observability/receipts/9a6ab1c1d2beacbb2c3d89bd292ad23e096a4761de0b65c1eaca86c81dd4bc7e.json",
+        "sdd-docs/formal-reasoning/logo/completion-coverage/.assurance/observability/receipts/af8fcf43f4640ca9625e5869aca3c5f5ce5ae44aac5f437ea1c608a01492ff9f.json"
+      ],
+      "kind": "test",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Verify the selected cases on Linux and retain the check receipts.",
+      "suppliedRequirements": [
+        "EDT-007",
+        "EDT-008",
+        "USR-023",
+        "PUI-002",
+        "PUI-003",
+        "PHK-001",
+        "PHK-002",
+        "PHK-003",
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "TRC-001",
+        "PED-001",
+        "PED-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/completion-coverage.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-COMPLETION-COVERAGE-001-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-COMPLETION-COVERAGE-001-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/parser-consolidation-navigation.html": "ffcc1639651833f10617cf1240fa955e4d74639aeb217627cbc92646a0ad17ac",
+        "sdd-docs/reviews/completion-coverage.md": "9f1944f5f28d9016fc5c8a35dd1ae51b6c1a53f1d524df6d22e96932837715b3"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMPLETION-COVERAGE-001-REVIEW",
+      "inputs": [
+        "sdd-docs/parser-consolidation-navigation.html"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Record test coverage and verify the navigator attachments.",
+      "suppliedRequirements": [
+        "EDT-007",
+        "EDT-008",
+        "USR-023",
+        "PUI-002",
+        "PUI-003",
+        "PHK-001",
+        "PHK-002",
+        "PHK-003",
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "TRC-001",
+        "PED-001",
+        "PED-002"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/completion-coverage.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-COMPLETION-COVERAGE-001-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-COMPLETION-COVERAGE-001-REVIEW"
+      ],
+      "fingerprints": {
+        "sdd-docs/reviews/completion-coverage.md": "9f1944f5f28d9016fc5c8a35dd1ae51b6c1a53f1d524df6d22e96932837715b3"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMPLETION-COVERAGE-001",
+      "inputs": [],
+      "kind": "change",
+      "next": "Check Windows acceptance when a runtime is available.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the verified local change and its acceptance limit.",
+      "suppliedRequirements": [
+        "EDT-007",
+        "EDT-008",
+        "USR-023",
+        "PUI-002",
+        "PUI-003",
+        "PHK-001",
+        "PHK-002",
+        "PHK-003",
+        "WSP-001",
+        "WSP-002",
+        "WSP-003",
+        "WSP-004",
+        "TRC-001",
+        "PED-001",
+        "PED-002"
+      ]
     }
   ],
   "schemaVersion": 1

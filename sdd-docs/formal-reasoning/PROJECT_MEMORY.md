@@ -300,3 +300,17 @@ Gate LOGO-PROMPT-HISTORY-001 validates PHK-001 through PHK-004.
 Tab tries completion, then history recall. Shift+Tab switches between
 history and the draft. See the [review and evidence](logo/prompt-history/README.md).
 Windows acceptance remains open.
+
+## Parser consolidation
+
+See the [review](../reviews/parser-consolidation.md) and
+[task navigator](../parser-consolidation-navigation.html). The full
+Linux suite, compiler comparison, static build and Chrome check passed.
+Windows acceptance remains open.
+
+## Completion coverage
+
+The overlay uses current primitive names and aliases with syntax hints.
+The prompt uses the parser to complete workspace selectors. See the
+[review](../reviews/completion-coverage.md). Both Tab handlers passed in
+Linux Chrome. Windows acceptance remains open.

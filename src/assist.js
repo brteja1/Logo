@@ -1,35 +1,111 @@
+import { primitiveNames, selectorNames } from './logo.js';
+
 const entries = [];
 function add(names, signature, hint, template) {
-  for (const name of names.split(' ')) entries.push({ name, signature: `${name}${signature}`, hint, template });
+  for (const name of names.split(' ')) {
+    entries.push({ name, signature: `${name}${signature}`, hint, template });
+    for (const [alias, canonical] of Object.entries(primitiveNames)) {
+      if (canonical === name && alias !== name) {
+        entries.push({ name: alias, signature: `${alias}${signature}`, hint, template });
+      }
+    }
+  }
 }
-add('FORWARD FD BACK BK BACKWARD', ' distance', 'Move with the current pen state. Use an integer input.');
-add('RIGHT RT LEFT LT', ' degrees', 'Turn clockwise with RIGHT or counterclockwise with LEFT.');
-add('PENUP PU', '', 'Move without drawing.');
-add('PENDOWN PD', '', 'Draw while moving.');
-add('CLEARSCREEN CS', '', 'Clear the drawing and return to the center, facing up.');
-add('WIPECLEAN WC', '', 'Clear the drawing without moving the turtle.');
+add('FORWARD BACK', ' distance', 'Move with the current pen state. The distance can be fractional.');
+add('RIGHT LEFT', ' degrees', 'Turn clockwise with RIGHT or counterclockwise with LEFT. The angle can be fractional.');
+add('PENUP', '', 'Move without drawing.');
+add('PENDOWN', '', 'Draw while moving.');
+add('CLEARSCREEN', '', 'Clear the drawing and return to the center, facing up.');
+add('WIPECLEAN', '', 'Clear the drawing without moving the turtle.');
 add('HOME', '', 'Return to the center, facing up. Draw if the pen is down.');
 add('SETX SETY', ' coordinate', 'Set one coordinate in the range -200 to 200.');
 add('SETXY', ' x y', 'Move to two coordinates in the range -200 to 200.');
 add('SETHEADING', ' degrees', 'Set the clockwise heading from north.');
-add('HIDETURTLE HT', '', 'Hide the turtle. Drawing remains enabled.');
-add('SHOWTURTLE ST', '', 'Show the turtle.');
+add('HIDETURTLE', '', 'Hide the turtle. Drawing remains enabled.');
+add('SHOWTURTLE', '', 'Show the turtle.');
 add('STOP', '', 'Exit the current procedure.');
 add('END', '', 'End a procedure definition.');
 add('TO', ' NAME :SIZE … END', 'Define a procedure. Replace NAME and edit its inputs and body.', 'TO NAME :SIZE\n  FD :SIZE\nEND');
 add('REPEAT', ' count [instructions]', 'Repeat an instruction list. Count must be a nonnegative integer.', 'REPEAT 4 [FD 40 RT 90]');
 add('IF', ' condition command ELSE command', 'IF condition [commands] runs the bracketed body only if TRUE. Line IF also supports ELSE.');
+add('THEN', ' instructions', 'Optionally introduce the instructions when the IF condition is TRUE.');
+add('ELSE', ' instructions', 'Introduce the instructions when a line or grouped IF condition is FALSE.');
 add('TEST', ' condition', 'Store TRUE or FALSE in the local procedure test box.');
-add('IFTRUE IFT IFFALSE IFF', ' command', 'Run the rest of the line when the local test box is TRUE or FALSE.');
-add('COUNT FIRST F LAST L BUTFIRST BF BUTLAST BL WORDP LISTP EMPTYP', ' value', 'Inspect a word or list. Selectors require a nonempty input.');
-add('WORD SENTENCE SE LIST EQUAL', ' first second', 'Combine or compare Logo values. Parentheses enable multiple inputs for constructors.');
+add('IFTRUE IFFALSE', ' command', 'Run the rest of the line when the local test box is TRUE or FALSE.');
+add('COUNT FIRST LAST BUTFIRST BUTLAST WORDP LISTP EMPTYP', ' value', 'Inspect a word or list. Selectors require a nonempty input.');
+add('WORD SENTENCE LIST EQUAL', ' first second', 'Combine or compare Logo values. Parentheses enable multiple inputs for constructors.');
 add('FPUT LPUT', ' value list', 'Insert values at the front or end of a list.');
 add('SUM PRODUCT', ' first second', 'Add or multiply numbers. Parentheses allow one or more inputs.');
 add('DIFFERENCE QUOTIENT REMAINDER GREATER LESS', ' first second', 'Subtract, divide, take remainder, or compare two numbers.');
 add('INTEGER NUMBERP NOT SIN COS', ' value', 'Convert to integer, test for number, negate logic, or compute trig in degrees.');
 add('BOTH EITHER', ' first second', 'Combine two TRUE or FALSE values.');
 add('RANDOM', '', 'Output a single-digit random integer from 0 to 9.');
-add('PRINT PR TYPE FPRINT', ' value', 'Write to Output. FPRINT retains list brackets; TYPE omits the newline.');
+add('PRINT TYPE FPRINT', ' value', 'Write to Output. FPRINT keeps list brackets. TYPE omits the newline.');
+add('MAKE', ' name value', 'Set a named variable.');
+add('LOCAL', ' name', 'Declare a local variable in the current procedure.');
+add('THING', ' name', 'Report the value of a named variable.');
+add('OUTPUT', ' value', 'Return a value from the current procedure.');
+add('GO', ' label', 'Continue at a numbered line in the current procedure.');
+add('TOPLEVEL', '', 'Exit the current run.');
+add('SETTURTLE', ' position', 'Set the turtle coordinates and heading from a list.');
+add('WRAP', '', 'Wrap turtle motion across the display edges.');
+add('NOWRAP', '', 'Disable wrapping across the display edges.');
+add('XCOR YCOR HEADING HERE PENP', '', 'Report the turtle coordinate, heading, position or pen state.');
+add('SNAP', '', 'Report a snapshot of the drawing.');
+add('DISPLAY', ' snapshot', 'Draw the snapshot from the current position.');
+add('WIPE', ' snapshot', 'Remove all appearances of the snapshot.');
+add('NEWSNAP', '', 'Start a new snapshot without clearing the display.');
+add('DEFINEARRAY', ' name size type', 'Define an array. Use parentheses for multiple dimensions.');
+add('STORE', ' array index value', 'Set an array cell. Use parentheses for multiple coordinates.');
+add('GET', ' array index', 'Report an array cell. Use parentheses for multiple coordinates.');
+add('ASIZE', ' array', 'Report the dimensions of an array.');
+add('SETASIZE', ' limit', 'Clear the workspace and set its array word limit.');
+add('CONTENTS BURIED', '', 'Report visible procedure names with CONTENTS or buried procedure names with BURIED.');
+add('TEXT', ' procedure', 'Report the source rows of a named procedure.');
+add('PRINTOUT', ' selector', 'Print procedure source, workspace information, or a pending edit row or title.');
+add('ERASE', ' selector', 'Remove workspace items or settings, or delete a pending edit row.');
+add('BURY', ' procedure', 'Hide a procedure from bulk listing and erase operations. ALL selects every visible procedure.');
+add('POTS', '', 'Print the titles of visible procedures.');
+add('REQUEST TYPEIN', '', 'Read input from the prompt.');
+add('CLOCK DATE TIME LEVEL', '', 'Report the elapsed time, date, time of day or procedure depth.');
+add('WAIT', ' duration', 'Wait for the specified number of 1/30-second intervals.');
+add('HELLO GOODBYE', '', 'Clear the workspace and set its array word limit.');
+add('RUN', ' list', 'Evaluate the list as instructions or as a single value expression.');
+add('TRACE STEP', ' procedure', 'Trace calls or step through source rows. ALL selects all procedures.');
+add('PAUSE', '', 'Pause execution and accept commands at the prompt.');
+add('CONTINUE', '', 'Resume paused execution.');
+add('DEBUG', '', 'Enable pauses on procedure errors.');
+add('ERSET', ' procedure', 'Set the named error handler.');
+add('ERCLR', '', 'Clear the error handler.');
+add('ERRET', ' label', 'Resume at a numbered row in the failing procedure.');
+add('ERLIN ERPRO', '', 'Report the last handled error line or procedure name.');
+add('EDIT', ' procedure', 'Open a numbered procedure for editing.');
+add('ERL', ' label', 'Remove a row from the pending definition or edit.');
+add('POL', ' label', 'Print a row from the pending definition or edit.');
+add('POT', '', 'Print the TO header of the pending definition or edit.');
+
+function selectorEntries(source, start) {
+  const line = source.slice(0, start).split(/\r\n?|\n/).at(-1).toUpperCase();
+  const words = line.trimEnd().split(/[ \t\[]+/);
+  if (!/[ \t]$/.test(line)) return [];
+  let command = words.slice(-2).join(' ');
+  let names = selectorNames(command);
+  if (!names.length) {
+    command = words.at(-1);
+    names = selectorNames(command);
+  }
+  const spelling = command.split(' ')[0];
+  const head = primitiveNames[spelling];
+  return names.sort().map(name => {
+    const short = name === 'LINE' ? (head === 'ERASE' ? 'ERL' : 'POL') : name === 'TITLE' ? 'POT' : null;
+    const detail = entries.find(item => item.name === short);
+    const suffix = detail ? detail.signature.slice(short.length) :
+      name === 'ARRAY' ? ' array' : name === 'NAME' ? ' name' :
+      head === 'ERASE' && ['BURY', 'STEP', 'TRACE'].includes(name) ? ' procedure' : '';
+    return { name, signature: `${command} ${name}${suffix}`,
+      hint: detail?.hint ?? entries.find(item => item.name === spelling).hint };
+  });
+}
 export function tokenAt(source, position) {
   const left = source.slice(0, position).match(/[A-Za-z0-9_:]*$/)[0];
   const right = source.slice(position).match(/^[A-Za-z0-9_]*/)[0];
@@ -45,9 +121,12 @@ function vocabulary(source) {
   return result;
 }
 export function suggestions(source, position, explicit = false) {
-  const { prefix } = tokenAt(source, position);
+  const { prefix, start } = tokenAt(source, position);
   if (!prefix && !explicit) return [];
-  return vocabulary(source).filter(item => item.name.startsWith(prefix.toUpperCase()));
+  const contextual = selectorEntries(source, start);
+  const names = new Set(contextual.map(item => item.name));
+  const candidates = [...contextual, ...vocabulary(source).filter(item => !names.has(item.name))];
+  return candidates.filter(item => item.name.startsWith(prefix.toUpperCase()));
 }
 export function depthAt(prefix) {
   let procedure = 0, brackets = 0;
@@ -126,10 +205,13 @@ export function installAssistance(input, list, hint, onChange) {
       hint.textContent = `${candidates[selected].signature} — ${candidates[selected].hint}`;
     } else {
       input.removeAttribute('aria-activedescendant');
-      const word = tokenAt(input.value, input.selectionStart).token.toUpperCase();
+      const { token, start } = tokenAt(input.value, input.selectionStart);
+      const word = token.toUpperCase();
       const line = input.value.slice(input.value.lastIndexOf('\n', input.selectionStart - 1) + 1, input.selectionStart);
       const all = vocabulary(input.value);
-      const item = all.find(item => item.name === word) ?? line.toUpperCase().split(/\s+/).reverse().map(token => all.find(item => item.name === token)).find(Boolean);
+      const item = selectorEntries(input.value, start).find(item => item.name === word)
+        ?? all.find(item => item.name === word)
+        ?? line.toUpperCase().split(/\s+/).reverse().map(token => all.find(item => item.name === token)).find(Boolean);
       hint.textContent = item ? `${item.signature} — ${item.hint}` : help;
     }
   }

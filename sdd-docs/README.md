@@ -76,3 +76,8 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
 - [Execution frame consolidation](reviews/execution-frames.md) and
   [navigator](execution-frames-navigation.html) cover shared interpreter
   frame setup and the Linux checks.
+
+- [Parser consolidation](reviews/parser-consolidation.md) covers grouped
+  inputs and nested instruction lists. [Completion coverage](reviews/completion-coverage.md)
+  covers the overlay and prompt. The [task navigator](parser-consolidation-navigation.html)
+  shows both tasks and their check attempts.

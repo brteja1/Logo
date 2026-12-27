@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "obligation": "PARSER",
+  "check": "browser",
+  "kind": "test",
+  "scope": "Check prompt completion, grouping and branch execution in Linux Chrome.",
+  "inputs": {
+    "contract": "77fcc1cc193dca1c71f2851f3d448911068c04d3642694c455bb0d4087e3a810",
+    "artifacts": {
+      "baseline": "1cd2e489670d19221e5a77ef722cd748f3b11201e2ff22515798fd491689923c",
+      "chrome": "e43d67949ba00d40685b70062414eb79d9371a51a4024cdbd6c227d1391eadb9",
+      "compare": "fb37757787e5b50a66c7537270db0a241515ef1fdf4840578d031db08c310758",
+      "contract": "de3c43820dcd478fb94b846ddf949a139683132740f343ed395ed26edd9a4e09",
+      "design": "8cf56d9f06e5dc97164efa12c9fb0931341b35ed55986b7630d2dc3ca546b267",
+      "inputs": "4e6d57939fcbed1fc42ed35520410d4c31f732d4c364b9d894f962b74f74d5b6",
+      "runner": "ebcee19ec61ec45f209725fd544b4deb120b0f8b078bdfd51d6b4a1b0295df2c"
+    },
+    "inventory": [
+      "baseline.sha256",
+      "browser-check.mjs",
+      "check.sh",
+      "compare.mjs",
+      "contract.md",
+      "design.md",
+      "inputs.sha256"
+    ],
+    "unmappedInputs": {},
+    "catalog": {
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 1,
+  "output": "node:net:1912\n      const error = new UVExceptionWithHostPort(rval, 'listen', address, port);\n                    ^\n\nError: listen EPERM: operation not permitted 127.0.0.1\n    at Server.setupListenHandle [as _listen2] (node:net:1912:21)\n    at listenInCluster (node:net:1991:12)\n    at node:net:2200:7\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {\n  code: 'EPERM',\n  errno: -1,\n  syscall: 'listen',\n  address: '127.0.0.1'\n}\n\nNode.js v22.22.1\n",
+  "checkedAt": "2026-12-27T06:34:13.128885+00:00"
+}
