@@ -58,6 +58,9 @@ try {
     await page.locator('#prompt').fill('PRINT ! ignored [ ! "COMMENT ! ignored ]');
     await page.locator('#prompt').press('Enter');
     await page.waitForFunction(() => document.querySelector('#output').textContent.includes('COMMENT'));
+    await page.locator('#prompt').fill('(PRINT "GRAMMAR(A) NUMBERP -2E38 RUN [QUOTIENT 1N38 2])');
+    await page.locator('#prompt').press('Enter');
+    await page.waitForFunction(() => document.querySelector('#output').textContent.includes('GRAMMAR(A) FALSE 5N39'));
     const draft = await page.locator('#expanded-source').inputValue();
     await page.locator('#prompt').fill('EDIT TREE ! ignored');
     await page.locator('#prompt').press('Enter');
@@ -71,7 +74,7 @@ try {
     assert.match(await page.locator('h1').textContent(), /AIM-313 subset/);
     assert.deepEqual(errors, []);
   }
-  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['entry', 'assets', 'PRINT', 'fractional FORWARD and RIGHT', 'prompt comments', 'commented EDIT retains draft', 'canvas', 'import/export controls', 'subset label', 'reload'] }));
+  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['entry', 'assets', 'PRINT', 'fractional FORWARD and RIGHT', 'prompt comments', 'quoted parentheses and numeric bounds', 'commented EDIT retains draft', 'canvas', 'import/export controls', 'subset label', 'reload'] }));
 } finally {
   await browser?.close();
   if (server?.listening) await new Promise(accept => server.close(accept));

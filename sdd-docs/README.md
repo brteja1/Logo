@@ -9,6 +9,7 @@
 
 - [Requirements](requirements/logo.md): retained revision 1, current AIM-313 clauses, language rules, and platform requirements.
 - [Source comments](requirements/comments.md): the supported AIM-313 comment form.
+- [Grammar and numbers](requirements/grammar-numbers.md) covers quoted words, numeric input limits and calculated results.
 - [Sources](requirements/sources.md): source locations and access results.
 - [Plan](plans/logo.md): future tasks and acceptance checks.
 - [Initial review](reviews/logo.md): revision 1 evidence. This is a historical record.

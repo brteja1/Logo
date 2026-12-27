@@ -68,7 +68,35 @@ REPEAT counts are nonnegative safe integers. The count is evaluated once on entr
 
 REPEAT, BACKWARD and unnumbered procedure lines are explicit browser-profile extensions. Their implementation does not establish AIM-313 equivalence.
 
-Integers range from -2147483647 through 2147483647. Decimal and E/N notation use finite host floating-point values. Arithmetic includes infix operators, unary minus and parenthesized expressions. Integer division truncates toward zero. Division by zero and integer overflow produce errors. RANDOM returns one digit from 0 through 9. SIN and COS use degrees. BOTH, EITHER and NOT require Boolean words. This profile does not reproduce PDP-11 precision.
+Integers range from `-2147483647` through `2147483647`. Floating-point
+input can be zero or have a magnitude from `1.N38` through `1.7014E38`.
+An out-of-range number stays a word. `NUMBERP` returns `FALSE` and
+arithmetic gives an error. Calculated values use binary64 and can have
+nonzero magnitudes down to `2.9387N39`. Output rounds a calculated
+value to seven significant digits. It uses E or N notation when that
+value needs more than seven digits in decimal notation.
+
+The following rules describe a numeric spelling. The digit characters
+are `0` through `9`. A decimal point or exponent makes a float.
+
+```text
+digits   = digit, {digit}
+mantissa = digits, [".", [digits]] | ".", digits
+number   = ["+" | "-"], mantissa, [("E" | "N"), digits]
+```
+
+Arithmetic uses parentheses, unary signs, then `* / \\`, then
+`+ -`, then `< > =`. Prefix inputs can contain infix expressions.
+In `SETXY 2 -3`, the space before the minus starts a second input.
+In `PRINT 2 - 3`, the minus is an infix operator. A quote protects
+word punctuation. An unmatched right parenthesis directly after a
+quoted word can close an open browser expression group. Square
+brackets form nested list data in value positions.
+
+Integer division truncates toward zero. Division by zero and
+out-of-range results give errors. RANDOM returns one digit from 0
+through 9. SIN and COS use degrees. BOTH, EITHER and NOT require
+Boolean words. See the [grammar and numeric requirements](../sdd-docs/requirements/grammar-numbers.md).
 
 IF selects the remainder of a source line, with an optional THEN and ELSE. Parenthesized IF groups are supported. TEST stores a Boolean value in the current call frame. IFTRUE and IFFALSE read that value. Each call starts with FALSE; called procedures retain separate test state. REPEAT shares its enclosing call state. The historical forms remain available. BIF-001–003 also permit IF condition [commands] as an explicit browser extension. Its single bracketed body runs only for TRUE. Commands after the bracket continue normally; STOP exits the current procedure.
 

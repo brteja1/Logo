@@ -27,6 +27,11 @@ function checkArrayArity(name, count, line) {
 }
 const UNASSIGNED = Symbol('unassigned local');
 const MAX_INT = 2147483647;
+const MAX_FLOAT = 1.7014e38;
+const MIN_FLOAT_INPUT = 1e-38;
+const MIN_FLOAT_RESULT = 2.9387e-39;
+const integerSpelling = /^[+-]?\d+$/;
+const numericSpelling = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EN]\d+)?$/i;
 const relativeMotion = new Set(['FORWARD', 'BACK', 'RIGHT', 'LEFT']);
 const integerCommands = new Set(['SETX', 'SETY', 'SETXY', 'SETHEADING', 'REPEAT']);
 class Snapshot {
@@ -37,31 +42,46 @@ class Snapshot {
     this.displacement = displacement;
   }
 }
-const word = value => typeof value === 'string' || typeof value === 'number';
+class FloatWord {
+  constructor(value, text) {
+    this.value = value;
+    this.text = text;
+  }
+
+  toString() { return this.text; }
+}
+const word = value => typeof value === 'string' || typeof value === 'number' || value instanceof FloatWord;
 const containsSnapshot = value => value instanceof Snapshot ||
   (Array.isArray(value) && value.some(containsSnapshot));
 const textOf = value => String(value);
 function parseLogoNumber(value) {
+  if (value instanceof FloatWord) return { value: value.value, isFloat: true };
   if (typeof value === 'number') return Number.isInteger(value) && Math.abs(value) <= MAX_INT ? { value, isFloat: false } : null;
-  if (!word(value)) return null;
-  const s = textOf(value);
-  if (/^[+-]?\d+$/.test(s)) {
-    const n = Number(s);
+  if (typeof value !== 'string' || !numericSpelling.test(value)) return null;
+  if (integerSpelling.test(value)) {
+    const n = Number(value);
     return Number.isSafeInteger(n) && Math.abs(n) <= MAX_INT ? { value: n, isFloat: false } : null;
   }
-  if (/^[+-]?(?:\d+\.\d*|\.\d+)(?:[EN]\d+)?$/i.test(s) || /^[+-]?\d+[EN]\d+$/i.test(s)) {
-    const n = Number(s.toUpperCase().replace('N', 'e-').replace('E', 'e+'));
-    return Number.isFinite(n) ? { value: n, isFloat: true } : null;
-  }
-  return null;
+  const n = Number(value.toUpperCase().replace('N', 'e-').replace('E', 'e+'));
+  const magnitude = Math.abs(n);
+  const zero = n === 0 && !/[1-9]/.test(value.split(/[EN]/i, 1)[0]);
+  return zero || (magnitude >= MIN_FLOAT_INPUT && magnitude <= MAX_FLOAT) ? { value: n, isFloat: true } : null;
 }
 function formatFloat(n, line) {
-  if (!Number.isFinite(n)) fail('Floating-point result is out of range.', line);
-  if (n === 0) return '0.';
-  const clean = Number(n.toPrecision(12));
-  const text = String(clean).toUpperCase();
-  if (text.includes('E')) return text.replace('E-', 'N').replace('E+', 'E');
-  return Number.isInteger(clean) ? `${text}.` : text;
+  const magnitude = Math.abs(n);
+  if (!Number.isFinite(n) || magnitude > MAX_FLOAT || (magnitude > 0 && magnitude < MIN_FLOAT_RESULT)) {
+    fail('Floating-point result is out of range.', line);
+  }
+  const rounded = Number(n.toPrecision(7));
+  const [mantissa, power] = rounded.toExponential().split('e');
+  const exponent = Number(power);
+  const integerDigits = Math.max(0, exponent + 1);
+  const fractionalDigits = Math.max(0, (mantissa.split('.')[1]?.length ?? 0) - exponent);
+  if (integerDigits + fractionalDigits <= 7) {
+    const decimal = rounded.toFixed(fractionalDigits);
+    return new FloatWord(n, fractionalDigits === 0 ? decimal + '.' : decimal);
+  }
+  return new FloatWord(n, mantissa + (exponent < 0 ? 'N' : 'E') + Math.abs(exponent));
 }
 function requireIntegerResult(n, line) {
   if (!Number.isSafeInteger(n) || Math.abs(n) > MAX_INT) fail(`Integer result must be between -${MAX_INT} and ${MAX_INT}.`, line);
@@ -106,7 +126,10 @@ function report(name, args, line) {
   }
   if (name === 'NOT') return truth(!bool(first));
   if (name === 'RANDOM') return Math.floor(Math.random() * 10);
-  if (name === 'INTEGER') return requireIntegerResult(Math.trunc(num(first).value), line);
+  if (name === 'INTEGER') {
+    const { value } = num(first);
+    return requireIntegerResult(Math.abs(value) > MAX_INT ? value : Math.trunc(value), line);
+  }
   if (name === 'SIN' || name === 'COS') {
     const deg = num(first).value;
     const mod = ((deg % 360) + 360) % 360;
@@ -184,6 +207,47 @@ function procedureSource(header, rows = []) {
   return [header, ...rows, 'END'].join('\n');
 }
 
+function tokenize(rows) {
+  const tokens = [];
+  const groupDepth = [0];
+  const spelling = /"[^\s\[\]]*|[\[\]()+\-*/\\=<>]|[^\s\[\]()+\-*/\\=<>]+/g;
+  for (const { text, line, definition } of rows) {
+    if (definition) {
+      tokens.push({ text, line });
+      continue;
+    }
+    spelling.lastIndex = 0;
+    let match;
+    while ((match = spelling.exec(text))) {
+      let token = match[0];
+      const level = groupDepth.length - 1;
+      if (token[0] === '"' && groupDepth[level] > 0) {
+        let wordDepth = 0;
+        for (let i = 1; i < token.length; i++) {
+          if (token[i] === '(') wordDepth++;
+          if (token[i] !== ')') continue;
+          if (wordDepth === 0) {
+            token = token.slice(0, i);
+            spelling.lastIndex = match.index + i;
+            break;
+          }
+          wordDepth--;
+        }
+      } else if (token === '[') groupDepth.push(0);
+      else if (token === ']' && level > 0) groupDepth.pop();
+      else if (token === '(') groupDepth[level]++;
+      else if (token === ')' && groupDepth[level] > 0) groupDepth[level]--;
+      tokens.push({ text: token, line, start: match.index, end: spelling.lastIndex });
+    }
+  }
+  return tokens;
+}
+
+function numericOperand(spelling) {
+  const number = parseLogoNumber(spelling);
+  return number && !number.isFloat ? { number: number.value || 0 } : { literal: spelling };
+}
+
 // Compilation is separate from execution so syntax errors have no drawing effects.
 export function compile(source, active = new Map(), runMode) {
   // Copy records so prompt compilation cannot mutate the active program.
@@ -232,16 +296,14 @@ export function compile(source, active = new Map(), runMode) {
   if (current) fail(`Missing END for ${current.name}.`, current.line);
   function commands(rows) {
     const definitions = new Map(rows.filter(row => row.definition).map(row => [row.line, row.text]));
-    const tokens = rows.flatMap(({ text, line }) =>
-      [...text.matchAll(/\"[^\s\[\]()]*|[\[\]()+\-*/\\=<>]|[^\s\[\]()+\-*/\\=<>]+/g)].map(m => ({ text: m[0], line, start: m.index, end: m.index + m[0].length })));
+    const tokens = tokenize(rows);
     let cursor = 0;
-    const isNumericToken = tok => !!tok && (/^\d+$/.test(tok.text) || /^(?:\d+\.\d*|\.\d+)(?:[EN]\d+)?$/i.test(tok.text) || /^\d+[EN]\d+$/i.test(tok.text));
     const canBinarySign = () => {
       const op = tokens[cursor], prev = tokens[cursor - 1], next = tokens[cursor + 1];
       if (!op || !['+', '-'].includes(op.text)) return false;
       const spaceBefore = !prev || prev.line !== op.line || prev.end < op.start;
       const tightAfter = next && next.line === op.line && op.end === next.start;
-      return !(spaceBefore && tightAfter && isNumericToken(next));
+      return !(spaceBefore && tightAfter && numericSpelling.test(next.text));
     };
     function procedureSelector(line) {
       const token = tokens[cursor++];
@@ -257,11 +319,7 @@ export function compile(source, active = new Map(), runMode) {
       const value = token.text;
       if (value.startsWith('"')) return { literal: value.slice(1) };
       if (/^:[A-Z][A-Z0-9_]*$/.test(value)) return { ref: value.slice(1) };
-      if (/^\d+$/.test(value)) {
-        const n = Number(value);
-        return Number.isSafeInteger(n) && n <= MAX_INT ? { number: n } : { literal: value };
-      }
-      if (/^(?:\d+\.\d*|\.\d+)(?:[EN]\d+)?$/i.test(value) || /^\d+[EN]\d+$/i.test(value)) return { literal: value };
+      if (numericSpelling.test(value)) return numericOperand(value);
       if (value === '[') {
         function literalList(n) {
           if (n > 128) fail('Host list nesting limit reached (128).', line);
@@ -306,15 +364,16 @@ export function compile(source, active = new Map(), runMode) {
       return { reporter: name, args: Array.from({ length: reporters[name] }, () => expression(depth + 1)) };
     }
     function unary(depth = 0) {
-      if (tokens[cursor]?.text === '-') {
+      const sign = tokens[cursor];
+      if (!sign || !['+', '-'].includes(sign.text)) return primary(depth);
+      if (depth >= 128) fail('Host expression nesting limit reached (128).', sign.line);
+      const next = tokens[++cursor];
+      if (next?.line === sign.line && next.start === sign.end && numericSpelling.test(next.text)) {
         cursor++;
-        return { reporter: 'DIFFERENCE', args: [{ number: 0 }, unary(depth + 1)] };
+        return numericOperand(sign.text + next.text);
       }
-      if (tokens[cursor]?.text === '+') {
-        cursor++;
-        return unary(depth + 1);
-      }
-      return primary(depth);
+      const operand = unary(depth + 1);
+      return sign.text === '-' ? { reporter: 'DIFFERENCE', args: [{ number: 0 }, operand] } : operand;
     }
     function multiplicative(depth = 0) {
       let left = unary(depth);
@@ -409,7 +468,7 @@ export function compile(source, active = new Map(), runMode) {
         if (relativeMotion.has(name) && args.some(a => 'literal' in a && !parseLogoNumber(a.literal))) {
           fail(`${name} needs a numeric input.`, line);
         }
-        if (integerCommands.has(name) && args.some(a => 'literal' in a && (Array.isArray(a.literal) || !/^[+-]?\d+$/.test(a.literal) || !Number.isSafeInteger(Number(a.literal))))) fail('Numeric commands require integer inputs.', line);
+        if (integerCommands.has(name) && args.some(a => 'literal' in a && (Array.isArray(a.literal) || !integerSpelling.test(a.literal) || !Number.isSafeInteger(Number(a.literal))))) fail('Numeric commands require integer inputs.', line);
         const command = { name, args, line };
         if (name === 'IF') {
           if (tokens[cursor]?.text === 'THEN') cursor++;
@@ -985,7 +1044,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
       let args = yield* inputsOf(command.args, line);
       if (integerCommands.has(name)) {
         args = args.map(value => {
-          if (Array.isArray(value) || !/^[+-]?\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))) fail('Numeric commands require integer inputs.', line);
+          if (Array.isArray(value) || !integerSpelling.test(String(value)) || !Number.isSafeInteger(Number(value))) fail('Numeric commands require integer inputs.', line);
           return Number(value);
         });
       }

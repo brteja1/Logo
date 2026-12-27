@@ -1,0 +1,13 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/grammar-numbers.md": "a347cbb0468526ae7adf21cd890c33073b0cb9b26a3589b6de2380a88fa69691"
+  },
+  "method": "Manual and active clause comparison with finite witness review",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/grammar-numbers/consistency.md",
+    "sdd-docs/formal-reasoning/logo/grammar-numbers/source.sha256"
+  ],
+  "blockingGaps": []
+}

@@ -191,6 +191,14 @@
         "PLAN.md": "0fde0c0ff67374ac5b88574d1988a5d2076d0157a6111e4848bec3894e787fc3",
         "README.md": "3e15d47cd3dfffe3be1a2ae686f03e2b529d466ee6bc4ee32908ac38dff01f1b"
       }
+    },
+    {
+      "change": "LOGO-GRAMMAR-NUMBERS-001",
+      "files": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
+        "README.md": "3e15d47cd3dfffe3be1a2ae686f03e2b529d466ee6bc4ee32908ac38dff01f1b"
+      }
     }
   ],
   "includes": [
@@ -232,6 +240,12 @@
     "LOGO-BINDINGS-STAGE-005",
     "LOGO-BINDINGS-STAGE-006",
     "LOGO-BINDINGS-STAGE-007",
+    "LOGO-COMMENTS-001",
+    "LOGO-COMMENTS-IMPLEMENT",
+    "LOGO-COMMENTS-PLAN",
+    "LOGO-COMMENTS-REVIEW",
+    "LOGO-COMMENTS-TEST",
+    "LOGO-COMMENTS-VALIDATE",
     "LOGO-CONSOLIDATION-001",
     "LOGO-CONSOLIDATION-REVIEW-001",
     "LOGO-CONSOLIDATION-SESSION-001",
@@ -24665,6 +24679,323 @@
         "COM-001",
         "COM-002",
         "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/grammar-numbers.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
+        "docs/spec.md": "664b0df8338f4e6c2ed7d6c7554b384076625e183dea270bce4830709688762f",
+        "sdd-docs/README.md": "f3709310f90730f63f018f9b6a92ec6f463c1b02fabd24d5dd14bbd63a65cc50",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "af17125c3f9f06f63ee7cf0ce12a6164f956386a99bbd2265af612874a93fac1",
+        "sdd-docs/requirements/grammar-numbers.md": "a347cbb0468526ae7adf21cd890c33073b0cb9b26a3589b6de2380a88fa69691",
+        "sdd-docs/reviews/grammar-numbers.md": "27b3129d6571c4eb4b61f091846c8015c0f884a9e3f36d4aaf44f25244a54bb4"
+      },
+      "gaps": [
+        "Windows acceptance and exact PDP-11 precision remain open.",
+        "Ambiguous comment adjacency and smaller grouped arities remain open."
+      ],
+      "id": "LOGO-GRAMMAR-NUMBERS-001",
+      "inputs": [
+        "sdd-docs/requirements/grammar-numbers.md",
+        "PLAN.md",
+        "docs/spec.md",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md"
+      ],
+      "kind": "change",
+      "next": "sdd-validate-spec",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "draft",
+      "summary": "Set the changed document baseline.",
+      "suppliedRequirements": [
+        "GRN-001",
+        "GRN-002",
+        "GRN-003",
+        "GRN-004",
+        "GRN-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/grammar-numbers/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-GRAMMAR-NUMBERS-001.json": "1c4b252bb705fadfcb7ce109e2b29f370428d7f8402db7bb4bb307504a8f03a9",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/consistency.md": "58f4c97ed0ae228edc04da55411eaf4f3504bccdc229e99086f616f2f334289a",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/receipt.json": "2e2901520f90b0c7d53f797d5bf944b47ae6e515cd9bb9daf4c09dc701ea0f39",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/source.sha256": "bf883afeaf8067f4bbea533b26cdf43d3d36ae32f403591ad32bc3dbc8799f1f",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318",
+        "sdd-docs/requirements/grammar-numbers.md": "a347cbb0468526ae7adf21cd890c33073b0cb9b26a3589b6de2380a88fa69691",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a"
+      },
+      "gaps": [
+        "Windows acceptance and exact PDP-11 precision remain open.",
+        "Ambiguous comment adjacency and smaller grouped arities remain open."
+      ],
+      "id": "LOGO-GRAMMAR-NUMBERS-VALIDATE",
+      "inputs": [
+        "sdd-docs/requirements/grammar-numbers.md",
+        "sdd-docs/database/requirement-gates/LOGO-GRAMMAR-NUMBERS-001.json",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/requirements/comments.md",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/receipt.json",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/source.sha256"
+      ],
+      "kind": "outcome",
+      "next": "sdd-plan",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Review AIM-313 grammar and numeric rules against the active contract.",
+      "suppliedRequirements": [
+        "GRN-001",
+        "GRN-002",
+        "GRN-003",
+        "GRN-004",
+        "GRN-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/grammar-numbers.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-GRAMMAR-NUMBERS-VALIDATE": 1
+      },
+      "dependsOn": [
+        "LOGO-GRAMMAR-NUMBERS-VALIDATE"
+      ],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-GRAMMAR-NUMBERS-001.json": "1c4b252bb705fadfcb7ce109e2b29f370428d7f8402db7bb4bb307504a8f03a9",
+        "sdd-docs/plans/grammar-numbers.md": "e3deb0657d2210e46f6a6825b668ac0a43b56f05804b5df0438623de4f550e08",
+        "sdd-docs/requirements/grammar-numbers.md": "a347cbb0468526ae7adf21cd890c33073b0cb9b26a3589b6de2380a88fa69691"
+      },
+      "gaps": [
+        "Windows acceptance and exact PDP-11 precision remain open.",
+        "Ambiguous comment adjacency and smaller grouped arities remain open."
+      ],
+      "id": "LOGO-GRAMMAR-NUMBERS-PLAN",
+      "inputs": [
+        "sdd-docs/requirements/grammar-numbers.md",
+        "sdd-docs/database/requirement-gates/LOGO-GRAMMAR-NUMBERS-001.json"
+      ],
+      "kind": "outcome",
+      "next": "sdd-implement",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Plan grammar, range, formatting and acceptance checks.",
+      "suppliedRequirements": [
+        "GRN-001",
+        "GRN-002",
+        "GRN-003",
+        "GRN-004",
+        "GRN-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/grammar-numbers.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-GRAMMAR-NUMBERS-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-GRAMMAR-NUMBERS-PLAN"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/grammar-numbers.md": "e3deb0657d2210e46f6a6825b668ac0a43b56f05804b5df0438623de4f550e08",
+        "sdd-docs/requirements/grammar-numbers.md": "a347cbb0468526ae7adf21cd890c33073b0cb9b26a3589b6de2380a88fa69691",
+        "src/logo.js": "5a2bd84e8abc75d10480a5b1d8b2e93c7b674f8f6cfd6c2229f49f44ab03c894"
+      },
+      "gaps": [
+        "Windows acceptance and exact PDP-11 precision remain open.",
+        "Ambiguous comment adjacency and smaller grouped arities remain open."
+      ],
+      "id": "LOGO-GRAMMAR-NUMBERS-IMPLEMENT",
+      "inputs": [
+        "sdd-docs/requirements/grammar-numbers.md",
+        "src/logo.js"
+      ],
+      "kind": "outcome",
+      "next": "sdd-test",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Implement quoted parentheses and numeric input and result rules.",
+      "suppliedRequirements": [
+        "GRN-001",
+        "GRN-002",
+        "GRN-003",
+        "GRN-004",
+        "GRN-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/grammar-numbers/test.log",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-GRAMMAR-NUMBERS-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-GRAMMAR-NUMBERS-IMPLEMENT"
+      ],
+      "fingerprints": {
+        "dist/src/logo.js": "5a2bd84e8abc75d10480a5b1d8b2e93c7b674f8f6cfd6c2229f49f44ab03c894",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/browser-sandbox.log": "b5a1532e92a4c8da928b7a5edf7ff5c66ec41a078d89c924c8fcfac271d0adc0",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/browser.log": "412da009cce2b7bb9eaaf7afd2a3c24e577bf5c2b322e7c3b0a0275619a7fb8d",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/build.log": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/examples.log": "f727b6887c5808496616da669f3ccaf06f8411306dd583bce1ff933bd037511c",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/test.log": "b4beafc873c57e646b2498247235b66fab2cfd2a8b6bcebfb6078481360d6308",
+        "sdd-docs/requirements/grammar-numbers.md": "a347cbb0468526ae7adf21cd890c33073b0cb9b26a3589b6de2380a88fa69691",
+        "src/logo.js": "5a2bd84e8abc75d10480a5b1d8b2e93c7b674f8f6cfd6c2229f49f44ab03c894",
+        "tests/math.test.js": "168673ca1721034beecb70baa07fe7e9d707d1dfadd44913c5fcda01e988b9d5",
+        "tests/pages-smoke.mjs": "54d694a9cc9f93890b0e6a11c6cad77e239fe67b93341843cd66134bd1f417fc"
+      },
+      "gaps": [
+        "Windows acceptance and exact PDP-11 precision remain open.",
+        "Ambiguous comment adjacency and smaller grouped arities remain open."
+      ],
+      "id": "LOGO-GRAMMAR-NUMBERS-TEST",
+      "inputs": [
+        "sdd-docs/requirements/grammar-numbers.md",
+        "src/logo.js",
+        "dist/src/logo.js",
+        "tests/math.test.js",
+        "tests/pages-smoke.mjs",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/test.log",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/build.log",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/examples.log",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/browser.log",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/browser-sandbox.log"
+      ],
+      "kind": "outcome",
+      "next": "sdd-review",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Record 112 Linux tests, 11 example compilations, the build and Chrome acceptance.",
+      "suppliedRequirements": [
+        "GRN-001",
+        "GRN-002",
+        "GRN-003",
+        "GRN-004",
+        "GRN-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/grammar-numbers.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-GRAMMAR-NUMBERS-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-GRAMMAR-NUMBERS-TEST"
+      ],
+      "fingerprints": {
+        "dist/src/logo.js": "5a2bd84e8abc75d10480a5b1d8b2e93c7b674f8f6cfd6c2229f49f44ab03c894",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/browser-sandbox.log": "b5a1532e92a4c8da928b7a5edf7ff5c66ec41a078d89c924c8fcfac271d0adc0",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/browser.log": "412da009cce2b7bb9eaaf7afd2a3c24e577bf5c2b322e7c3b0a0275619a7fb8d",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/build.log": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/examples.log": "f727b6887c5808496616da669f3ccaf06f8411306dd583bce1ff933bd037511c",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/test.log": "b4beafc873c57e646b2498247235b66fab2cfd2a8b6bcebfb6078481360d6308",
+        "sdd-docs/requirements/grammar-numbers.md": "a347cbb0468526ae7adf21cd890c33073b0cb9b26a3589b6de2380a88fa69691",
+        "sdd-docs/reviews/grammar-numbers.md": "27b3129d6571c4eb4b61f091846c8015c0f884a9e3f36d4aaf44f25244a54bb4",
+        "src/logo.js": "5a2bd84e8abc75d10480a5b1d8b2e93c7b674f8f6cfd6c2229f49f44ab03c894",
+        "tests/math.test.js": "168673ca1721034beecb70baa07fe7e9d707d1dfadd44913c5fcda01e988b9d5",
+        "tests/pages-smoke.mjs": "54d694a9cc9f93890b0e6a11c6cad77e239fe67b93341843cd66134bd1f417fc"
+      },
+      "gaps": [
+        "Windows acceptance and exact PDP-11 precision remain open.",
+        "Ambiguous comment adjacency and smaller grouped arities remain open."
+      ],
+      "id": "LOGO-GRAMMAR-NUMBERS-REVIEW",
+      "inputs": [
+        "sdd-docs/requirements/grammar-numbers.md",
+        "src/logo.js",
+        "dist/src/logo.js",
+        "tests/math.test.js",
+        "tests/pages-smoke.mjs",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/test.log",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/build.log",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/examples.log",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/browser.log",
+        "sdd-docs/formal-reasoning/logo/grammar-numbers/browser-sandbox.log"
+      ],
+      "kind": "outcome",
+      "next": "sdd-maintain",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review browser behavior and state the historical and Windows limits.",
+      "suppliedRequirements": [
+        "GRN-001",
+        "GRN-002",
+        "GRN-003",
+        "GRN-004",
+        "GRN-005"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/grammar-numbers.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-GRAMMAR-NUMBERS-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-GRAMMAR-NUMBERS-REVIEW"
+      ],
+      "fingerprints": {
+        "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
+        "docs/spec.md": "664b0df8338f4e6c2ed7d6c7554b384076625e183dea270bce4830709688762f",
+        "sdd-docs/README.md": "f3709310f90730f63f018f9b6a92ec6f463c1b02fabd24d5dd14bbd63a65cc50",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "af17125c3f9f06f63ee7cf0ce12a6164f956386a99bbd2265af612874a93fac1",
+        "sdd-docs/requirements/grammar-numbers.md": "a347cbb0468526ae7adf21cd890c33073b0cb9b26a3589b6de2380a88fa69691",
+        "sdd-docs/reviews/grammar-numbers.md": "27b3129d6571c4eb4b61f091846c8015c0f884a9e3f36d4aaf44f25244a54bb4"
+      },
+      "gaps": [
+        "Windows acceptance and exact PDP-11 precision remain open.",
+        "Ambiguous comment adjacency and smaller grouped arities remain open."
+      ],
+      "id": "LOGO-GRAMMAR-NUMBERS-001",
+      "inputs": [
+        "sdd-docs/requirements/grammar-numbers.md",
+        "PLAN.md",
+        "docs/spec.md",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md"
+      ],
+      "kind": "change",
+      "next": "Windows acceptance and edition-matched historical evidence",
+      "revision": 2,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the grammar and numbers increment and the open acceptance limits.",
+      "suppliedRequirements": [
+        "GRN-001",
+        "GRN-002",
+        "GRN-003",
+        "GRN-004",
+        "GRN-005"
       ]
     }
   ],

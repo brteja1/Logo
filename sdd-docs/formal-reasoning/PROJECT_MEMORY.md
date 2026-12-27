@@ -263,3 +263,11 @@ Establish how its edits are committed before specifying a browser
 equivalent. The error pages give the OOB example for ERNAM. Establish the
 other names and numbers and map the console and interrupt state before
 specifying the remaining error reporters.
+
+## Grammar and numbers
+
+Gate LOGO-GRAMMAR-NUMBERS-001 validates GRN-001–005 for the browser
+profile. See the [review](../reviews/grammar-numbers.md) for test results
+and source limits. Obtain edition-matched evidence for exact PDP-11
+rounding, underflow and ambiguous syntax before a historical
+compatibility claim.

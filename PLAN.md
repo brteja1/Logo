@@ -212,3 +212,10 @@ remains open. See the [review](sdd-docs/reviews/fractional-motion.md).
 COM-001–003 add exclamation comments at supported token boundaries.
 Automated tests, static build and Linux Chrome checks passed. Windows
 acceptance remains open. See the [review](sdd-docs/reviews/comments.md).
+
+## Grammar and numbers
+
+GRN-001–005 cover quoted punctuation, numeric spelling, range checks
+and calculated result text. The Linux checks passed. Windows acceptance
+and exact PDP-11 arithmetic remain open. See the
+[grammar and numbers review](sdd-docs/reviews/grammar-numbers.md).
