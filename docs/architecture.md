@@ -102,9 +102,26 @@ Before-unload protection requests a browser warning for dirty source. Source and
 
 ## Build and hosting
 
-The project uses native ES modules and Node.js 22 or later. `npm test` runs the interpreter, editor, values, session, pane, arithmetic, conditional and build checks. `npm run build` recreates `dist/` and copies HTML, CSS and seven runtime JavaScript modules. No package installation, bundler or TypeScript compilation is required by the current implementation.
+Use Node.js 22 or later to build the site on Linux or Windows.
+From the repository root, run `npm test` to check the software.
+Run `npm run build` to copy the HTML, CSS, PNG, and JavaScript files into
+`dist/`. The build needs no package installation.
 
-Relative asset paths support a GitHub Pages repository path. Serve `dist/` over HTTP for local operation. The [deployment review](../sdd-docs/reviews/deploy.md) identifies the publication that passed hosted checks. Production assets exclude observability tools and SDD evidence.
+To open the build locally, use Python 3 to serve `dist/` over HTTP.
+
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+```
+
+On Windows, use `python` if `python3` is unavailable.
+Open `http://127.0.0.1:8000/` in your browser.
+
+For GitHub Pages, set **Pages → Source** to **GitHub Actions** in the repository
+settings. The workflow runs on pushes to `main` or from **Run workflow**.
+Only `main` can publish. The workflow runs the Linux checks, publishes
+`dist/`, and checks the published page. The deployment job gives the site URL.
+The build uses relative asset paths for the Pages repository path.
+Read the [deployment review](../sdd-docs/reviews/deploy.md) for recorded results.
 
 The separate programming-language-semantics checkout is not a runtime component. Its language analysis support does not provide Logo execution.
 

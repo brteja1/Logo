@@ -1,0 +1,15 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/deploy.md": "3aca2b46336077b1155008665deb8960af7bd7906284177c24af8393865b9e3d",
+    "sdd-docs/requirements/logo.md": "460795dd830120b16c47bdd53d6ccc2a195f17b528937be62b3f6054cdd49d1a",
+    "sdd-docs/requirements/public-readme.md": "a782949892c6dfd38f4fc3eb469712d29bea5ffb1f8c5d575c9f1b7eb8ea2683",
+    "sdd-docs/requirements/turtle-icon.md": "e5559b2fccffd30312037fc7ee9b31f1051fb946a56d7ffce484f9c307443e6e"
+  },
+  "method": "Direct review of the README clauses and the existing icon, deployment, build, and browser requirements.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/public-readme/consistency.md"
+  ],
+  "blockingGaps": []
+}

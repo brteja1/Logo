@@ -231,6 +231,14 @@
         "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
         "README.md": "0bae61df3328887afa748e32a03f6c440a1f32ee02eaccac886ab0ef7e2f9e85"
       }
+    },
+    {
+      "change": "LOGO-README-001",
+      "files": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
+        "README.md": "06e8eed1a43f83b9ac59e9fc533ed1ceb5cdeda1e3342f93f139d4df20ce33c9"
+      }
     }
   ],
   "includes": [
@@ -509,6 +517,10 @@
     "LOGO-TRACE-STAGE-005",
     "LOGO-TRACE-STAGE-006",
     "LOGO-TRACE-STAGE-007",
+    "LOGO-TURTLE-ICON-001",
+    "LOGO-TURTLE-ICON-001-IMPL",
+    "LOGO-TURTLE-ICON-001-REVIEW",
+    "LOGO-TURTLE-ICON-001-TEST",
     "LOGO-UI-FIT-001",
     "LOGO-UI-FIT-DESIGN",
     "LOGO-UI-FIT-IMPL",
@@ -27076,6 +27088,145 @@
         "ART-001",
         "ART-002",
         "ART-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/public-readme.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/public-readme.md": "a782949892c6dfd38f4fc3eb469712d29bea5ffb1f8c5d575c9f1b7eb8ea2683"
+      },
+      "gaps": [],
+      "id": "LOGO-README-001-SPEC",
+      "inputs": [],
+      "kind": "requirement",
+      "next": "Refresh the review if the public instructions change.",
+      "revision": 1,
+      "stage": "sdd-specify",
+      "status": "complete",
+      "summary": "Specify the content of the public README.",
+      "suppliedRequirements": [
+        "RDM-001",
+        "RDM-002",
+        "RDM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/public-readme/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-README-001-SPEC": 1
+      },
+      "dependsOn": [
+        "LOGO-README-001-SPEC"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/public-readme/consistency.md": "e6fba193545452b9e2cd3eae4ff0fdb3d62e339dcec4d0f16325eeb2960a0856",
+        "sdd-docs/formal-reasoning/logo/public-readme/receipt.json": "0b9dedb5792b700ccbc2547e7a05b14dd02582b881287f813b1b635227e6ab6a",
+        "sdd-docs/requirements/deploy.md": "3aca2b46336077b1155008665deb8960af7bd7906284177c24af8393865b9e3d",
+        "sdd-docs/requirements/logo.md": "460795dd830120b16c47bdd53d6ccc2a195f17b528937be62b3f6054cdd49d1a",
+        "sdd-docs/requirements/public-readme.md": "a782949892c6dfd38f4fc3eb469712d29bea5ffb1f8c5d575c9f1b7eb8ea2683",
+        "sdd-docs/requirements/turtle-icon.md": "e5559b2fccffd30312037fc7ee9b31f1051fb946a56d7ffce484f9c307443e6e"
+      },
+      "gaps": [],
+      "id": "LOGO-README-001-VAL",
+      "inputs": [
+        "sdd-docs/requirements/public-readme.md",
+        "sdd-docs/formal-reasoning/logo/public-readme/receipt.json",
+        "sdd-docs/requirements/turtle-icon.md",
+        "sdd-docs/requirements/deploy.md",
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "outcome",
+      "next": "Refresh the review if the public instructions change.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Check the revised README requirements before editing.",
+      "suppliedRequirements": [
+        "RDM-001",
+        "RDM-002",
+        "RDM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/public-readme/review.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-README-001-VAL": 1
+      },
+      "dependsOn": [
+        "LOGO-README-001-VAL"
+      ],
+      "fingerprints": {
+        "README.md": "06e8eed1a43f83b9ac59e9fc533ed1ceb5cdeda1e3342f93f139d4df20ce33c9",
+        "docs/architecture.md": "045320cf366dff4f72f7b174413245d1d78585dc69329e6f44d8f79e865411e4",
+        "docs/spec.md": "be02f7d116eaff7ad30214042f774ebc18d09f26b39bdd9b5c58511ba5270574",
+        "examples/README.md": "fe8029bc41d1b83a7e895aec8fe31072f6f7a4293c7692a528bc21c26543e032",
+        "index.html": "407c5ec4f84822492bc657d518ed525df03d789d3cc831ff7cd04cb2f09b760c",
+        "sdd-docs/formal-reasoning/logo/public-readme/review.md": "be06d2dd1620e8d8b5974ecf57420d5e56f21b8fcaad51f165b9f85d77634020",
+        "src/logo.js": "d9ae84886bc0af6f1c2a89d54365e07567f941a408b019c1ea787efdb8f9284f",
+        "turtle.png": "f079a1e1acc92f4c51a04d5827a316aea8367a70c94bff747417e7b424a7ac1c"
+      },
+      "gaps": [],
+      "id": "LOGO-README-001-REVIEW",
+      "inputs": [
+        "README.md",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "index.html",
+        "src/logo.js",
+        "turtle.png",
+        "examples/README.md"
+      ],
+      "kind": "review",
+      "next": "Refresh the review if the public instructions change.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Check the README example, file references, and public URL.",
+      "suppliedRequirements": [
+        "RDM-001",
+        "RDM-002",
+        "RDM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/public-readme/review.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-README-001-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-README-001-REVIEW"
+      ],
+      "fingerprints": {
+        "README.md": "06e8eed1a43f83b9ac59e9fc533ed1ceb5cdeda1e3342f93f139d4df20ce33c9",
+        "docs/architecture.md": "045320cf366dff4f72f7b174413245d1d78585dc69329e6f44d8f79e865411e4",
+        "sdd-docs/formal-reasoning/logo/public-readme/review.md": "be06d2dd1620e8d8b5974ecf57420d5e56f21b8fcaad51f165b9f85d77634020"
+      },
+      "gaps": [],
+      "id": "LOGO-README-001",
+      "inputs": [
+        "README.md",
+        "docs/architecture.md"
+      ],
+      "kind": "change",
+      "next": "Refresh the review if the public instructions change.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the public README and relocated build instructions.",
+      "suppliedRequirements": [
+        "RDM-001",
+        "RDM-002",
+        "RDM-003"
       ]
     },
     {
