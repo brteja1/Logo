@@ -1,5 +1,4 @@
 import { compile, maskComments } from './logo.js';
-import { vocabulary } from './assist.js';
 
 // Source equality is exact. A saved draft can differ from the active program.
 export class Session {
@@ -36,13 +35,6 @@ export class Session {
   remember(source) {
     this.history.push(source);
     if (this.history.length > 100) this.history.shift();
-  }
-  activeVocabulary() {
-    const signatures = [...this.program.procedures.values()].map(p => `TO ${p.name} ${p.inputs.map(i => ':' + i).join(' ')}`).join('\n');
-    return vocabulary(signatures).filter(item => !item.name.startsWith(':') && !['EDIT', 'ED'].includes(item.name)).concat([
-      { name: 'EDIT', signature: 'EDIT [name]', hint: 'Open the program draft. A name selects an active procedure.' },
-      { name: 'ED', signature: 'ED [name]', hint: 'Open the program draft.' }
-    ]);
   }
   editSelection(name) {
     if (!this.program.procedures.has(name)) throw new Error(`No active procedure named ${name}.`);

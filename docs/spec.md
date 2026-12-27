@@ -150,7 +150,7 @@ The modal has slight transparency and backdrop blur. Text remains sharp. Opaque 
 
 The editor provides syntax colors, indentation, Tab/Shift+Tab, draft procedure/input completion and TO/REPEAT templates. The prompt has no completion suggestions or syntax hints under NPC-001. Native Enter executes, Shift+Enter inserts a newline, and Tab moves focus. Composition and read-only guards retain exact input. Editor completion and hints remain available.
 
-The transcript retains at most 100000 characters with a truncation notice. Internal scrolling and pane resizing expose older retained output. Prompt history retains at most 100 entries. Boundary Up/Down recalls history when suggestions are closed. Suggestions and output use safe text.
+The transcript retains at most 100000 characters with a truncation notice. Internal scrolling and pane resizing show older retained output. Prompt history retains at most 100 entries. With a caret and no selection, press Up at the start of the prompt or Down at the end to move through history. Editor suggestions and output use safe text.
 
 Requirement groups: retained EDT-001,003,005–008 and SES-004–009, as replaced in part by TBR-001–004.
 

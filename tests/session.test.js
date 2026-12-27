@@ -58,16 +58,6 @@ test('saved draft and active definitions have separate exact text baselines', ()
   session.draft = initial; session.apply();
   assert.equal(session.dirty, true); assert.equal(session.unapplied, false);
 });
-test('prompt vocabulary uses active names and signatures without local references', () => {
-  const session = new Session(initial);
-  session.draft = 'TO DRAFT :LOCAL\nFD :LOCAL\nEND';
-  let items = session.activeVocabulary();
-  assert.equal(items.find(i => i.name === 'ADVANCE').signature, 'ADVANCE :N');
-  assert.ok(!items.some(i => i.name === 'DRAFT' || i.name.startsWith(':')));
-  session.apply(); items = session.activeVocabulary();
-  assert.ok(items.some(i => i.name === 'DRAFT')); assert.ok(!items.some(i => i.name === 'ADVANCE'));
-  assert.ok(items.some(i => i.name === 'EDIT'));
-});
 test('named EDIT selects the same draft and reports absent or invalid names', () => {
   const session = new Session(initial);
   const selection = session.editSelection('ADVANCE');

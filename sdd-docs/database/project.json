@@ -24997,6 +24997,317 @@
         "GRN-004",
         "GRN-005"
       ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/contract.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/contract.md": "263c5597755cf38d2aaa677a6e16c6cfa484816703135f6ea3a8dbf55501ced1",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/evidence/gate.json": "8011ace57857fd707c3cb758b6c9df5efb7ac651663cdecb4dcd2cba4d31cf46",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-ASSIST-CONSOLIDATION-CONTRACT",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/evidence/gate.json",
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "outcome",
+      "next": "Refresh affected records after a change to a declared input.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Check active editor and prompt clauses for the current specification.",
+      "suppliedRequirements": [
+        "USR-039",
+        "NPC-001",
+        "NPC-002",
+        "EDT-006",
+        "EDT-007",
+        "EDT-008"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-ASSIST-CONSOLIDATION-CONTRACT": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-ASSIST-CONSOLIDATION-CONTRACT"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/design.md": "c4a4dbac0630cf3c1eaf5e7a61edcb7cd45f5172a66b733a41d0dc80ef82633e",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a",
+        "src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "tests/editor.test.js": "acadaa715ec0c2977119c09a30478634112935bf70c664888f0b35028729bdb2",
+        "tests/session.test.js": "54458930fed575028d1d2186be49f4871cf6c38f85726f869a57680246e2c69f"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-ASSIST-CONSOLIDATION-DESIGN",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/session.js",
+        "tests/editor.test.js",
+        "tests/session.test.js"
+      ],
+      "kind": "architecture",
+      "next": "Refresh affected records after a change to a declared input.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map the editor caller and the unused prompt vocabulary.",
+      "suppliedRequirements": [
+        "USR-039",
+        "NPC-001",
+        "NPC-002",
+        "EDT-006",
+        "EDT-007",
+        "EDT-008"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/work-plan.json",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-ASSIST-CONSOLIDATION-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-ASSIST-CONSOLIDATION-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/design.md": "c4a4dbac0630cf3c1eaf5e7a61edcb7cd45f5172a66b733a41d0dc80ef82633e",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/work-plan.json": "a8ccbff8e5d7fc78d3e58631666c7eda55a300b16b2662697dffad2d4430d39c",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-ASSIST-CONSOLIDATION-PLAN",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/design.md",
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "plan",
+      "next": "Refresh affected records after a change to a declared input.",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Plan the consolidation and before-and-after browser checks.",
+      "suppliedRequirements": [
+        "USR-039",
+        "NPC-001",
+        "NPC-002",
+        "EDT-006",
+        "EDT-007",
+        "EDT-008"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-ASSIST-CONSOLIDATION-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-ASSIST-CONSOLIDATION-PLAN"
+      ],
+      "fingerprints": {
+        "dist/src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "dist/src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "docs/architecture.md": "1c143aef3b4117128e5bf57b5089b85139d794c105405cb80906e83fc67f7f16",
+        "docs/spec.md": "568510939d02ce4c6ef8b56caa0fd8fc28d258cc3fd0b1062c3911e6d08b36c6",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/design.md": "c4a4dbac0630cf3c1eaf5e7a61edcb7cd45f5172a66b733a41d0dc80ef82633e",
+        "src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "tests/editor.test.js": "acadaa715ec0c2977119c09a30478634112935bf70c664888f0b35028729bdb2",
+        "tests/session.test.js": "54458930fed575028d1d2186be49f4871cf6c38f85726f869a57680246e2c69f"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-ASSIST-CONSOLIDATION-IMPLEMENT",
+      "inputs": [
+        "dist/src/assist.js",
+        "dist/src/session.js",
+        "docs/architecture.md",
+        "docs/spec.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/session.js",
+        "tests/editor.test.js",
+        "tests/session.test.js"
+      ],
+      "kind": "implementation",
+      "next": "Refresh affected records after a change to a declared input.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Route editor refresh through suggestions and remove the obsolete prompt vocabulary.",
+      "suppliedRequirements": [
+        "USR-039",
+        "NPC-001",
+        "NPC-002",
+        "EDT-006",
+        "EDT-007",
+        "EDT-008"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/evidence/browser.json",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-ASSIST-CONSOLIDATION-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-ASSIST-CONSOLIDATION-IMPLEMENT"
+      ],
+      "evidenceKind": "automated tests and bounded browser scenarios",
+      "fingerprints": {
+        "dist/index.html": "8da36627b24353eb7f4b530cee8d3bf07679e2254f4fb333466d31a1e77266b9",
+        "dist/src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "dist/src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "dist/src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "dist/src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "dist/src/logo.js": "5a2bd84e8abc75d10480a5b1d8b2e93c7b674f8f6cfd6c2229f49f44ab03c894",
+        "dist/src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "dist/src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "dist/style.css": "97737eb22e9aedeb6bc6ea4b0011c3e3d2be33ea311e08279ef8c5c7fee70705",
+        "index.html": "8da36627b24353eb7f4b530cee8d3bf07679e2254f4fb333466d31a1e77266b9",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/browser-check.mjs": "8d5d4ab39beaebd73afb4e04462bb18c4b67da9af97288c12857e518bebd780f",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/evidence/assets.json": "3f5c45e46f5bff978f8cfa74f17726a5b4c6510c74481a5763e907a6742baf91",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/evidence/browser.json": "e34ec4efcc7e6364b21db0095186b05e62992329e1ad9a62f760c29a3c02d2e4",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/evidence/build.txt": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/evidence/tests.txt": "5efeafa8a5cc94eae22f2c02dc6378e8cca4bea823d6d3e8227ce8f1570f13de",
+        "src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "5a2bd84e8abc75d10480a5b1d8b2e93c7b674f8f6cfd6c2229f49f44ab03c894",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "style.css": "97737eb22e9aedeb6bc6ea4b0011c3e3d2be33ea311e08279ef8c5c7fee70705",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/cond.test.js": "4cca4dc57a0414c44e093b0facc21d05df3e90ddf9d02dca1359c817eb1645cb",
+        "tests/editor.test.js": "acadaa715ec0c2977119c09a30478634112935bf70c664888f0b35028729bdb2",
+        "tests/logo.test.js": "2791b68974f99ab164033ba1001dcc6bc7c97fddaf6271ae8466c6dc67303e4b",
+        "tests/math.test.js": "168673ca1721034beecb70baa07fe7e9d707d1dfadd44913c5fcda01e988b9d5",
+        "tests/pages-smoke.mjs": "54d694a9cc9f93890b0e6a11c6cad77e239fe67b93341843cd66134bd1f417fc",
+        "tests/pane.test.js": "3a9fd92b786df70cd80900b0ce483f9fddcf10e245c2035082bfbfa83bf7a2d2",
+        "tests/session.test.js": "54458930fed575028d1d2186be49f4871cf6c38f85726f869a57680246e2c69f",
+        "tests/values.test.js": "50cf74387669235b07e4f26466c758029eb6dc65db57eaaf9187f466e5774881"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-ASSIST-CONSOLIDATION-TEST",
+      "inputs": [
+        "dist/index.html",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/examples.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/src/pane.js",
+        "dist/src/session.js",
+        "dist/style.css",
+        "index.html",
+        "package.json",
+        "scripts/build.mjs",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/evidence/assets.json",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/evidence/build.txt",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/evidence/tests.txt",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "style.css",
+        "tests/build.test.js",
+        "tests/cond.test.js",
+        "tests/editor.test.js",
+        "tests/logo.test.js",
+        "tests/math.test.js",
+        "tests/pages-smoke.mjs",
+        "tests/pane.test.js",
+        "tests/session.test.js",
+        "tests/values.test.js"
+      ],
+      "kind": "test",
+      "next": "Refresh affected records after a change to a declared input.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Pass automated tests, production build, asset comparison and Linux Chrome checks.",
+      "suppliedRequirements": [
+        "USR-039",
+        "NPC-001",
+        "NPC-002",
+        "EDT-006",
+        "EDT-007",
+        "EDT-008"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/README.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-ASSIST-CONSOLIDATION-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-ASSIST-CONSOLIDATION-TEST"
+      ],
+      "fingerprints": {
+        "docs/architecture.md": "1c143aef3b4117128e5bf57b5089b85139d794c105405cb80906e83fc67f7f16",
+        "docs/spec.md": "568510939d02ce4c6ef8b56caa0fd8fc28d258cc3fd0b1062c3911e6d08b36c6",
+        "sdd-docs/formal-reasoning/logo/editor-assistance-consolidation/README.md": "0805d1351da15b19199df999297ed4a15e0f06cfa3283b1ef34f107b24ed7a76",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-ASSIST-CONSOLIDATION-REVIEW",
+      "inputs": [
+        "docs/architecture.md",
+        "docs/spec.md",
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "review",
+      "next": "Refresh affected records after a change to a declared input.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review the consolidation, evidence, and remaining acceptance requirements.",
+      "suppliedRequirements": [
+        "USR-039",
+        "NPC-001",
+        "NPC-002",
+        "EDT-006",
+        "EDT-007",
+        "EDT-008"
+      ]
     }
   ],
   "schemaVersion": 1

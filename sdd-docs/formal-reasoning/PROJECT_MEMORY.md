@@ -1,5 +1,12 @@
 # Task navigation
 
+## Editor assistance consolidation
+
+Read [the review](logo/editor-assistance-consolidation/README.md) for the
+contract check, design, results, and work plan. The program editor uses one
+prefix filter. The unused prompt vocabulary and its test were removed.
+Linux tests and the build pass. Windows acceptance remains open.
+
 ## Recursive tree startup source
 
 Gate LOGO-DEFAULT-TREE-001 validates DFT-001–003. Read logo/default-tree/README.md

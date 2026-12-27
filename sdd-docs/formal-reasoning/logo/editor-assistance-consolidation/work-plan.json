@@ -1,0 +1,7 @@
+[
+  {"id":"contract","label":"Check the current editor and prompt contract","skill":"ai/skills/sdd-validate-spec/SKILL.md"},
+  {"id":"design","label":"Map callers and preserve active behavior","skill":"ai/skills/sdd-design/SKILL.md","requires":["contract"]},
+  {"id":"implementation","label":"Consolidate editor assistance","skill":"ai/skills/sdd-implement/SKILL.md","requires":["design"]},
+  {"id":"verification","label":"Run automated and browser checks","skill":"ai/skills/sdd-test/SKILL.md","requires":["implementation"]},
+  {"id":"review","label":"Review results and record input hashes","skill":"ai/skills/sdd-review/SKILL.md","requires":["verification"]}
+]

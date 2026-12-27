@@ -1,0 +1,25 @@
+{
+  "browser": "159.0.8154.112",
+  "results": {
+    "initial": [
+      "Prompt prefix, Ctrl+Space and native Tab",
+      "Prompt execution and two-way history",
+      "Prompt composition guard and native newline",
+      "Draft procedure completion, hint and Tab acceptance",
+      "Draft input completion and Escape dismissal",
+      "Explicit completion and keyboard selection",
+      "TO template and selected placeholder",
+      "Editor indentation and composition guard"
+    ],
+    "current": [
+      "Prompt prefix, Ctrl+Space and native Tab",
+      "Prompt execution and two-way history",
+      "Prompt composition guard and native newline",
+      "Draft procedure completion, hint and Tab acceptance",
+      "Draft input completion and Escape dismissal",
+      "Explicit completion and keyboard selection",
+      "TO template and selected placeholder",
+      "Editor indentation and composition guard"
+    ]
+  }
+}

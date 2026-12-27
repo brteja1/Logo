@@ -146,8 +146,8 @@ records the toolbar state mapping and retained guarantees.
 Bracketed IF uses the existing instruction-list parser for thenBody and an empty elseBody. The existing IF execution frame handles it. Line and parenthesized forms retain their original parser path. See [the bracketed IF design](../sdd-docs/architecture/bracket-if.md).
 
 
-APL-001 restores #apply beside Close. Its guarded handler calls Session.apply, refreshes source labels and hides stale prompt suggestions. It does not start execution. controls disables Apply when runner or busy is active. See [the Apply design](../sdd-docs/architecture/apply.md).
+APL-001 puts `#apply` beside Close. Its guarded handler calls `Session.apply` to install the draft for later execution. It updates the source status. Apply is disabled during execution and source transactions. See [the Apply design](../sdd-docs/architecture/apply.md).
 
-NPC-001 removes prompt suggestion/hint markup and all prompt assistance calls. Editor assistance and Session APIs remain unchanged.
+NPC-001 uses direct key handlers for the prompt. The editor alone installs assistance. It uses the draft for suggestions and syntax hints.
 
 SAV-001–003 use #save-status in the top-left identity header. A source-associated notice clears after edits or session replacement. Native completed writes show Saved; fallback initiation shows Download started without saved-baseline mutation.
