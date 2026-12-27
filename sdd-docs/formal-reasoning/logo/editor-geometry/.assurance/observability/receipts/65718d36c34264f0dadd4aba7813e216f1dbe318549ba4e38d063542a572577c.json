@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "obligation": "EOG",
+  "check": "browser",
+  "kind": "test",
+  "scope": "Check default parity, pointer and keyboard geometry, viewport fit and retained editor behavior in Chrome.",
+  "inputs": {
+    "contract": "f9a48b8b92f3886de8df08a739b722b0a0eaa7f884baddc719ebd4e9866415e7",
+    "artifacts": {
+      "chrome": "9d875825ea88b66356bd3312f04674e027a1034d192d0fdef90665a833bf644f",
+      "contract": "088b031923412e42e678b3acd9256dae1e8dd4e3a8aeb41272414452940c8acf",
+      "design": "09d633d567ed7457d867efbc4a2e616cb7c357b0a79021dd37e2d4da2f184379",
+      "inputs": "32a8b61974446aa4eed69b0e05521ddd67fe5e9f8813f10a8f33b6adb3664b2f",
+      "runner": "c60af5d8db85480b5d706a21b52b8ef5ac511ba4a771db00395395193566cd8a"
+    },
+    "inventory": [
+      "browser-check.mjs",
+      "check.sh",
+      "consistency.json",
+      "consistency.md",
+      "design.md",
+      "inputs.sha256"
+    ],
+    "unmappedInputs": {
+      "consistency.json": "353317c6bafee21df47a74db5f1679eb9c409b146b0716b1bb9984b7daa78c05"
+    },
+    "catalog": {
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 1,
+  "output": "Default geometry matches the prior build at all four viewport sizes.\nnode:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 'expanded-source'\n- 'editor-move'\n\n    at file:///linuxdev/localgit/Logo/sdd-docs/formal-reasoning/logo/editor-geometry/browser-check.mjs:87:10 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 'expanded-source',\n  expected: 'editor-move',\n  operator: 'strictEqual',\n  diff: 'simple'\n}\n\nNode.js v22.22.1\n",
+  "checkedAt": "2026-12-27T08:09:07.775586+00:00"
+}

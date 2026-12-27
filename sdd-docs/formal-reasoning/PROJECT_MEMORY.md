@@ -323,3 +323,11 @@ example files. Gate LOGO-BERKELEY-EXTENSIONS-002 passed. See the
 [task navigator](../berkeley-extensions-navigation.html). The Linux
 suite, static build, and Chrome check passed. Windows acceptance
 remains open.
+
+## Program editor geometry
+
+Gate LOGO-EDITOR-GEOMETRY-001 validates EOG-001–004. The editor keeps
+its default rectangle until an adjustment. F6 selects the move or
+resize handle. See the [review](../reviews/editor-geometry.md) and
+[task navigator](../editor-geometry-navigation.html). The Linux suite,
+static build and Chrome check passed. Windows acceptance remains open.

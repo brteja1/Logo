@@ -86,3 +86,8 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
   REPCOUNT, LABEL, SETLABELHEIGHT, and the two examples.
   The [task navigator](berkeley-extensions-navigation.html) shows the
   specification, design, and check attempts.
+
+- [Program editor geometry](reviews/editor-geometry.md) covers movement,
+  resizing, the default rectangle, and retained editor behavior.
+  The [task navigator](editor-geometry-navigation.html) shows the
+  requirement check, design, and check attempts.

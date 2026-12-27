@@ -1,4 +1,4 @@
-import { installPane } from './pane.js';
+import { installEditorGeometry, installPane } from './pane.js';
 import { createState, execute, maskComments, promptCompletion, setWrap } from './logo.js';
 import { Session } from './session.js';
 import { highlight } from './highlight.js';
@@ -10,6 +10,16 @@ const lineNumbers = element('line-numbers');
 const prompt = element('prompt');
 const promptMarker = document.querySelector('label[for="prompt"]');
 const overlay = element('expanded-program');
+const editorMove = element('editor-move');
+const editorResize = element('editor-resize');
+installEditorGeometry(overlay, editorMove, editorResize);
+overlay.addEventListener('keydown', event => {
+  if (event.key !== 'F6' || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  if (event.target === editor) editorMove.focus();
+  else if (event.target === editorMove) editorResize.focus();
+  else editor.focus();
+});
 const session = new Session(editor.value);
 let state = createState();
 element('wrap').addEventListener('change', event => { setWrap(state, event.target.checked); render(); });

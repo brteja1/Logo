@@ -20,6 +20,11 @@ It also supports the Berkeley Logo extensions `REPCOUNT` (`#`),
 
 3. Select **Edit program** to write a program. Close the editor, then select
    **Run program** to run your changes.
+
+   Drag the **Program** header to move the editor. Drag the lower right
+   corner to resize it. Press **F6** to cycle between the source and the two
+   handles. Use the arrow keys on a handle, or press **Home** to restore the
+   default size and position.
 4. Open **More actions** and select **Import** to open a local `.logo` file
    or **Export** to save your program.
 

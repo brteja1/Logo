@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "98aa0179b8ff330e3b93c40c53e7f91b93277b5db8732c8bc6c18ca99683d023"
+  },
+  "method": "Direct transition and interval review with reverse trace to retained clauses",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/editor-geometry/consistency.md"
+  ],
+  "blockingGaps": []
+}

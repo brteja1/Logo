@@ -1412,3 +1412,30 @@ suite and build. Check the browser on Linux and Windows.
 Precedence: PHK-001–003 replace the native Tab and Shift+Tab rules at
 the idle prompt in PUI-003 and refine SES-007. Keep the other PUI and
 SES provisions. No Logo language rule changes.
+
+## Program editor position and size
+
+EOG-001 (supplied): Let the user move and resize the program editor.
+On each page load, use the existing centered position and responsive
+size until the user adjusts the editor.
+
+EOG-002 (interface decision): Give the move and resize controls
+accessible names, visible focus, and pointer and keyboard access.
+Keep the program editor inside the viewport at supported window sizes.
+After a window resize, fit the adjusted editor to the available space.
+Keep the header controls accessible and use internal scrolling where
+necessary. Retain an adjustment when the editor closes and reopens
+on the same page. Let the user restore the default position and size.
+
+EOG-003: Adjust only the editor rectangle. Keep the current draft,
+selection, editor assistance, Apply, Close, native modal focus rules,
+and prompt focus on close. Do not submit the draft during adjustment.
+
+EOG-004: Compare the initial rectangle with the previous build.
+Check pointer and keyboard adjustment, restoration, reopening, and
+wide and narrow viewport fit. Check retained editor behavior.
+Run the automated suite and build. Check Linux and Windows browsers.
+
+EOG-001–004 extend UIF-003, SES-003–004 and API-001. The default uses
+the existing responsive geometry. All other active requirements apply.
+No additional historical language rules or assumptions apply.

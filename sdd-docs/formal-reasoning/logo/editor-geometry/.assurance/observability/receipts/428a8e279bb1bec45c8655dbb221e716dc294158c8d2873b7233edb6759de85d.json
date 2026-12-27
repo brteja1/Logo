@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "obligation": "EOG",
+  "check": "browser",
+  "kind": "test",
+  "scope": "Check default parity, pointer and keyboard geometry, viewport fit and retained editor behavior in Chrome.",
+  "inputs": {
+    "contract": "f9a48b8b92f3886de8df08a739b722b0a0eaa7f884baddc719ebd4e9866415e7",
+    "artifacts": {
+      "chrome": "4acb10d24a7612a0a0bab8da763ee122c7e604b9955240caf5b2c11e04cb6961",
+      "contract": "088b031923412e42e678b3acd9256dae1e8dd4e3a8aeb41272414452940c8acf",
+      "design": "a7c70117725c1c2d5b2a14bb79b96934c300896f83cd498b8cf69e010e970409",
+      "inputs": "3429104a54d680e27e7d621bf3b52b0615053bbfbeff8af442cfd80e171ce354",
+      "runner": "c60af5d8db85480b5d706a21b52b8ef5ac511ba4a771db00395395193566cd8a"
+    },
+    "inventory": [
+      "browser-check.mjs",
+      "check.sh",
+      "consistency.json",
+      "consistency.md",
+      "design.md",
+      "inputs.sha256"
+    ],
+    "unmappedInputs": {
+      "consistency.json": "353317c6bafee21df47a74db5f1679eb9c409b146b0716b1bb9984b7daa78c05"
+    },
+    "catalog": {
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 0,
+  "output": "Default geometry matches the prior build at all four viewport sizes.\nMouse and keyboard adjust geometry and retain draft, selection and focus behavior.\nViewport fitting, adjustment bounds, Home, Apply and Close pass.\nEmulated touch resize passes in Chrome 159.0.8154.112.\n",
+  "checkedAt": "2026-12-27T08:10:05.497115+00:00"
+}

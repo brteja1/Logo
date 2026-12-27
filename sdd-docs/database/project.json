@@ -28203,6 +28203,592 @@
         "BER-004",
         "BER-005"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/logo.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-EDITOR-GEOMETRY-001.json": "d05fed79795b33ef391a8ed330bc0712b79ec644512775d0f954c2f0ac0a460d",
+        "sdd-docs/requirements/logo.md": "98aa0179b8ff330e3b93c40c53e7f91b93277b5db8732c8bc6c18ca99683d023"
+      },
+      "gaps": [],
+      "id": "LOGO-EDITOR-GEOMETRY-001-SPEC",
+      "inputs": [
+        "sdd-docs/database/requirement-gates/LOGO-EDITOR-GEOMETRY-001.json"
+      ],
+      "kind": "requirement",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-req",
+      "status": "complete",
+      "summary": "Specify the editor geometry and retained behavior.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-geometry/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-SPEC": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-SPEC"
+      ],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-EDITOR-GEOMETRY-001.json": "d05fed79795b33ef391a8ed330bc0712b79ec644512775d0f954c2f0ac0a460d",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/consistency.json": "353317c6bafee21df47a74db5f1679eb9c409b146b0716b1bb9984b7daa78c05",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/consistency.md": "088b031923412e42e678b3acd9256dae1e8dd4e3a8aeb41272414452940c8acf",
+        "sdd-docs/requirements/logo.md": "98aa0179b8ff330e3b93c40c53e7f91b93277b5db8732c8bc6c18ca99683d023"
+      },
+      "gaps": [],
+      "id": "LOGO-EDITOR-GEOMETRY-001-CONTRACT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/database/requirement-gates/LOGO-EDITOR-GEOMETRY-001.json",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/consistency.json"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Review the complete contract and reverse dependencies.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-geometry/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-CONTRACT": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-CONTRACT"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/editor-geometry/design.md": "cde40ee5d76ed5a57992850c2d486220a82b4b4e7e1869bf41fe1db197e720ca"
+      },
+      "gaps": [],
+      "id": "LOGO-EDITOR-GEOMETRY-001-DESIGN",
+      "inputs": [],
+      "kind": "architecture",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map the editor geometry requirements to dialog handles and bounded rectangle operations.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-geometry/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/editor-geometry/design.md": "cde40ee5d76ed5a57992850c2d486220a82b4b4e7e1869bf41fe1db197e720ca"
+      },
+      "gaps": [],
+      "id": "LOGO-EDITOR-GEOMETRY-001-PLAN",
+      "inputs": [],
+      "kind": "plan",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Order the contract check, implementation and verification.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-geometry/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-PLAN"
+      ],
+      "fingerprints": {
+        "README.md": "ecf2dfacf1df2b705fe80870a5db993391a6dc64aae2a2e64216e2a2c8f09e45",
+        "dist/index.html": "d35e07c4ab988635d7a79b904fb75ccaece7102ac37071db5d0201a0317aa42e",
+        "dist/src/app.js": "3f0880ae95bedeba3845fc40cd1735fad4acc969dec694550685f739b4222423",
+        "dist/src/pane.js": "fe8a2ac2fb83a1f4ea851d9d6990518c5cd3852ef2a3688daa536fcb46d957d5",
+        "dist/style.css": "fb02db060f2e3ea4ad5cb553d95721fa9d644aa541c21798cfac270f88596de7",
+        "index.html": "d35e07c4ab988635d7a79b904fb75ccaece7102ac37071db5d0201a0317aa42e",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/design.md": "cde40ee5d76ed5a57992850c2d486220a82b4b4e7e1869bf41fe1db197e720ca",
+        "src/app.js": "3f0880ae95bedeba3845fc40cd1735fad4acc969dec694550685f739b4222423",
+        "src/pane.js": "fe8a2ac2fb83a1f4ea851d9d6990518c5cd3852ef2a3688daa536fcb46d957d5",
+        "style.css": "fb02db060f2e3ea4ad5cb553d95721fa9d644aa541c21798cfac270f88596de7"
+      },
+      "gaps": [],
+      "id": "LOGO-EDITOR-GEOMETRY-001-IMPL",
+      "inputs": [
+        "index.html",
+        "style.css",
+        "src/app.js",
+        "src/pane.js",
+        "dist/index.html",
+        "dist/style.css",
+        "dist/src/app.js",
+        "dist/src/pane.js",
+        "README.md"
+      ],
+      "kind": "implementation",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Implement and describe editor move, resize and keyboard access.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/editor-geometry.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-IMPL": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-IMPL"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/attempts.jsonl": "a459496364825ff7086092c96c46610880f6ebb5e345335afe02e1032a7139b9",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/428a8e279bb1bec45c8655dbb221e716dc294158c8d2873b7233edb6759de85d.json": "428a8e279bb1bec45c8655dbb221e716dc294158c8d2873b7233edb6759de85d",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/625acc7d53b9419aee63e0de5ac9fed4c40279442ef3c9674370cde1363e3f97.json": "625acc7d53b9419aee63e0de5ac9fed4c40279442ef3c9674370cde1363e3f97",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/98f224033e937e524772e8551815f8b89e840c8a8aea84f6d3cd7d4c0f6c7802.json": "98f224033e937e524772e8551815f8b89e840c8a8aea84f6d3cd7d4c0f6c7802",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/a68edf80d1357ca19aa1df2ba574f402edb132648819d5d2f155f5aed5772d5a.json": "a68edf80d1357ca19aa1df2ba574f402edb132648819d5d2f155f5aed5772d5a",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/browser-check.mjs": "4acb10d24a7612a0a0bab8da763ee122c7e604b9955240caf5b2c11e04cb6961",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/check.sh": "c60af5d8db85480b5d706a21b52b8ef5ac511ba4a771db00395395193566cd8a",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/inputs.sha256": "3429104a54d680e27e7d621bf3b52b0615053bbfbeff8af442cfd80e171ce354",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/ledger.json": "9580590b7b972ca4f25d22f80ce23b0d4f73ee1cf22241139a66ff1d22b2eb47",
+        "sdd-docs/reviews/editor-geometry.md": "daabaa292730b83f132f45c810671a9b48c3516ed07a34e0588d13751ed0e910"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-GEOMETRY-001-TEST",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/editor-geometry/inputs.sha256",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/ledger.json",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/check.sh",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/attempts.jsonl",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/98f224033e937e524772e8551815f8b89e840c8a8aea84f6d3cd7d4c0f6c7802.json",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/a68edf80d1357ca19aa1df2ba574f402edb132648819d5d2f155f5aed5772d5a.json",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/625acc7d53b9419aee63e0de5ac9fed4c40279442ef3c9674370cde1363e3f97.json",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/428a8e279bb1bec45c8655dbb221e716dc294158c8d2873b7233edb6759de85d.json"
+      ],
+      "kind": "test",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-verify",
+      "status": "complete",
+      "summary": "Check the gate, 118 tests, static build and Linux Chrome behavior.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/editor-geometry.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/editor-geometry-navigation.html": "08cf64b76b3f212d309d4ac98de197ed4e9ccdc1e15a2016784551b2a334d45f",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/context.jsonl": "74126ad3784febd4c6e2ba527688761dfde0814b87ba52797dbfce8e6dc7e0c5",
+        "sdd-docs/reviews/editor-geometry.md": "daabaa292730b83f132f45c810671a9b48c3516ed07a34e0588d13751ed0e910"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-GEOMETRY-001-REVIEW",
+      "inputs": [
+        "sdd-docs/editor-geometry-navigation.html",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/context.jsonl"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review requirement coverage and the task navigator.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/editor-geometry.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-REVIEW"
+      ],
+      "fingerprints": {
+        "sdd-docs/README.md": "55a26625cf0e19bbf18fee1a1bc83574612d0ba43b94e56609cd3071ee1dcc1e",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "4aadf30c0fab4d479c0ba3504edf735c8bb3eda3f8569ecdf2011974c116c18d",
+        "sdd-docs/reviews/editor-geometry.md": "daabaa292730b83f132f45c810671a9b48c3516ed07a34e0588d13751ed0e910"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-GEOMETRY-001-CHANGE",
+      "inputs": [
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/README.md"
+      ],
+      "kind": "change",
+      "next": "Check Windows acceptance when a runtime is available.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record editor geometry and the open Windows check.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/logo.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-EDITOR-GEOMETRY-001.json": "d05fed79795b33ef391a8ed330bc0712b79ec644512775d0f954c2f0ac0a460d",
+        "sdd-docs/requirements/logo.md": "98aa0179b8ff330e3b93c40c53e7f91b93277b5db8732c8bc6c18ca99683d023"
+      },
+      "gaps": [],
+      "id": "LOGO-EDITOR-GEOMETRY-001-SPEC",
+      "inputs": [
+        "sdd-docs/database/requirement-gates/LOGO-EDITOR-GEOMETRY-001.json"
+      ],
+      "kind": "requirement",
+      "next": "See the next stage record.",
+      "revision": 2,
+      "stage": "sdd-req",
+      "status": "complete",
+      "summary": "Specify the editor geometry and retained behavior.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-geometry/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-SPEC": 2
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-SPEC"
+      ],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-EDITOR-GEOMETRY-001.json": "d05fed79795b33ef391a8ed330bc0712b79ec644512775d0f954c2f0ac0a460d",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/consistency.json": "353317c6bafee21df47a74db5f1679eb9c409b146b0716b1bb9984b7daa78c05",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/consistency.md": "088b031923412e42e678b3acd9256dae1e8dd4e3a8aeb41272414452940c8acf",
+        "sdd-docs/requirements/logo.md": "98aa0179b8ff330e3b93c40c53e7f91b93277b5db8732c8bc6c18ca99683d023"
+      },
+      "gaps": [],
+      "id": "LOGO-EDITOR-GEOMETRY-001-CONTRACT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/database/requirement-gates/LOGO-EDITOR-GEOMETRY-001.json",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/consistency.json"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 2,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Review the complete contract and reverse dependencies.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-geometry/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-CONTRACT": 2
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-CONTRACT"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/editor-geometry/design.md": "cde40ee5d76ed5a57992850c2d486220a82b4b4e7e1869bf41fe1db197e720ca"
+      },
+      "gaps": [],
+      "id": "LOGO-EDITOR-GEOMETRY-001-DESIGN",
+      "inputs": [],
+      "kind": "architecture",
+      "next": "See the next stage record.",
+      "revision": 2,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map the editor geometry requirements to dialog handles and bounded rectangle operations.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-geometry/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-DESIGN": 2
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/editor-geometry/design.md": "cde40ee5d76ed5a57992850c2d486220a82b4b4e7e1869bf41fe1db197e720ca"
+      },
+      "gaps": [],
+      "id": "LOGO-EDITOR-GEOMETRY-001-PLAN",
+      "inputs": [],
+      "kind": "plan",
+      "next": "See the next stage record.",
+      "revision": 2,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Order the contract check, implementation and verification.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/editor-geometry/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-PLAN": 2
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-PLAN"
+      ],
+      "fingerprints": {
+        "README.md": "ecf2dfacf1df2b705fe80870a5db993391a6dc64aae2a2e64216e2a2c8f09e45",
+        "dist/index.html": "d35e07c4ab988635d7a79b904fb75ccaece7102ac37071db5d0201a0317aa42e",
+        "dist/src/app.js": "3f0880ae95bedeba3845fc40cd1735fad4acc969dec694550685f739b4222423",
+        "dist/src/pane.js": "fe8a2ac2fb83a1f4ea851d9d6990518c5cd3852ef2a3688daa536fcb46d957d5",
+        "dist/style.css": "fb02db060f2e3ea4ad5cb553d95721fa9d644aa541c21798cfac270f88596de7",
+        "index.html": "d35e07c4ab988635d7a79b904fb75ccaece7102ac37071db5d0201a0317aa42e",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/design.md": "cde40ee5d76ed5a57992850c2d486220a82b4b4e7e1869bf41fe1db197e720ca",
+        "src/app.js": "3f0880ae95bedeba3845fc40cd1735fad4acc969dec694550685f739b4222423",
+        "src/pane.js": "fe8a2ac2fb83a1f4ea851d9d6990518c5cd3852ef2a3688daa536fcb46d957d5",
+        "style.css": "fb02db060f2e3ea4ad5cb553d95721fa9d644aa541c21798cfac270f88596de7"
+      },
+      "gaps": [],
+      "id": "LOGO-EDITOR-GEOMETRY-001-IMPL",
+      "inputs": [
+        "index.html",
+        "style.css",
+        "src/app.js",
+        "src/pane.js",
+        "dist/index.html",
+        "dist/style.css",
+        "dist/src/app.js",
+        "dist/src/pane.js",
+        "README.md"
+      ],
+      "kind": "implementation",
+      "next": "See the next stage record.",
+      "revision": 2,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Implement and describe editor move, resize and keyboard access.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/editor-geometry.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-IMPL": 2
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-IMPL"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/attempts.jsonl": "a459496364825ff7086092c96c46610880f6ebb5e345335afe02e1032a7139b9",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/428a8e279bb1bec45c8655dbb221e716dc294158c8d2873b7233edb6759de85d.json": "428a8e279bb1bec45c8655dbb221e716dc294158c8d2873b7233edb6759de85d",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/625acc7d53b9419aee63e0de5ac9fed4c40279442ef3c9674370cde1363e3f97.json": "625acc7d53b9419aee63e0de5ac9fed4c40279442ef3c9674370cde1363e3f97",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/98f224033e937e524772e8551815f8b89e840c8a8aea84f6d3cd7d4c0f6c7802.json": "98f224033e937e524772e8551815f8b89e840c8a8aea84f6d3cd7d4c0f6c7802",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/a68edf80d1357ca19aa1df2ba574f402edb132648819d5d2f155f5aed5772d5a.json": "a68edf80d1357ca19aa1df2ba574f402edb132648819d5d2f155f5aed5772d5a",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/browser-check.mjs": "4acb10d24a7612a0a0bab8da763ee122c7e604b9955240caf5b2c11e04cb6961",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/check.sh": "c60af5d8db85480b5d706a21b52b8ef5ac511ba4a771db00395395193566cd8a",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/inputs.sha256": "3429104a54d680e27e7d621bf3b52b0615053bbfbeff8af442cfd80e171ce354",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/ledger.json": "9580590b7b972ca4f25d22f80ce23b0d4f73ee1cf22241139a66ff1d22b2eb47",
+        "sdd-docs/reviews/editor-geometry.md": "ea44daa280837043194819f2a0caf840249e80880da4f17d4da1e3d29bc8c90c"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-GEOMETRY-001-TEST",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/editor-geometry/inputs.sha256",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/ledger.json",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/check.sh",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/attempts.jsonl",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/98f224033e937e524772e8551815f8b89e840c8a8aea84f6d3cd7d4c0f6c7802.json",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/a68edf80d1357ca19aa1df2ba574f402edb132648819d5d2f155f5aed5772d5a.json",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/625acc7d53b9419aee63e0de5ac9fed4c40279442ef3c9674370cde1363e3f97.json",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/receipts/428a8e279bb1bec45c8655dbb221e716dc294158c8d2873b7233edb6759de85d.json"
+      ],
+      "kind": "test",
+      "next": "See the next stage record.",
+      "revision": 2,
+      "stage": "sdd-verify",
+      "status": "complete",
+      "summary": "Check the gate, 118 tests, static build and Linux Chrome behavior.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/editor-geometry.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-TEST": 2
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/editor-geometry-navigation.html": "13305f3766aeaea71fb6b8686cb1fdf6660356b1d414e380ba5329ccd654a9fc",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/context.jsonl": "74126ad3784febd4c6e2ba527688761dfde0814b87ba52797dbfce8e6dc7e0c5",
+        "sdd-docs/reviews/editor-geometry.md": "ea44daa280837043194819f2a0caf840249e80880da4f17d4da1e3d29bc8c90c"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-GEOMETRY-001-REVIEW",
+      "inputs": [
+        "sdd-docs/editor-geometry-navigation.html",
+        "sdd-docs/formal-reasoning/logo/editor-geometry/.assurance/observability/context.jsonl"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 2,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review requirement coverage and the task navigator.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/editor-geometry.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-EDITOR-GEOMETRY-001-REVIEW": 2
+      },
+      "dependsOn": [
+        "LOGO-EDITOR-GEOMETRY-001-REVIEW"
+      ],
+      "fingerprints": {
+        "sdd-docs/README.md": "55a26625cf0e19bbf18fee1a1bc83574612d0ba43b94e56609cd3071ee1dcc1e",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "4aadf30c0fab4d479c0ba3504edf735c8bb3eda3f8569ecdf2011974c116c18d",
+        "sdd-docs/reviews/editor-geometry.md": "ea44daa280837043194819f2a0caf840249e80880da4f17d4da1e3d29bc8c90c"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EDITOR-GEOMETRY-001-CHANGE",
+      "inputs": [
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/README.md"
+      ],
+      "kind": "change",
+      "next": "Check Windows acceptance when a runtime is available.",
+      "revision": 2,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record editor geometry and the open Windows check.",
+      "suppliedRequirements": [
+        "EOG-001",
+        "EOG-002",
+        "EOG-003",
+        "EOG-004"
+      ]
     }
   ],
   "schemaVersion": 1

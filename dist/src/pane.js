@@ -85,3 +85,81 @@ export function installPane(pane, surface, header) {
   new ResizeObserver(reclamp).observe(header);
   window.addEventListener('resize', reclamp);
 }
+
+// EOG-001–003: geometry stays local to the dialog.
+export function installEditorGeometry(dialog, moveHandle, resizeHandle) {
+  let adjusted = null;
+  let drag = null;
+  const bounds = () => ({
+    left: 0, top: 0,
+    width: document.documentElement.clientWidth,
+    height: document.documentElement.clientHeight
+  });
+  const place = () => {
+    dialog.classList.toggle('adjusted', adjusted !== null);
+    const rect = adjusted && fitPane(adjusted, bounds());
+    for (const property of ['left', 'top', 'width', 'height']) {
+      dialog.style[property] = rect ? `${rect[property]}px` : '';
+    }
+  };
+  const adjust = (handle, start, dx, dy) => {
+    const limit = bounds();
+    adjusted = handle === resizeHandle
+      ? resizePane(start, 'se', dx, dy, limit)
+      : fitPane({ left: start.left + dx, top: start.top + dy,
+        width: start.width, height: start.height }, limit);
+    place();
+  };
+  const finish = () => {
+    if (!drag) return;
+    const { handle, id } = drag;
+    drag = null;
+    if (handle.hasPointerCapture(id)) handle.releasePointerCapture(id);
+  };
+  const directions = {
+    ArrowLeft: [-16, 0], ArrowRight: [16, 0],
+    ArrowUp: [0, -16], ArrowDown: [0, 16]
+  };
+  for (const handle of [moveHandle, resizeHandle]) {
+    handle.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || drag) return;
+      event.preventDefault();
+      drag = {
+        handle, id: event.pointerId, start: dialog.getBoundingClientRect(),
+        x: event.clientX, y: event.clientY
+      };
+      handle.setPointerCapture(event.pointerId);
+    });
+    handle.addEventListener('pointermove', event => {
+      if (drag?.id !== event.pointerId) return;
+      const dx = event.clientX - drag.x;
+      const dy = event.clientY - drag.y;
+      if (!dx && !dy && !drag.moved) return;
+      drag.moved = true;
+      adjust(handle, drag.start, dx, dy);
+    });
+    for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      handle.addEventListener(type, event => {
+        if (drag?.id === event.pointerId) finish();
+      });
+    }
+    handle.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.key === 'Home') {
+        event.preventDefault();
+        finish();
+        adjusted = null;
+        place();
+      } else if (Object.hasOwn(directions, event.key)) {
+        event.preventDefault();
+        finish();
+        adjust(handle, dialog.getBoundingClientRect(), ...directions[event.key]);
+      }
+    });
+  }
+  dialog.addEventListener('close', finish);
+  window.addEventListener('resize', () => {
+    finish();
+    if (adjusted) place();
+  });
+}
