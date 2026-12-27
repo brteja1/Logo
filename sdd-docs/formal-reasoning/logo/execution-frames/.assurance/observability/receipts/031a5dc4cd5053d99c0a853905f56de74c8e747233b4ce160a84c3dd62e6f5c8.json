@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "obligation": "FRAME",
+  "check": "browser",
+  "kind": "test",
+  "scope": "Mixed nested frame execution, prompt error, local update and CO in Linux Chrome.",
+  "inputs": {
+    "contract": "1036baf76a549fa61761ab842563365bd9a3c3587448edd68cef85d706c16484",
+    "artifacts": {
+      "check": "e755ec990bcaa0ed20d34c18efe5dde4322821fa7d1b09b62325813138643e06",
+      "chrome": "1c195caab44907054a6911d988c167dc7466d1d0883cc9ecec68b1c7f1c908ac",
+      "contract": "ee5ab9039281c0e6635395dca8725243d5cdb43e148e06fb9c47eb2609c3cb07",
+      "pins": "f4592876f81f792a58f81bf80222faba249b8c457ec0e2f9fb7e7bc1663e115f",
+      "tools": "890f1f58e530aeecdfc218e2ca6afc3eaef9093bd0fd1aad356a2bbe642af596"
+    },
+    "inventory": [
+      "README.md",
+      "baseline.log",
+      "browser-check.mjs",
+      "catalog-full.json",
+      "catalog.json",
+      "check.sh",
+      "contract-excerpts.md",
+      "inputs-before.sha256",
+      "inputs.sha256",
+      "requirement-gate.json",
+      "toolchain.txt"
+    ],
+    "unmappedInputs": {
+      "README.md": "d095d4b122f096088831c6f24fd6573b258dd5140204242277d213641445acf1",
+      "baseline.log": "386b47d83be9f92497a41a57f93062bd9d21a1f422c51cfda4dbb6f16ff55435",
+      "catalog-full.json": "60aa1a6cace0e8dc84d3ae83f0f3e23b001bb6a960940a022d27d0abc4cfa9c1",
+      "catalog.json": "36e0a4b87a630fe1e3e833b1c8f7d6e58399d747c247a11b71b49883389a54a7",
+      "inputs-before.sha256": "ee569ad4b7336a4c05fa57bf5d80ace4042fcafd6320b27e0bed460378b8ceaa",
+      "requirement-gate.json": "22cbaf2d4fe65eed16ca16ef46d8c49686bb7a72a925bae07255447d8aaa4446"
+    },
+    "catalog": {
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 1,
+  "output": "node:internal/modules/run_main:123\n    triggerUncaughtException(\n    ^\n\npage.waitForFunction: Timeout 30000ms exceeded.\n    at /linuxdev/localgit/Logo/sdd-docs/formal-reasoning/logo/execution-frames/browser-check.mjs:48:14 {\n  log: [],\n  name: 'TimeoutError'\n}\n\nNode.js v22.22.1\n",
+  "checkedAt": "2026-12-27T05:49:56.370245+00:00"
+}

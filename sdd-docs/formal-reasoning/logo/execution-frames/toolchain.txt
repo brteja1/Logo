@@ -1,0 +1,4 @@
+Linux 7.0.0-56-generic x86_64 GNU/Linux
+v22.22.1
+9.2.0
+Google Chrome 159.0.8154.112 

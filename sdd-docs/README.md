@@ -72,3 +72,7 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
 - [Duplicate editor hint removed](reviews/editor-hint.md): HNT-001 retains the live hint and removes the smaller static copy.
 
 - [Save status](reviews/save-status.md): SAV-001–003 remove completion confirmation and retain truthful top-left status.
+
+- [Execution frame consolidation](reviews/execution-frames.md) and
+  [navigator](execution-frames-navigation.html) cover shared interpreter
+  frame setup and the Linux checks.

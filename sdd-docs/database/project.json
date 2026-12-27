@@ -26415,6 +26415,362 @@
         "PHK-001",
         "PHK-004"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/execution-frames.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "docs/spec.md": "be02f7d116eaff7ad30214042f774ebc18d09f26b39bdd9b5c58511ba5270574",
+        "sdd-docs/formal-reasoning/logo/execution-frames/requirement-gate.json": "22cbaf2d4fe65eed16ca16ef46d8c49686bb7a72a925bae07255447d8aaa4446",
+        "sdd-docs/requirements/execution-frames.md": "157047e843d86cf9e296f00d866fcad3f0e9e89cd9f2084117150d2e94ad644c",
+        "sdd-docs/requirements/logo.md": "460795dd830120b16c47bdd53d6ccc2a195f17b528937be62b3f6054cdd49d1a"
+      },
+      "gaps": [],
+      "id": "LOGO-EXECUTION-FRAMES-001-CONTRACT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "docs/spec.md",
+        "sdd-docs/formal-reasoning/logo/execution-frames/requirement-gate.json"
+      ],
+      "kind": "review",
+      "next": "Apply the design.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Reviewed retained execution clauses under the current requirement gate.",
+      "suppliedRequirements": [
+        "REP-001\u2013004",
+        "CND-001\u2013004",
+        "BIF-001\u2013003",
+        "BND-001\u2013006",
+        "RES-001\u2013007",
+        "RUN-001\u2013002",
+        "GEN-001\u2013003",
+        "PAU-001\u2013002",
+        "DBG-001\u2013003",
+        "ERR-001\u2013004",
+        "TRC-001\u2013002",
+        "PLAT-001\u2013006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/execution-frames.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-EXECUTION-FRAMES-001-CONTRACT": 1
+      },
+      "dependsOn": [
+        "LOGO-EXECUTION-FRAMES-001-CONTRACT"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/execution-frames.md": "6cb313fb262491a7e83d3ba72a516ad1186da39b25cf869536fa7f9379ecc65f",
+        "sdd-docs/formal-reasoning/logo/execution-frames/README.md": "d095d4b122f096088831c6f24fd6573b258dd5140204242277d213641445acf1",
+        "sdd-docs/formal-reasoning/logo/execution-frames/catalog-full.json": "60aa1a6cace0e8dc84d3ae83f0f3e23b001bb6a960940a022d27d0abc4cfa9c1",
+        "sdd-docs/formal-reasoning/logo/execution-frames/catalog.json": "36e0a4b87a630fe1e3e833b1c8f7d6e58399d747c247a11b71b49883389a54a7"
+      },
+      "gaps": [],
+      "id": "LOGO-EXECUTION-FRAMES-001-DESIGN",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/execution-frames/README.md",
+        "sdd-docs/formal-reasoning/logo/execution-frames/catalog.json",
+        "sdd-docs/formal-reasoning/logo/execution-frames/catalog-full.json"
+      ],
+      "kind": "architecture",
+      "next": "Apply the implementation plan.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Mapped frame transitions and retained check order.",
+      "suppliedRequirements": [
+        "REP-001\u2013004",
+        "CND-001\u2013004",
+        "BIF-001\u2013003",
+        "BND-001\u2013006",
+        "RES-001\u2013007",
+        "RUN-001\u2013002",
+        "GEN-001\u2013003",
+        "PAU-001\u2013002",
+        "DBG-001\u2013003",
+        "ERR-001\u2013004",
+        "TRC-001\u2013002",
+        "PLAT-001\u2013006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/execution-frames.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-EXECUTION-FRAMES-001-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-EXECUTION-FRAMES-001-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/execution-frames.md": "c96f7644793b9c60195349e87889b760f415f57fb6a483adf92b5e884857ba4e"
+      },
+      "gaps": [],
+      "id": "LOGO-EXECUTION-FRAMES-001-PLAN",
+      "inputs": [],
+      "kind": "plan",
+      "next": "Consolidate the frame setup.",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Planned source consolidation and platform checks.",
+      "suppliedRequirements": [
+        "REP-001\u2013004",
+        "CND-001\u2013004",
+        "BIF-001\u2013003",
+        "BND-001\u2013006",
+        "RES-001\u2013007",
+        "RUN-001\u2013002",
+        "GEN-001\u2013003",
+        "PAU-001\u2013002",
+        "DBG-001\u2013003",
+        "ERR-001\u2013004",
+        "TRC-001\u2013002",
+        "PLAT-001\u2013006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/execution-frames.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-EXECUTION-FRAMES-001-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-EXECUTION-FRAMES-001-PLAN"
+      ],
+      "fingerprints": {
+        "dist/src/logo.js": "d9ae84886bc0af6f1c2a89d54365e07567f941a408b019c1ea787efdb8f9284f",
+        "sdd-docs/architecture/execution-frames.md": "6cb313fb262491a7e83d3ba72a516ad1186da39b25cf869536fa7f9379ecc65f",
+        "src/logo.js": "d9ae84886bc0af6f1c2a89d54365e07567f941a408b019c1ea787efdb8f9284f"
+      },
+      "gaps": [],
+      "id": "LOGO-EXECUTION-FRAMES-001-IMPLEMENT",
+      "inputs": [
+        "src/logo.js",
+        "dist/src/logo.js"
+      ],
+      "kind": "implementation",
+      "next": "Verify implementation and build.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Shared depth and block-frame setup in the interpreter.",
+      "suppliedRequirements": [
+        "REP-001\u2013004",
+        "CND-001\u2013004",
+        "BIF-001\u2013003",
+        "BND-001\u2013006",
+        "RES-001\u2013007",
+        "RUN-001\u2013002",
+        "GEN-001\u2013003",
+        "PAU-001\u2013002",
+        "DBG-001\u2013003",
+        "ERR-001\u2013004",
+        "TRC-001\u2013002",
+        "PLAT-001\u2013006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/execution-frames/inputs.sha256",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-EXECUTION-FRAMES-001-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-EXECUTION-FRAMES-001-IMPLEMENT"
+      ],
+      "evidenceKind": "automated Linux tests, build and Chrome browser check",
+      "fingerprints": {
+        "dist/src/logo.js": "d9ae84886bc0af6f1c2a89d54365e07567f941a408b019c1ea787efdb8f9284f",
+        "docs/spec.md": "be02f7d116eaff7ad30214042f774ebc18d09f26b39bdd9b5c58511ba5270574",
+        "index.html": "347b51460de0a22af70867d7f575074b5fbc608f4e55493754a1daa3284ef960",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/1091b47565fe4ddb5f155139b87ff00b23827d2b8fed158aae83668e236d5ce3.json": "7c78444978b960479a001bb5a1d552547ee3253e534c6cc847f5b2a51e6acd80",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/316d4932a8e7554ba1c5e7bd548681e78ad3be7ca84ac0fabcba4aa4039f81fc.json": "7e616079cedd08e2a716c513c7e422cc9b9f5275449651ea36d29e7d03aeb996",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/9bca1360d009fcc7d034386d25fa89e9fdb26273735d99d7f06cf29f155d1d61.json": "10728f752c2ae561bf574aa8eaf6e3c141af9a87930e814412522cedb6b3a130",
+        "sdd-docs/formal-reasoning/logo/execution-frames/baseline.log": "386b47d83be9f92497a41a57f93062bd9d21a1f422c51cfda4dbb6f16ff55435",
+        "sdd-docs/formal-reasoning/logo/execution-frames/browser-check.mjs": "01992add3b6727317a30a6330e9e371ac3235a92c48c3b33f4d4288d630ec043",
+        "sdd-docs/formal-reasoning/logo/execution-frames/check.sh": "e755ec990bcaa0ed20d34c18efe5dde4322821fa7d1b09b62325813138643e06",
+        "sdd-docs/formal-reasoning/logo/execution-frames/inputs-before.sha256": "ee569ad4b7336a4c05fa57bf5d80ace4042fcafd6320b27e0bed460378b8ceaa",
+        "sdd-docs/formal-reasoning/logo/execution-frames/inputs.sha256": "5e88873691d32975d2dc4dc63fdc67e214968f84a1f9633d2be95f4c5e022726",
+        "sdd-docs/formal-reasoning/logo/execution-frames/ledger.json": "f3739eed5dd9e90f112732b443a150185fec6c599e2ab78fd7db78d7c82161a3",
+        "sdd-docs/formal-reasoning/logo/execution-frames/toolchain.txt": "890f1f58e530aeecdfc218e2ca6afc3eaef9093bd0fd1aad356a2bbe642af596",
+        "sdd-docs/requirements/logo.md": "460795dd830120b16c47bdd53d6ccc2a195f17b528937be62b3f6054cdd49d1a",
+        "src/app.js": "541cc931062b7125a326b5587b346502994fe0be550c84abf47b9de0ff8fbb96",
+        "src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "d9ae84886bc0af6f1c2a89d54365e07567f941a408b019c1ea787efdb8f9284f",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "style.css": "64eb43b59859233889004cd69b6abd54d8976c92c8af9091f07241566d77d9a8",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/cond.test.js": "4cca4dc57a0414c44e093b0facc21d05df3e90ddf9d02dca1359c817eb1645cb",
+        "tests/editor.test.js": "95f856d2111b47a2ba59323fd18cbf99724e91bbe4e6fad7fb4bb2a3b7649bd8",
+        "tests/logo.test.js": "2791b68974f99ab164033ba1001dcc6bc7c97fddaf6271ae8466c6dc67303e4b",
+        "tests/math.test.js": "168673ca1721034beecb70baa07fe7e9d707d1dfadd44913c5fcda01e988b9d5",
+        "tests/pane.test.js": "3a9fd92b786df70cd80900b0ce483f9fddcf10e245c2035082bfbfa83bf7a2d2",
+        "tests/session.test.js": "54458930fed575028d1d2186be49f4871cf6c38f85726f869a57680246e2c69f",
+        "tests/values.test.js": "50cf74387669235b07e4f26466c758029eb6dc65db57eaaf9187f466e5774881"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EXECUTION-FRAMES-001-TEST",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "docs/spec.md",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "tests/build.test.js",
+        "tests/cond.test.js",
+        "tests/editor.test.js",
+        "tests/logo.test.js",
+        "tests/math.test.js",
+        "tests/pane.test.js",
+        "tests/session.test.js",
+        "tests/values.test.js",
+        "package.json",
+        "scripts/build.mjs",
+        "index.html",
+        "style.css",
+        "sdd-docs/formal-reasoning/logo/execution-frames/browser-check.mjs",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/1091b47565fe4ddb5f155139b87ff00b23827d2b8fed158aae83668e236d5ce3.json",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/316d4932a8e7554ba1c5e7bd548681e78ad3be7ca84ac0fabcba4aa4039f81fc.json",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/9bca1360d009fcc7d034386d25fa89e9fdb26273735d99d7f06cf29f155d1d61.json",
+        "sdd-docs/formal-reasoning/logo/execution-frames/ledger.json",
+        "sdd-docs/formal-reasoning/logo/execution-frames/check.sh",
+        "sdd-docs/formal-reasoning/logo/execution-frames/baseline.log",
+        "sdd-docs/formal-reasoning/logo/execution-frames/inputs-before.sha256",
+        "sdd-docs/formal-reasoning/logo/execution-frames/toolchain.txt",
+        "dist/src/logo.js"
+      ],
+      "kind": "test",
+      "next": "Run applicable checks when a Windows environment is available.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Recorded 112 passing Node tests, the Linux build and the Chrome check.",
+      "suppliedRequirements": [
+        "REP-001\u2013004",
+        "CND-001\u2013004",
+        "BIF-001\u2013003",
+        "BND-001\u2013006",
+        "RES-001\u2013007",
+        "RUN-001\u2013002",
+        "GEN-001\u2013003",
+        "PAU-001\u2013002",
+        "DBG-001\u2013003",
+        "ERR-001\u2013004",
+        "TRC-001\u2013002",
+        "PLAT-001\u2013006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/execution-frames.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-EXECUTION-FRAMES-001-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-EXECUTION-FRAMES-001-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/observability/attempts.jsonl": "9a1765b066dd1a7af5e52e154fadd8fd3e32dc3d8393ac47fe8597c610060b64",
+        "sdd-docs/reviews/execution-frames.md": "38315bd2fe17a5e09786312d379fa13dfd3835b2ee36a969be9c4487e9915924"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EXECUTION-FRAMES-001-REVIEW",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/observability/attempts.jsonl"
+      ],
+      "kind": "review",
+      "next": "Retain the platform gap.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Compared frame fields, depth checks, limit errors and continuations at each changed entry.",
+      "suppliedRequirements": [
+        "REP-001\u2013004",
+        "CND-001\u2013004",
+        "BIF-001\u2013003",
+        "BND-001\u2013006",
+        "RES-001\u2013007",
+        "RUN-001\u2013002",
+        "GEN-001\u2013003",
+        "PAU-001\u2013002",
+        "DBG-001\u2013003",
+        "ERR-001\u2013004",
+        "TRC-001\u2013002",
+        "PLAT-001\u2013006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/execution-frames-navigation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-EXECUTION-FRAMES-001-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-EXECUTION-FRAMES-001-REVIEW"
+      ],
+      "fingerprints": {
+        "sdd-docs/execution-frames-navigation.html": "71c106c2b05eb0536706b65fa39c50b0d18770a5b0a4b30471c7524845ecb7bf",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/observability/context.jsonl": "66fcc067609c9bcd11b051bdbf2aefbcd9e70080fb01197c28da876ec266d1a1",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/observability/events.jsonl": "6ee720b7c2ba88a76f18ffa1e7d7be1e89ef38bcbf1b21c1388cff1fb0b9e2c5",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/observability/work.jsonl": "d01350b44e398428b9771c87d587a22937eb2b655a28274fa9714f1a263dd39e",
+        "sdd-docs/reviews/execution-frames-navigation.md": "4d94556c4533e93da705e29760473f5a90c3e4b03f34ee9bddb85914aaa4dd28"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-EXECUTION-FRAMES-001",
+      "inputs": [
+        "sdd-docs/execution-frames-navigation.html",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/observability/context.jsonl",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/observability/work.jsonl",
+        "sdd-docs/formal-reasoning/logo/execution-frames/.assurance/observability/events.jsonl"
+      ],
+      "kind": "outcome",
+      "next": "Retain the historical scope and platform gap.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Recorded the consolidation and navigator state.",
+      "suppliedRequirements": [
+        "REP-001\u2013004",
+        "CND-001\u2013004",
+        "BIF-001\u2013003",
+        "BND-001\u2013006",
+        "RES-001\u2013007",
+        "RUN-001\u2013002",
+        "GEN-001\u2013003",
+        "PAU-001\u2013002",
+        "DBG-001\u2013003",
+        "ERR-001\u2013004",
+        "TRC-001\u2013002",
+        "PLAT-001\u2013006"
+      ]
     }
   ],
   "schemaVersion": 1

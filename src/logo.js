@@ -853,13 +853,27 @@ export function* execute(program, state = createState(), emit = () => {}) {
   const noResult = Symbol('no result');
   const exit = Symbol('TOPLEVEL');
   let runValueDepth = 0;
+  function checkExecutionDepth(depth, line) {
+    if (depth >= 256) fail('Host execution depth limit reached (256).', line);
+  }
+  function pushBlockFrame(block) {
+    frames.push({ ...block, pc: 0, inputs: new Map() });
+  }
+  function pushCommandFrame(source, kind) {
+    pushBlockFrame({ body: compile(source, procedures, 'command'), kind });
+  }
+  function pushBranchFrame(body, line) {
+    if (body.length === 0) return;
+    checkExecutionDepth(frames.length, line);
+    pushBlockFrame({ body, kind: 'branch' });
+  }
   function* inputsOf(args, line) {
     const values = [];
     for (const arg of args) values.push(yield* valueOf(arg, line));
     return values;
   }
   function* invoke(name, args, line, needsValue) {
-    if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
+    checkExecutionDepth(frames.length, line);
     const proc = namedProcedure(name, line);
     const base = frames.length;
     const traced = proc.trace || proc.step;
@@ -895,7 +909,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
       const turtleNumber = n => Number.isInteger(n) && Math.abs(n) <= MAX_INT ? n : formatFloat(n, line);
       switch (arg.reporter) {
         case 'RUN': {
-          if (frames.length + runValueDepth >= 256) fail('Host execution depth limit reached (256).', line);
+          checkExecutionDepth(frames.length + runValueDepth, line);
           const expression = compile(runSource(values[0], line), procedures, 'value');
           runValueDepth++;
           try { return yield* valueOf(expression, line); }
@@ -1026,9 +1040,8 @@ export function* execute(program, state = createState(), emit = () => {}) {
       if (/^\s*(?:CONTINUE|CO)\s*$/i.test(maskComments(source ?? ''))) return;
       if (!source?.trim()) continue;
       try {
-        if (base >= 256) fail('Host execution depth limit reached (256).', line);
-        const body = compile(source, procedures, 'command');
-        frames.push({ body, pc: 0, inputs: new Map(), kind: 'prompt' });
+        checkExecutionDepth(base, line);
+        pushCommandFrame(source, 'prompt');
         yield* run(base);
       } catch (error) {
         if (!(error instanceof LogoError)) throw error;
@@ -1121,14 +1134,11 @@ export function* execute(program, state = createState(), emit = () => {}) {
       } else if (name === 'ERL' || name === 'POL' || name === 'POT') {
         editDetail(name, args[0], line);
       } else if (name === 'RUN') {
-        if (frames.length + runValueDepth >= 256) fail('Host execution depth limit reached (256).', line);
+        checkExecutionDepth(frames.length + runValueDepth, line);
         const source = runSource(args[0], line).trim();
         const instruction = maskComments(source).trim();
         if (isDefinitionRow(instruction)) defineRow(instruction, line);
-        else {
-          const body = compile(source, procedures, 'command');
-          frames.push({ body, pc: 0, inputs: new Map(), kind: 'run' });
-        }
+        else pushCommandFrame(source, 'run');
       } else if (name === 'PAUSE') {
         const call = frames[base];
         if (base === 0 || call.kind !== 'call') fail('PAUSE needs a procedure call.', line);
@@ -1213,25 +1223,19 @@ export function* execute(program, state = createState(), emit = () => {}) {
         const count = args[0];
         if (!Number.isSafeInteger(count) || count < 0) fail('REPEAT count must be a nonnegative safe integer.', line);
         if (count > 0) {
-          if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
-          frames.push({ body: command.body, pc: 0, inputs: new Map(), kind: 'repeat', remaining: count });
+          checkExecutionDepth(frames.length, line);
+          pushBlockFrame({ body: command.body, kind: 'repeat', remaining: count });
         }
       } else if (!own(arity, name)) {
         yield* invoke(name, args, line, false);
       } else if (name === 'IF') {
         const branch = evalBool(args[0], 'IF', line) ? command.thenBody : command.elseBody;
-        if (branch.length > 0) {
-          if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
-          frames.push({ body: branch, pc: 0, inputs: new Map(), kind: 'branch' });
-        }
+        pushBranchFrame(branch, line);
       } else if (name === 'TEST') {
         currentCall().testBox = evalBool(args[0], 'TEST', line);
       } else if (name === 'IFTRUE' || name === 'IFFALSE') {
         const box = currentCall().testBox;
-        if ((name === 'IFTRUE' ? box : !box) && command.body.length > 0) {
-          if (frames.length >= 256) fail('Host execution depth limit reached (256).', line);
-          frames.push({ body: command.body, pc: 0, inputs: new Map(), kind: 'branch' });
-        }
+        if (name === 'IFTRUE' ? box : !box) pushBranchFrame(command.body, line);
       } else if (name === 'STOP' || name === 'OUTPUT') {
         frames.length = base;
         return name === 'OUTPUT' ? args[0] : noResult;

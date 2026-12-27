@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 1,
+  "name": "Logo execution frame consolidation",
+  "dependencyGraphComplete": false,
+  "decisions": [],
+  "artifacts": [
+    {
+      "id": "contract",
+      "path": "contract-excerpts.md",
+      "role": "requirement"
+    },
+    {
+      "id": "pins",
+      "path": "inputs.sha256",
+      "role": "environment"
+    },
+    {
+      "id": "tools",
+      "path": "toolchain.txt",
+      "role": "toolchain"
+    },
+    {
+      "id": "check",
+      "path": "check.sh",
+      "role": "checker"
+    },
+    {
+      "id": "chrome",
+      "path": "browser-check.mjs",
+      "role": "checker"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "REP-003",
+      "statement": "Execute loops without expanding the body into a count-sized array.\nYield between iterations even for an empty body, and after executed commands, so the browser Stop control can cancel large loops.\nSTOP inside a loop exits the current procedure, including loops active within that procedure. At top level it ends the run.\nSTOP in a called procedure returns to the caller's loop. Browser Stop cancels the entire run and retains completed state.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "REP-003",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Retained from the current project requirement."
+      }
+    },
+    {
+      "id": "CND-002",
+      "statement": "Implement `TEST` (1 input), `IFTRUE` (`IFT`, 0 inputs), and `IFFALSE` (`IFF`, 0 inputs) per `AIM-313` section 9.2(b) (page 32). Each procedure/top-level call frame has a local test box initialized to `FALSE`. `TEST` evaluates its input (requiring `TRUE` or `FALSE`) and updates the current call frame's test box. `IFTRUE` executes the rest of the current line when the local test box is `TRUE`; `IFFALSE` executes the rest of the current line when the local test box is `FALSE`. Subprocedure `TEST` calls do not affect the caller's test box. `REPEAT` blocks share their enclosing procedure/top-level call frame's test box.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "CND-002",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Retained from the current project requirement."
+      }
+    },
+    {
+      "id": "BIF-001",
+      "statement": "After the Boolean condition and optional THEN, a square bracket opens an instruction body. Execute that body only for TRUE. For FALSE, skip it. Continue commands after the closing bracket in either case, unless STOP, cancellation or an error exits execution. Support empty, nested and multiline bodies, calls and REPEAT. STOP exits the enclosing procedure, as before. Require balanced brackets and retain the 128 nesting and 256 execution-frame limits.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "BIF-001",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Retained from the current project requirement."
+      }
+    },
+    {
+      "id": "RUN-001",
+      "statement": "RUN takes one list. Evaluate its content as Logo source at\nexecution time. Preserve quotes and nested lists. Resolve procedure\nnames against the current workspace. Share the current bindings,\nturtle, output, and input. In command position execute commands. In\nvalue position evaluate one expression and return its value.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "RUN-001",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Retained from the current project requirement."
+      }
+    },
+    {
+      "id": "PAU-002",
+      "statement": "The browser uses its existing prompt and Stop control.\nA paused prompt accepts Logo commands with access to current local\nand global names. A command error leaves the pause active. A standalone\nCONTINUE or CO resumes execution. These words report an error in\nordinary execution. Stop cancels the suspended execution. This increment\ndoes not specify DEBUG or the manual's control key bindings.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "PAU-002",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Retained from the current project requirement."
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "FRAME",
+      "statement": "Check retained frame behavior through the interpreter and browser entry points.",
+      "requirements": [
+        "REP-003",
+        "CND-002",
+        "BIF-001",
+        "RUN-001",
+        "PAU-002"
+      ],
+      "artifacts": [
+        "contract",
+        "pins",
+        "tools",
+        "check",
+        "chrome"
+      ],
+      "dependsOn": [],
+      "assumptions": [
+        "Linux with Node, npm, Playwright and Chrome."
+      ],
+      "catalog": [
+        {
+          "id": "urn:csabs:concept/TransitionSystem",
+          "mapping": {
+            "carrier": "Interpreter states contain frames, bindings, the procedure workspace and continuations.",
+            "equality": "Compare frame state up to fresh identity and compare ordered observations by value.",
+            "operations": "Frame entry, completion, pause and prompt continuation give successor states.",
+            "assumptions": "The current Logo contract governs the observations. The input manifest identifies the checked project files.",
+            "scope": "Selected frame entry, control transfer, error and resume cases.",
+            "limitations": "Finite Linux checks and a build. Windows acceptance remains open."
+          }
+        }
+      ],
+      "evidenceRequired": [
+        "test"
+      ],
+      "checks": [
+        {
+          "id": "automated",
+          "kind": "test",
+          "scope": "Full Node test suite, including control branches, depth bounds, pause and error recovery.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "automated"
+          ]
+        },
+        {
+          "id": "build",
+          "kind": "test",
+          "scope": "Linux static build and comparison of the published interpreter with its source.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "build"
+          ]
+        },
+        {
+          "id": "browser",
+          "kind": "test",
+          "scope": "Mixed nested frame execution, prompt error, local update and CO in Linux Chrome.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "browser"
+          ]
+        }
+      ]
+    }
+  ]
+}
