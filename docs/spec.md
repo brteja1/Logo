@@ -88,6 +88,7 @@ number   = ["+" | "-"], mantissa, [("E" | "N"), digits]
 Arithmetic uses parentheses, unary signs, then `* / \\`, then
 `+ -`, then `< > =`. Prefix inputs can contain infix expressions.
 In `SETXY 2 -3`, the space before the minus starts a second input.
+SETXY accepts fractional coordinates from -32768 to 32767, inclusive.
 In `PRINT 2 - 3`, the minus is an infix operator. A quote protects
 word punctuation. An unmatched right parenthesis directly after a
 quoted word can close an open browser expression group. Square

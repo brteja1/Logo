@@ -19,7 +19,7 @@ add('CLEARSCREEN', '', 'Clear the drawing and return to the center, facing up.')
 add('WIPECLEAN', '', 'Clear the drawing without moving the turtle.');
 add('HOME', '', 'Return to the center, facing up. Draw if the pen is down.');
 add('SETX SETY', ' coordinate', 'Set one coordinate in the range -200 to 200.');
-add('SETXY', ' x y', 'Move to two coordinates in the range -200 to 200.');
+add('SETXY', ' x y', 'Move to x and y. Each coordinate can be fractional and must be between -32768 and 32767.');
 add('SETHEADING', ' degrees', 'Set the clockwise heading from north.');
 add('HIDETURTLE', '', 'Hide the turtle. Drawing remains enabled.');
 add('SHOWTURTLE', '', 'Show the turtle.');

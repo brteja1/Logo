@@ -211,6 +211,40 @@ test('coordinate setters retain heading and pen, draw each destination', () => {
   assert.deepEqual(events.map(e => e.to), [[10,0], [10,20], [-30,40]]);
   assert.equal(run('PU SETXY 10 20 SETX 30 SETY -40').events.length, 0);
 });
+test('FXY-001–002: SETXY uses direct and computed fractional coordinates', () => {
+  const { state, events } = run('RT 60 HT SETXY .25 -5N1 PU SETXY QUOTIENT 5. 2 3.75');
+  assert.deepEqual(state, { ...createState(), x: 2.5, y: 3.75, heading: 60, penDown: false, visible: false });
+  assert.deepEqual(events, [{ type: 'line', from: [0, 0], to: [.25, -.5] }]);
+  const loop = run('MAKE "D 0\nREPEAT 100 [MAKE "D SUM :D 0.01 SETXY :D :D]');
+  near(loop.state.x, 1);
+  near(loop.state.y, 1);
+  assert.equal(loop.events.length, 100);
+  const edge = run('PU SETXY -32768. 32767.').state;
+  assert.deepEqual([edge.x, edge.y], [-32768, 32767]);
+});
+test('FXY-001–003: SETXY validates inputs before motion and follows viewport modes', () => {
+  for (const source of ['SETXY [1.5] 0', 'SETXY 0 "TEXT']) {
+    assert.throws(() => compile(source), /SETXY needs a numeric input/);
+  }
+  for (const [source, diagnostic] of [
+    ['SETXY .5 32767.5', /between/],
+    ['SETXY -32768.5 .5', /between/],
+    ['MAKE "BAD [1.5] SETXY .5 :BAD', /needs a numeric input/],
+    ['NOWRAP SETXY 200.5 0', /display boundary/],
+  ]) {
+    const state = createState(), events = [];
+    assert.throws(() => [...execute(compile(source), state, event => events.push(event))], diagnostic);
+    assert.deepEqual([state.x, state.y, state.heading, state.penDown], [0, 0, 0, true]);
+    assert.deepEqual(events, []);
+  }
+  const wrapped = run('WRAP SETXY 199.5 0 SETXY 200.5 0');
+  assert.equal(wrapped.state.x, -199.5);
+  assert.deepEqual(wrapped.events.slice(1), [
+    { type: 'line', from: [199.5, 0], to: [200, 0] },
+    { type: 'line', from: [-200, 0], to: [-199.5, 0] },
+  ]);
+  assert.equal(run('SETXY 200.5 0').state.x, 200.5);
+});
 test('absolute heading normalizes without moving or drawing', () => {
   assert.deepEqual(run('SETHEADING -90').state, { ...createState(), heading: 270 });
   assert.equal(run('SETHEADING 720').state.heading, 0);

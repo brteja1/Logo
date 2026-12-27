@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "obligation": "MOTION",
+  "check": "browser",
+  "kind": "test",
+  "scope": "Check the built application in Chrome on Linux.",
+  "inputs": {
+    "contract": "a655ade1ca6e3e0d619fa4ce87010c780aa6e0478ece30a193f753204597a329",
+    "artifacts": {
+      "comparison": "7a9cabdf2dad2c76ec14e2828250467c54b325fec28abc723ff2933fd5d7fe27",
+      "contract": "51ecbedf59edf9c4172fa34793197a66251121ebd58458a9241189ceb2143f5d",
+      "design": "19c5e486de4de5c523672cfb03f6284afc78029706176b0daa4168da0c3ece83",
+      "input-hashes": "ec4e69c4cf1392c6e691b7d023a5137421ac4a6d64e2db126a5a22136daf1d89",
+      "recovery-patch": "ffc906c20ba8c63a925372ce5096b61839d534df303343b7b0ba60d16c457583",
+      "runner": "8ccd44163b86af20ce10537538fd3cbf62e7680ad09f02151f8ea802d5d78aa2"
+    },
+    "inventory": [
+      "catalog-binary64.json",
+      "catalog-transition.json",
+      "check.sh",
+      "compare.mjs",
+      "consolidation.patch",
+      "contract.md",
+      "design.md",
+      "inputs.sha256"
+    ],
+    "unmappedInputs": {
+      "catalog-binary64.json": "310c2e358cd7a25af1d848bcfbba9b9ffde79abf613c7744be200f7e05b4fb73",
+      "catalog-transition.json": "60aa1a6cace0e8dc84d3ae83f0f3e23b001bb6a960940a022d27d0abc4cfa9c1"
+    },
+    "catalog": {
+      "urn:csabs:concept/Binary64": "57bb4992da7bddf785cd000eb5f04534342a8d882a47069323c064879d8f9332",
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 1,
+  "output": "node:net:1912\n      const error = new UVExceptionWithHostPort(rval, 'listen', address, port);\n                    ^\n\nError: listen EPERM: operation not permitted 127.0.0.1\n    at Server.setupListenHandle [as _listen2] (node:net:1912:21)\n    at listenInCluster (node:net:1991:12)\n    at node:net:2200:7\n    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {\n  code: 'EPERM',\n  errno: -1,\n  syscall: 'listen',\n  address: '127.0.0.1'\n}\n\nNode.js v22.22.1\n",
+  "checkedAt": "2026-12-27T08:55:01.113627+00:00"
+}

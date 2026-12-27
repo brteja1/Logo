@@ -28789,6 +28789,620 @@
         "EOG-003",
         "EOG-004"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/logo.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-FRACTIONAL-SETXY-001.json": "423645af31b7cd2ec4bcf901e3b9a59b4c2c17c0a2570f213a76ab7e75e9dd05",
+        "sdd-docs/requirements/logo.md": "406f8116a52018476d64290e086ff32768fadbf71e8b2cf6ba4f7a01fe100857"
+      },
+      "gaps": [],
+      "id": "LOGO-FRACTIONAL-SETXY-001-SPEC",
+      "inputs": [
+        "sdd-docs/database/requirement-gates/LOGO-FRACTIONAL-SETXY-001.json"
+      ],
+      "kind": "requirement",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-req",
+      "status": "complete",
+      "summary": "Specify fractional SETXY and retained motion rules.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/fractional-setxy/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-SETXY-001-SPEC": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-SETXY-001-SPEC"
+      ],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-FRACTIONAL-SETXY-001.json": "423645af31b7cd2ec4bcf901e3b9a59b4c2c17c0a2570f213a76ab7e75e9dd05",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/consistency.json": "0e092b0f9fb3d95ff9ed86505b163b38acf5c92be1fbc0ed4f84a4b66ebd223d",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/consistency.md": "f09de1277c9fe9f2d158f6281a907c02691ffbe85c57e2449a66a858021f6887",
+        "sdd-docs/requirements/logo.md": "406f8116a52018476d64290e086ff32768fadbf71e8b2cf6ba4f7a01fe100857"
+      },
+      "gaps": [],
+      "id": "LOGO-FRACTIONAL-SETXY-001-CONTRACT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/database/requirement-gates/LOGO-FRACTIONAL-SETXY-001.json",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/consistency.json"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Review the complete contract and reverse dependencies.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/fractional-setxy/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-SETXY-001-CONTRACT": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-SETXY-001-CONTRACT"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/design.md": "9f7e3828563669eb809b5260096692f0184fe7094757803e541901b624585cb7"
+      },
+      "gaps": [],
+      "id": "LOGO-FRACTIONAL-SETXY-001-DESIGN",
+      "inputs": [],
+      "kind": "architecture",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map SETXY to the current numeric parser and movement operation.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/fractional-setxy/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-SETXY-001-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-SETXY-001-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/design.md": "9f7e3828563669eb809b5260096692f0184fe7094757803e541901b624585cb7"
+      },
+      "gaps": [],
+      "id": "LOGO-FRACTIONAL-SETXY-001-PLAN",
+      "inputs": [],
+      "kind": "plan",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Order the contract check, implementation and verification.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/fractional-setxy/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-SETXY-001-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-SETXY-001-PLAN"
+      ],
+      "fingerprints": {
+        "dist/src/assist.js": "7e1f3fc79627250a48b1a4c8f08104e3eb25f80ed6b951607772871a17352d1e",
+        "dist/src/logo.js": "6dd800f0909698b5a81360729cf1c0b35048a919ad4c3435a38cb41a930304eb",
+        "docs/spec.md": "114cccbd7233bff35feb1c4ceba541e5bc910a83cbb42e63b9c246b866f0ef8e",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/design.md": "9f7e3828563669eb809b5260096692f0184fe7094757803e541901b624585cb7",
+        "src/assist.js": "7e1f3fc79627250a48b1a4c8f08104e3eb25f80ed6b951607772871a17352d1e",
+        "src/logo.js": "6dd800f0909698b5a81360729cf1c0b35048a919ad4c3435a38cb41a930304eb"
+      },
+      "gaps": [],
+      "id": "LOGO-FRACTIONAL-SETXY-001-IMPL",
+      "inputs": [
+        "src/logo.js",
+        "src/assist.js",
+        "dist/src/logo.js",
+        "dist/src/assist.js",
+        "docs/spec.md"
+      ],
+      "kind": "implementation",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Accept fractional SETXY coordinates and describe the updated input domain.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/fractional-setxy.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-SETXY-001-IMPL": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-SETXY-001-IMPL"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/attempts.jsonl": "00b607079fd6ab709922730502e8ba47e30740fa72942a7c9a1556bc09242d3b",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/receipts/113de70aa42bb0aaba507368c2a16a2f940fa5a7bf1ac85c7f686d6c8d1ca595.json": "113de70aa42bb0aaba507368c2a16a2f940fa5a7bf1ac85c7f686d6c8d1ca595",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/receipts/2da0e9bb43d169c17ea1c3a07952a85dda0d83315c5abfbb52512f5b3ec2dbab.json": "2da0e9bb43d169c17ea1c3a07952a85dda0d83315c5abfbb52512f5b3ec2dbab",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/receipts/464e2adc542c1950d0efed9ca8c152bfe0e54f8b707acaf0a164432ab23f0ad1.json": "464e2adc542c1950d0efed9ca8c152bfe0e54f8b707acaf0a164432ab23f0ad1",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/receipts/addd4910d08661dd23aa727cbf53a6489f6f890f1da79b2cacf7fff3a8785b15.json": "addd4910d08661dd23aa727cbf53a6489f6f890f1da79b2cacf7fff3a8785b15",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/check.sh": "53d1c757bf8e8686764680b5ac03b95177116bb4ecf26c0ac2412907a29c86d3",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/inputs.sha256": "7e451c6c9da08cda346ad351f77b999f3ab862e1fc4f7888fad0fb993894844c",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/ledger.json": "e949d6334da8eb2025122ec9ca1ee7e3ac98ffe921811b85a3107dac945068b2",
+        "sdd-docs/reviews/fractional-setxy.md": "1ab18279f97e2c24ac5b880582a738d29b70dc00d319fce527f693c9eda51c5b",
+        "tests/logo.test.js": "74241f3674e0cd79fbb913deb95e83c1e665b8b1e27ed06522a809035fda09ca",
+        "tests/pages-smoke.mjs": "684b971dd0f6cf70c68b3fbec1fc808eb5495a0a3f4a095047085cbeb11fa011"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-FRACTIONAL-SETXY-001-TEST",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/inputs.sha256",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/ledger.json",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/check.sh",
+        "tests/logo.test.js",
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/attempts.jsonl",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/receipts/2da0e9bb43d169c17ea1c3a07952a85dda0d83315c5abfbb52512f5b3ec2dbab.json",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/receipts/113de70aa42bb0aaba507368c2a16a2f940fa5a7bf1ac85c7f686d6c8d1ca595.json",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/receipts/464e2adc542c1950d0efed9ca8c152bfe0e54f8b707acaf0a164432ab23f0ad1.json",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/receipts/addd4910d08661dd23aa727cbf53a6489f6f890f1da79b2cacf7fff3a8785b15.json"
+      ],
+      "kind": "test",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-verify",
+      "status": "complete",
+      "summary": "Check the gate, 120 tests, static build and Linux Chrome prompt.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/fractional-setxy.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-SETXY-001-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-SETXY-001-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/context.jsonl": "0c5013b0427d1ade24cbb0e0c37e3c3a9019b2821271229fa16f590ccff2557e",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/work.jsonl": "ebfe58552543f121fbfde64b87e0aa5b121d8023fe3c6d7489b3a39092b1d5ed",
+        "sdd-docs/fractional-setxy-navigation.html": "3bbbc0105141202e7742f27b134f579da8b6b0c9804d627b1e90d5505a7bd8e2",
+        "sdd-docs/reviews/fractional-setxy.md": "1ab18279f97e2c24ac5b880582a738d29b70dc00d319fce527f693c9eda51c5b"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-FRACTIONAL-SETXY-001-REVIEW",
+      "inputs": [
+        "sdd-docs/fractional-setxy-navigation.html",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/context.jsonl",
+        "sdd-docs/formal-reasoning/logo/fractional-setxy/.assurance/observability/work.jsonl"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review requirement coverage and the task navigator.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/fractional-setxy.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-SETXY-001-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-SETXY-001-REVIEW"
+      ],
+      "fingerprints": {
+        "sdd-docs/README.md": "590488b71e75b17366e7ab7ad5c9e734a0c17290347bf5ca921187876392769d",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "ccb5f60fad1b08b279a4f0d67ed17288995714d2eee51acec1b15bbc182fd95e",
+        "sdd-docs/reviews/fractional-setxy.md": "1ab18279f97e2c24ac5b880582a738d29b70dc00d319fce527f693c9eda51c5b"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-FRACTIONAL-SETXY-001-CHANGE",
+      "inputs": [
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/README.md"
+      ],
+      "kind": "change",
+      "next": "Check Windows acceptance when a runtime is available.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record fractional SETXY and the open Windows check.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/motion-consolidation/contract.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-FRACTIONAL-SETXY-001.json": "423645af31b7cd2ec4bcf901e3b9a59b4c2c17c0a2570f213a76ab7e75e9dd05",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/contract.md": "51ecbedf59edf9c4172fa34793197a66251121ebd58458a9241189ceb2143f5d",
+        "sdd-docs/requirements/logo.md": "406f8116a52018476d64290e086ff32768fadbf71e8b2cf6ba4f7a01fe100857"
+      },
+      "gaps": [
+        "Windows build and acceptance remain open."
+      ],
+      "id": "LOGO-MOTION-CONSOLIDATION-VALIDATE",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/database/requirement-gates/LOGO-FRACTIONAL-SETXY-001.json"
+      ],
+      "kind": "outcome",
+      "next": "sdd-design",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Check the active turtle input contract.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003",
+        "FMO-001",
+        "FMO-002",
+        "FMO-003",
+        "TUR-002",
+        "TUR-003",
+        "PLAT-002",
+        "PLAT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/motion-consolidation/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-MOTION-CONSOLIDATION-VALIDATE": 1
+      },
+      "dependsOn": [
+        "LOGO-MOTION-CONSOLIDATION-VALIDATE"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/catalog-binary64.json": "310c2e358cd7a25af1d848bcfbba9b9ffde79abf613c7744be200f7e05b4fb73",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/catalog-transition.json": "60aa1a6cace0e8dc84d3ae83f0f3e23b001bb6a960940a022d27d0abc4cfa9c1",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/design.md": "19c5e486de4de5c523672cfb03f6284afc78029706176b0daa4168da0c3ece83",
+        "sdd-docs/requirements/logo.md": "406f8116a52018476d64290e086ff32768fadbf71e8b2cf6ba4f7a01fe100857"
+      },
+      "gaps": [
+        "Windows build and acceptance remain open."
+      ],
+      "id": "LOGO-MOTION-CONSOLIDATION-DESIGN",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/catalog-binary64.json",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/catalog-transition.json"
+      ],
+      "kind": "mapping",
+      "next": "sdd-plan",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map the integer predicate, scalar inputs and pose range check.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003",
+        "FMO-001",
+        "FMO-002",
+        "FMO-003",
+        "TUR-002",
+        "TUR-003",
+        "PLAT-002",
+        "PLAT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/motion-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-MOTION-CONSOLIDATION-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-MOTION-CONSOLIDATION-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/contract.md": "51ecbedf59edf9c4172fa34793197a66251121ebd58458a9241189ceb2143f5d",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/design.md": "19c5e486de4de5c523672cfb03f6284afc78029706176b0daa4168da0c3ece83",
+        "sdd-docs/plans/motion-consolidation.md": "31b66a571e736ec242db36b9d055c37e616410f34fcf4493088516b025501b28",
+        "sdd-docs/requirements/logo.md": "406f8116a52018476d64290e086ff32768fadbf71e8b2cf6ba4f7a01fe100857"
+      },
+      "gaps": [
+        "Windows build and acceptance remain open."
+      ],
+      "id": "LOGO-MOTION-CONSOLIDATION-PLAN",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/contract.md",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/design.md"
+      ],
+      "kind": "plan",
+      "next": "sdd-implement",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Order the implementation and checks.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003",
+        "FMO-001",
+        "FMO-002",
+        "FMO-003",
+        "TUR-002",
+        "TUR-003",
+        "PLAT-002",
+        "PLAT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/motion-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-MOTION-CONSOLIDATION-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-MOTION-CONSOLIDATION-PLAN"
+      ],
+      "fingerprints": {
+        "dist/src/logo.js": "4ac24e5c093ad9965e68cf0a3f565527764b153c2342e981a62d842ce74d5141",
+        "sdd-docs/implementation/motion-consolidation.md": "c03aab62eb240d7d9be61ab0b1ba4c73b83b5ebe4284d79ef2c6fe335334cbeb",
+        "sdd-docs/requirements/logo.md": "406f8116a52018476d64290e086ff32768fadbf71e8b2cf6ba4f7a01fe100857",
+        "src/logo.js": "4ac24e5c093ad9965e68cf0a3f565527764b153c2342e981a62d842ce74d5141"
+      },
+      "gaps": [
+        "Windows build and acceptance remain open."
+      ],
+      "id": "LOGO-MOTION-CONSOLIDATION-IMPLEMENT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "dist/src/logo.js"
+      ],
+      "kind": "implementation",
+      "next": "sdd-verify",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Use shared input and range checks in the interpreter.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003",
+        "FMO-001",
+        "FMO-002",
+        "FMO-003",
+        "TUR-002",
+        "TUR-003",
+        "PLAT-002",
+        "PLAT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/verification/motion-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-MOTION-CONSOLIDATION-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-MOTION-CONSOLIDATION-IMPLEMENT"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "dist/src/logo.js": "4ac24e5c093ad9965e68cf0a3f565527764b153c2342e981a62d842ce74d5141",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/2f22e64f32641124f31c37e88c0c1547346893793c03cdd298216573379d6722.json": "65aebd739f6954ecfaa5f9473f06fa943f0f8ca712dc109b1e5ddcf0521e52ac",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/50dbfd0a14a8bb818fb39aa4a4bdc3b7448223338bcf1bf394bf64ca7996cca3.json": "125ca430b1c888c17916e2292570c6fce2926ab85237ff41e09501289a17cb31",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/8b6012c592f5d6275cf50762ef7f886a8859613867467f267dde959abf22ef58.json": "5a4f3152d62da54afc17a07fecb4e0f0b78cb48eafe83d63b958d16d14c7ffbb",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/9be2fbd5e50de7be5b601e5660aba89f988d15bd565b9cd71021979a939d91f5.json": "3cfedf31b8deb7b791b8d3501c28d7dc364d6a44d7fa5ad8a91da35fffdecda3",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/c14cd1b149e241701a234670d1a6e3a8da32eccdf0efab71d590f1bd28cca266.json": "ce56eaf478e3a071cd9a779b32d9be1a79e03c386f87c767c6d130e57d7c5583",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/observability/attempts.jsonl": "ccd55ff7f12709c9cc28e2e3fb159cae4c8383114a8090ea284be78a0bbc1159",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/check.sh": "8ccd44163b86af20ce10537538fd3cbf62e7680ad09f02151f8ea802d5d78aa2",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/compare.mjs": "7a9cabdf2dad2c76ec14e2828250467c54b325fec28abc723ff2933fd5d7fe27",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/consolidation.patch": "ffc906c20ba8c63a925372ce5096b61839d534df303343b7b0ba60d16c457583",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/inputs.sha256": "ec4e69c4cf1392c6e691b7d023a5137421ac4a6d64e2db126a5a22136daf1d89",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/ledger.json": "bb79c32e31c9a555322189a9d6bdad2aa218d2a34e64653da3a8a4f23ceefdce",
+        "sdd-docs/requirements/logo.md": "406f8116a52018476d64290e086ff32768fadbf71e8b2cf6ba4f7a01fe100857",
+        "sdd-docs/verification/motion-consolidation.md": "5c0cf641426ae973d943bd1e645ff396426ef6ae61d25f139408750b6ec1e3dc",
+        "src/logo.js": "4ac24e5c093ad9965e68cf0a3f565527764b153c2342e981a62d842ce74d5141",
+        "tests/logo.test.js": "74241f3674e0cd79fbb913deb95e83c1e665b8b1e27ed06522a809035fda09ca",
+        "tests/pages-smoke.mjs": "684b971dd0f6cf70c68b3fbec1fc808eb5495a0a3f4a095047085cbeb11fa011"
+      },
+      "gaps": [
+        "Windows build and acceptance remain open."
+      ],
+      "id": "LOGO-MOTION-CONSOLIDATION-VERIFY",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/inputs.sha256",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/ledger.json",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/check.sh",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/compare.mjs",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/consolidation.patch",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/2f22e64f32641124f31c37e88c0c1547346893793c03cdd298216573379d6722.json",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/9be2fbd5e50de7be5b601e5660aba89f988d15bd565b9cd71021979a939d91f5.json",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/c14cd1b149e241701a234670d1a6e3a8da32eccdf0efab71d590f1bd28cca266.json",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/50dbfd0a14a8bb818fb39aa4a4bdc3b7448223338bcf1bf394bf64ca7996cca3.json",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/8b6012c592f5d6275cf50762ef7f886a8859613867467f267dde959abf22ef58.json",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/8b6012c592f5d6275cf50762ef7f886a8859613867467f267dde959abf22ef58.json",
+        "src/logo.js",
+        "dist/src/logo.js",
+        "tests/logo.test.js",
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/.assurance/observability/attempts.jsonl"
+      ],
+      "kind": "test",
+      "next": "sdd-review",
+      "revision": 1,
+      "stage": "sdd-verify",
+      "status": "complete",
+      "summary": "Record the interpreter comparison, Linux suite, build and Chrome smoke check.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003",
+        "FMO-001",
+        "FMO-002",
+        "FMO-003",
+        "TUR-002",
+        "TUR-003",
+        "PLAT-002",
+        "PLAT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/motion-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-MOTION-CONSOLIDATION-VERIFY": 1
+      },
+      "dependsOn": [
+        "LOGO-MOTION-CONSOLIDATION-VERIFY"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/design.md": "19c5e486de4de5c523672cfb03f6284afc78029706176b0daa4168da0c3ece83",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/inputs.sha256": "ec4e69c4cf1392c6e691b7d023a5137421ac4a6d64e2db126a5a22136daf1d89",
+        "sdd-docs/requirements/logo.md": "406f8116a52018476d64290e086ff32768fadbf71e8b2cf6ba4f7a01fe100857",
+        "sdd-docs/reviews/motion-consolidation.md": "e87abafcd2bf069279580b4344ef0851e023aeec68dbde38a8961288d0e72e5a",
+        "sdd-docs/verification/motion-consolidation.md": "5c0cf641426ae973d943bd1e645ff396426ef6ae61d25f139408750b6ec1e3dc",
+        "src/logo.js": "4ac24e5c093ad9965e68cf0a3f565527764b153c2342e981a62d842ce74d5141"
+      },
+      "gaps": [
+        "Windows build and acceptance remain open."
+      ],
+      "id": "LOGO-MOTION-CONSOLIDATION-REVIEW",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/design.md",
+        "sdd-docs/formal-reasoning/logo/motion-consolidation/inputs.sha256",
+        "src/logo.js",
+        "sdd-docs/verification/motion-consolidation.md"
+      ],
+      "kind": "review",
+      "next": "Windows acceptance",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review the inputs, command effects and open Windows acceptance checks.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003",
+        "FMO-001",
+        "FMO-002",
+        "FMO-003",
+        "TUR-002",
+        "TUR-003",
+        "PLAT-002",
+        "PLAT-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/motion-consolidation.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-MOTION-CONSOLIDATION-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-MOTION-CONSOLIDATION-REVIEW"
+      ],
+      "fingerprints": {
+        "sdd-docs/changes/motion-consolidation.md": "b06f951925b0518d6c4fb9bcc169fe71be665ad7bd5a467a0469938bd2ed63ff",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "61bf135d7674874154be0643183ce1da02b14a81c5e7ee55f8227cbf1c86b1ae",
+        "sdd-docs/motion-consolidation-navigation.html": "0f20232a3c262b3b81a6f7104f8549d05ef2b765a3f419ce7e7617352b543eae",
+        "sdd-docs/reviews/motion-consolidation.md": "e87abafcd2bf069279580b4344ef0851e023aeec68dbde38a8961288d0e72e5a"
+      },
+      "gaps": [
+        "Windows build and acceptance remain open.",
+        "Earlier README.md drift affects database freshness."
+      ],
+      "id": "LOGO-MOTION-CONSOLIDATION-001",
+      "inputs": [
+        "sdd-docs/reviews/motion-consolidation.md",
+        "sdd-docs/motion-consolidation-navigation.html",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md"
+      ],
+      "kind": "change",
+      "next": "Windows acceptance",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the completed Linux increment and its open platform checks.",
+      "suppliedRequirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003",
+        "FMO-001",
+        "FMO-002",
+        "FMO-003",
+        "TUR-002",
+        "TUR-003"
+      ]
     }
   ],
   "schemaVersion": 1

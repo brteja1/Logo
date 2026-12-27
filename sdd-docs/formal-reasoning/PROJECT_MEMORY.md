@@ -1,5 +1,13 @@
 # Task navigation
 
+## Turtle input consolidation
+
+Read the [review](../reviews/motion-consolidation.md) and
+[verification](../verification/motion-consolidation.md) before changing
+turtle input checks. The current gate is LOGO-FRACTIONAL-SETXY-001.
+The consolidation shares integer checks and the motion input range.
+Linux tests, build and browser checks passed. Windows acceptance remains open.
+
 ## Editor assistance consolidation
 
 Read [the review](logo/editor-assistance-consolidation/README.md) for the
@@ -331,3 +339,10 @@ its default rectangle until an adjustment. F6 selects the move or
 resize handle. See the [review](../reviews/editor-geometry.md) and
 [task navigator](../editor-geometry-navigation.html). The Linux suite,
 static build and Chrome check passed. Windows acceptance remains open.
+
+## Fractional SETXY
+
+SETXY accepts fractional coordinates under FXY-001–003. The Linux
+suite, static build and browser prompt check passed. Windows browser
+acceptance remains open. See the [review](../reviews/fractional-setxy.md)
+and [task navigator](../fractional-setxy-navigation.html).

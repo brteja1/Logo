@@ -1439,3 +1439,24 @@ Run the automated suite and build. Check Linux and Windows browsers.
 EOG-001–004 extend UIF-003, SES-003–004 and API-001. The default uses
 the existing responsive geometry. All other active requirements apply.
 No additional historical language rules or assumptions apply.
+
+## Fractional SETXY coordinates
+
+Change LOGO-FRACTIONAL-SETXY-001 accepts the user's request to remove
+the integer restriction on SETXY. AIM-313 section 13.4 (PDF page 55)
+specifies two numerical inputs.
+
+FXY-001: SETXY accepts two numbers in the format of MTH-001. This
+applies to direct and evaluated inputs. Use the fractional part of
+each coordinate. Retain the inclusive range -32768 through 32767.
+Reject either invalid input before motion. This replaces the
+integer-only rule for SETXY in GFX-004 and MTH-005.
+
+FXY-002: Retain coordinate order, pen state, heading, and movement
+rules in GFX-002, VWP and TUR. In NOWRAP mode, reject a destination
+outside the viewport before changing the drawing or position. Retain
+the input rules for SETX, SETY, SETHEADING and REPEAT.
+
+FXY-003: Check direct and computed fractions, integer coordinates,
+invalid inputs, and fractional edge crossings. Check the browser
+command path on Linux and Windows.

@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "406f8116a52018476d64290e086ff32768fadbf71e8b2cf6ba4f7a01fe100857"
+  },
+  "method": "Direct clause, dependency and transition case review. See evidence scope.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/fractional-setxy/consistency.md"
+  ],
+  "blockingGaps": []
+}

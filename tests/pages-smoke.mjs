@@ -55,6 +55,14 @@ try {
     await page.locator('#prompt').press('Enter');
     await page.waitForFunction(() =>
       document.querySelector('#position').textContent.includes('Y 20.50 · Heading 45.5°'));
+    await page.locator('#prompt').fill('SETXY .25 -5N1');
+    await page.locator('#prompt').press('Enter');
+    await page.waitForFunction(() =>
+      document.querySelector('#position').textContent.includes('X 0.25 · Y -0.50 · Heading 45.5°'));
+    await page.locator('#prompt').fill('MAKE "D 0 REPEAT 100 [MAKE "D SUM :D 0.01 SETXY :D :D]');
+    await page.locator('#prompt').press('Enter');
+    await page.waitForFunction(() =>
+      document.querySelector('#position').textContent.includes('X 1.00 · Y 1.00 · Heading 45.5°'));
     await page.locator('#prompt').fill('PRINT ! ignored [ ! "COMMENT ! ignored ]');
     await page.locator('#prompt').press('Enter');
     await page.waitForFunction(() => document.querySelector('#output').textContent.includes('COMMENT'));
@@ -109,7 +117,7 @@ try {
     assert.ok(filenameBox.y + filenameBox.height <= identityBox.y + identityBox.height, `Filename clips at ${size}`);
   }
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['entry', 'assets', 'PRINT', 'fractional FORWARD and RIGHT', 'prompt comments', 'quoted parentheses and numeric bounds', 'commented EDIT retains draft', 'canvas', 'import/export controls', 'subset label', 'reload', 'project and tab icon', 'header layout'], headerSizes }));
+  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['entry', 'assets', 'PRINT', 'fractional FORWARD and RIGHT', 'direct and computed fractional SETXY', 'prompt comments', 'quoted parentheses and numeric bounds', 'commented EDIT retains draft', 'canvas', 'import/export controls', 'subset label', 'reload', 'project and tab icon', 'header layout'], headerSizes }));
 } finally {
   await browser?.close();
   if (server?.listening) await new Promise(accept => server.close(accept));

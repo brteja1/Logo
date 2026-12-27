@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "name": "Turtle input consolidation",
+  "dependencyGraphComplete": false,
+  "decisions": [],
+  "artifacts": [
+    {
+      "id": "contract",
+      "path": "contract.md",
+      "role": "requirement"
+    },
+    {
+      "id": "design",
+      "path": "design.md",
+      "role": "environment"
+    },
+    {
+      "id": "input-hashes",
+      "path": "inputs.sha256",
+      "role": "environment"
+    },
+    {
+      "id": "runner",
+      "path": "check.sh",
+      "role": "checker"
+    },
+    {
+      "id": "comparison",
+      "path": "compare.mjs",
+      "role": "checker"
+    },
+    {
+      "id": "recovery-patch",
+      "path": "consolidation.patch",
+      "role": "environment"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FXY-001",
+      "statement": "Accept both valid fractional coordinates. Reject invalid inputs before motion.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "FXY-001",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Active contract check."
+      }
+    },
+    {
+      "id": "FXY-002",
+      "statement": "Retain movement and integer command rules.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "FXY-002",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Active contract check."
+      }
+    },
+    {
+      "id": "FXY-003",
+      "statement": "Check the SETXY input cases and browser path.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "FXY-003",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Active contract check."
+      }
+    },
+    {
+      "id": "FMO-001",
+      "statement": "Accept the existing numeric format and range for relative motion.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "FMO-001",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Active contract check."
+      }
+    },
+    {
+      "id": "FMO-002",
+      "statement": "Retain movement and state effects for valid and rejected inputs.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "FMO-002",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Active contract check."
+      }
+    },
+    {
+      "id": "FMO-003",
+      "statement": "Check the relative motion cases and browser path.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "FMO-003",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Active contract check."
+      }
+    },
+    {
+      "id": "TUR-002",
+      "statement": "Check the pose list and retain the position and heading effects.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "TUR-002",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Active contract check."
+      }
+    },
+    {
+      "id": "TUR-003",
+      "statement": "Check the boundary before a bounded movement.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "TUR-003",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Active contract check."
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "MOTION",
+      "statement": "Check the consolidated scalar and pose input paths.",
+      "requirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003",
+        "FMO-001",
+        "FMO-002",
+        "FMO-003",
+        "TUR-002",
+        "TUR-003"
+      ],
+      "artifacts": [
+        "contract",
+        "design",
+        "input-hashes",
+        "runner",
+        "comparison",
+        "recovery-patch"
+      ],
+      "dependsOn": [],
+      "assumptions": [
+        "Linux with Node, npm, Python, Playwright and Chrome."
+      ],
+      "catalog": [
+        {
+          "id": "urn:csabs:concept/Binary64",
+          "mapping": {
+            "carrier": "Parsed JavaScript numeric values.",
+            "equality": "Compare numeric values and distinguish signed zero in observations.",
+            "operations": "Compare inclusive motion limits.",
+            "assumptions": "Use the existing Logo number parser.",
+            "scope": "MOT-1 and MOT-2.",
+            "limitations": "No claim about historical precision."
+          }
+        },
+        {
+          "id": "urn:csabs:concept/TransitionSystem",
+          "mapping": {
+            "carrier": "Turtle pose, drawing and execution observations.",
+            "equality": "Compare fields, ordered events, yields and diagnostics.",
+            "operations": "Apply the existing motion transition after input checks.",
+            "assumptions": "Use the selected viewport mode.",
+            "scope": "MOT-3.",
+            "limitations": "Finite comparison."
+          }
+        }
+      ],
+      "evidenceRequired": [
+        "test"
+      ],
+      "checks": [
+        {
+          "id": "gate",
+          "kind": "test",
+          "scope": "Check the active requirement gate.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "gate"
+          ]
+        },
+        {
+          "id": "compare",
+          "kind": "test",
+          "scope": "Compare the old and new interpreter over the selected programs.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "compare"
+          ]
+        },
+        {
+          "id": "suite",
+          "kind": "test",
+          "scope": "Run the Linux test suite.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "suite"
+          ]
+        },
+        {
+          "id": "build",
+          "kind": "test",
+          "scope": "Build the static files and compare the deployed interpreter.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "build"
+          ]
+        },
+        {
+          "id": "browser",
+          "kind": "test",
+          "scope": "Check the built application in Chrome on Linux.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "browser"
+          ]
+        }
+      ]
+    }
+  ]
+}

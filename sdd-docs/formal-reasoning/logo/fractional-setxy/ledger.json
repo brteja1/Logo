@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "name": "Fractional SETXY coordinates",
+  "dependencyGraphComplete": false,
+  "decisions": [],
+  "artifacts": [
+    {
+      "id": "contract",
+      "path": "consistency.md",
+      "role": "requirement"
+    },
+    {
+      "id": "design",
+      "path": "design.md",
+      "role": "environment"
+    },
+    {
+      "id": "runner",
+      "path": "check.sh",
+      "role": "checker"
+    },
+    {
+      "id": "inputs",
+      "path": "inputs.sha256",
+      "role": "environment"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "FXY-001",
+      "statement": "Accept direct and evaluated fractional coordinates in the setter range.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "FXY-001",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Requirement gate review."
+      }
+    },
+    {
+      "id": "FXY-002",
+      "statement": "Retain drawing, pose and viewport rules.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "FXY-002",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Requirement gate review."
+      }
+    },
+    {
+      "id": "FXY-003",
+      "statement": "Check SETXY behavior and browser integration.",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "FXY-003",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Requirement gate review."
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "FXY",
+      "statement": "Check fractional SETXY and retained behavior.",
+      "requirements": [
+        "FXY-001",
+        "FXY-002",
+        "FXY-003"
+      ],
+      "artifacts": [
+        "contract",
+        "design",
+        "runner",
+        "inputs"
+      ],
+      "dependsOn": [],
+      "assumptions": [
+        "Linux with Node, npm, Python, Playwright and Chrome."
+      ],
+      "catalog": [
+        {
+          "id": "urn:csabs:concept/Binary64",
+          "mapping": {
+            "carrier": "Finite Logo numeric values within the setter range.",
+            "equality": "Compare numeric coordinate values.",
+            "operations": "Convert numeric inputs to host values.",
+            "assumptions": "Use the existing Logo number parser.",
+            "scope": "FXY-001.",
+            "limitations": "The mapping does not establish historical arithmetic precision."
+          }
+        },
+        {
+          "id": "urn:csabs:concept/TransitionSystem",
+          "mapping": {
+            "carrier": "Pose, pen, visibility, viewport mode and drawing.",
+            "equality": "Compare pose fields and ordered drawing events.",
+            "operations": "Select the successor after input and boundary checks.",
+            "assumptions": "Use the active viewport mode.",
+            "scope": "FXY-002.",
+            "limitations": "Finite contract and test cases."
+          }
+        }
+      ],
+      "evidenceRequired": [
+        "test"
+      ],
+      "checks": [
+        {
+          "id": "gate",
+          "kind": "test",
+          "scope": "Check the revised specification gate.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "gate"
+          ]
+        },
+        {
+          "id": "suite",
+          "kind": "test",
+          "scope": "Run the automated suite on Linux.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "suite"
+          ]
+        },
+        {
+          "id": "build",
+          "kind": "test",
+          "scope": "Build the static application and compare the changed modules.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "build"
+          ]
+        },
+        {
+          "id": "browser",
+          "kind": "test",
+          "scope": "Check direct and computed fractional SETXY through the built browser prompt.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "browser"
+          ]
+        }
+      ]
+    }
+  ]
+}

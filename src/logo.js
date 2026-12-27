@@ -53,8 +53,8 @@ const MIN_FLOAT_INPUT = 1e-38;
 const MIN_FLOAT_RESULT = 2.9387e-39;
 const integerSpelling = /^[+-]?\d+$/;
 const numericSpelling = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EN]\d+)?$/i;
-const relativeMotion = new Set(['FORWARD', 'BACK', 'RIGHT', 'LEFT']);
-const integerCommands = new Set(['SETX', 'SETY', 'SETXY', 'SETHEADING', 'REPEAT']);
+const numericMotionCommands = new Set(['FORWARD', 'BACK', 'RIGHT', 'LEFT', 'SETXY']);
+const integerCommands = new Set(['SETX', 'SETY', 'SETHEADING', 'REPEAT']);
 class Snapshot {
   constructor(marks, picture, displacement) {
     this.id = Symbol('snapshot');
@@ -100,6 +100,24 @@ function parseLogoNumber(value) {
   const zero = n === 0 && !/[1-9]/.test(value.split(/[EN]/i, 1)[0]);
   return zero || (magnitude >= MIN_FLOAT_INPUT && magnitude <= MAX_FLOAT) ? { value: n, isFloat: true } : null;
 }
+function isIntegerInput(value) {
+  return !Array.isArray(value) && integerSpelling.test(String(value)) && Number.isSafeInteger(Number(value));
+}
+
+function outsideMotionRange(value) {
+  return value < -32768 || value > 32767;
+}
+
+function scalarMotionInputs(name, args, line) {
+  const values = integerCommands.has(name) ? args : args.map(value => {
+    const number = parseLogoNumber(value);
+    if (!number) fail(`${name} needs a numeric input.`, line);
+    return number.value;
+  });
+  if (values.some(outsideMotionRange)) fail(`${name} input must be between -32768 and 32767.`, line);
+  return values;
+}
+
 function formatFloat(n, line) {
   const magnitude = Math.abs(n);
   if (!Number.isFinite(n) || magnitude > MAX_FLOAT || (magnitude > 0 && magnitude < MIN_FLOAT_RESULT)) {
@@ -562,10 +580,12 @@ export function compile(source, active = new Map(), runMode, completion) {
             args.push(expression());
           }
         } else for (let n = 0; n < count; n++) args.push(expression());
-        if (relativeMotion.has(name) && args.some(a => 'literal' in a && !parseLogoNumber(a.literal))) {
+        if (numericMotionCommands.has(name) && args.some(a => 'literal' in a && !parseLogoNumber(a.literal))) {
           fail(`${name} needs a numeric input.`, line);
         }
-        if (integerCommands.has(name) && args.some(a => 'literal' in a && (Array.isArray(a.literal) || !integerSpelling.test(a.literal) || !Number.isSafeInteger(Number(a.literal))))) fail('Numeric commands require integer inputs.', line);
+        if (integerCommands.has(name) && args.some(a => 'literal' in a && !isIntegerInput(a.literal))) {
+          fail('Numeric commands require integer inputs.', line);
+        }
         const command = { name, args, line };
         if (name === 'IF') {
           const branchStart = tokens[cursor];
@@ -1165,7 +1185,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
       let args = yield* inputsOf(command.args, line);
       if (integerCommands.has(name)) {
         args = args.map(value => {
-          if (Array.isArray(value) || !integerSpelling.test(String(value)) || !Number.isSafeInteger(Number(value))) fail('Numeric commands require integer inputs.', line);
+          if (!isIntegerInput(value)) fail('Numeric commands require integer inputs.', line);
           return Number(value);
         });
       }
@@ -1333,7 +1353,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
         if (!Array.isArray(pose) || pose.length !== 3) fail('SETTURTLE needs a list of three numbers.', line);
         const values = pose.map(parseLogoNumber);
         if (values.some(n => !n)) fail('SETTURTLE needs a list of three numbers.', line);
-        if (values.some(n => n.value < -32768 || n.value > 32767)) fail('SETTURTLE inputs must be between -32768 and 32767.', line);
+        if (values.some(n => outsideMotionRange(n.value))) fail('SETTURTLE inputs must be between -32768 and 32767.', line);
         const [x, y, heading] = values.map(n => n.value);
         normalizeMotionStart(state);
         moveTo(state, x, y, draw, line);
@@ -1343,12 +1363,12 @@ export function* execute(program, state = createState(), emit = () => {}) {
       else if (name === 'HIDETURTLE') state.visible = false;
       else if (name === 'SHOWTURTLE') state.visible = true;
       else if (['SETX', 'SETY', 'SETXY', 'SETHEADING'].includes(name)) {
-        if (args.some(value => value < -32768 || value > 32767)) fail(`${name} input must be between -32768 and 32767.`, line);
-        if (name === 'SETHEADING') state.heading = ((args[0] % 360) + 360) % 360;
+        const [first, second] = scalarMotionInputs(name, args, line);
+        if (name === 'SETHEADING') state.heading = ((first % 360) + 360) % 360;
         else {
           normalizeMotionStart(state);
-          const x = name === 'SETY' ? state.x : args[0];
-          const y = name === 'SETX' ? state.y : name === 'SETY' ? args[0] : args[1];
+          const x = name === 'SETY' ? state.x : first;
+          const y = name === 'SETX' ? state.y : name === 'SETY' ? first : second;
           moveTo(state, x, y, draw, line);
         }
       } else if (name === 'HOME') {
@@ -1363,10 +1383,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
         drawing.pending.clear();
         emit({ type: 'clear' });
       } else {
-        const input = parseLogoNumber(args[0]);
-        if (!input) fail(`${name} needs a numeric input.`, line);
-        const amount = input.value;
-        if (amount < -32768 || amount > 32767) fail(`${name} input must be between -32768 and 32767.`, line);
+        const [amount] = scalarMotionInputs(name, [args[0]], line);
         if (name === 'RIGHT' || name === 'LEFT') {
           const turn = name === 'RIGHT' ? amount : -amount;
           const heading = (state.heading + turn) % 360;

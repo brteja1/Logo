@@ -91,3 +91,12 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
   resizing, the default rectangle, and retained editor behavior.
   The [task navigator](editor-geometry-navigation.html) shows the
   requirement check, design, and check attempts.
+
+- [Fractional SETXY](reviews/fractional-setxy.md) covers numeric
+  coordinates and viewport behavior. The [task navigator](fractional-setxy-navigation.html)
+  shows the specification, design, and check attempts.
+
+- [Turtle input consolidation](reviews/motion-consolidation.md) covers
+  shared numeric checks, Linux verification and the open Windows checks.
+  The [task navigator](motion-consolidation-navigation.html) shows the
+  work items and check attempts.

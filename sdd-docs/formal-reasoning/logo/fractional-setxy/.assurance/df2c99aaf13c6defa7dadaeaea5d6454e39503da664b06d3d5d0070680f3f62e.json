@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "obligation": "FXY",
+  "check": "build",
+  "kind": "test",
+  "scope": "Build the static application and compare the changed modules.",
+  "inputs": {
+    "contract": "a7ad33e153be537d35b9a19c39cacc472d04f431babc4cfa4f1491be41a74131",
+    "artifacts": {
+      "contract": "f09de1277c9fe9f2d158f6281a907c02691ffbe85c57e2449a66a858021f6887",
+      "design": "9f7e3828563669eb809b5260096692f0184fe7094757803e541901b624585cb7",
+      "inputs": "7e451c6c9da08cda346ad351f77b999f3ab862e1fc4f7888fad0fb993894844c",
+      "runner": "53d1c757bf8e8686764680b5ac03b95177116bb4ecf26c0ac2412907a29c86d3"
+    },
+    "inventory": [
+      "check.sh",
+      "consistency.json",
+      "consistency.md",
+      "design.md",
+      "inputs.sha256"
+    ],
+    "unmappedInputs": {
+      "consistency.json": "0e092b0f9fb3d95ff9ed86505b163b38acf5c92be1fbc0ed4f84a4b66ebd223d"
+    },
+    "catalog": {
+      "urn:csabs:concept/Binary64": "57bb4992da7bddf785cd000eb5f04534342a8d882a47069323c064879d8f9332",
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 0,
+  "output": "\n> build\n> node scripts/build.mjs\n\nBuilt static site in dist/.\n",
+  "checkedAt": "2026-12-27T08:34:42.000004+00:00"
+}

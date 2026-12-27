@@ -1,0 +1,69 @@
+{
+  "id": "urn:csabs:concept/Binary64",
+  "type": "Concept",
+  "shortForm": "Binary64",
+  "fullName": "IEEE 754 binary64",
+  "category": [
+    "urn:csabs:category/numeric-computation"
+  ],
+  "kind": "urn:csabs:kind/data-type",
+  "definition": "A 64-bit IEEE binary interchange format with 53 binary significand digits for normal numbers, signed zeros, subnormals, infinities, and NaNs. Rounding mode and arithmetic environment must be supplied separately.",
+  "notation": "β=2; p=53; e_min=-1022; e_max=1023; normal x=(−1)^s(1+k·2^(1−p))·2^e, 0≤k<2^(p−1), e_min≤e≤e_max.",
+  "formatBits": 64,
+  "radix": 2,
+  "precision": 53,
+  "minNormalExponent": -1022,
+  "maxNormalExponent": 1023,
+  "hasOperation": [
+    "urn:csabs:operation/Binary64-add",
+    "urn:csabs:operation/Binary64-subtract",
+    "urn:csabs:operation/Binary64-multiply",
+    "urn:csabs:operation/Binary64-divide"
+  ],
+  "hasAxiom": [
+    "urn:csabs:axiom/Binary64-normal-grid",
+    "urn:csabs:axiom/Binary64-subnormal-grid",
+    "urn:csabs:axiom/Binary64-special-values",
+    "urn:csabs:axiom/Binary64-rounded-operations"
+  ],
+  "hasLaw": [
+    "urn:csabs:law/Binary64-finite-grid"
+  ],
+  "hasTheorem": [
+    "urn:csabs:theorem/Binary64-exact-integers"
+  ],
+  "requiresConcept": [
+    "urn:csabs:concept/FloatingPointType"
+  ],
+  "source": [
+    "urn:csabs:source/ieee754",
+    "urn:csabs:source/goldberg-floating-point-oracle"
+  ],
+  "coverageStatus": "basis-reviewed",
+  "verificationObligation": [
+    "Instantiate operations from FloatingPointType at this format; specify rounding, subnormal handling, and exceptions.",
+    "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+  ],
+  "axiomBasis": "IEEE binary interchange instance: bits=64, radix=2, precision=53, normal exponent range [-1022,1023], gradual underflow, signed zeros, infinities and NaNs. Rounding and flags are explicit environment parameters.",
+  "basisKind": "parameter-instance",
+  "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
+  "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
+  "basisInstantiation": "Instantiate FloatingPointType at this node’s radix, precision and exponent parameters; use its numeric-result rounding and special-value rules with an explicitly chosen IEEE rounding mode and exception environment.",
+  "specializationOf": [
+    "urn:csabs:concept/FloatingPointType"
+  ],
+  "specializationNote": "Instantiate FloatingPointType at this entry’s radix, precision and exponent range as specified by basisInstantiation; rounding and exception environment remain explicit parameters.",
+  "sourceLocator": "The IEEE Standard; Formats and Operations / Precision, Table D-1",
+  "sourceNote": "Single/double parameters match this existing binary32/binary64 entry; retain the current normative standard reference.",
+  "provenanceKind": "adapted",
+  "leanFormulation": "abbrev Binary64 := FloatingPointType binary64Format",
+  "formulationSource": "urn:csabs:source/local-lean-Numeric",
+  "formulationLocator": "Catalog.Binary64",
+  "formulationScope": "partial",
+  "leanModelMapping": "FloatingPointType instance: 64 bits, radix 2, precision 53, exponents [-1022,1023], gradual underflow enabled.",
+  "leanModelLimitations": "No correctly-rounded arithmetic or exception/NaN payload specification has been proved; run and round are unconstrained client parameters. Not a complete IEEE model.",
+  "mathematicalFormulation": "The partial format instance has (width,radix,precision,e_min,e_max)=(64,2,53,−1022,1023), with subnormals enabled. Finite nonzero magnitudes are m·2^{e−52}, 0<m<2^{53}, −1022≤e≤1023, and m≥2^{52} unless e=−1022. This instantiates the unconstrained FloatingPointType interface, without an arithmetic-correctness claim.",
+  "synonyms": [
+    "Double-precision binary floating point"
+  ]
+}
