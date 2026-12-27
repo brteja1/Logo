@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "name": "Optional infinite canvas",
+  "dependencyGraphComplete": false,
+  "decisions": [],
+  "artifacts": [
+    {
+      "id": "contract",
+      "path": "consistency-optional.md",
+      "role": "requirement"
+    },
+    {
+      "id": "design",
+      "path": "design-optional.md",
+      "role": "environment"
+    },
+    {
+      "id": "catalog",
+      "path": "catalog.md",
+      "role": "environment"
+    },
+    {
+      "id": "input-hashes",
+      "path": "inputs.sha256",
+      "role": "environment"
+    },
+    {
+      "id": "runner",
+      "path": "check.sh",
+      "role": "checker"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "ICV-001",
+      "statement": "Default square",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "ICV-001",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Apply the validated optional canvas contract."
+      }
+    },
+    {
+      "id": "ICV-002",
+      "statement": "Infinite view and controls",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "ICV-002",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Apply the validated optional canvas contract."
+      }
+    },
+    {
+      "id": "ICV-003",
+      "statement": "Scale, resize, and reset",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "ICV-003",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Apply the validated optional canvas contract."
+      }
+    },
+    {
+      "id": "ICV-004",
+      "statement": "View isolation and mode changes",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "ICV-004",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Apply the validated optional canvas contract."
+      }
+    },
+    {
+      "id": "ICV-005",
+      "statement": "Movement rules",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "ICV-005",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Apply the validated optional canvas contract."
+      }
+    },
+    {
+      "id": "ICV-006",
+      "statement": "Snapshot rules",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "ICV-006",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Apply the validated optional canvas contract."
+      }
+    },
+    {
+      "id": "ICV-007",
+      "statement": "Acceptance checks",
+      "origin": "derived",
+      "source": "contract",
+      "locator": "ICV-007",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "Apply the validated optional canvas contract."
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "CANVAS",
+      "statement": "Check both canvas modes and their transitions.",
+      "requirements": [
+        "ICV-001",
+        "ICV-002",
+        "ICV-003",
+        "ICV-004",
+        "ICV-005",
+        "ICV-006",
+        "ICV-007"
+      ],
+      "artifacts": [
+        "contract",
+        "design",
+        "catalog",
+        "input-hashes",
+        "runner"
+      ],
+      "dependsOn": [],
+      "assumptions": [
+        "Linux with Node, npm, Python, Playwright and Chrome."
+      ],
+      "catalog": [
+        {
+          "id": "urn:csabs:concept/Binary64",
+          "mapping": {
+            "carrier": "Finite JavaScript dimensions, coordinates and scale.",
+            "equality": "Compare numeric view coordinates.",
+            "operations": "Project and pan with add, subtract, multiply, and divide.",
+            "assumptions": "Positive dimensions and scale.",
+            "scope": "ICV-001 through ICV-003.",
+            "limitations": "Finite domain and browser rasterization."
+          }
+        },
+        {
+          "id": "urn:csabs:concept/TransitionSystem",
+          "mapping": {
+            "carrier": "Canvas view, mode and interpreter state.",
+            "equality": "Compare view, marks, pose, snapshots and session observations.",
+            "operations": "Apply mode selection, display control, and Logo transitions.",
+            "assumptions": "The browser locks mode changes during execution.",
+            "scope": "ICV-001 through ICV-007.",
+            "limitations": "Finite examples."
+          }
+        }
+      ],
+      "evidenceRequired": [
+        "test"
+      ],
+      "checks": [
+        {
+          "id": "gate",
+          "kind": "test",
+          "scope": "Check the current requirement gate.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "gate"
+          ]
+        },
+        {
+          "id": "suite",
+          "kind": "test",
+          "scope": "Run the interpreter and source test suite.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "suite"
+          ]
+        },
+        {
+          "id": "build",
+          "kind": "test",
+          "scope": "Build and compare the updated static files.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "build"
+          ]
+        },
+        {
+          "id": "browser",
+          "kind": "test",
+          "scope": "Run browser acceptance on the built application.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "browser"
+          ]
+        }
+      ]
+    }
+  ]
+}

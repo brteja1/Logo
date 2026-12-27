@@ -1,5 +1,14 @@
 # Task navigation
 
+## Optional infinite canvas
+
+Gate LOGO-INFINITE-CANVAS-002 validates ICV-001 through ICV-007.
+Read the [review](../reviews/infinite-canvas.md) before changing
+the canvas mode, controls, or movement and snapshot rules. The
+default view is finite. The optional mode permits pan and zoom and
+suspends the finite movement and snapshot rules. Linux checks passed.
+Windows acceptance remains open.
+
 ## Turtle input consolidation
 
 Read the [review](../reviews/motion-consolidation.md) and

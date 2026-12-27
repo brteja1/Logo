@@ -2,7 +2,8 @@
 <html lang="en">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Logo</title><link rel="icon" type="image/png" sizes="24x24" href="./turtle.png"><link rel="stylesheet" href="./style.css?v=2"></head>
 <body><main class="surface" aria-label="Logo workspace">
-<canvas id="screen" width="800" height="800" aria-label="Logo drawing canvas">Use the position status to read the turtle coordinates.</canvas>
+<canvas id="screen" width="800" height="800" tabindex="-1" aria-label="Logo drawing canvas" aria-describedby="canvas-keys">Use the position status to read the turtle coordinates.</canvas>
+<span id="canvas-keys" hidden>Use the arrow keys to pan, plus and minus to zoom, and zero to reset the view.</span>
 <div class="workspace-header"><header class="identity"><h1><img class="project-icon" src="./turtle.png" width="24" height="24" alt="">LOGO <span>AIM-313 subset</span></h1><p id="filename">Untitled</p><p id="source-status" role="status"></p><p id="save-status" role="status" aria-live="polite"></p></header>
 <nav class="toolbar" aria-label="Session controls">
 <button id="edit" type="button" title="Edit program" aria-label="Edit program"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 20 5-1 11-11-4-4L5 15zM13 7l4 4"/></svg></button>
@@ -14,6 +15,11 @@
 <label><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4v4m0 8v4M19 4v4m0 8v4M2 12h7m-3-3 3 3-3 3m8-3h8m-3-3 3 3-3 3"/></svg>Wrap<input id="wrap" type="checkbox"></label>
 <hr>
 <button id="reset" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11a8 8 0 1 1 1.6 6M4 4v7h7"/></svg>Reset session</button>
+<hr>
+<label>Infinite canvas<input id="infinite-canvas" type="checkbox" autocomplete="off"></label>
+<button id="zoom-in" type="button" disabled>Zoom in</button>
+<button id="zoom-out" type="button" disabled>Zoom out</button>
+<button id="reset-view" type="button" disabled>Reset view</button>
 </div>
 <input id="file" type="file" accept=".logo,.txt,text/plain" hidden></nav></div>
 <section class="terminal" aria-label="Logo prompt and output">

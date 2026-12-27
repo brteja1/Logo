@@ -78,11 +78,13 @@ Compilation is synchronous. The batching guarantee applies to execution. Very la
 
 ## Drawing and resizing
 
-Turtle coordinates are independent of CSS pixels. The renderer centers the logical square inside the rectangular graphics area and uses the smaller screen dimension for uniform scaling. Positive logical Y maps upward. The visible canvas uses the device pixel ratio.
+Turtle coordinates are independent of CSS pixels. The renderer uses the smaller screen dimension for uniform scaling. Positive logical Y maps upward. The visible canvas uses the device pixel ratio.
 
-An 800 by 800 backing canvas retains drawing ink. The visible canvas composites that ink and draws the turtle marker separately. Visibility changes affect the marker. A ResizeObserver triggers rendering without resetting ink or turtle state. The marker retains a fixed CSS-pixel size.
-
-The backing store is raster data. This design does not retain a vector scene or an execution history for replay. Host trigonometry and canvas rasterization do not reproduce historical hardware exactly.
+The interpreter retains lines and labels in world coordinates. The renderer
+draws the marks and the separate turtle marker. The default finite view
+clips to a centered square. The optional infinite view clips to the canvas
+rectangle and uses a world center and relative zoom. A ResizeObserver
+redraws the view. The turtle marker keeps a fixed size in CSS pixels.
 
 ## Source and editor state
 
@@ -90,7 +92,7 @@ Session owns the exact-text draft, active source, saved baseline, compiled progr
 
 The highlighter escapes source markup. A transparent native textarea overlays the syntax layer. The application aligns both layers and scrolls the line number gutter with the textarea. Editor assistance uses the draft. A guarded prompt key handler asks the tokenizer and parser for the name class at the caret. Completion reads the active procedure and global maps. Prompt Enter executes. Editor Enter indents. Composition and read-only states suppress assistance. EDIT selects source in this same textarea.
 
-A native modal covers the canvas with slight transparency and backdrop blur. CSS feature and reduced-transparency checks select an opaque fallback. The underlying drawing remains in its backing canvas. No pan or zoom is part of this increment.
+A native modal covers the canvas with slight transparency and backdrop blur. CSS feature and reduced-transparency checks select an opaque fallback.
 
 ## File and session transitions
 

@@ -1460,3 +1460,48 @@ the input rules for SETX, SETY, SETHEADING and REPEAT.
 FXY-003: Check direct and computed fractions, integer coordinates,
 invalid inputs, and fractional edge crossings. Check the browser
 command path on Linux and Windows.
+
+## Optional infinite 2D canvas
+
+Change LOGO-INFINITE-CANVAS-002 records the user request for a 400 by
+400 default display and an optional infinite canvas. This change
+replaces the first infinite canvas proposal.
+
+- ICV-001. By default, display the centered 400 by 400 logical
+  square. Keep its existing clip, scale, movement rules, and
+  snapshot rules. The Infinite canvas checkbox starts clear on
+  page load.
+- ICV-002. When selected, show retained marks and the visible turtle
+  through the full rectangular canvas. Clip the display at the
+  canvas edges. Pan on both axes with a mouse or touch drag. Zoom
+  with the mouse wheel. Provide keyboard pan, zoom, and reset on
+  the focused canvas. Provide named Zoom in, Zoom out, and Reset
+  view controls for infinite mode.
+- ICV-003. Use equal scales on both axes. On entry to infinite
+  mode and on Reset view, center the origin and show 400 units
+  along the shorter canvas axis. Resize preserves the world
+  point at the center and the zoom relative to the initial scale.
+  Session reset resets the view and keeps the canvas mode.
+- ICV-004. Pan, zoom, and resize change presentation only. Canvas
+  mode changes preserve the turtle pose, retained marks, and
+  program. Browser Load and Save remain independent of the view.
+  Disable canvas mode changes during execution.
+- ICV-005. In infinite mode, WRAP and NOWRAP have no effect.
+  Suspend the Wrap checkbox and the previous movement mode.
+  Restore the previous movement mode when the user returns to
+  the square. Apply its usual rules on subsequent movement.
+  Retain numeric input and execution limits.
+- ICV-006. In infinite mode, SNAP returns an inert snapshot
+  reference. It captures no marks or displacement. DISPLAY and
+  WIPE accept this reference without effects in either mode.
+  In infinite mode DISPLAY, WIPE, and NEWSNAP leave snapshot
+  drawing and capture state unchanged. Keep argument validation.
+  Finite mode can still use snapshots captured in finite mode.
+- ICV-007. Check both modes, mode changes, controls, resize, and
+  reset. Check outside drawing and snapshot and movement behavior
+  in both modes. Check the browser path on Linux and Windows under
+  the applicable platform requirements.
+
+These browser extension clauses take precedence over the affected
+browser, movement, and snapshot rules while infinite mode is active.
+A74-016 retains its historical meaning.

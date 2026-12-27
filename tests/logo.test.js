@@ -863,3 +863,39 @@ RUN [WALK]
 RUN (LIST "FD "!hidden! 2)`);
   assert.equal(state.y, 6);
 });
+
+test('infinite canvas suspends movement boundaries and snapshots until return to the square', () => {
+  const state = createState(), events = [];
+  const step = source => [...execute(compile(source), state, event => events.push(event))];
+  step('WRAP SETXY 190 0 MAKE "FINITE SNAP');
+  events.length = 0;
+
+  state.infiniteCanvas = true;
+  step('NOWRAP WRAP NEWSNAP MAKE "INERT SNAP SETXY 420 0');
+  assert.equal(state.wrap, true);
+  assert.equal(state.bounded, false);
+  assert.equal(state.x, 420);
+  assert.deepEqual(events, [{ type: 'line', from: [190, 0], to: [420, 0] }]);
+  step('DISPLAY :FINITE WIPE :FINITE DISPLAY :INERT WIPE :INERT');
+  assert.equal(state.x, 420);
+  assert.equal(events.length, 1);
+  assert.throws(() => step('DISPLAY 1'), /needs a snapshot/);
+
+  state.infiniteCanvas = false;
+  step('DISPLAY :INERT WIPE :INERT');
+  assert.equal(state.x, 420);
+  assert.equal(events.length, 1);
+  step('PU SETXY 0 0 DISPLAY :FINITE');
+  assert.equal(state.x, 190);
+  assert.deepEqual(events.at(-1), { type: 'line', from: [0, 0], to: [190, 0] });
+
+  step('NOWRAP');
+  state.infiniteCanvas = true;
+  step('WRAP NOWRAP SETXY 500 0');
+  assert.equal(state.x, 500);
+  assert.equal(state.bounded, true);
+  state.infiniteCanvas = false;
+  assert.throws(() => step('SETXY 510 0'), /movement exceeds the display boundary/);
+  step('SETXY 0 0');
+  assert.equal(state.x, 0);
+});

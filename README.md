@@ -29,3 +29,10 @@ It also supports the Berkeley Logo extensions `REPCOUNT` (`#`),
    or **Export** to save your program.
 
 Try more [example programs](examples/README.md).
+
+The drawing area starts with a 400 × 400 unit square. To draw beyond
+this square, select **Infinite canvas** in **More actions**. Drag the
+canvas to pan. Use the mouse wheel or the menu buttons to zoom.
+With focus on the canvas, use the arrow keys to pan, **+** and **−** to
+zoom, and **0** to reset the view. **Reset view** also restores the initial
+view. Wrapping and snapshots are inactive in this mode.

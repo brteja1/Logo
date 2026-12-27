@@ -1,0 +1,13 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "6065dbc6a0d94f40aa1bc754d3e846864fe957e8b67c7f8199c4ca754f2197b1"
+  },
+  "method": "Review precedence, required inputs, and the joint state model.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/infinite-canvas/consistency.md",
+    "sdd-docs/formal-reasoning/logo/infinite-canvas/catalog.md"
+  ],
+  "blockingGaps": []
+}

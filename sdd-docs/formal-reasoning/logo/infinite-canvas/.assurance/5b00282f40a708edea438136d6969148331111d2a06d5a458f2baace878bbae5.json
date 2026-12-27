@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "obligation": "CANVAS",
+  "check": "gate",
+  "kind": "test",
+  "scope": "Check the current requirement gate.",
+  "inputs": {
+    "contract": "1fb8e33e9947798035c9f789cbaf3f70c8c7a689866d85cef7cc92eec83f59ed",
+    "artifacts": {
+      "catalog": "b99c61779469f61c5e7cb06aec375075885ef8b035507e85705b21fe5e532cb4",
+      "contract": "392aca913a3f0f71efe7c9801dad61f4164d5b09a4f9d14a42982ffd79c5af76",
+      "design": "5b4ab782c74b0eb6e8862ac32e0fab244ff44f110728c550a4a00f3d2fc597d2",
+      "input-hashes": "2e10931909904fc52b2e1e959bcc10b1798d841a28d227509ad5c9129fdd6422",
+      "runner": "39a13c5b3610f64b37002bc6c137e15330b11cb547cdf469988ff2c10d0efdb0"
+    },
+    "inventory": [
+      "catalog.md",
+      "check.sh",
+      "consistency-optional.json",
+      "consistency-optional.md",
+      "consistency.json",
+      "consistency.md",
+      "design-optional.md",
+      "design.md",
+      "inputs.sha256"
+    ],
+    "unmappedInputs": {
+      "consistency-optional.json": "67783836b0f1043153cfb58b941217705b2a444e131e7249e3da882b3d1430e7",
+      "consistency.json": "31f2716cf58a0be7ba5a81bc484345aa718e4e018acd5ada0b80e7d0f93e5dc5",
+      "consistency.md": "f83e44247b5606f9c30f5727c070af42dbefef06cedb179bbc516b50e74bcbd4",
+      "design.md": "05675e047be5c9023fbd934748fe75227a4dd11e4bc1f2ddc48788ee59bf06ca"
+    },
+    "catalog": {
+      "urn:csabs:concept/Binary64": "57bb4992da7bddf785cd000eb5f04534342a8d882a47069323c064879d8f9332",
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 0,
+  "output": "{\"gate\": \"LOGO-INFINITE-CANVAS-002\", \"state\": \"validated\", \"specifications\": [\"sdd-docs/requirements/logo.md\"]}\n",
+  "checkedAt": "2026-12-27T09:29:40.596352+00:00"
+}

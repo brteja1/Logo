@@ -1,5 +1,9 @@
 # SDD records
 
+- [Optional infinite canvas](requirements/logo.md#optional-infinite-2d-canvas),
+  [plan](plans/infinite-canvas.md), [review](reviews/infinite-canvas.md),
+  and [task navigator](infinite-canvas-navigation.html).
+
 - [Default recursive tree](requirements/default-tree.md), [plan](plans/default-tree.md),
   [review](reviews/default-tree.md), and [evidence](formal-reasoning/logo/default-tree/README.md).
 

@@ -26,6 +26,8 @@ element('wrap').addEventListener('change', event => { setWrap(state, event.targe
 const screen = element('screen');
 const ctx = screen.getContext('2d');
 const marks = new Set();
+const initialView = { x: 0, y: 0, zoom: 1 };
+let view = { ...initialView };
 let waitTimer;
 let runner = null, generation = 0, busy = false, waitingForInput = false;
 let editorAssistance;
@@ -69,7 +71,8 @@ editor.addEventListener('scroll', scrollSource);
 new ResizeObserver(scrollSource).observe(editor);
 function controls() {
   const locked = !!runner || busy;
-  element('wrap').disabled = locked;
+  element('wrap').disabled = locked || state.infiniteCanvas;
+  element('infinite-canvas').disabled = locked;
   element('load').disabled = locked;
   element('apply').disabled = locked;
   element('edit').disabled = busy;
@@ -92,9 +95,14 @@ function controls() {
   if (locked) { editorAssistance?.hide(); }
   sourceStatus();
 }
-function render() {
-  element('wrap').checked = state.wrap;
+function canvasView() {
   const { width, height } = screen.getBoundingClientRect();
+  return { width, height, scale: Math.min(width, height) * view.zoom / 400 };
+}
+
+function paintCanvas() {
+  const { width, height, scale } = canvasView();
+  if (!scale) return;
   const ratio = window.devicePixelRatio || 1;
   const pixelWidth = Math.max(1, Math.round(width * ratio));
   const pixelHeight = Math.max(1, Math.round(height * ratio));
@@ -103,14 +111,17 @@ function render() {
   }
   ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   ctx.fillStyle = '#070e09'; ctx.fillRect(0, 0, width, height);
-  const size = Math.min(width, height);
-  const scale = size / 400;
   ctx.save();
-  ctx.beginPath(); ctx.rect((width-size)/2, (height-size)/2, size, size); ctx.clip();
+  if (!state.infiniteCanvas) {
+    const size = Math.min(width, height);
+    ctx.beginPath();
+    ctx.rect((width - size) / 2, (height - size) / 2, size, size);
+    ctx.clip();
+  }
   ctx.fillStyle = ctx.strokeStyle = '#a9dcb4';
   ctx.lineWidth = scale;
-  const x = value => width / 2 + value * scale;
-  const y = value => height / 2 - value * scale;
+  const x = value => width / 2 + (value - view.x) * scale;
+  const y = value => height / 2 - (value - view.y) * scale;
   let fontMetrics;
   for (const event of marks) {
     if (event.type === 'line') {
@@ -138,15 +149,102 @@ function render() {
     ctx.restore();
   }
   if (state.visible) {
-    ctx.save(); ctx.translate(width / 2 + state.x * scale, height / 2 - state.y * scale);
+    ctx.save(); ctx.translate(x(state.x), y(state.y));
     ctx.rotate(state.heading * Math.PI / 180);
     ctx.strokeStyle = '#d6f6a6'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(0, -11); ctx.lineTo(8, 8); ctx.lineTo(0, 4); ctx.lineTo(-8, 8); ctx.closePath(); ctx.stroke(); ctx.restore();
   }
   ctx.restore();
-  const wrapStatus = state.wrap ? 'on' : state.bounded ? 'off (NOWRAP)' : 'off';
+}
+
+function render() {
+  paintCanvas();
+  element('wrap').checked = !state.infiniteCanvas && state.wrap;
+  const wrapStatus = state.infiniteCanvas ? 'off (infinite canvas)'
+    : state.wrap ? 'on' : state.bounded ? 'off (NOWRAP)' : 'off';
   element('position').textContent = `X ${state.x.toFixed(2)} · Y ${state.y.toFixed(2)} · Heading ${state.heading}° · Pen ${state.penDown ? 'down' : 'up'} · Wrap ${wrapStatus}`;
 }
+
+function panView(dx, dy) {
+  const { scale } = canvasView();
+  if (!scale) return;
+  view.x -= dx / scale;
+  view.y += dy / scale;
+  paintCanvas();
+}
+
+function zoomView(factor, dx = 0, dy = 0) {
+  const zoom = Math.min(32, Math.max(1 / 8, view.zoom * factor));
+  const { scale } = canvasView();
+  if (!scale || view.zoom === zoom) return;
+  const shift = (1 - view.zoom / zoom) / scale;
+  view = { x: view.x + dx * shift, y: view.y - dy * shift, zoom };
+  paintCanvas();
+}
+
+function resetView() {
+  view = { ...initialView };
+  paintCanvas();
+}
+
+let drag;
+screen.addEventListener('pointerdown', event => {
+  if (!state.infiniteCanvas || drag || !event.isPrimary || event.button !== 0) return;
+  event.preventDefault();
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  screen.setPointerCapture(drag.id);
+  screen.focus({ preventScroll: true });
+});
+screen.addEventListener('pointermove', event => {
+  if (event.pointerId !== drag?.id) return;
+  panView(event.clientX - drag.x, event.clientY - drag.y);
+  drag.x = event.clientX;
+  drag.y = event.clientY;
+});
+screen.addEventListener('lostpointercapture', event => {
+  if (event.pointerId === drag?.id) drag = undefined;
+});
+screen.addEventListener('wheel', event => {
+  if (!state.infiniteCanvas || event.ctrlKey || event.metaKey || !event.deltaY) return;
+  event.preventDefault();
+  const { left, top, width, height } = screen.getBoundingClientRect();
+  const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? height : 1;
+  zoomView(Math.exp(-event.deltaY * unit / 400),
+    event.clientX - left - width / 2, event.clientY - top - height / 2);
+}, { passive: false });
+const zoomStep = 1.25;
+const viewKeys = new Map([
+  ['ArrowLeft', () => panView(48, 0)],
+  ['ArrowRight', () => panView(-48, 0)],
+  ['ArrowUp', () => panView(0, 48)],
+  ['ArrowDown', () => panView(0, -48)],
+  ['+', () => zoomView(zoomStep)],
+  ['=', () => zoomView(zoomStep)],
+  ['-', () => zoomView(1 / zoomStep)],
+  ['0', resetView],
+]);
+screen.addEventListener('keydown', event => {
+  if (!state.infiniteCanvas || event.isComposing || event.altKey || event.ctrlKey || event.metaKey) return;
+  const action = viewKeys.get(event.key);
+  if (!action) return;
+  event.preventDefault();
+  action();
+});
+element('zoom-in').onclick = () => zoomView(zoomStep);
+element('zoom-out').onclick = () => zoomView(1 / zoomStep);
+element('reset-view').onclick = resetView;
+element('infinite-canvas').onchange = event => {
+  state.infiniteCanvas = event.target.checked;
+  if (drag && screen.hasPointerCapture(drag.id)) screen.releasePointerCapture(drag.id);
+  drag = undefined;
+  view = { ...initialView };
+  screen.tabIndex = state.infiniteCanvas ? 0 : -1;
+  screen.toggleAttribute('data-infinite', state.infiniteCanvas);
+  for (const id of ['zoom-in', 'zoom-out', 'reset-view']) element(id).disabled = !state.infiniteCanvas;
+  controls();
+  render();
+};
+
 function emit(event) {
   if (event.type === 'text') { transcript(event.text); return; }
   if (event.type === 'clear') { marks.clear(); return; }
@@ -305,8 +403,10 @@ element('reset').onclick = () => transaction(async () => {
   if (!await protect()) return;
   clearTimeout(waitTimer);
   generation++; runner?.return(); runner = null; waitingForInput = false;
-  saveNotice = null; session.reset(); state = { ...createState(), wrap: state.wrap };
+  saveNotice = null; session.reset();
+  state = { ...createState(), wrap: state.wrap, infiniteCanvas: state.infiniteCanvas };
   marks.clear();
+  view = { ...initialView };
   prompt.value = ''; editor.value = ''; editor.setSelectionRange(0, 0);
   editor.scrollTop = editor.scrollLeft = 0;
   prompt.setSelectionRange(0, 0); prompt.scrollTop = 0;
@@ -451,6 +551,6 @@ document.addEventListener('keydown', event => {
   }
 });
 window.addEventListener('beforeunload', event => { if (session.dirty) { event.preventDefault(); event.returnValue = ''; } });
-new ResizeObserver(render).observe(screen);
+new ResizeObserver(paintCanvas).observe(screen);
 installPane(document.querySelector('.terminal'), document.querySelector('.surface'), document.querySelector('.workspace-header'));
 syncDraft(); controls(); render(); prompt.focus();

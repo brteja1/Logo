@@ -105,7 +105,7 @@ Requirement groups: CORE-001–003, SCOPE-002–005, REP-001–004, VAL-001–00
 
 ### Drawing behavior
 
-The logical display is 400 by 400 units. The center is `(0, 0)`. Positive Y points up. Heading zero points up. Heading increases clockwise and is normalized to `[0, 360)`.
+The default logical display is 400 by 400 units. The center is `(0, 0)`. Positive Y points up. Heading zero points up. Heading increases clockwise and is normalized to `[0, 360)`.
 
 The turtle starts at the center, visible, with the pen down. Movement draws when the pen is down. Hiding the turtle hides its marker and retains drawing behavior.
 
@@ -115,9 +115,15 @@ HOME draws to the center when the pen is down, then sets heading to zero. SETX, 
 
 Requirement groups: A74-016–017, HOM-001–002, GFX-001–004, VWP-001–004, TUR-001–004 and SNP-001–005.
 
+**Infinite canvas** is an optional browser mode. The full rectangle shows
+the drawing. Users can pan, zoom, or reset the view. A view change keeps the
+turtle pose and drawing data. `WRAP` and `NOWRAP` have no effect in this
+mode. Returning to the finite canvas restores its movement mode.
+See ICV-001–007 in the [Logo requirements](../sdd-docs/requirements/logo.md#optional-infinite-2d-canvas).
+
 ## Workspace and execution controls
 
-One continuous canvas fills the workspace. The top-right toolbar shows Edit, Run or Stop, and More actions. The More actions button opens Import, Export, Wrap and Reset session below the toolbar. Toggle, Escape and outside pointer input close the list. The LOGO title, filename and source-state labels stay at the top left. The lower `?` prompt and translucent command pane stay over the canvas. Pane edges support pointer and keyboard resizing. Output scrolls inside the pane. Toolbar buttons have accessible names and targets of at least 32 CSS pixels. Resize retains drawing and interpreter state.
+One continuous canvas fills the workspace. The top-right toolbar shows Edit, Run or Stop, and More actions. More actions opens file, canvas, and session controls below the toolbar. Toggle, Escape and outside pointer input close the list. The LOGO title, filename and source-state labels stay at the top left. The lower `?` prompt and translucent command pane stay over the canvas. Pane edges support pointer and keyboard resizing. Output scrolls inside the pane. Toolbar buttons have accessible names and targets of at least 32 CSS pixels. Resize retains drawing and interpreter state.
 
 Enter executes the complete prompt against active procedures. Shift+Enter inserts a newline. Run first applies the draft, then executes its top-level commands. Neither action implicitly clears the drawing. Stop cancels execution and retains completed effects and procedures. Invalid compilation has no execution effects. Runtime errors retain earlier completed effects.
 
@@ -179,11 +185,15 @@ TBM-001–004 define the top-right controls in the [Logo requirements](../sdd-do
 
 `SNAP` returns a reference to the visible drawing since the last `NEWSNAP`
 or screen clear. `DISPLAY` places a copy at the turtle and moves it to the
-end of the copy. The display clips the drawing at the viewport in every
-movement mode. `WIPE` removes the captured marks and direct copies. A
+end of the copy. The finite canvas clips the drawing at the 400 by 400
+unit square. `WIPE` removes the captured marks and direct copies. A
 separate snapshot keeps its captured picture. `NEWSNAP` starts a new
 capture at the current position. `CS` resets the capture origin to the
 center. `WC` keeps the origin.
+
+The infinite canvas suspends finite snapshot operations. `SNAP` returns
+an inert snapshot reference. `DISPLAY` and `WIPE` accept that reference
+in either canvas mode and have no effect.
 
 Arrays have one to three dimensions. Coordinates start at zero.
 Use type 0 for integers, 1 for floating point, and 2 for Logo values.

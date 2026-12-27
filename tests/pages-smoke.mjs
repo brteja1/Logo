@@ -116,8 +116,135 @@ try {
     assert.ok(iconBox.y + iconBox.height <= filenameBox.y, `Icon and filename overlap at ${size}`);
     assert.ok(filenameBox.y + filenameBox.height <= identityBox.y + identityBox.height, `Filename clips at ${size}`);
   }
+  await page.setViewportSize({ width: 1000, height: 600 });
+  await page.reload({ waitUntil: 'networkidle' });
+  const canvas = page.locator('#screen');
+  const position = page.locator('#position');
+  const menu = page.getByRole('button', { name: 'More actions' });
+  const infinite = page.getByRole('checkbox', { name: 'Infinite canvas' });
+  const draw = async (source, expected) => {
+    const prompt = page.locator('#prompt');
+    await prompt.fill(source);
+    await prompt.press('Enter');
+    await page.waitForFunction(text => document.querySelector('#position').textContent.includes(text), expected);
+  };
+  const inkAt = (x, y) => canvas.evaluate((element, [x, y]) => {
+    const rect = element.getBoundingClientRect();
+    const px = Math.round(x * element.width / rect.width);
+    const py = Math.round(y * element.height / rect.height);
+    const pixels = element.getContext('2d').getImageData(px - 2, py - 2, 5, 5).data;
+    return pixels.some((value, index) => index % 4 === 1 && value > 80);
+  }, [x, y]);
+  const waitForInk = async (x, y, expected = true) => {
+    for (let attempt = 0; attempt < 25; attempt++) {
+      if (await inkAt(x, y) === expected) return;
+      await page.evaluate(() => new Promise(requestAnimationFrame));
+    }
+    assert.equal(await inkAt(x, y), expected, `Canvas ink at (${x}, ${y})`);
+  };
+  await menu.click();
+  assert.equal(await infinite.isChecked(), false);
+  assert.equal(await page.getByRole('button', { name: 'Zoom in' }).isEnabled(), false);
+  await page.keyboard.press('Escape');
+  await draw('HT SETXY 300 0', 'X 300.00 · Y 0.00');
+  await waitForInk(700, 300);
+  await waitForInk(890, 300, false);
+
+  await menu.click();
+  await infinite.check();
+  assert.equal(await page.getByRole('checkbox', { name: 'Wrap', exact: true }).isEnabled(), false);
+  await page.keyboard.press('Escape');
+  await waitForInk(890, 300);
+  const originalPosition = await position.textContent();
+  await canvas.evaluate(element => {
+    element.addEventListener('pointerdown', event => {
+      element.dataset.panDefaultPrevented = String(event.defaultPrevented);
+    }, { once: true });
+  });
+  await page.mouse.move(730, 300);
+  await page.mouse.down();
+  await page.mouse.move(60, 25, { steps: 8 });
+  await page.mouse.move(60, 560, { steps: 8 });
+  await page.mouse.move(640, 330);
+  await page.mouse.up();
+  assert.equal(await canvas.getAttribute('data-pan-default-prevented'), 'true',
+    'A canvas pan must suppress the browser pointer default.');
+  assert.equal(await page.evaluate(() => window.getSelection().isCollapsed), true,
+    'A canvas drag must not select page text.');
+  await waitForInk(795, 330);
+  await waitForInk(890, 300, false);
+  await page.mouse.move(750, 330);
+  await page.mouse.wheel(0, -100);
+  await waitForInk(750, 330);
+  assert.equal(await page.evaluate(() => window.getSelection().isCollapsed), true,
+    'Canvas wheel zoom must not select page text.');
+  assert.equal(await position.textContent(), originalPosition);
+
+  await canvas.press('0');
+  await waitForInk(890, 300);
+  await canvas.press('ArrowUp');
+  await waitForInk(890, 348);
+  await canvas.press('-');
+  await waitForInk(840, 338);
+  await canvas.press('+');
+  await waitForInk(890, 348);
+  await page.setViewportSize({ width: 1200, height: 750 });
+  await waitForInk(1080, 435);
+  await menu.click();
+  await page.getByRole('button', { name: 'Reset view' }).click();
+  await waitForInk(1080, 375);
+
+  const touch = await page.context().newCDPSession(page);
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 700, y: 375 }] });
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 760, y: 405 }] });
+  await touch.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await waitForInk(1080, 405);
+  await touch.detach();
+
+  await menu.click();
+  await page.getByRole('button', { name: 'Zoom out' }).click();
+  await waitForInk(1050, 399);
+  await menu.click();
+  await page.getByRole('button', { name: 'Zoom in' }).click();
+  await waitForInk(1080, 405);
+
+  await draw('WRAP NOWRAP MAKE "S SNAP SETXY 500 0 DISPLAY :S WIPE :S', 'X 500.00 · Y 0.00');
+  await waitForInk(1175, 405);
+  await menu.click();
+  await infinite.uncheck();
+  assert.equal(await page.getByRole('checkbox', { name: 'Wrap', exact: true }).isEnabled(), true);
+  await page.keyboard.press('Escape');
+  await waitForInk(1080, 375, false);
+  await draw('WRAP', 'X 100.00 · Y 0.00');
+  await draw('SETXY 210 0', 'X -190.00 · Y 0.00');
+  await draw('NOWRAP', 'Wrap off (NOWRAP)');
+  await page.locator('#prompt').fill('SETXY 210 0');
+  await page.locator('#prompt').press('Enter');
+  await page.waitForFunction(() => document.querySelector('#message').textContent.includes('movement exceeds the display boundary'));
+  await draw('DISPLAY :S WIPE :S PRINT "INERT', 'X -190.00 · Y 0.00');
+  await page.waitForFunction(() => document.querySelector('#output').textContent.includes('\nINERT\n'));
+
+  await menu.click();
+  await infinite.check();
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Edit program' }).click();
+  const sourceEditor = page.getByRole('textbox', { name: 'Full program' });
+  await sourceEditor.press('Home');
+  await sourceEditor.press('Shift+End');
+  assert.equal(await sourceEditor.evaluate(element => element.selectionEnd > element.selectionStart), true);
+  await page.getByRole('button', { name: 'Close program editor' }).click();
+  await canvas.press('ArrowLeft');
+  await menu.click();
+  await page.getByRole('button', { name: 'Reset session' }).click();
+  await page.waitForFunction(() => document.querySelector('#message').textContent === 'Session reset.');
+  await waitForInk(600, 368);
+  await menu.click();
+  assert.equal(await infinite.isChecked(), true);
+  await page.reload({ waitUntil: 'networkidle' });
+  await menu.click();
+  assert.equal(await infinite.isChecked(), false);
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['entry', 'assets', 'PRINT', 'fractional FORWARD and RIGHT', 'direct and computed fractional SETXY', 'prompt comments', 'quoted parentheses and numeric bounds', 'commented EDIT retains draft', 'canvas', 'import/export controls', 'subset label', 'reload', 'project and tab icon', 'header layout'], headerSizes }));
+  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['entry', 'assets', 'PRINT', 'fractional FORWARD and RIGHT', 'direct and computed fractional SETXY', 'prompt comments', 'quoted parentheses and numeric bounds', 'commented EDIT retains draft', 'canvas', 'import/export controls', 'subset label', 'reload', 'project and tab icon', 'header layout', 'finite and infinite canvas', 'mouse and touch pan', 'canvas selection suppression and editor selection', 'wheel, keyboard and menu zoom', 'resize and reset', 'canvas movement and snapshot modes'], headerSizes }));
 } finally {
   await browser?.close();
   if (server?.listening) await new Promise(accept => server.close(accept));

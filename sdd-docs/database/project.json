@@ -29403,6 +29403,422 @@
         "TUR-002",
         "TUR-003"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/logo.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-INFINITE-CANVAS-002.json": "2f840f356f744b3d51fbf9402c09cfd524d0bfae9b964a3f3408f3c98980d647",
+        "sdd-docs/requirements/logo.md": "cf41081881da35b64a46a3d8766beea4e57271f8ad2a5e6c011494bc464ae155"
+      },
+      "gaps": [],
+      "id": "LOGO-INFINITE-CANVAS-002-SPEC",
+      "inputs": [
+        "sdd-docs/database/requirement-gates/LOGO-INFINITE-CANVAS-002.json"
+      ],
+      "kind": "requirement",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-req",
+      "status": "complete",
+      "summary": "Record the optional canvas and the finite default.",
+      "suppliedRequirements": [
+        "ICV-001",
+        "ICV-002",
+        "ICV-003",
+        "ICV-004",
+        "ICV-005",
+        "ICV-006",
+        "ICV-007"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/infinite-canvas/consistency-optional.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INFINITE-CANVAS-002-SPEC": 1
+      },
+      "dependsOn": [
+        "LOGO-INFINITE-CANVAS-002-SPEC"
+      ],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-INFINITE-CANVAS-002.json": "2f840f356f744b3d51fbf9402c09cfd524d0bfae9b964a3f3408f3c98980d647",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/consistency-optional.json": "67783836b0f1043153cfb58b941217705b2a444e131e7249e3da882b3d1430e7",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/consistency-optional.md": "392aca913a3f0f71efe7c9801dad61f4164d5b09a4f9d14a42982ffd79c5af76",
+        "sdd-docs/requirements/logo.md": "cf41081881da35b64a46a3d8766beea4e57271f8ad2a5e6c011494bc464ae155"
+      },
+      "gaps": [],
+      "id": "LOGO-INFINITE-CANVAS-002-CONTRACT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/database/requirement-gates/LOGO-INFINITE-CANVAS-002.json",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/consistency-optional.json"
+      ],
+      "kind": "review",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Validate the revised canvas, movement, and snapshot rules.",
+      "suppliedRequirements": [
+        "ICV-001",
+        "ICV-002",
+        "ICV-003",
+        "ICV-004",
+        "ICV-005",
+        "ICV-006",
+        "ICV-007"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/infinite-canvas/design-optional.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INFINITE-CANVAS-002-CONTRACT": 1
+      },
+      "dependsOn": [
+        "LOGO-INFINITE-CANVAS-002-CONTRACT"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/catalog.md": "b99c61779469f61c5e7cb06aec375075885ef8b035507e85705b21fe5e532cb4",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/design-optional.md": "5b4ab782c74b0eb6e8862ac32e0fab244ff44f110728c550a4a00f3d2fc597d2",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/design.md": "05675e047be5c9023fbd934748fe75227a4dd11e4bc1f2ddc48788ee59bf06ca"
+      },
+      "gaps": [],
+      "id": "LOGO-INFINITE-CANVAS-002-DESIGN",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/design.md",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/catalog.md"
+      ],
+      "kind": "architecture",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Design the canvas projection and mode transitions.",
+      "suppliedRequirements": [
+        "ICV-001",
+        "ICV-002",
+        "ICV-003",
+        "ICV-004",
+        "ICV-005",
+        "ICV-006",
+        "ICV-007"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/infinite-canvas.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INFINITE-CANVAS-002-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-INFINITE-CANVAS-002-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/infinite-canvas.md": "0e18120394689179e1d4f6f84cd445daf02121b3247e434faaf805da93965f44"
+      },
+      "gaps": [],
+      "id": "LOGO-INFINITE-CANVAS-002-PLAN",
+      "inputs": [],
+      "kind": "plan",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Plan implementation and platform checks.",
+      "suppliedRequirements": [
+        "ICV-001",
+        "ICV-002",
+        "ICV-003",
+        "ICV-004",
+        "ICV-005",
+        "ICV-006",
+        "ICV-007"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/infinite-canvas/inputs.sha256",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INFINITE-CANVAS-002-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-INFINITE-CANVAS-002-PLAN"
+      ],
+      "fingerprints": {
+        "dist/index.html": "187a14b65dae65677bdfe9300656ca09da980d42b5964e9a0159bcd0a3235381",
+        "dist/src/app.js": "83845a9e733644fc8c4d270412e104508d5b7eb062b0095f150b6a367454da75",
+        "dist/src/logo.js": "463d34047a4183982446917c9e46b41e378e4470984c76b5c09298d5e202c5bc",
+        "dist/style.css": "f00cfc4944baec38470b9b12d5614220fa70d616879a7ca6f17f9e44ce7bd6d1",
+        "index.html": "187a14b65dae65677bdfe9300656ca09da980d42b5964e9a0159bcd0a3235381",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/inputs.sha256": "2e10931909904fc52b2e1e959bcc10b1798d841a28d227509ad5c9129fdd6422",
+        "src/app.js": "83845a9e733644fc8c4d270412e104508d5b7eb062b0095f150b6a367454da75",
+        "src/logo.js": "463d34047a4183982446917c9e46b41e378e4470984c76b5c09298d5e202c5bc",
+        "style.css": "f00cfc4944baec38470b9b12d5614220fa70d616879a7ca6f17f9e44ce7bd6d1"
+      },
+      "gaps": [],
+      "id": "LOGO-INFINITE-CANVAS-002-IMPLEMENT",
+      "inputs": [
+        "src/app.js",
+        "src/logo.js",
+        "index.html",
+        "style.css",
+        "dist/src/app.js",
+        "dist/src/logo.js",
+        "dist/index.html",
+        "dist/style.css"
+      ],
+      "kind": "implementation",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Implement the optional canvas, view controls, and interpreter rules.",
+      "suppliedRequirements": [
+        "ICV-001",
+        "ICV-002",
+        "ICV-003",
+        "ICV-004",
+        "ICV-005",
+        "ICV-006",
+        "ICV-007"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/infinite-canvas/ledger.json",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INFINITE-CANVAS-002-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-INFINITE-CANVAS-002-IMPLEMENT"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/1c864183f475154cddd308f2888fdde734a90b2c0bd36b5f4989119b52f15331.json": "c56084a0d472e1c734760d9f61f2e4075563b4896f696c1e4cea2176a6a429e7",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/3aee064fa23fcd1da09ac155e88872de9e7555c39678b51d6c38243c961d37ee.json": "02d8343bf118023cebcebc21679b337a7a6bd0fdb9ef19ab382523e36a8319dc",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/5b00282f40a708edea438136d6969148331111d2a06d5a458f2baace878bbae5.json": "be3c1230621cace2e454327ddc7fdbf2073a721177fa5e43c0db8c1650c2dd5c",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/5fe7ee21f831c01dbfaa1c31bf81266d44dff32fbabd5c8e1abff8f7d23fa2f7.json": "eab955a9b6c27dc2ad21a9612eb677eb7d9fe098fc42f4cc03620e25268bce3d",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/attempts.jsonl": "bef6a73f2290461282887239feea5731de2b65eb4587faeebd27906aac454dec",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/events.jsonl": "0374fae66ae9e7713b65787fbd5ef6ad2f904b5f1b1ef4fe5b24a5430ac1477e",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/receipts/02d8343bf118023cebcebc21679b337a7a6bd0fdb9ef19ab382523e36a8319dc.json": "02d8343bf118023cebcebc21679b337a7a6bd0fdb9ef19ab382523e36a8319dc",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/receipts/9da84fdb928905a57957be3b1c14a35c435276de3f6dfb7d6ef6498b21525970.json": "9da84fdb928905a57957be3b1c14a35c435276de3f6dfb7d6ef6498b21525970",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/receipts/be3c1230621cace2e454327ddc7fdbf2073a721177fa5e43c0db8c1650c2dd5c.json": "be3c1230621cace2e454327ddc7fdbf2073a721177fa5e43c0db8c1650c2dd5c",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/receipts/c56084a0d472e1c734760d9f61f2e4075563b4896f696c1e4cea2176a6a429e7.json": "c56084a0d472e1c734760d9f61f2e4075563b4896f696c1e4cea2176a6a429e7",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/receipts/eab955a9b6c27dc2ad21a9612eb677eb7d9fe098fc42f4cc03620e25268bce3d.json": "eab955a9b6c27dc2ad21a9612eb677eb7d9fe098fc42f4cc03620e25268bce3d",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/work.jsonl": "424cf87d2ac37b1a1b2f1956b5a01ae1c461f87049e0a7d4ffba27fa9477db82",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/check.sh": "39a13c5b3610f64b37002bc6c137e15330b11cb547cdf469988ff2c10d0efdb0",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/ledger.json": "f40c7dbbd4e3b6c5fdac2d4ef3354a89c37d6466ced6645a95bb5a9fea1dc16a",
+        "tests/logo.test.js": "67a03265f2764b90c4c53c8e94a5266278014c6d98b22f87091321e94ccd8fa4",
+        "tests/pages-smoke.mjs": "f3cef33b91279887661884e8cd5696e3c4c51ffc6cc355b10ee4d0e318f32041"
+      },
+      "gaps": [],
+      "id": "LOGO-INFINITE-CANVAS-002-LINUX",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/check.sh",
+        "tests/logo.test.js",
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/1c864183f475154cddd308f2888fdde734a90b2c0bd36b5f4989119b52f15331.json",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/3aee064fa23fcd1da09ac155e88872de9e7555c39678b51d6c38243c961d37ee.json",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/5b00282f40a708edea438136d6969148331111d2a06d5a458f2baace878bbae5.json",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/5fe7ee21f831c01dbfaa1c31bf81266d44dff32fbabd5c8e1abff8f7d23fa2f7.json",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/attempts.jsonl",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/events.jsonl",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/receipts/02d8343bf118023cebcebc21679b337a7a6bd0fdb9ef19ab382523e36a8319dc.json",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/receipts/9da84fdb928905a57957be3b1c14a35c435276de3f6dfb7d6ef6498b21525970.json",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/receipts/be3c1230621cace2e454327ddc7fdbf2073a721177fa5e43c0db8c1650c2dd5c.json",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/receipts/c56084a0d472e1c734760d9f61f2e4075563b4896f696c1e4cea2176a6a429e7.json",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/receipts/eab955a9b6c27dc2ad21a9612eb677eb7d9fe098fc42f4cc03620e25268bce3d.json",
+        "sdd-docs/formal-reasoning/logo/infinite-canvas/.assurance/observability/work.jsonl"
+      ],
+      "kind": "test",
+      "next": "See the next stage record.",
+      "revision": 1,
+      "stage": "sdd-verify",
+      "status": "complete",
+      "summary": "Pass the contract gate, test suite, build, and Chrome browser check on Linux.",
+      "suppliedRequirements": [
+        "ICV-001",
+        "ICV-002",
+        "ICV-003",
+        "ICV-004",
+        "ICV-005",
+        "ICV-006",
+        "ICV-007"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/infinite-canvas.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INFINITE-CANVAS-002-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-INFINITE-CANVAS-002-IMPLEMENT"
+      ],
+      "fingerprints": {
+        "sdd-docs/plans/infinite-canvas.md": "0e18120394689179e1d4f6f84cd445daf02121b3247e434faaf805da93965f44",
+        "tests/pages-smoke.mjs": "f3cef33b91279887661884e8cd5696e3c4c51ffc6cc355b10ee4d0e318f32041"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-INFINITE-CANVAS-002-WINDOWS",
+      "inputs": [
+        "tests/pages-smoke.mjs"
+      ],
+      "kind": "gap",
+      "next": "Check Windows acceptance.",
+      "revision": 1,
+      "stage": "sdd-verify",
+      "status": "blocked",
+      "summary": "Record the pending Windows acceptance check.",
+      "suppliedRequirements": [
+        "ICV-001",
+        "ICV-002",
+        "ICV-003",
+        "ICV-004",
+        "ICV-005",
+        "ICV-006",
+        "ICV-007"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/infinite-canvas.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INFINITE-CANVAS-002-LINUX": 1,
+        "LOGO-INFINITE-CANVAS-002-WINDOWS": 1
+      },
+      "dependsOn": [
+        "LOGO-INFINITE-CANVAS-002-LINUX",
+        "LOGO-INFINITE-CANVAS-002-WINDOWS"
+      ],
+      "fingerprints": {
+        "sdd-docs/infinite-canvas-navigation.html": "5196fec91ea7814311c216890ef0c14ea99fe0499b93281d8691b35324e4a933",
+        "sdd-docs/reviews/infinite-canvas.md": "3f72f72b53b4ee41d307e74a6c48dd44f0a361f44ce693cefffd81b2e0a62872"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-INFINITE-CANVAS-002-REVIEW",
+      "inputs": [
+        "sdd-docs/infinite-canvas-navigation.html"
+      ],
+      "kind": "review",
+      "next": "Check Windows acceptance.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review the optional canvas and record platform coverage.",
+      "suppliedRequirements": [
+        "ICV-001",
+        "ICV-002",
+        "ICV-003",
+        "ICV-004",
+        "ICV-005",
+        "ICV-006",
+        "ICV-007"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/README.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-INFINITE-CANVAS-002-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-INFINITE-CANVAS-002-REVIEW"
+      ],
+      "fingerprints": {
+        "README.md": "d2bedbaf18c818f19b8955c30bf382bcf63b42de631df85d368dd199f97db939",
+        "docs/architecture.md": "2d624e49626dc1e32b5cbf5ff1840562e82b16394aac2e8270f8fc1f505bb1cc",
+        "docs/spec.md": "0ad9cd87986a3013a1063b8b95b1edee563c3da16697f95ce45fc0cbe677a703",
+        "sdd-docs/README.md": "1b1db588df653ea400813d2c42b1ca8262740247d21fd0e84ea7ed4147b2b28b",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "99e5d0e1b2d603a7992d2f39a349ef8fc6f1ea32ad98223244b7b69fd05d78f3",
+        "sdd-docs/infinite-canvas-navigation.html": "5196fec91ea7814311c216890ef0c14ea99fe0499b93281d8691b35324e4a933"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-INFINITE-CANVAS-002-CHANGE",
+      "inputs": [
+        "README.md",
+        "docs/spec.md",
+        "docs/architecture.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/infinite-canvas-navigation.html"
+      ],
+      "kind": "change",
+      "next": "Check Windows acceptance.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Publish the local documentation index and link the stage evidence.",
+      "suppliedRequirements": [
+        "ICV-001",
+        "ICV-002",
+        "ICV-003",
+        "ICV-004",
+        "ICV-005",
+        "ICV-006",
+        "ICV-007"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/canvas-selection.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "dist/src/app.js": "3af36b37680fb5888e21d23276de76717400311a27d9a5c6cf545efdfad1d9da",
+        "sdd-docs/database/requirement-gates/LOGO-INFINITE-CANVAS-002.json": "2f840f356f744b3d51fbf9402c09cfd524d0bfae9b964a3f3408f3c98980d647",
+        "sdd-docs/formal-reasoning/logo/canvas-selection/browser-after.log": "66868e3f20bbda011eacbd462b1a4b01a2bde06d6b2e5fcfd550509fe8317164",
+        "sdd-docs/formal-reasoning/logo/canvas-selection/browser-before.log": "c4d54a008f614417149053f000db692bb889f8edaec43b94391d0a331a5a9e58",
+        "sdd-docs/formal-reasoning/logo/canvas-selection/inputs.sha256": "359c1d129d9962e24603ea6308595ca902e38407cc62c48c8e1080cfc343ade6",
+        "sdd-docs/implementation/canvas-selection.md": "d7559c084a4bf952196c39a44bb559b215cfc0cf30464deb56ef00810b8ac222",
+        "sdd-docs/requirements/logo.md": "cf41081881da35b64a46a3d8766beea4e57271f8ad2a5e6c011494bc464ae155",
+        "src/app.js": "3af36b37680fb5888e21d23276de76717400311a27d9a5c6cf545efdfad1d9da",
+        "tests/pages-smoke.mjs": "fa2a116cd5a1300fb67811193fb12c8519f430aaf9ddd82e553bc81af8c450c8"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-CANVAS-SELECTION-001",
+      "inputs": [
+        "src/app.js",
+        "dist/src/app.js",
+        "tests/pages-smoke.mjs",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/database/requirement-gates/LOGO-INFINITE-CANVAS-002.json",
+        "sdd-docs/formal-reasoning/logo/canvas-selection/browser-after.log",
+        "sdd-docs/formal-reasoning/logo/canvas-selection/browser-before.log",
+        "sdd-docs/formal-reasoning/logo/canvas-selection/inputs.sha256"
+      ],
+      "kind": "implementation",
+      "next": "Check Windows acceptance.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Cancel the browser pointer default during an infinite canvas pan and check that editor text selection works.",
+      "suppliedRequirements": [
+        "ICV-002",
+        "ICV-004",
+        "ICV-007"
+      ]
     }
   ],
   "schemaVersion": 1

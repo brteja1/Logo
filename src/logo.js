@@ -56,11 +56,12 @@ const numericSpelling = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[EN]\d+)?$/i;
 const numericMotionCommands = new Set(['FORWARD', 'BACK', 'RIGHT', 'LEFT', 'SETXY']);
 const integerCommands = new Set(['SETX', 'SETY', 'SETHEADING', 'REPEAT']);
 class Snapshot {
-  constructor(marks, picture, displacement) {
+  constructor(marks, picture, displacement, inert = false) {
     this.id = Symbol('snapshot');
     this.marks = marks;
     this.picture = picture;
     this.displacement = displacement;
+    this.inert = inert;
   }
 }
 const viewport = [-200, -200, 200, 200];
@@ -733,13 +734,14 @@ function clipSegment({ from, to }) {
 }
 const wrappedCoordinate = value => ((value + 200) % 400 + 400) % 400 - 200;
 function normalizeMotionStart(state) {
-  if (!state.wrap) return;
+  if (state.infiniteCanvas || !state.wrap) return;
   if (Math.abs(state.x) > 200) state.x = wrappedCoordinate(state.x);
   if (Math.abs(state.y) > 200) state.y = wrappedCoordinate(state.y);
 }
 const errorContexts = new WeakMap();
-export function createState() { return { x: 0, y: 0, heading: 0, penDown: true, visible: true, wrap: false, bounded: false, debug: false }; }
+export function createState() { return { x: 0, y: 0, heading: 0, penDown: true, visible: true, wrap: false, bounded: false, infiniteCanvas: false, debug: false }; }
 export function setWrap(state, enabled) {
+  if (state.infiniteCanvas) return;
   const wasWrapped = state.wrap;
   state.wrap = enabled;
   state.bounded = false;
@@ -749,7 +751,7 @@ export function setWrap(state, enabled) {
   }
 }
 function moveTo(state, x, y, emit, sourceLine) {
-  if (state.bounded) {
+  if (!state.infiniteCanvas && state.bounded) {
     const tolerance = 1e-9;
     if (Math.abs(x) > 200 + tolerance || Math.abs(y) > 200 + tolerance) {
       fail('NOWRAP: movement exceeds the display boundary.', sourceLine);
@@ -759,7 +761,7 @@ function moveTo(state, x, y, emit, sourceLine) {
   }
   let dx = x - state.x, dy = y - state.y;
   const line = (a, b) => { if (state.penDown) emit({ type: 'line', from: a, to: b }); };
-  if (!state.wrap) {
+  if (state.infiniteCanvas || !state.wrap) {
     line([state.x, state.y], [x, y]); Object.assign(state, { x, y }); return;
   }
   for (;;) {
@@ -786,6 +788,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
     emit(event);
   };
   const capture = () => {
+    if (state.infiniteCanvas) return new Snapshot(new Set(), [], [0, 0], true);
     const marks = new Set(), picture = [];
     const [x, y] = drawing.origin;
     for (const mark of drawing.pending) {
@@ -1321,33 +1324,39 @@ export function* execute(program, state = createState(), emit = () => {}) {
         if (!height || height.isFloat || height.value <= 0) fail('SETLABELHEIGHT needs a positive integer.', line);
         drawing.labelHeight = height.value;
       } else if (name === 'NEWSNAP') {
-        drawing.origin = [state.x, state.y];
-        drawing.pending.clear();
+        if (!state.infiniteCanvas) {
+          drawing.origin = [state.x, state.y];
+          drawing.pending.clear();
+        }
       } else if (name === 'DISPLAY' || name === 'WIPE') {
         const snapshot = args[0];
         if (!(snapshot instanceof Snapshot)) fail(`${name} needs a snapshot.`, line);
-        if (name === 'DISPLAY') {
-          const translate = ([x, y]) => [state.x + x, state.y + y];
-          for (const mark of snapshot.picture) {
-            if (mark.type === 'label') draw(translateLabel(mark, state.x, state.y, mark.clip), snapshot.id);
-            else draw({ type: 'line', from: translate(mark.from), to: translate(mark.to) }, snapshot.id);
+        if (!state.infiniteCanvas && !snapshot.inert) {
+          if (name === 'DISPLAY') {
+            const translate = ([x, y]) => [state.x + x, state.y + y];
+            for (const mark of snapshot.picture) {
+              if (mark.type === 'label') draw(translateLabel(mark, state.x, state.y, mark.clip), snapshot.id);
+              else draw({ type: 'line', from: translate(mark.from), to: translate(mark.to) }, snapshot.id);
+            }
+            [state.x, state.y] = translate(snapshot.displacement);
+          } else {
+            const removed = [];
+            for (const [mark, source] of drawing.marks) {
+              if (source !== snapshot.id && !snapshot.marks.has(mark)) continue;
+              drawing.marks.delete(mark);
+              drawing.pending.delete(mark);
+              removed.push(mark);
+            }
+            if (removed.some(mark => mark.type === 'label')) emit({ type: 'remove-marks', marks: removed });
+            else if (removed.length) emit({ type: 'remove-lines', lines: removed });
           }
-          [state.x, state.y] = translate(snapshot.displacement);
-        } else {
-          const removed = [];
-          for (const [mark, source] of drawing.marks) {
-            if (source !== snapshot.id && !snapshot.marks.has(mark)) continue;
-            drawing.marks.delete(mark);
-            drawing.pending.delete(mark);
-            removed.push(mark);
-          }
-          if (removed.some(mark => mark.type === 'label')) emit({ type: 'remove-marks', marks: removed });
-          else if (removed.length) emit({ type: 'remove-lines', lines: removed });
         }
       } else if (name === 'WRAP') setWrap(state, true);
       else if (name === 'NOWRAP') {
-        setWrap(state, false);
-        state.bounded = true;
+        if (!state.infiniteCanvas) {
+          setWrap(state, false);
+          state.bounded = true;
+        }
       } else if (name === 'SETTURTLE') {
         const pose = args[0];
         if (!Array.isArray(pose) || pose.length !== 3) fail('SETTURTLE needs a list of three numbers.', line);
