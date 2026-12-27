@@ -13,6 +13,8 @@ and [remaining command plan](sdd-docs/plans/all-commands.md).
 Read the [AIM-313 manual at MIT](https://dspace.mit.edu/entities/publication/b3a67090-ad15-42da-98f4-df0a568c559b).
 The PDF is not included in this repository.
 
+Use `!` at the start of a line or after a space to start a comment. A second `!` resumes the instruction. A line break also ends the comment.
+
 ## Run in your browser
 
 You need Node.js 22 or later and Python 3 (for a local static server). No external package installation is needed.
@@ -140,7 +142,7 @@ Commands and procedure names are case-insensitive.
 
 - **Canvas coordinates**: the drawing area is 400 by 400 units (`-200` to `200` on X and Y). The center is `(0, 0)`, and heading `0` points up.
 - **Wrap**: open Session controls to change the Wrap checkbox. Off is the default: movement continues beyond the viewport. On crosses each edge to the opposite edge of the 400-unit square. The setting stays selected during Reset. Use `NOWRAP` in a program to reject motion past an edge. Use `WRAP` to cross to the opposite edge.
-- **Numeric inputs**: movement and individual setter commands accept integers from `-32768` through `32767`. `SETTURTLE` accepts three numbers in that range, including fractions. `REPEAT` counts must be nonnegative safe integers.
+- **Numeric inputs**: `FORWARD`, `BACK`, `RIGHT`, and `LEFT` accept integers and fractions from `-32768` through `32767`. `SETTURTLE` accepts three numbers in that range. The individual setter commands require integers. `REPEAT` counts must be nonnegative safe integers.
 - **Limits**: instruction-list nesting is limited to 128, execution frames to 256, and output to the latest 100000 characters.
 - **Browser extensions**: `REPEAT`, bracketed `IF`, `BACKWARD`, unnumbered procedure lines, and `EDIT` / `ED` modal editing are browser extensions beyond the December 1974 AIM-313 manual. Physical devices and PDP-11 file operations are outside scope.
 

@@ -4,6 +4,8 @@ Status: current project summary. Full AIM-313 compatibility is incomplete.
 
 This document brings the approved requirements into one project view. The [detailed requirements](../sdd-docs/requirements/logo.md) retain the requirement IDs, historical revisions, source clauses and change decisions. This summary does not add requirements or change their precedence. Later approved scope clauses replace conflicting earlier clauses. Read the [source register](../sdd-docs/requirements/sources.md) when a historical rule is uncertain.
 
+Source comments follow the supported token boundaries in [COM-001–003](../sdd-docs/requirements/comments.md).
+
 ## Purpose and baseline
 
 Build an interactive Logo programming environment for learning and drawing. Use the December 1974 MIT LOGO Manual, AIM-313, as the historical baseline. Read the [manual at MIT](https://dspace.mit.edu/entities/publication/b3a67090-ad15-42da-98f4-df0a568c559b). The PDF is not included in this repository.
@@ -56,7 +58,7 @@ The [command inventory](../sdd-docs/requirements/manual-command-inventory.md) re
 | Debugging and recovery | TRACE, STEP, PAUSE, CONTINUE/CO, DEBUG, ERSET, ERCLR, ERLIN, ERPRO, ERRET |
 | Procedure generation and editing | Numbered TO and END rows, EDIT/ED, ERASE LINE/ERL, PRINTOUT LINE/POL, PRINTOUT TITLE/POT |
 
-Commands and names are case-insensitive in this profile. Inputs can be integer literals, quoted words, nested list literals, colon-prefixed name references, reporter expressions, or calls that return a value. Arithmetic expressions and numeric comparisons are supported. Movement and individual setter commands retain their integer checks. SETTURTLE accepts fractions. Procedure names and input names must match the supported name syntax. Duplicate procedure names, duplicate inputs and reserved command names are rejected.
+Commands and names are case-insensitive in this profile. Inputs can be integer literals, quoted words, nested list literals, colon-prefixed name references, reporter expressions, or calls that return a value. Arithmetic expressions and numeric comparisons are supported. FORWARD, BACK, RIGHT, LEFT and SETTURTLE accept fractions. Individual setters require integers. Procedure names and input names must match the supported name syntax. Duplicate procedure names, duplicate inputs and reserved command names are rejected.
 
 Procedure definitions occupy source lines. Optional procedure line numbers must increase. The whole source is compiled before execution. A syntax error therefore leaves the drawing unchanged. Runtime errors retain effects from commands that already finished. Diagnostics identify the source line.
 

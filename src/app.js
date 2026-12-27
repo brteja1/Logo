@@ -1,5 +1,5 @@
 import { installPane } from './pane.js';
-import { createState, execute, setWrap } from './logo.js';
+import { createState, execute, maskComments, setWrap } from './logo.js';
 import { Session } from './session.js';
 import { highlight } from './highlight.js';
 import { installAssistance } from './assist.js';
@@ -269,9 +269,10 @@ async function submit() {
   }
   if (runner || busy || !prompt.value.trim()) return;
   const source = prompt.value;
+  const instruction = maskComments(source);
   session.remember(source); historyIndex = session.history.length; historyDraft = '';
   transcript(`? ${source}\n`);
-  const edit = /^\s*(?:EDIT|ED)(?:\s+([A-Za-z][A-Za-z0-9_]*))?\s*$/i.exec(source);
+  const edit = /^\s*(?:EDIT|ED)(?:\s+([A-Za-z][A-Za-z0-9_]*))?\s*$/i.exec(instruction);
   if (edit) {
     try {
       const selection = edit[1] ? session.editSelection(edit[1].toUpperCase()) : undefined;
@@ -281,7 +282,7 @@ async function submit() {
     } catch (error) { failure(error); }
     return;
   }
-  if (/^\s*TO(?:\s|$)/i.test(source)) {
+  if (/^\s*TO(?:\s|$)/i.test(instruction)) {
     let accepted = false;
     await transaction(async () => {
       if (!await protect()) return;

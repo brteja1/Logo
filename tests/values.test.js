@@ -24,7 +24,7 @@ test('reporters compose with dynamic input, movement and repeat',()=>{
  const result=run('TO WALK :DATA\nFD COUNT :DATA\nPRINT FIRST :DATA\nEND\nWALK [A B C]\nREPEAT COUNT [X Y] [RT 90]');
  assert.equal(result.state.y,3);assert.equal(result.state.heading,180);assert.equal(result.text,'A\n');
  assert.equal(run('FD FIRST [25 30]').state.y,25);
- assert.throws(()=>run('TO WALK :N\nFD :N\nEND\nWALK "APPLE'),/integer/);
+ assert.throws(()=>run('TO WALK :N\nFD :N\nEND\nWALK "APPLE'),/numeric input/);
 });
 test('printing adds only specified separators and never changes drawing state',()=>{
  const r=run('(TYPE "A "B ) TYPE "C (PRINT [D E] "F ) FPRINT []');

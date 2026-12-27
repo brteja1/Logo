@@ -27,6 +27,8 @@ function checkArrayArity(name, count, line) {
 }
 const UNASSIGNED = Symbol('unassigned local');
 const MAX_INT = 2147483647;
+const relativeMotion = new Set(['FORWARD', 'BACK', 'RIGHT', 'LEFT']);
+const integerCommands = new Set(['SETX', 'SETY', 'SETXY', 'SETHEADING', 'REPEAT']);
 class Snapshot {
   constructor(marks, segments, displacement) {
     this.id = Symbol('snapshot');
@@ -166,6 +168,14 @@ export class LogoError extends Error {
 }
 const fail = (message, line) => { throw new LogoError(message, line); };
 
+// Keep source offsets and line endings for title selection and diagnostics.
+export function maskComments(source) {
+  return source.replace(
+    /(?<!\S)![^!\r\n]*!?/g,
+    comment => comment.replace(/\S/g, ' ')
+  );
+}
+
 function isDefinitionRow(source) {
   return /^(?:TO(?:\s|$)|END$|\d+(?:\s|$))/i.test(source);
 }
@@ -181,7 +191,7 @@ export function compile(source, active = new Map(), runMode) {
   const main = [];
   let current = null;
   let brackets = 0;
-  const lines = source.replace(/\r\n?/g, '\n').split('\n');
+  const lines = maskComments(source).replace(/\r\n?/g, '\n').split('\n');
   for (let index = 0; !runMode && index < lines.length; index++) {
     let text = lines[index].trim().toUpperCase();
     const line = index + 1;
@@ -396,7 +406,10 @@ export function compile(source, active = new Map(), runMode) {
             args.push(expression());
           }
         } else for (let n = 0; n < count; n++) args.push(expression());
-        if ((name === 'REPEAT' || ['FORWARD','BACK','RIGHT','LEFT','SETX','SETY','SETXY','SETHEADING'].includes(name)) && args.some(a => 'literal' in a && (Array.isArray(a.literal) || !/^[+-]?\d+$/.test(a.literal) || !Number.isSafeInteger(Number(a.literal))))) fail('Numeric commands require integer inputs.', line);
+        if (relativeMotion.has(name) && args.some(a => 'literal' in a && !parseLogoNumber(a.literal))) {
+          fail(`${name} needs a numeric input.`, line);
+        }
+        if (integerCommands.has(name) && args.some(a => 'literal' in a && (Array.isArray(a.literal) || !/^[+-]?\d+$/.test(a.literal) || !Number.isSafeInteger(Number(a.literal))))) fail('Numeric commands require integer inputs.', line);
         const command = { name, args, line };
         if (name === 'IF') {
           if (tokens[cursor]?.text === 'THEN') cursor++;
@@ -444,7 +457,7 @@ export function compile(source, active = new Map(), runMode) {
     return body();
   }
 
-  if (runMode) return commands([{ text: source.toUpperCase(), line: 1 }]);
+  if (runMode) return commands(lines.map((text, index) => ({ text: text.toUpperCase(), line: index + 1 })));
   for (const procedure of procedures.values()) {
     if (active.has(procedure.name)) continue;
     procedure.body = commands(procedure.rows);
@@ -885,7 +898,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
     const base = frames.length;
     for (;;) {
       const source = yield { input: 'PAUSE' };
-      if (/^\s*(?:CONTINUE|CO)\s*$/i.test(source ?? '')) return;
+      if (/^\s*(?:CONTINUE|CO)\s*$/i.test(maskComments(source ?? ''))) return;
       if (!source?.trim()) continue;
       try {
         if (base >= 256) fail('Host execution depth limit reached (256).', line);
@@ -970,7 +983,7 @@ export function* execute(program, state = createState(), emit = () => {}) {
       if (name === 'OUTPUT' && (base === 0 || frames[base].kind !== 'call')) fail('OUTPUT needs a procedure call.', line);
       if (name === 'TOPLEVEL') throw exit;
       let args = yield* inputsOf(command.args, line);
-      if (['FORWARD','BACK','RIGHT','LEFT','SETX','SETY','SETXY','SETHEADING','REPEAT'].includes(name)) {
+      if (integerCommands.has(name)) {
         args = args.map(value => {
           if (Array.isArray(value) || !/^[+-]?\d+$/.test(String(value)) || !Number.isSafeInteger(Number(value))) fail('Numeric commands require integer inputs.', line);
           return Number(value);
@@ -985,7 +998,8 @@ export function* execute(program, state = createState(), emit = () => {}) {
       } else if (name === 'RUN') {
         if (frames.length + runValueDepth >= 256) fail('Host execution depth limit reached (256).', line);
         const source = runSource(args[0], line).trim();
-        if (isDefinitionRow(source)) defineRow(source, line);
+        const instruction = maskComments(source).trim();
+        if (isDefinitionRow(instruction)) defineRow(instruction, line);
         else {
           const body = compile(source, procedures, 'command');
           frames.push({ body, pc: 0, inputs: new Map(), kind: 'run' });
@@ -1168,10 +1182,15 @@ export function* execute(program, state = createState(), emit = () => {}) {
         drawing.pending.clear();
         emit({ type: 'clear' });
       } else {
-        const amount = args[0];
+        const input = parseLogoNumber(args[0]);
+        if (!input) fail(`${name} needs a numeric input.`, line);
+        const amount = input.value;
         if (amount < -32768 || amount > 32767) fail(`${name} input must be between -32768 and 32767.`, line);
-        if (name === 'RIGHT' || name === 'LEFT') state.heading = ((state.heading + (name === 'RIGHT' ? amount : -amount)) % 360 + 360) % 360;
-        else {
+        if (name === 'RIGHT' || name === 'LEFT') {
+          const turn = name === 'RIGHT' ? amount : -amount;
+          const heading = (state.heading + turn) % 360;
+          state.heading = heading < 0 ? (heading + 360) % 360 : heading + 0;
+        } else {
           normalizeMotionStart(state);
           const distance = name === 'BACK' ? -amount : amount;
           const angle = state.heading * Math.PI / 180;

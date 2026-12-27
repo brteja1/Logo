@@ -1,0 +1,13 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318"
+  },
+  "method": "Source and requirement review with concrete parser and state examples",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/comments/consistency.md",
+    "sdd-docs/formal-reasoning/logo/comments/source-page.sha256"
+  ],
+  "blockingGaps": []
+}

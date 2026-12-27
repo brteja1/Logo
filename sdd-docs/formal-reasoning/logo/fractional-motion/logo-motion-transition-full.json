@@ -1,0 +1,61 @@
+{
+  "id": "urn:csabs:concept/TransitionSystem",
+  "type": "Concept",
+  "shortForm": "TransitionSystem",
+  "fullName": "Transition System",
+  "category": [
+    "urn:csabs:category/programming-semantics",
+    "urn:csabs:category/behavior"
+  ],
+  "kind": "urn:csabs:kind/semantic-model",
+  "definition": "States, initial states, and a transition relation describe allowed executions.",
+  "notation": "T=(S,I,→); I⊆S; →⊆S×S",
+  "hasOperation": [
+    "urn:csabs:operation/TransitionSystem-post",
+    "urn:csabs:operation/TransitionSystem-enabled",
+    "urn:csabs:operation/TransitionSystem-terminal",
+    "urn:csabs:operation/TransitionSystem-goal",
+    "urn:csabs:operation/TransitionSystem-deadlock",
+    "urn:csabs:operation/TransitionSystem-finite-trace-precedence"
+  ],
+  "hasAxiom": [
+    "urn:csabs:axiom/TransitionSystem-state-model",
+    "urn:csabs:axiom/TransitionSystem-reachability",
+    "urn:csabs:axiom/TransitionSystem-utility-profile"
+  ],
+  "hasLaw": [
+    "urn:csabs:law/TransitionSystem-core"
+  ],
+  "hasTheorem": [
+    "urn:csabs:theorem/TransitionSystem-reachability-induction",
+    "urn:csabs:theorem/TransitionSystem-terminal-enabled-equivalence",
+    "urn:csabs:theorem/TransitionSystem-strict-precedence-initial"
+  ],
+  "requiresConcept": [
+    "urn:csabs:concept/Relation"
+  ],
+  "coverageStatus": "basis-reviewed",
+  "verificationObligation": [
+    "Instantiate carrier, equality, and stated semantic conventions before using this entry.",
+    "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+  ],
+  "axiomBasis": "Selected presentation: States, initial states, and a transition relation describe allowed executions. Governing rules: A transition system has initial states and an arbitrary next-state relation; determinism and totality are additional properties. Reachable states are the least set containing the initial states and closed under Next. Utility definitions are recorded separately; optional bottom, subtype and goal-relative conventions are conditional and do not strengthen the base carrier.",
+  "basisKind": "defined-structure",
+  "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
+  "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
+  "provenanceStatus": "legacy-source-missing",
+  "relatedConcept": [
+    "urn:csabs:concept/LabelledTransitionSystem",
+    "urn:csabs:concept/KripkeStructure"
+  ],
+  "leanFormulation": "structure TransitionSystem (S : Type u) where\n  initial : _root_.Set S\n  next : S → S → Prop",
+  "formulationSource": "urn:csabs:source/local-lean-Graphs",
+  "formulationLocator": "Catalog.TransitionSystem",
+  "formulationScope": "model",
+  "leanModelMapping": "Initial-state set and arbitrary binary next relation; reachable via ReflTransGen from an initial state.",
+  "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+  "mathematicalFormulation": "A transition system is (S,I,→) with I⊆S and →⊆S×S. reachable(s) ⇔ ∃i∈I,i→*s, where →* is reflexive-transitive closure. Initial states and transition successors may be absent. Utility profile: enabled(s) iff ∃t,next(s,t); counts stuttering self-loops as transitions.; terminal(s) iff ¬enabled(s), without adding implicit stuttering.; goal(G,s) iff s∈G, an external designated predicate independent of enabledness.; deadlock(G,s) iff terminal(s) and s∉G; this chosen goal-relative convention distinguishes successful termination.; ∀i<|xs|,Q(xs[i])⇒∃j<i,P(xs[j]); strict earlier occurrence; Q at index zero violates precedence. Empty and Q-free traces satisfy it vacuously. Apply to valid finite state paths separately; no fairness or infinite-time claim.",
+  "synonyms": [
+    "State-transition system"
+  ]
+}

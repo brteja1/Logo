@@ -175,6 +175,22 @@
         "PLAN.md": "2548a374720c057bdc9ddcf43f068a2c98f3f9342705ac474dc6a4220f5ae3fe",
         "README.md": "53f600a18ebcf1d38548c3049da3f635cdc5a3b6ff36dd95628ed3c20ece3b21"
       }
+    },
+    {
+      "change": "LOGO-FRACTIONAL-MOTION-001",
+      "files": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "cd7b6f040afa875fa927e3ecafce55d3e873ca3fa93de512627b303e2dd109fb",
+        "README.md": "d9dcd849667caac6e562015defd21a068ce87a27ca7b80e57fd12dff7f0ae232"
+      }
+    },
+    {
+      "change": "LOGO-COMMENTS-001",
+      "files": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "0fde0c0ff67374ac5b88574d1988a5d2076d0157a6111e4848bec3894e787fc3",
+        "README.md": "3e15d47cd3dfffe3be1a2ae686f03e2b529d466ee6bc4ee32908ac38dff01f1b"
+      }
     }
   ],
   "includes": [
@@ -195,6 +211,13 @@
     "LOGO-APPLY-REVIEW",
     "LOGO-APPLY-TEST",
     "LOGO-APPLY-VALIDATION",
+    "LOGO-ARRAYS-STAGE-001",
+    "LOGO-ARRAYS-STAGE-002",
+    "LOGO-ARRAYS-STAGE-003",
+    "LOGO-ARRAYS-STAGE-004",
+    "LOGO-ARRAYS-STAGE-005",
+    "LOGO-ARRAYS-STAGE-006",
+    "LOGO-ARRAYS-STAGE-007",
     "LOGO-BIF-CHANGE",
     "LOGO-BIF-DESIGN",
     "LOGO-BIF-IMPL",
@@ -202,6 +225,13 @@
     "LOGO-BIF-REVIEW",
     "LOGO-BIF-TEST",
     "LOGO-BIF-VALIDATION",
+    "LOGO-BINDINGS-STAGE-001",
+    "LOGO-BINDINGS-STAGE-002",
+    "LOGO-BINDINGS-STAGE-003",
+    "LOGO-BINDINGS-STAGE-004",
+    "LOGO-BINDINGS-STAGE-005",
+    "LOGO-BINDINGS-STAGE-006",
+    "LOGO-BINDINGS-STAGE-007",
     "LOGO-CONSOLIDATION-001",
     "LOGO-CONSOLIDATION-REVIEW-001",
     "LOGO-CONSOLIDATION-SESSION-001",
@@ -212,6 +242,20 @@
     "LOGO-CORE-REQ",
     "LOGO-CORE-REVIEW",
     "LOGO-CORE-TEST",
+    "LOGO-DEBUG-STAGE-001",
+    "LOGO-DEBUG-STAGE-002",
+    "LOGO-DEBUG-STAGE-003",
+    "LOGO-DEBUG-STAGE-004",
+    "LOGO-DEBUG-STAGE-005",
+    "LOGO-DEBUG-STAGE-006",
+    "LOGO-DEBUG-STAGE-007",
+    "LOGO-DEFAULT-TREE-CHANGE",
+    "LOGO-DEFAULT-TREE-IMPL",
+    "LOGO-DEFAULT-TREE-PLAN",
+    "LOGO-DEFAULT-TREE-REQ",
+    "LOGO-DEFAULT-TREE-REVIEW",
+    "LOGO-DEFAULT-TREE-TEST",
+    "LOGO-DEFAULT-TREE-VALIDATION",
     "LOGO-DEPLOY-CHANGE",
     "LOGO-DEPLOY-DESIGN",
     "LOGO-DEPLOY-IMPL",
@@ -227,7 +271,42 @@
     "LOGO-EDITOR-HINT-TEST",
     "LOGO-EDITOR-HINT-VALIDATION",
     "LOGO-EDITOR-IMPL",
+    "LOGO-ENVIRONMENT-STAGE-001",
+    "LOGO-ENVIRONMENT-STAGE-002",
+    "LOGO-ENVIRONMENT-STAGE-003",
+    "LOGO-ENVIRONMENT-STAGE-004",
+    "LOGO-ENVIRONMENT-STAGE-005",
+    "LOGO-ENVIRONMENT-STAGE-006",
+    "LOGO-ENVIRONMENT-STAGE-007",
+    "LOGO-ERROR_RECOVERY-STAGE-001",
+    "LOGO-ERROR_RECOVERY-STAGE-002",
+    "LOGO-ERROR_RECOVERY-STAGE-003",
+    "LOGO-ERROR_RECOVERY-STAGE-004",
+    "LOGO-ERROR_RECOVERY-STAGE-005",
+    "LOGO-ERROR_RECOVERY-STAGE-006",
+    "LOGO-ERROR_RECOVERY-STAGE-007",
+    "LOGO-FRACTIONAL-MOTION-001",
+    "LOGO-FRACTIONAL-MOTION-ABSTRACTIONS",
+    "LOGO-FRACTIONAL-MOTION-IMPLEMENT",
+    "LOGO-FRACTIONAL-MOTION-PLAN",
+    "LOGO-FRACTIONAL-MOTION-REVIEW",
+    "LOGO-FRACTIONAL-MOTION-TEST",
+    "LOGO-FRACTIONAL-MOTION-VALIDATE",
+    "LOGO-GENERATED_PROCEDURES-STAGE-001",
+    "LOGO-GENERATED_PROCEDURES-STAGE-002",
+    "LOGO-GENERATED_PROCEDURES-STAGE-003",
+    "LOGO-GENERATED_PROCEDURES-STAGE-004",
+    "LOGO-GENERATED_PROCEDURES-STAGE-005",
+    "LOGO-GENERATED_PROCEDURES-STAGE-006",
+    "LOGO-GENERATED_PROCEDURES-STAGE-007",
     "LOGO-GFX-IMPL",
+    "LOGO-GRAPHICS-COMMANDS-STAGE-001",
+    "LOGO-GRAPHICS-COMMANDS-STAGE-002",
+    "LOGO-GRAPHICS-COMMANDS-STAGE-003",
+    "LOGO-GRAPHICS-COMMANDS-STAGE-004",
+    "LOGO-GRAPHICS-COMMANDS-STAGE-005",
+    "LOGO-GRAPHICS-COMMANDS-STAGE-006",
+    "LOGO-GRAPHICS-COMMANDS-STAGE-007",
     "LOGO-HOME-IMPL",
     "LOGO-IMPLEMENTATION-CONSOLIDATION-001",
     "LOGO-IMPLEMENTATION-CONSOLIDATION-DESIGN",
@@ -235,6 +314,13 @@
     "LOGO-IMPLEMENTATION-CONSOLIDATION-PLAN",
     "LOGO-IMPLEMENTATION-CONSOLIDATION-REVIEW",
     "LOGO-IMPLEMENTATION-CONSOLIDATION-TEST",
+    "LOGO-INPUT-STAGE-001",
+    "LOGO-INPUT-STAGE-002",
+    "LOGO-INPUT-STAGE-003",
+    "LOGO-INPUT-STAGE-004",
+    "LOGO-INPUT-STAGE-005",
+    "LOGO-INPUT-STAGE-006",
+    "LOGO-INPUT-STAGE-007",
     "LOGO-LAYOUT-003-IMPL",
     "LOGO-LAYOUT-004-IMPL",
     "LOGO-LAYOUT-005-IMPL",
@@ -263,7 +349,26 @@
     "LOGO-PANE-REVIEW",
     "LOGO-PANE-TEST",
     "LOGO-PANE-VALIDATION",
+    "LOGO-PAUSE-STAGE-001",
+    "LOGO-PAUSE-STAGE-002",
+    "LOGO-PAUSE-STAGE-003",
+    "LOGO-PAUSE-STAGE-004",
+    "LOGO-PAUSE-STAGE-005",
+    "LOGO-PAUSE-STAGE-006",
+    "LOGO-PAUSE-STAGE-007",
     "LOGO-PLAN",
+    "LOGO-PROCEDURE-CONSOLIDATION-001",
+    "LOGO-PROCEDURE-CONSOLIDATION-IMPLEMENTATION",
+    "LOGO-PROCEDURE-CONSOLIDATION-PLAN",
+    "LOGO-PROCEDURE-CONSOLIDATION-REVIEW",
+    "LOGO-PROCEDURE-CONSOLIDATION-TEST",
+    "LOGO-PROCEDURE_EDITING-STAGE-001",
+    "LOGO-PROCEDURE_EDITING-STAGE-002",
+    "LOGO-PROCEDURE_EDITING-STAGE-003",
+    "LOGO-PROCEDURE_EDITING-STAGE-004",
+    "LOGO-PROCEDURE_EDITING-STAGE-005",
+    "LOGO-PROCEDURE_EDITING-STAGE-006",
+    "LOGO-PROCEDURE_EDITING-STAGE-007",
     "LOGO-PROJECT-DOCS",
     "LOGO-PROMPT-FOCUS-001",
     "LOGO-PROMPT-FOCUS-IMPL",
@@ -272,8 +377,23 @@
     "LOGO-PROMPT-FOCUS-TEST",
     "LOGO-PROMPT-FOCUS-VALIDATION",
     "LOGO-REPEAT-IMPL",
+    "LOGO-REPO-EXAMPLES-001",
     "LOGO-REQ",
+    "LOGO-RESULTS-STAGE-001",
+    "LOGO-RESULTS-STAGE-002",
+    "LOGO-RESULTS-STAGE-003",
+    "LOGO-RESULTS-STAGE-004",
+    "LOGO-RESULTS-STAGE-005",
+    "LOGO-RESULTS-STAGE-006",
+    "LOGO-RESULTS-STAGE-007",
     "LOGO-REVIEW",
+    "LOGO-RUN-STAGE-001",
+    "LOGO-RUN-STAGE-002",
+    "LOGO-RUN-STAGE-003",
+    "LOGO-RUN-STAGE-004",
+    "LOGO-RUN-STAGE-005",
+    "LOGO-RUN-STAGE-006",
+    "LOGO-RUN-STAGE-007",
     "LOGO-SAVE-STATUS-CHANGE",
     "LOGO-SAVE-STATUS-DESIGN",
     "LOGO-SAVE-STATUS-IMPL",
@@ -289,7 +409,21 @@
     "LOGO-SESSION-REVIEW",
     "LOGO-SESSION-TEST",
     "LOGO-SESSION-VALIDATION",
+    "LOGO-SNAPSHOTS-STAGE-001",
+    "LOGO-SNAPSHOTS-STAGE-002",
+    "LOGO-SNAPSHOTS-STAGE-003",
+    "LOGO-SNAPSHOTS-STAGE-004",
+    "LOGO-SNAPSHOTS-STAGE-005",
+    "LOGO-SNAPSHOTS-STAGE-006",
+    "LOGO-SNAPSHOTS-STAGE-007",
     "LOGO-SOURCES",
+    "LOGO-TRACE-STAGE-001",
+    "LOGO-TRACE-STAGE-002",
+    "LOGO-TRACE-STAGE-003",
+    "LOGO-TRACE-STAGE-004",
+    "LOGO-TRACE-STAGE-005",
+    "LOGO-TRACE-STAGE-006",
+    "LOGO-TRACE-STAGE-007",
     "LOGO-UI-FIT-001",
     "LOGO-UI-FIT-DESIGN",
     "LOGO-UI-FIT-IMPL",
@@ -303,7 +437,21 @@
     "LOGO-VIEWPORT-REPAIR-001",
     "LOGO-VIEWPORT-REPAIR-IMPL",
     "LOGO-VIEWPORT-REPAIR-REVIEW",
-    "LOGO-VIEWPORT-REPAIR-TEST"
+    "LOGO-VIEWPORT-REPAIR-TEST",
+    "LOGO-WORKSPACE-STAGE-001",
+    "LOGO-WORKSPACE-STAGE-002",
+    "LOGO-WORKSPACE-STAGE-003",
+    "LOGO-WORKSPACE-STAGE-004",
+    "LOGO-WORKSPACE-STAGE-005",
+    "LOGO-WORKSPACE-STAGE-006",
+    "LOGO-WORKSPACE-STAGE-007",
+    "LOGO-WRAP-STAGE-001",
+    "LOGO-WRAP-STAGE-002",
+    "LOGO-WRAP-STAGE-003",
+    "LOGO-WRAP-STAGE-004",
+    "LOGO-WRAP-STAGE-005",
+    "LOGO-WRAP-STAGE-006",
+    "LOGO-WRAP-STAGE-007"
   ],
   "records": [
     {
@@ -23694,6 +23842,829 @@
         "PED-001",
         "PED-002",
         "PED-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/fractional-motion/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-FRACTIONAL-MOTION-001.json": "402f34e7300dec0039329dc6ce7ecbf57996f397ee25759f8919eb3c8a12b64f",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/consistency.md": "d8290ca33c0fd9c066d56a87a62b544dd830d9ebdebeb15035bc881f2d95b07c",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/receipt.json": "87eac2c5df5db46eecc90cf9050f6ee1cd4b674c0254457d6fea5aec800bc85b",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/source-pages.sha256": "51e28ecf3ba9634e30fdcda9c7b9a3d5f841f477c5cc19b1e8c9c8986a226a90",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-FRACTIONAL-MOTION-VALIDATE",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/receipt.json",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/source-pages.sha256",
+        "sdd-docs/database/requirement-gates/LOGO-FRACTIONAL-MOTION-001.json"
+      ],
+      "kind": "outcome",
+      "next": "sdd-discover-abstractions",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Validate the fractional motion contract against AIM-313.",
+      "suppliedRequirements": [
+        "FMO-001",
+        "FMO-002",
+        "FMO-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/fractional-motion/catalog.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-MOTION-VALIDATE": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-MOTION-VALIDATE"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/fractional-motion/catalog.md": "d6edca183ad911fb9a02f8a3defb084658889c88ed0b0ac46a56505d02683e41",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/logo-motion-binary64-full.json": "310c2e358cd7a25af1d848bcfbba9b9ffde79abf613c7744be200f7e05b4fb73",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/logo-motion-binary64.json": "ccfc5172ef7cbebe8c1dafcdf9ed070c3f55712d369c26299fbaa93fb02e6396",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/logo-motion-transition-full.json": "60aa1a6cace0e8dc84d3ae83f0f3e23b001bb6a960940a022d27d0abc4cfa9c1",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/logo-motion-transition.json": "36e0a4b87a630fe1e3e833b1c8f7d6e58399d747c247a11b71b49883389a54a7",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-FRACTIONAL-MOTION-ABSTRACTIONS",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/logo-motion-binary64.json",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/logo-motion-binary64-full.json",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/logo-motion-transition.json",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/logo-motion-transition-full.json"
+      ],
+      "kind": "outcome",
+      "next": "sdd-plan",
+      "revision": 1,
+      "stage": "sdd-discover-abstractions",
+      "status": "complete",
+      "summary": "Map finite numbers and the motion state to existing catalog concepts.",
+      "suppliedRequirements": [
+        "FMO-001",
+        "FMO-002",
+        "FMO-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/fractional-motion.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-MOTION-ABSTRACTIONS": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-MOTION-ABSTRACTIONS"
+      ],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-FRACTIONAL-MOTION-001.json": "402f34e7300dec0039329dc6ce7ecbf57996f397ee25759f8919eb3c8a12b64f",
+        "sdd-docs/plans/fractional-motion.md": "e75d2a0c17b146b1e807ce5bde2ef30bcb6b683753772cb94d4b6e6442b623da",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-FRACTIONAL-MOTION-PLAN",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/database/requirement-gates/LOGO-FRACTIONAL-MOTION-001.json"
+      ],
+      "kind": "outcome",
+      "next": "sdd-implement",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Plan parser and runtime checks and the browser test.",
+      "suppliedRequirements": [
+        "FMO-001",
+        "FMO-002",
+        "FMO-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/fractional-motion.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-MOTION-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-MOTION-PLAN"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/fractional-motion.md": "a48b255a980a331139ffb1ab1c1f4c1bae3c60107c880f29a4cc9e48c8f32ef3",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a",
+        "src/logo.js": "7d31af4ee746d3ff0eb043e0e4a5d26d48239344785954eff4d56453853022bf",
+        "tests/logo.test.js": "431307e0ef4c5681f2c0d0d45b1dfde6d5022259ff93068e994b67184d16fdd6",
+        "tests/pages-smoke.mjs": "436d58cd14617a7cc4a21710957e662a051c99a013aa4e997c5c61b7a38fb823",
+        "tests/values.test.js": "50cf74387669235b07e4f26466c758029eb6dc65db57eaaf9187f466e5774881"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-FRACTIONAL-MOTION-IMPLEMENT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js",
+        "tests/values.test.js",
+        "tests/pages-smoke.mjs"
+      ],
+      "kind": "outcome",
+      "next": "sdd-test",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Accept fractional relative motion in the existing browser range.",
+      "suppliedRequirements": [
+        "FMO-001",
+        "FMO-002",
+        "FMO-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/fractional-motion/test.log",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-MOTION-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-MOTION-IMPLEMENT"
+      ],
+      "fingerprints": {
+        "dist/src/logo.js": "7d31af4ee746d3ff0eb043e0e4a5d26d48239344785954eff4d56453853022bf",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/browser-sandbox.log": "b5a1532e92a4c8da928b7a5edf7ff5c66ec41a078d89c924c8fcfac271d0adc0",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/browser.log": "1343d8238f7889d64911d747399d9c8897bf4dc5c9a1b9ff189743dc127f8aba",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/build.log": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/test.log": "9631bf58287cf7a4900edd3031eb502c336b7b4b01fc6ebb933a60efe7f1e1d7",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a",
+        "src/logo.js": "7d31af4ee746d3ff0eb043e0e4a5d26d48239344785954eff4d56453853022bf",
+        "tests/logo.test.js": "431307e0ef4c5681f2c0d0d45b1dfde6d5022259ff93068e994b67184d16fdd6",
+        "tests/pages-smoke.mjs": "436d58cd14617a7cc4a21710957e662a051c99a013aa4e997c5c61b7a38fb823",
+        "tests/values.test.js": "50cf74387669235b07e4f26466c758029eb6dc65db57eaaf9187f466e5774881"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-FRACTIONAL-MOTION-TEST",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js",
+        "tests/values.test.js",
+        "tests/pages-smoke.mjs",
+        "dist/src/logo.js",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/build.log",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/browser.log",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/browser-sandbox.log"
+      ],
+      "kind": "outcome",
+      "next": "sdd-review",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Record 106 Linux tests, the static build and the Chrome smoke test.",
+      "suppliedRequirements": [
+        "FMO-001",
+        "FMO-002",
+        "FMO-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/fractional-motion.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-MOTION-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-MOTION-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/fractional-motion/browser.log": "1343d8238f7889d64911d747399d9c8897bf4dc5c9a1b9ff189743dc127f8aba",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/test.log": "9631bf58287cf7a4900edd3031eb502c336b7b4b01fc6ebb933a60efe7f1e1d7",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a",
+        "sdd-docs/reviews/fractional-motion.md": "ce04f07b1465be2b068b73e5ad4331d35d88924c7dca86b345b18a3f5ea417b9",
+        "src/logo.js": "7d31af4ee746d3ff0eb043e0e4a5d26d48239344785954eff4d56453853022bf",
+        "tests/logo.test.js": "431307e0ef4c5681f2c0d0d45b1dfde6d5022259ff93068e994b67184d16fdd6",
+        "tests/pages-smoke.mjs": "436d58cd14617a7cc4a21710957e662a051c99a013aa4e997c5c61b7a38fb823",
+        "tests/values.test.js": "50cf74387669235b07e4f26466c758029eb6dc65db57eaaf9187f466e5774881"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-FRACTIONAL-MOTION-REVIEW",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "src/logo.js",
+        "tests/logo.test.js",
+        "tests/values.test.js",
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/browser.log",
+        "sdd-docs/formal-reasoning/logo/fractional-motion/test.log"
+      ],
+      "kind": "outcome",
+      "next": "sdd-maintain",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review coverage, retained behavior and platform limits.",
+      "suppliedRequirements": [
+        "FMO-001",
+        "FMO-002",
+        "FMO-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/fractional-motion.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-FRACTIONAL-MOTION-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-FRACTIONAL-MOTION-REVIEW"
+      ],
+      "fingerprints": {
+        "PLAN.md": "cd7b6f040afa875fa927e3ecafce55d3e873ca3fa93de512627b303e2dd109fb",
+        "README.md": "d9dcd849667caac6e562015defd21a068ce87a27ca7b80e57fd12dff7f0ae232",
+        "docs/spec.md": "308e9a47e77a46a970bb74b0530ceef0ee6563da3abf2c4a2fc32d86ce612f42",
+        "sdd-docs/changes/fractional-motion.md": "9680d3f2834c6a089575eeb04ac5272d87694dfca5f1ddbd373ea0b5a31cf6f8",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "8d2c9c39c913a8631c6ef59da21e589947c948a0ec35b0cbb39416c69406c02c",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a",
+        "sdd-docs/reviews/fractional-motion.md": "ce04f07b1465be2b068b73e5ad4331d35d88924c7dca86b345b18a3f5ea417b9"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-FRACTIONAL-MOTION-001",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "PLAN.md",
+        "README.md",
+        "docs/spec.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md",
+        "sdd-docs/reviews/fractional-motion.md"
+      ],
+      "kind": "change",
+      "next": "Historical source and platform follow-up",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record delivered fractional relative motion and open checks.",
+      "suppliedRequirements": [
+        "FMO-001",
+        "FMO-002",
+        "FMO-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/comments/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-COMMENTS-001.json": "1f505a86e11bfd4005a9dc1d93d5a2e295141e5875526ec8dcef1458c917684c",
+        "sdd-docs/formal-reasoning/logo/comments/consistency.md": "2ab2dbc089d52d39526b01551bce77320021579e96eec690784fcdefc3824128",
+        "sdd-docs/formal-reasoning/logo/comments/receipt.json": "673e1197e885e8a33203f2755f1f431db8eec894dd450e730d09ddfce1139141",
+        "sdd-docs/formal-reasoning/logo/comments/source-page.sha256": "40e21305db367cab90bc177e43aa94122e12c169c98cf69d1beb9909aa75d4de",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-VALIDATE",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "sdd-docs/database/requirement-gates/LOGO-COMMENTS-001.json",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/comments/receipt.json",
+        "sdd-docs/formal-reasoning/logo/comments/source-page.sha256"
+      ],
+      "kind": "outcome",
+      "next": "sdd-plan",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Validate the supported AIM-313 comment contract.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/comments.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-COMMENTS-VALIDATE": 1
+      },
+      "dependsOn": [
+        "LOGO-COMMENTS-VALIDATE"
+      ],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-COMMENTS-001.json": "1f505a86e11bfd4005a9dc1d93d5a2e295141e5875526ec8dcef1458c917684c",
+        "sdd-docs/plans/comments.md": "543fd1c50ac5d19326fcaa70c27420df8a427f837ffbebc36778b2ceb27784b9",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-PLAN",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "sdd-docs/database/requirement-gates/LOGO-COMMENTS-001.json"
+      ],
+      "kind": "outcome",
+      "next": "sdd-implement",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Plan offset-preserving comment parsing and path coverage.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/comments.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-COMMENTS-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-COMMENTS-PLAN"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/comments.md": "a8119ef857a548d85906965b02f100ccf0e6b7d273b9acc3406e30fcfb59a4df",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318",
+        "src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "src/logo.js": "d4620c624445e83ec0d566edb0577360a4c1d56a63357656ec59e3144e2a5f6c",
+        "src/session.js": "6b58f4c3f4d46f15ab66e505628e9b6728f6dd38095e17a4e624c339e7aa2aa9"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-IMPLEMENT",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/session.js"
+      ],
+      "kind": "outcome",
+      "next": "sdd-test",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Use the same source rule in the compiler and browser.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/comments/test.log",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-COMMENTS-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-COMMENTS-IMPLEMENT"
+      ],
+      "fingerprints": {
+        "dist/src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "dist/src/logo.js": "d4620c624445e83ec0d566edb0577360a4c1d56a63357656ec59e3144e2a5f6c",
+        "dist/src/session.js": "6b58f4c3f4d46f15ab66e505628e9b6728f6dd38095e17a4e624c339e7aa2aa9",
+        "sdd-docs/formal-reasoning/logo/comments/browser-sandbox.log": "b5a1532e92a4c8da928b7a5edf7ff5c66ec41a078d89c924c8fcfac271d0adc0",
+        "sdd-docs/formal-reasoning/logo/comments/browser.log": "e557177c54fd290223508a82ce67b8df18b467e2ac92c4c9902353f37e1c0af6",
+        "sdd-docs/formal-reasoning/logo/comments/build.log": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/comments/test.log": "2de2fe056c0d2f75df67f44b731c416e905cec86e7bf50ac0752dc208634e278",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318",
+        "src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "src/logo.js": "d4620c624445e83ec0d566edb0577360a4c1d56a63357656ec59e3144e2a5f6c",
+        "src/session.js": "6b58f4c3f4d46f15ab66e505628e9b6728f6dd38095e17a4e624c339e7aa2aa9",
+        "tests/logo.test.js": "2791b68974f99ab164033ba1001dcc6bc7c97fddaf6271ae8466c6dc67303e4b",
+        "tests/pages-smoke.mjs": "6b2e89d1df5f384890069460e2cf62ff4b65efb524a03b3d042664399efe1031",
+        "tests/session.test.js": "ad8015d29cd083fc386d2f48c30f5c7dd22f74f006cc0e7f2d30550bbc845f0a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-TEST",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/session.js",
+        "tests/logo.test.js",
+        "tests/session.test.js",
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/comments/test.log",
+        "sdd-docs/formal-reasoning/logo/comments/build.log",
+        "sdd-docs/formal-reasoning/logo/comments/browser.log",
+        "sdd-docs/formal-reasoning/logo/comments/browser-sandbox.log",
+        "dist/src/logo.js",
+        "dist/src/app.js",
+        "dist/src/session.js"
+      ],
+      "kind": "outcome",
+      "next": "sdd-review",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Record 109 Linux tests, the static build and Chrome checks.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/comments.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-COMMENTS-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-COMMENTS-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/comments/browser-sandbox.log": "b5a1532e92a4c8da928b7a5edf7ff5c66ec41a078d89c924c8fcfac271d0adc0",
+        "sdd-docs/formal-reasoning/logo/comments/browser.log": "e557177c54fd290223508a82ce67b8df18b467e2ac92c4c9902353f37e1c0af6",
+        "sdd-docs/formal-reasoning/logo/comments/build.log": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/comments/test.log": "2de2fe056c0d2f75df67f44b731c416e905cec86e7bf50ac0752dc208634e278",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318",
+        "sdd-docs/reviews/comments.md": "d0a5cb657b717a4a1bb7f05f9d0b7f47823c9edad84c5c1ef9bd4217b10c2c05",
+        "src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "src/logo.js": "d4620c624445e83ec0d566edb0577360a4c1d56a63357656ec59e3144e2a5f6c",
+        "src/session.js": "6b58f4c3f4d46f15ab66e505628e9b6728f6dd38095e17a4e624c339e7aa2aa9",
+        "tests/logo.test.js": "2791b68974f99ab164033ba1001dcc6bc7c97fddaf6271ae8466c6dc67303e4b",
+        "tests/pages-smoke.mjs": "6b2e89d1df5f384890069460e2cf62ff4b65efb524a03b3d042664399efe1031",
+        "tests/session.test.js": "ad8015d29cd083fc386d2f48c30f5c7dd22f74f006cc0e7f2d30550bbc845f0a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-REVIEW",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/session.js",
+        "tests/logo.test.js",
+        "tests/session.test.js",
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/comments/test.log",
+        "sdd-docs/formal-reasoning/logo/comments/build.log",
+        "sdd-docs/formal-reasoning/logo/comments/browser.log",
+        "sdd-docs/formal-reasoning/logo/comments/browser-sandbox.log"
+      ],
+      "kind": "outcome",
+      "next": "sdd-maintain",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review source, implementation, browser integration and scope.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/comments.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-COMMENTS-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-COMMENTS-REVIEW"
+      ],
+      "fingerprints": {
+        "PLAN.md": "0fde0c0ff67374ac5b88574d1988a5d2076d0157a6111e4848bec3894e787fc3",
+        "README.md": "3e15d47cd3dfffe3be1a2ae686f03e2b529d466ee6bc4ee32908ac38dff01f1b",
+        "docs/spec.md": "2c80d47f59ec0cd643a1da688f7e643bbf2708c0028015a1afdae8dc4a74bd50",
+        "sdd-docs/README.md": "2a7b31273f1fb63fd4ec3650de63c6abd8ef6b4ec5bee9aa5e0b276142191be3",
+        "sdd-docs/changes/comments.md": "6832c4ffad1978348ee40bbb09ae608139c76518a6c6f52756c2cabf8b97d218",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "bd12a8f08be9a66e131ec8a39af49f92891354d2a8a5e4b4bb697d968a719dbe",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318",
+        "sdd-docs/reviews/comments.md": "d0a5cb657b717a4a1bb7f05f9d0b7f47823c9edad84c5c1ef9bd4217b10c2c05"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-001",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "sdd-docs/reviews/comments.md",
+        "PLAN.md",
+        "README.md",
+        "docs/spec.md",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md"
+      ],
+      "kind": "change",
+      "next": "Historical source and platform follow-up",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the delivered source comment increment.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/comments/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-COMMENTS-001.json": "1f505a86e11bfd4005a9dc1d93d5a2e295141e5875526ec8dcef1458c917684c",
+        "sdd-docs/formal-reasoning/logo/comments/consistency.md": "2ab2dbc089d52d39526b01551bce77320021579e96eec690784fcdefc3824128",
+        "sdd-docs/formal-reasoning/logo/comments/receipt.json": "673e1197e885e8a33203f2755f1f431db8eec894dd450e730d09ddfce1139141",
+        "sdd-docs/formal-reasoning/logo/comments/source-page.sha256": "40e21305db367cab90bc177e43aa94122e12c169c98cf69d1beb9909aa75d4de",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318",
+        "sdd-docs/requirements/logo.md": "17385ce528f34c3001a88b66f56a1a075345f489da5769e835a37a3c99d23c2a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-VALIDATE",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "sdd-docs/database/requirement-gates/LOGO-COMMENTS-001.json",
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/formal-reasoning/logo/comments/receipt.json",
+        "sdd-docs/formal-reasoning/logo/comments/source-page.sha256"
+      ],
+      "kind": "outcome",
+      "next": "sdd-plan",
+      "revision": 2,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Validate the supported AIM-313 comment contract.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/comments.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-COMMENTS-VALIDATE": 2
+      },
+      "dependsOn": [
+        "LOGO-COMMENTS-VALIDATE"
+      ],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-COMMENTS-001.json": "1f505a86e11bfd4005a9dc1d93d5a2e295141e5875526ec8dcef1458c917684c",
+        "sdd-docs/plans/comments.md": "543fd1c50ac5d19326fcaa70c27420df8a427f837ffbebc36778b2ceb27784b9",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-PLAN",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "sdd-docs/database/requirement-gates/LOGO-COMMENTS-001.json"
+      ],
+      "kind": "outcome",
+      "next": "sdd-implement",
+      "revision": 2,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Plan offset-preserving comment parsing and path coverage.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/comments.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-COMMENTS-PLAN": 2
+      },
+      "dependsOn": [
+        "LOGO-COMMENTS-PLAN"
+      ],
+      "fingerprints": {
+        "sdd-docs/implementation/comments.md": "a8119ef857a548d85906965b02f100ccf0e6b7d273b9acc3406e30fcfb59a4df",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318",
+        "src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "src/logo.js": "d4620c624445e83ec0d566edb0577360a4c1d56a63357656ec59e3144e2a5f6c",
+        "src/session.js": "6b58f4c3f4d46f15ab66e505628e9b6728f6dd38095e17a4e624c339e7aa2aa9"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-IMPLEMENT",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/session.js"
+      ],
+      "kind": "outcome",
+      "next": "sdd-test",
+      "revision": 2,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Use the same source rule in the compiler and browser.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/comments/test.log",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-COMMENTS-IMPLEMENT": 2
+      },
+      "dependsOn": [
+        "LOGO-COMMENTS-IMPLEMENT"
+      ],
+      "fingerprints": {
+        "dist/src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "dist/src/logo.js": "d4620c624445e83ec0d566edb0577360a4c1d56a63357656ec59e3144e2a5f6c",
+        "dist/src/session.js": "6b58f4c3f4d46f15ab66e505628e9b6728f6dd38095e17a4e624c339e7aa2aa9",
+        "sdd-docs/formal-reasoning/logo/comments/browser-sandbox.log": "b5a1532e92a4c8da928b7a5edf7ff5c66ec41a078d89c924c8fcfac271d0adc0",
+        "sdd-docs/formal-reasoning/logo/comments/browser.log": "e557177c54fd290223508a82ce67b8df18b467e2ac92c4c9902353f37e1c0af6",
+        "sdd-docs/formal-reasoning/logo/comments/build.log": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/comments/test.log": "2de2fe056c0d2f75df67f44b731c416e905cec86e7bf50ac0752dc208634e278",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318",
+        "src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "src/logo.js": "d4620c624445e83ec0d566edb0577360a4c1d56a63357656ec59e3144e2a5f6c",
+        "src/session.js": "6b58f4c3f4d46f15ab66e505628e9b6728f6dd38095e17a4e624c339e7aa2aa9",
+        "tests/logo.test.js": "2791b68974f99ab164033ba1001dcc6bc7c97fddaf6271ae8466c6dc67303e4b",
+        "tests/pages-smoke.mjs": "6b2e89d1df5f384890069460e2cf62ff4b65efb524a03b3d042664399efe1031",
+        "tests/session.test.js": "ad8015d29cd083fc386d2f48c30f5c7dd22f74f006cc0e7f2d30550bbc845f0a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-TEST",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/session.js",
+        "tests/logo.test.js",
+        "tests/session.test.js",
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/comments/test.log",
+        "sdd-docs/formal-reasoning/logo/comments/build.log",
+        "sdd-docs/formal-reasoning/logo/comments/browser.log",
+        "sdd-docs/formal-reasoning/logo/comments/browser-sandbox.log",
+        "dist/src/logo.js",
+        "dist/src/app.js",
+        "dist/src/session.js"
+      ],
+      "kind": "outcome",
+      "next": "sdd-review",
+      "revision": 2,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Record 109 Linux tests, the static build and Chrome checks.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/comments.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-COMMENTS-TEST": 2
+      },
+      "dependsOn": [
+        "LOGO-COMMENTS-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/comments/browser-sandbox.log": "b5a1532e92a4c8da928b7a5edf7ff5c66ec41a078d89c924c8fcfac271d0adc0",
+        "sdd-docs/formal-reasoning/logo/comments/browser.log": "e557177c54fd290223508a82ce67b8df18b467e2ac92c4c9902353f37e1c0af6",
+        "sdd-docs/formal-reasoning/logo/comments/build.log": "a3ee319aa0bda3719c999223cc624f4da3bee73c19ad9bd1bb1aa6b33f9a23d0",
+        "sdd-docs/formal-reasoning/logo/comments/test.log": "2de2fe056c0d2f75df67f44b731c416e905cec86e7bf50ac0752dc208634e278",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318",
+        "sdd-docs/reviews/comments.md": "d0a5cb657b717a4a1bb7f05f9d0b7f47823c9edad84c5c1ef9bd4217b10c2c05",
+        "src/app.js": "46add22ec854aecd4530471327a5f4329b89b7e19bf3e9a8f95e3550cf123a63",
+        "src/logo.js": "d4620c624445e83ec0d566edb0577360a4c1d56a63357656ec59e3144e2a5f6c",
+        "src/session.js": "6b58f4c3f4d46f15ab66e505628e9b6728f6dd38095e17a4e624c339e7aa2aa9",
+        "tests/logo.test.js": "2791b68974f99ab164033ba1001dcc6bc7c97fddaf6271ae8466c6dc67303e4b",
+        "tests/pages-smoke.mjs": "6b2e89d1df5f384890069460e2cf62ff4b65efb524a03b3d042664399efe1031",
+        "tests/session.test.js": "ad8015d29cd083fc386d2f48c30f5c7dd22f74f006cc0e7f2d30550bbc845f0a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-REVIEW",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "src/logo.js",
+        "src/app.js",
+        "src/session.js",
+        "tests/logo.test.js",
+        "tests/session.test.js",
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/comments/test.log",
+        "sdd-docs/formal-reasoning/logo/comments/build.log",
+        "sdd-docs/formal-reasoning/logo/comments/browser.log",
+        "sdd-docs/formal-reasoning/logo/comments/browser-sandbox.log"
+      ],
+      "kind": "outcome",
+      "next": "sdd-maintain",
+      "revision": 2,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review source, implementation, browser integration and scope.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/comments.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-COMMENTS-REVIEW": 2
+      },
+      "dependsOn": [
+        "LOGO-COMMENTS-REVIEW"
+      ],
+      "fingerprints": {
+        "PLAN.md": "0fde0c0ff67374ac5b88574d1988a5d2076d0157a6111e4848bec3894e787fc3",
+        "README.md": "3e15d47cd3dfffe3be1a2ae686f03e2b529d466ee6bc4ee32908ac38dff01f1b",
+        "docs/spec.md": "2c80d47f59ec0cd643a1da688f7e643bbf2708c0028015a1afdae8dc4a74bd50",
+        "sdd-docs/README.md": "2a7b31273f1fb63fd4ec3650de63c6abd8ef6b4ec5bee9aa5e0b276142191be3",
+        "sdd-docs/changes/comments.md": "6832c4ffad1978348ee40bbb09ae608139c76518a6c6f52756c2cabf8b97d218",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "bd12a8f08be9a66e131ec8a39af49f92891354d2a8a5e4b4bb697d968a719dbe",
+        "sdd-docs/requirements/comments.md": "d58ebd3819aeb2399bc01ac49e0bde25474ec6935c8b20f89a4ae926cec4b318",
+        "sdd-docs/reviews/comments.md": "d0a5cb657b717a4a1bb7f05f9d0b7f47823c9edad84c5c1ef9bd4217b10c2c05"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-COMMENTS-001",
+      "inputs": [
+        "sdd-docs/requirements/comments.md",
+        "sdd-docs/reviews/comments.md",
+        "PLAN.md",
+        "README.md",
+        "docs/spec.md",
+        "sdd-docs/README.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md"
+      ],
+      "kind": "change",
+      "next": "Historical source and platform follow-up",
+      "revision": 2,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the delivered source comment increment.",
+      "suppliedRequirements": [
+        "COM-001",
+        "COM-002",
+        "COM-003"
       ]
     }
   ],

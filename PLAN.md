@@ -200,3 +200,15 @@ The [consolidation plan](sdd-docs/plans/procedure-consolidation.md) and
 procedure source and END paths. Continue under the
 [remaining command plan](sdd-docs/plans/all-commands.md). Windows acceptance
 and the remaining historical commands stay open.
+
+## Fractional relative motion
+
+FMO-001–003 extend FORWARD, BACK, RIGHT and LEFT to fractional inputs.
+The tests, static build and Linux Chrome check passed. Windows acceptance
+remains open. See the [review](sdd-docs/reviews/fractional-motion.md).
+
+## Source comments
+
+COM-001–003 add exclamation comments at supported token boundaries.
+Automated tests, static build and Linux Chrome checks passed. Windows
+acceptance remains open. See the [review](sdd-docs/reviews/comments.md).

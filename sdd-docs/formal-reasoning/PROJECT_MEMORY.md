@@ -240,3 +240,26 @@ applicable SDD maintenance and implementation stages for later changes.
 Check the database and current gate before reusing these results.
 GEN-001–003 and PED-001–003 retain the existing contract. The Linux
 suite, build and focused Chrome check passed. Windows remains open.
+
+## Fractional relative motion
+
+Gate LOGO-FRACTIONAL-MOTION-001 validates FMO-001–003. AIM-313 PDF
+pages 51–52 give the input and direction rules. The existing browser
+range and finite host numeric profile apply. See
+[the evidence](logo/fractional-motion/consistency.md) and
+[the review](../reviews/fractional-motion.md). Windows acceptance is open.
+
+## Source comments and later increments
+
+Gate LOGO-COMMENTS-001 validates COM-001–003 for the supported comment
+form. See [the evidence](logo/comments/consistency.md). Windows
+acceptance remains open.
+
+The saved AIM-313 pages give the display sizes and identify STARTDISPLAY
+1 with CLEARSCREEN. Establish the effects of STARTDISPLAY 0 on the drawing
+and turtle state, and the effect of running display commands after
+NODISPLAY. The editor pages describe the terminal buffer for EDL and EDT.
+Establish how its edits are committed before specifying a browser
+equivalent. The error pages give the OOB example for ERNAM. Establish the
+other names and numbers and map the console and interrupt state before
+specifying the remaining error reporters.

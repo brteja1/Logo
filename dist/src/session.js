@@ -1,4 +1,4 @@
-import { compile } from './logo.js';
+import { compile, maskComments } from './logo.js';
 import { vocabulary } from './assist.js';
 
 // Source equality is exact. A saved draft can differ from the active program.
@@ -46,7 +46,8 @@ export class Session {
   }
   editSelection(name) {
     if (!this.program.procedures.has(name)) throw new Error(`No active procedure named ${name}.`);
-    const match = [...this.draft.matchAll(/^\s*TO\s+([A-Za-z][A-Za-z0-9_]*)([^\n]*)/gim)].find(m => m[1].toUpperCase() === name);
+    const titles = maskComments(this.draft).matchAll(/^[^\S\r\n]*TO[^\S\r\n]+([A-Za-z][A-Za-z0-9_]*)[^\r\n]*/gim);
+    const match = [...titles].find(title => title[1].toUpperCase() === name);
     return match ? { start: match.index, end: match.index + match[0].length } : null;
   }
   reset() {

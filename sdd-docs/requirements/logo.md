@@ -1254,3 +1254,28 @@ ordinary calls use the installed definition. Staging and conflict
 handling are browser rules. Edit buffer operations EDL and EDT,
 title changes, and terminal control characters remain open. Supply
 a runnable example.
+
+## Fractional relative turtle motion
+
+Change LOGO-FRACTIONAL-MOTION-001 extends the relative motion subset of
+A74-017 (AIM-313 PDF pages 51–52, section 13.2). The manual permits integer
+and floating-point inputs for these operations.
+
+FMO-001: FORWARD (FD), BACK (BK), RIGHT (RT) and LEFT (LT) accept values
+in the numeric format of MTH-001. This applies to direct and evaluated
+inputs. The browser retains its existing inclusive input range
+of -32768 to 32767. Reject nonnumeric inputs and inputs outside this
+range. This replaces the integer-only input rule for these four
+operations in GFX-004 and the LOGO-VALUES-001 introduction. The existing
+BACKWARD spelling remains available.
+
+FMO-002: A distance input moves the turtle along its current heading
+(FORWARD) or in the opposite direction (BACK). A turn input changes its
+heading clockwise (RIGHT) or counterclockwise (LEFT), in degrees
+modulo 360. Use the fractional part of either input. Preserve the pen,
+viewport and boundary rules in GFX, VWP and TUR. A rejected input has no
+motion effect.
+
+FMO-003: Check fractional literals and evaluated inputs, the shared
+integer domain, and invalid inputs. Check fractional edge crossings
+under WRAP and NOWRAP. Check the browser path on Linux and Windows.

@@ -77,6 +77,15 @@ test('named EDIT selects the same draft and reports absent or invalid names', ()
   assert.equal(session.editSelection('ADVANCE'), null);
   assert.equal(session.program.procedures.size, 1);
 });
+test('named EDIT locates the original commented title', () => {
+  const title = '! before ! TO WALK ! after';
+  const draft = `! TO WALK\r\n${title}\r\n10 FD 5\r\nEND`;
+  const session = new Session(draft);
+  const { start, end } = session.editSelection('WALK');
+  assert.equal(session.draft, draft);
+  assert.equal(session.saved, draft);
+  assert.equal(session.draft.slice(start, end).trimEnd(), title);
+});
 test('history is bounded; Reset produces an empty clean session', () => {
   const session = new Session(initial);
   for (let i = 0; i < 105; i++) session.remember('RT ' + i);

@@ -51,9 +51,19 @@ try {
     await page.locator('#prompt').fill('PRINT [PAGES OK]');
     await page.locator('#prompt').press('Enter');
     await page.waitForFunction(() => document.querySelector('#output').textContent.includes('PAGES OK'));
-    await page.locator('#prompt').fill('FORWARD 20');
+    await page.locator('#prompt').fill('FORWARD 20.5 RIGHT 45.5');
     await page.locator('#prompt').press('Enter');
-    await page.waitForFunction(() => /20/.test(document.querySelector('#position').textContent));
+    await page.waitForFunction(() =>
+      document.querySelector('#position').textContent.includes('Y 20.50 · Heading 45.5°'));
+    await page.locator('#prompt').fill('PRINT ! ignored [ ! "COMMENT ! ignored ]');
+    await page.locator('#prompt').press('Enter');
+    await page.waitForFunction(() => document.querySelector('#output').textContent.includes('COMMENT'));
+    const draft = await page.locator('#expanded-source').inputValue();
+    await page.locator('#prompt').fill('EDIT TREE ! ignored');
+    await page.locator('#prompt').press('Enter');
+    await page.locator('#expanded-program[open]').waitFor();
+    assert.equal(await page.locator('#expanded-source').inputValue(), draft);
+    await page.locator('#minimize').click();
     assert.ok(await page.locator('#screen').isVisible());
     await page.locator('#toolbar-toggle').click();
     assert.ok(await page.locator('#load').isVisible());
@@ -61,7 +71,7 @@ try {
     assert.match(await page.locator('h1').textContent(), /AIM-313 subset/);
     assert.deepEqual(errors, []);
   }
-  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['entry', 'assets', 'PRINT', 'FORWARD', 'canvas', 'import/export controls', 'subset label', 'reload'] }));
+  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['entry', 'assets', 'PRINT', 'fractional FORWARD and RIGHT', 'prompt comments', 'commented EDIT retains draft', 'canvas', 'import/export controls', 'subset label', 'reload'] }));
 } finally {
   await browser?.close();
   if (server?.listening) await new Promise(accept => server.close(accept));

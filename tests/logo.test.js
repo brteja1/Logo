@@ -39,9 +39,43 @@ test('offscreen movement continues', () => {
 });
 test('range and syntax errors are explicit', () => {
   for (const source of ['FD 32768', 'FD -32769']) assert.throws(() => run(source), /between/);
-  for (const source of ['FD', 'FD 1.5', 'TO A\nFD 1', 'END', 'BOGUS', 'TO FD\nEND', 'TO A :N :N\nEND', 'TO A\n20 FD 1\n10 FD 2\nEND']) {
+  for (const source of ['FD', 'TO A\nFD 1', 'END', 'BOGUS', 'TO FD\nEND', 'TO A :N :N\nEND', 'TO A\n20 FD 1\n10 FD 2\nEND']) {
     assert.throws(() => compile(source), /Line/);
   }
+});
+test('FMO-001–002: relative motion accepts fractional Logo numbers', () => {
+  const source = 'TO MOVE :DISTANCE\nFD :DISTANCE BACKWARD .5\nEND\n' +
+    'MOVE QUOTIENT 5. 2\nRUN [RT 90.5]\nLT 91.0 BK 1N1 FD .1';
+  const { state, events } = run(source);
+  near(state.x, 0); near(state.y, 2);
+  assert.equal(state.heading, 359.5);
+  assert.equal(events.length, 4);
+  near(events[2].to[1], 2 - .1 * Math.cos(.5 * Math.PI / 180));
+  assert.equal(run('RT 1N14').state.heading, 1e-14);
+  assert.equal(run('FD 32767. BK 32768. * -1').state.y, 65535);
+});
+test('FMO-001–003: range and boundary rejection precede motion', () => {
+  assert.throws(() => compile('LT [1.5]'), /needs a numeric input/);
+  assert.throws(() => compile('SETY 1.5'), /integer inputs/);
+  for (const [source, error] of [
+    ['FD WORD "x "y', /needs a numeric input/],
+    ['RT 32767.5', /between/],
+    ['FD -32768.5', /between/],
+    ['NOWRAP FD 200 FD .5', /display boundary/],
+  ]) {
+    const state = createState(), events = [];
+    assert.throws(() => [...execute(compile(source), state, event => events.push(event))], error);
+    const bounded = source.startsWith('NOWRAP');
+    assert.deepEqual([state.x, state.y, state.heading], [0, bounded ? 200 : 0, 0]);
+    assert.equal(events.length, bounded ? 1 : 0);
+  }
+  const wrapped = run('WRAP FD 199.75 FD .75');
+  assert.equal(wrapped.state.y, -199.5);
+  assert.deepEqual(wrapped.events.slice(1).map(({ from, to }) => [from[1], to[1]]),
+    [[199.75, 200], [-200, -199.5]]);
+  const raised = run('PU FD .5');
+  assert.equal(raised.state.y, .5);
+  assert.deepEqual(raised.events, []);
 });
 test('CRLF, lower case, unnumbered procedures and negative movement', () => {
   assert.equal(run('to walk :n\r\nfd :n\r\nend\r\nwalk -20').state.y, -20);
@@ -540,10 +574,10 @@ CHECK 7`), createState(), event => lines.push(event.text));
     return step;
   }
   assert.deepEqual(advance().value, { input: 'PAUSE' });
-  assert.deepEqual(advance('PRINT :X').value, { input: 'PAUSE' });
+  assert.deepEqual(advance('PRINT ! ignored ] ! :X').value, { input: 'PAUSE' });
   assert.deepEqual(advance('PRINT :MISSING').value, { input: 'PAUSE' });
   assert.deepEqual(advance('MAKE "X 8').value, { input: 'PAUSE' });
-  assert.equal(advance('CO').done, true);
+  assert.equal(advance('CO ! ignored [').done, true);
   assert.deepEqual(lines, ['7\n', '! Line 1: No value for :MISSING.\n', '8\n']);
 });
 
@@ -712,4 +746,29 @@ RUN [REPORT 42]`);
   const text = [];
   for (const _ of execute(program, createState(), event => text.push(event.text))) {}
   assert.deepEqual(text, ['TO REPORT :VALUE\n', '10 PRINT :VALUE\n', '42\n']);
+});
+
+test('source comments ignore delimiters and preserve physical diagnostic lines', () => {
+  const source = [
+    '! TO WRONG [',
+    'TO WALK ! ]',
+    '10 FD ! ignored [ ! 4',
+    '! END',
+    'END ! ]',
+    'WALK',
+    'PRINT "HELLO!',
+  ].join('\r\n');
+  const { state, events } = run(source);
+  assert.equal(state.y, 4);
+  assert.ok(events.some(event => event.text === 'HELLO!\n'));
+  assert.throws(() => compile(source + '\r\nUNRECOGNIZED'), /Line 8:/);
+});
+
+test('RUN and generated procedures ignore comments in evaluated source', () => {
+  const { state } = run(`RUN (LIST "TO "WALK "!hidden)
+RUN (LIST "10 "FD "!hidden! 4)
+RUN (LIST "END "!hidden)
+RUN [WALK]
+RUN (LIST "FD "!hidden! 2)`);
+  assert.equal(state.y, 6);
 });

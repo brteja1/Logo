@@ -8,6 +8,7 @@
   Detailed checks are in [the evidence index](formal-reasoning/logo/deploy/README.md).
 
 - [Requirements](requirements/logo.md): retained revision 1, current AIM-313 clauses, language rules, and platform requirements.
+- [Source comments](requirements/comments.md): the supported AIM-313 comment form.
 - [Sources](requirements/sources.md): source locations and access results.
 - [Plan](plans/logo.md): future tasks and acceptance checks.
 - [Initial review](reviews/logo.md): revision 1 evidence. This is a historical record.
