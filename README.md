@@ -1,5 +1,7 @@
 # Logo
 
+<img src="./turtle.png" alt="Pixel-art turtle with a triangular shell" width="72" height="72">
+
 An interactive Logo programming environment that runs in your web browser.
 Write Logo commands, define procedures, and draw with the turtle on a continuous canvas.
 All execution happens locally in JavaScript with no server-side runtime.

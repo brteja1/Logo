@@ -223,6 +223,14 @@
         "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
         "README.md": "59830c40edb0851fe3af61c13cdd0f0c2e25d5e81e3cc259a708d6f4830be85b"
       }
+    },
+    {
+      "change": "LOGO-TURTLE-ICON-001",
+      "files": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
+        "README.md": "0bae61df3328887afa748e32a03f6c440a1f32ee02eaccac886ab0ef7e2f9e85"
+      }
     }
   ],
   "includes": [
@@ -329,6 +337,13 @@
     "LOGO-ERROR_RECOVERY-STAGE-005",
     "LOGO-ERROR_RECOVERY-STAGE-006",
     "LOGO-ERROR_RECOVERY-STAGE-007",
+    "LOGO-EXECUTION-FRAMES-001",
+    "LOGO-EXECUTION-FRAMES-001-CONTRACT",
+    "LOGO-EXECUTION-FRAMES-001-DESIGN",
+    "LOGO-EXECUTION-FRAMES-001-IMPLEMENT",
+    "LOGO-EXECUTION-FRAMES-001-PLAN",
+    "LOGO-EXECUTION-FRAMES-001-REVIEW",
+    "LOGO-EXECUTION-FRAMES-001-TEST",
     "LOGO-FRACTIONAL-MOTION-001",
     "LOGO-FRACTIONAL-MOTION-ABSTRACTIONS",
     "LOGO-FRACTIONAL-MOTION-IMPLEMENT",
@@ -426,6 +441,12 @@
     "LOGO-PROMPT-FOCUS-REVIEW",
     "LOGO-PROMPT-FOCUS-TEST",
     "LOGO-PROMPT-FOCUS-VALIDATION",
+    "LOGO-PROMPT-HISTORY-001",
+    "LOGO-PROMPT-HISTORY-001-DESIGN",
+    "LOGO-PROMPT-HISTORY-001-IMPLEMENT",
+    "LOGO-PROMPT-HISTORY-001-PLAN",
+    "LOGO-PROMPT-HISTORY-001-REVIEW",
+    "LOGO-PROMPT-HISTORY-001-TEST",
     "LOGO-PROMPT-UI-001",
     "LOGO-PROMPT-UI-001-CONTRACT",
     "LOGO-PROMPT-UI-001-DESIGN",
@@ -26770,6 +26791,291 @@
         "ERR-001\u2013004",
         "TRC-001\u2013002",
         "PLAT-001\u2013006"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/turtle-icon.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/requirements/logo.md": "460795dd830120b16c47bdd53d6ccc2a195f17b528937be62b3f6054cdd49d1a",
+        "sdd-docs/requirements/turtle-icon.md": "e5559b2fccffd30312037fc7ee9b31f1051fb946a56d7ffce484f9c307443e6e"
+      },
+      "gaps": [],
+      "id": "LOGO-TURTLE-ICON-001-SPEC",
+      "inputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "requirement",
+      "next": "Continue the icon increment.",
+      "revision": 1,
+      "stage": "sdd-specify",
+      "status": "complete",
+      "summary": "Specify one low-resolution triangular turtle for both surfaces.",
+      "suppliedRequirements": [
+        "ART-001",
+        "ART-002",
+        "ART-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/turtle-icon/consistency.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TURTLE-ICON-001-SPEC": 1
+      },
+      "dependsOn": [
+        "LOGO-TURTLE-ICON-001-SPEC"
+      ],
+      "fingerprints": {
+        "docs/spec.md": "be02f7d116eaff7ad30214042f774ebc18d09f26b39bdd9b5c58511ba5270574",
+        "sdd-docs/formal-reasoning/logo/turtle-icon/consistency.md": "bb3e8028aa93c414a8e52491ff10808c181731c7f2ae1e16ffce3c9b6e896da9",
+        "sdd-docs/formal-reasoning/logo/turtle-icon/receipt.json": "417ea0963e584506399f8fa9ca64f748d9c1cf68350524373a37c25ed8adc584",
+        "sdd-docs/requirements/logo.md": "460795dd830120b16c47bdd53d6ccc2a195f17b528937be62b3f6054cdd49d1a",
+        "sdd-docs/requirements/turtle-icon.md": "e5559b2fccffd30312037fc7ee9b31f1051fb946a56d7ffce484f9c307443e6e"
+      },
+      "gaps": [],
+      "id": "LOGO-TURTLE-ICON-001-VAL",
+      "inputs": [
+        "sdd-docs/requirements/turtle-icon.md",
+        "sdd-docs/requirements/logo.md",
+        "docs/spec.md",
+        "sdd-docs/formal-reasoning/logo/turtle-icon/receipt.json"
+      ],
+      "kind": "outcome",
+      "next": "Continue the icon increment.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Check the icon contract against the retained header and platform requirements.",
+      "suppliedRequirements": [
+        "ART-001",
+        "ART-002",
+        "ART-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/turtle-icon/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TURTLE-ICON-001-VAL": 1
+      },
+      "dependsOn": [
+        "LOGO-TURTLE-ICON-001-VAL"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/turtle-icon/design.md": "ece5b81fd03f5638fff9de654bd651d0ba7dc9bbfef6ce9a9be8cc2128981c6a",
+        "sdd-docs/requirements/turtle-icon.md": "e5559b2fccffd30312037fc7ee9b31f1051fb946a56d7ffce484f9c307443e6e"
+      },
+      "gaps": [],
+      "id": "LOGO-TURTLE-ICON-001-DESIGN",
+      "inputs": [
+        "sdd-docs/requirements/turtle-icon.md"
+      ],
+      "kind": "architecture",
+      "next": "Continue the icon increment.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Use one relative PNG path and copy the image in the static build.",
+      "suppliedRequirements": [
+        "ART-001",
+        "ART-002",
+        "ART-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/turtle-icon/design.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TURTLE-ICON-001-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-TURTLE-ICON-001-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/turtle-icon/design.md": "ece5b81fd03f5638fff9de654bd651d0ba7dc9bbfef6ce9a9be8cc2128981c6a",
+        "sdd-docs/requirements/turtle-icon.md": "e5559b2fccffd30312037fc7ee9b31f1051fb946a56d7ffce484f9c307443e6e"
+      },
+      "gaps": [],
+      "id": "LOGO-TURTLE-ICON-001-PLAN",
+      "inputs": [
+        "sdd-docs/requirements/turtle-icon.md"
+      ],
+      "kind": "plan",
+      "next": "Continue the icon increment.",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Check the README reference, the build, and the header at recorded sizes.",
+      "suppliedRequirements": [
+        "ART-001",
+        "ART-002",
+        "ART-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/turtle-icon/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TURTLE-ICON-001-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-TURTLE-ICON-001-PLAN"
+      ],
+      "fingerprints": {
+        "README.md": "0bae61df3328887afa748e32a03f6c440a1f32ee02eaccac886ab0ef7e2f9e85",
+        "index.html": "407c5ec4f84822492bc657d518ed525df03d789d3cc831ff7cd04cb2f09b760c",
+        "scripts/build.mjs": "d0b75a01b548d331dc756b6ba49123c8d4e57fa95127085d22ceea1ffe272179",
+        "sdd-docs/formal-reasoning/logo/turtle-icon/results.md": "c46b2307991693a5f53b3135c6428e1c90b8cf14262467ee2e827403ce16df6a",
+        "style.css": "da202178482935657b5c804375b5beece4b340c16aa2c4661bd6d0b6ee51d7c3",
+        "turtle.png": "f079a1e1acc92f4c51a04d5827a316aea8367a70c94bff747417e7b424a7ac1c"
+      },
+      "gaps": [],
+      "id": "LOGO-TURTLE-ICON-001-IMPL",
+      "inputs": [
+        "README.md",
+        "index.html",
+        "style.css",
+        "scripts/build.mjs",
+        "turtle.png"
+      ],
+      "kind": "implementation",
+      "next": "Continue the icon increment.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Add the generated asset and integrate it into the README and site.",
+      "suppliedRequirements": [
+        "ART-001",
+        "ART-002",
+        "ART-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/turtle-icon/browser-results.json",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TURTLE-ICON-001-IMPL": 1
+      },
+      "dependsOn": [
+        "LOGO-TURTLE-ICON-001-IMPL"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "dist/index.html": "407c5ec4f84822492bc657d518ed525df03d789d3cc831ff7cd04cb2f09b760c",
+        "dist/style.css": "da202178482935657b5c804375b5beece4b340c16aa2c4661bd6d0b6ee51d7c3",
+        "dist/turtle.png": "f079a1e1acc92f4c51a04d5827a316aea8367a70c94bff747417e7b424a7ac1c",
+        "sdd-docs/formal-reasoning/logo/turtle-icon/browser-results.json": "715fa3437ddf0c2331f1e23e8c72ea6cf06db319d4d8f62b581dcf2443d01469",
+        "sdd-docs/formal-reasoning/logo/turtle-icon/results.md": "c46b2307991693a5f53b3135c6428e1c90b8cf14262467ee2e827403ce16df6a",
+        "tests/pages-smoke.mjs": "966978ef4b8b0b92bc049a307457c38d87b064cd10304c510f141033e3f965fe",
+        "turtle.png": "f079a1e1acc92f4c51a04d5827a316aea8367a70c94bff747417e7b424a7ac1c"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-TURTLE-ICON-001-TEST",
+      "inputs": [
+        "tests/pages-smoke.mjs",
+        "turtle.png",
+        "dist/turtle.png",
+        "dist/index.html",
+        "dist/style.css",
+        "sdd-docs/formal-reasoning/logo/turtle-icon/results.md"
+      ],
+      "kind": "test",
+      "next": "Continue the icon increment.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "112 Linux Node tests pass. Chrome checks the local site at seven window sizes.",
+      "suppliedRequirements": [
+        "ART-001",
+        "ART-002",
+        "ART-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/turtle-icon/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TURTLE-ICON-001-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-TURTLE-ICON-001-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/turtle-icon/browser-results.json": "715fa3437ddf0c2331f1e23e8c72ea6cf06db319d4d8f62b581dcf2443d01469",
+        "sdd-docs/formal-reasoning/logo/turtle-icon/results.md": "c46b2307991693a5f53b3135c6428e1c90b8cf14262467ee2e827403ce16df6a",
+        "sdd-docs/requirements/turtle-icon.md": "e5559b2fccffd30312037fc7ee9b31f1051fb946a56d7ffce484f9c307443e6e"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-TURTLE-ICON-001-REVIEW",
+      "inputs": [
+        "sdd-docs/requirements/turtle-icon.md",
+        "sdd-docs/formal-reasoning/logo/turtle-icon/browser-results.json"
+      ],
+      "kind": "review",
+      "next": "Check Windows when that platform is available.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review the change against ART-001 through ART-003. Windows checks remain open.",
+      "suppliedRequirements": [
+        "ART-001",
+        "ART-002",
+        "ART-003"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/turtle-icon/results.md",
+      "assumedRequirements": [],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-TURTLE-ICON-001-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-TURTLE-ICON-001-REVIEW"
+      ],
+      "fingerprints": {
+        "README.md": "0bae61df3328887afa748e32a03f6c440a1f32ee02eaccac886ab0ef7e2f9e85",
+        "index.html": "407c5ec4f84822492bc657d518ed525df03d789d3cc831ff7cd04cb2f09b760c",
+        "scripts/build.mjs": "d0b75a01b548d331dc756b6ba49123c8d4e57fa95127085d22ceea1ffe272179",
+        "sdd-docs/formal-reasoning/logo/turtle-icon/results.md": "c46b2307991693a5f53b3135c6428e1c90b8cf14262467ee2e827403ce16df6a",
+        "style.css": "da202178482935657b5c804375b5beece4b340c16aa2c4661bd6d0b6ee51d7c3",
+        "turtle.png": "f079a1e1acc92f4c51a04d5827a316aea8367a70c94bff747417e7b424a7ac1c"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-TURTLE-ICON-001",
+      "inputs": [
+        "README.md",
+        "turtle.png",
+        "index.html",
+        "style.css",
+        "scripts/build.mjs"
+      ],
+      "kind": "change",
+      "next": "Check Windows when that platform is available.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the icon increment and the README inventory change.",
+      "suppliedRequirements": [
+        "ART-001",
+        "ART-002",
+        "ART-003"
       ]
     }
   ],

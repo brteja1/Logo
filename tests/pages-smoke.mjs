@@ -11,7 +11,7 @@ let url = process.env.PAGES_URL;
 try {
   if (!url) {
     const root = resolve('dist');
-    const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' };
+    const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png' };
     server = createServer(async (request, response) => {
       try {
         const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
@@ -74,7 +74,33 @@ try {
     assert.match(await page.locator('h1').textContent(), /AIM-313 subset/);
     assert.deepEqual(errors, []);
   }
-  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['entry', 'assets', 'PRINT', 'fractional FORWARD and RIGHT', 'prompt comments', 'quoted parentheses and numeric bounds', 'commented EDIT retains draft', 'canvas', 'import/export controls', 'subset label', 'reload'] }));
+  await page.keyboard.press('Escape');
+  const icon = page.locator('.identity .project-icon');
+  await icon.evaluate(image => image.decode());
+  const imageInfo = await icon.evaluate(image => ({
+    url: image.currentSrc,
+    width: image.naturalWidth,
+    height: image.naturalHeight
+  }));
+  assert.deepEqual(imageInfo, { url: new URL('turtle.png', url).href, width: 24, height: 24 });
+  const tabIcon = await page.locator('link[rel="icon"]').evaluate(link => link.href);
+  assert.equal(tabIcon, imageInfo.url);
+
+  const headerSizes = [[1280, 900], [640, 480], [480, 480], [360, 480], [320, 240], [640, 320], [640, 200]];
+  for (const [width, height] of headerSizes) {
+    await page.setViewportSize({ width, height });
+    const heading = page.getByRole('heading', { name: /^LOGO/ });
+    const [titleBox, iconBox, filenameBox, identityBox, toolbarBox] = await Promise.all([
+      heading, icon, page.locator('#filename'), page.locator('.identity'), page.locator('.toolbar')
+    ].map(element => element.boundingBox()));
+    const size = `${width}x${height}`;
+    assert.ok(titleBox && iconBox && filenameBox && identityBox && toolbarBox, size);
+    assert.ok(titleBox.x + titleBox.width <= toolbarBox.x, `Title and toolbar overlap at ${size}`);
+    assert.ok(iconBox.y + iconBox.height <= filenameBox.y, `Icon and filename overlap at ${size}`);
+    assert.ok(filenameBox.y + filenameBox.height <= identityBox.y + identityBox.height, `Filename clips at ${size}`);
+  }
+  assert.deepEqual(errors, []);
+  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['entry', 'assets', 'PRINT', 'fractional FORWARD and RIGHT', 'prompt comments', 'quoted parentheses and numeric bounds', 'commented EDIT retains draft', 'canvas', 'import/export controls', 'subset label', 'reload', 'project and tab icon', 'header layout'], headerSizes }));
 } finally {
   await browser?.close();
   if (server?.listening) await new Promise(accept => server.close(accept));

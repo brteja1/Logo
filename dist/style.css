@@ -10,6 +10,8 @@ button:focus-visible, select:focus-visible, textarea:focus-visible, summary:focu
 #screen { position: absolute; inset: 0; width: 100%; height: 100%; }
 .identity { min-width: 0; max-height: min(80px, 20dvh); overflow: auto; text-shadow: 0 1px 4px #000; }
 h1 { font-size: 18px; letter-spacing: .18em; margin: 0 0 8px; }
+.identity h1 { display: flex; align-items: center; gap: 6px; }
+.project-icon { flex: none; image-rendering: pixelated; }
 h1 span { font-size: 11px; color: var(--muted); letter-spacing: .04em; font-weight: 400; }
 #filename { margin: 0; font: 13px ui-monospace, monospace; overflow-wrap: anywhere; }
 #source-status, #editor-state { font-size: 12px; color: #e4d29c; margin: 5px 0; }
@@ -84,6 +86,7 @@ h2 { margin: 0; font-size: 19px; }
 @media (max-height: 360px) {
   .identity { max-height: 44px; }
   .identity h1 { font-size: 15px; margin: 0 0 2px; }
+  .project-icon { width: 18px; height: 18px; }
   .terminal { padding: 4px 8px; }
   #message { max-height: 24px; }
   .prompt-row { margin-top: 3px; padding-top: 4px; gap: 8px; }
