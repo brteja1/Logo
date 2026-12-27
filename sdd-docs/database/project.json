@@ -215,6 +215,14 @@
         "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
         "README.md": "59830c40edb0851fe3af61c13cdd0f0c2e25d5e81e3cc259a708d6f4830be85b"
       }
+    },
+    {
+      "change": "LOGO-PROMPT-HISTORY-001",
+      "files": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
+        "README.md": "59830c40edb0851fe3af61c13cdd0f0c2e25d5e81e3cc259a708d6f4830be85b"
+      }
     }
   ],
   "includes": [
@@ -466,6 +474,13 @@
     "LOGO-SNAPSHOTS-STAGE-006",
     "LOGO-SNAPSHOTS-STAGE-007",
     "LOGO-SOURCES",
+    "LOGO-TOOLBAR-MENU-001",
+    "LOGO-TOOLBAR-MENU-001-CONTRACT",
+    "LOGO-TOOLBAR-MENU-001-DESIGN",
+    "LOGO-TOOLBAR-MENU-001-IMPLEMENT",
+    "LOGO-TOOLBAR-MENU-001-PLAN",
+    "LOGO-TOOLBAR-MENU-001-REVIEW",
+    "LOGO-TOOLBAR-MENU-001-TEST",
     "LOGO-TRACE-STAGE-001",
     "LOGO-TRACE-STAGE-002",
     "LOGO-TRACE-STAGE-003",
@@ -26078,6 +26093,327 @@
         "TBM-002",
         "TBM-003",
         "TBM-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-history/consistency.md",
+      "assumedRequirements": [
+        "PHK-002",
+        "PHK-003"
+      ],
+      "dependencyComplete": true,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "docs/spec.md": "be02f7d116eaff7ad30214042f774ebc18d09f26b39bdd9b5c58511ba5270574",
+        "sdd-docs/database/requirement-gates/LOGO-PROMPT-HISTORY-001.json": "52b9a533d5837c5e66e0f2f65760e1d0525a9e8366428c65b8961554d40bebe3",
+        "sdd-docs/formal-reasoning/logo/prompt-history/consistency.json": "35da810a625229b69e2b7f1589ee484e9dddd2ff983e1f6f4146737c42820360",
+        "sdd-docs/formal-reasoning/logo/prompt-history/consistency.md": "b58dfa3a43f0b0d34ce55701327ba5fb81ede0705bcbe8a81cf86845215cbb12",
+        "sdd-docs/requirements/logo.md": "460795dd830120b16c47bdd53d6ccc2a195f17b528937be62b3f6054cdd49d1a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-HISTORY-001-CONTRACT",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "docs/spec.md",
+        "sdd-docs/formal-reasoning/logo/prompt-history/consistency.json",
+        "sdd-docs/database/requirement-gates/LOGO-PROMPT-HISTORY-001.json"
+      ],
+      "kind": "outcome",
+      "next": "Run acceptance checks in a Windows environment.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Check revised rules, precedence and required inputs.",
+      "suppliedRequirements": [
+        "PHK-001",
+        "PHK-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-history/design.md",
+      "assumedRequirements": [
+        "PHK-002",
+        "PHK-003"
+      ],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-HISTORY-001-CONTRACT": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-HISTORY-001-CONTRACT"
+      ],
+      "fingerprints": {
+        "docs/architecture.md": "5dc48e65cfeca1a9bf87c1d25ebe58e5d7bd8eb2addce1d20d5e3737c02c0c24",
+        "index.html": "347b51460de0a22af70867d7f575074b5fbc608f4e55493754a1daa3284ef960",
+        "sdd-docs/formal-reasoning/logo/prompt-history/design.md": "f7f9a290f43b19f76d047e2ec633a7c7e723fab0db6c732b02f4093ca05fd6ce",
+        "src/app.js": "541cc931062b7125a326b5587b346502994fe0be550c84abf47b9de0ff8fbb96",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-HISTORY-001-DESIGN",
+      "inputs": [
+        "src/app.js",
+        "src/session.js",
+        "index.html",
+        "docs/architecture.md"
+      ],
+      "kind": "outcome",
+      "next": "Run acceptance checks in a Windows environment.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Map key events to prompt and history state.",
+      "suppliedRequirements": [
+        "PHK-001",
+        "PHK-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-history/design.md",
+      "assumedRequirements": [
+        "PHK-002",
+        "PHK-003"
+      ],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-HISTORY-001-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-HISTORY-001-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/prompt-history/design.md": "f7f9a290f43b19f76d047e2ec633a7c7e723fab0db6c732b02f4093ca05fd6ce"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-HISTORY-001-PLAN",
+      "inputs": [],
+      "kind": "outcome",
+      "next": "Run acceptance checks in a Windows environment.",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Check the order of implementation and acceptance work.",
+      "suppliedRequirements": [
+        "PHK-001",
+        "PHK-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-history/design.md",
+      "assumedRequirements": [
+        "PHK-002",
+        "PHK-003"
+      ],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-HISTORY-001-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-HISTORY-001-PLAN"
+      ],
+      "fingerprints": {
+        "dist/index.html": "347b51460de0a22af70867d7f575074b5fbc608f4e55493754a1daa3284ef960",
+        "dist/src/app.js": "541cc931062b7125a326b5587b346502994fe0be550c84abf47b9de0ff8fbb96",
+        "index.html": "347b51460de0a22af70867d7f575074b5fbc608f4e55493754a1daa3284ef960",
+        "sdd-docs/formal-reasoning/logo/prompt-history/design.md": "f7f9a290f43b19f76d047e2ec633a7c7e723fab0db6c732b02f4093ca05fd6ce",
+        "src/app.js": "541cc931062b7125a326b5587b346502994fe0be550c84abf47b9de0ff8fbb96",
+        "src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-HISTORY-001-IMPLEMENT",
+      "inputs": [
+        "src/app.js",
+        "src/session.js",
+        "src/logo.js",
+        "index.html",
+        "dist/src/app.js",
+        "dist/index.html"
+      ],
+      "kind": "implementation",
+      "next": "Run acceptance checks in a Windows environment.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Implement the idle prompt key rules.",
+      "suppliedRequirements": [
+        "PHK-001",
+        "PHK-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-history/evidence/run.txt",
+      "assumedRequirements": [
+        "PHK-002",
+        "PHK-003"
+      ],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-HISTORY-001-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-HISTORY-001-IMPLEMENT"
+      ],
+      "evidenceKind": "Automated tests, production build and Linux Chrome checks",
+      "fingerprints": {
+        "dist/src/app.js": "541cc931062b7125a326b5587b346502994fe0be550c84abf47b9de0ff8fbb96",
+        "dist/src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "dist/src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "dist/src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "dist/src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "dist/src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "dist/src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "dist/style.css": "64eb43b59859233889004cd69b6abd54d8976c92c8af9091f07241566d77d9a8",
+        "package.json": "625d9fbdd253d21f9fb65f938b5c1fb3f91cdad10ff33ebff34dd8ace43a0a0c",
+        "scripts/build.mjs": "bb3ef33ccbc71d672d0bf687370834781257076a84efcebdb9908a5d8357fdce",
+        "sdd-docs/formal-reasoning/logo/prompt-history/browser-check.mjs": "4b1c5e7b6afc995848cc43f5cc5f1b49068d7473537e316d56d49e9ae2d6e48f",
+        "sdd-docs/formal-reasoning/logo/prompt-history/evidence/run.txt": "ba10e581683a5b92cf6b0d725a7272870ce16f7e265ba9d8ecc7c3d33ea71db5",
+        "sdd-docs/formal-reasoning/logo/prompt-history/evidence/tests.txt": "b0b27495894d37edcb9ff049c19e37e341e9daa46b02b2c9e561850d3f8e891a",
+        "src/app.js": "541cc931062b7125a326b5587b346502994fe0be550c84abf47b9de0ff8fbb96",
+        "src/assist.js": "ba008d50bbe7787c5b3b0df728d652a7619ed8d685f7b66ec3f3ff27e418ea0b",
+        "src/examples.js": "be3b092b2d354f84d82650465bb6eab87840063d35f522ae170efb27d172ce1e",
+        "src/highlight.js": "9bdc84f167a5e761182ad00562a87599412f0b3cf63b711b19d8b997d29d8484",
+        "src/logo.js": "dc96c26146ba837ac7508df648bf059cd28fa5210e82df918e0d441cabae6bcd",
+        "src/pane.js": "fa30e00743db3f9cd517e1e5cedbfb0cfa5b049fb9a04ec7db1bc9148a293cd4",
+        "src/session.js": "e96223072955353f3f44797573f04c1334f0bdbcac0c956593204d8e16e25643",
+        "style.css": "64eb43b59859233889004cd69b6abd54d8976c92c8af9091f07241566d77d9a8",
+        "tests/build.test.js": "6bdef91c7afc7be46ade9b20bbee22e3900050fa28244ad4f6c64b9fbc2535fa",
+        "tests/cond.test.js": "4cca4dc57a0414c44e093b0facc21d05df3e90ddf9d02dca1359c817eb1645cb",
+        "tests/editor.test.js": "95f856d2111b47a2ba59323fd18cbf99724e91bbe4e6fad7fb4bb2a3b7649bd8",
+        "tests/logo.test.js": "2791b68974f99ab164033ba1001dcc6bc7c97fddaf6271ae8466c6dc67303e4b",
+        "tests/math.test.js": "168673ca1721034beecb70baa07fe7e9d707d1dfadd44913c5fcda01e988b9d5",
+        "tests/pane.test.js": "3a9fd92b786df70cd80900b0ce483f9fddcf10e245c2035082bfbfa83bf7a2d2",
+        "tests/session.test.js": "54458930fed575028d1d2186be49f4871cf6c38f85726f869a57680246e2c69f",
+        "tests/values.test.js": "50cf74387669235b07e4f26466c758029eb6dc65db57eaaf9187f466e5774881"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-HISTORY-001-TEST",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/prompt-history/evidence/tests.txt",
+        "sdd-docs/formal-reasoning/logo/prompt-history/browser-check.mjs",
+        "package.json",
+        "scripts/build.mjs",
+        "tests/build.test.js",
+        "tests/cond.test.js",
+        "tests/editor.test.js",
+        "tests/logo.test.js",
+        "tests/math.test.js",
+        "tests/pane.test.js",
+        "tests/session.test.js",
+        "tests/values.test.js",
+        "src/app.js",
+        "src/assist.js",
+        "src/examples.js",
+        "src/highlight.js",
+        "src/logo.js",
+        "src/pane.js",
+        "src/session.js",
+        "dist/src/app.js",
+        "dist/src/assist.js",
+        "dist/src/examples.js",
+        "dist/src/highlight.js",
+        "dist/src/logo.js",
+        "dist/src/pane.js",
+        "dist/src/session.js",
+        "style.css",
+        "dist/style.css"
+      ],
+      "kind": "test",
+      "next": "Run acceptance checks in a Windows environment.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Run the automated suite, build and Linux browser checks.",
+      "suppliedRequirements": [
+        "PHK-001",
+        "PHK-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-history/README.md",
+      "assumedRequirements": [
+        "PHK-002",
+        "PHK-003"
+      ],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-HISTORY-001-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-HISTORY-001-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/database/technical-vocabulary.md": "24d908794dfbe371640180c7063d2f67d63a8d758dff39ae67e0a0d452380aaa",
+        "sdd-docs/formal-reasoning/logo/prompt-history/README.md": "8ecc2d1f1d3ccf28ee54507e8036ae809c878b4d1af6b1012f041c9a4abff8b6"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-HISTORY-001-REVIEW",
+      "inputs": [
+        "sdd-docs/database/technical-vocabulary.md"
+      ],
+      "kind": "review",
+      "next": "Run acceptance checks in a Windows environment.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review the verified scope and remaining platform check.",
+      "suppliedRequirements": [
+        "PHK-001",
+        "PHK-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/formal-reasoning/logo/prompt-history/README.md",
+      "assumedRequirements": [
+        "PHK-002",
+        "PHK-003"
+      ],
+      "dependencyComplete": true,
+      "dependencyRevisions": {
+        "LOGO-PROMPT-HISTORY-001-REVIEW": 1
+      },
+      "dependsOn": [
+        "LOGO-PROMPT-HISTORY-001-REVIEW"
+      ],
+      "fingerprints": {
+        "AGENTS.md": "9b937beb51eac258d6b05219f6f7bcf6c9784f1ddf70195779ff773752d14694",
+        "PLAN.md": "c669a94bea350e7ba465917feec46997f3193a41fb0d546daae150b9fa5b48fb",
+        "README.md": "59830c40edb0851fe3af61c13cdd0f0c2e25d5e81e3cc259a708d6f4830be85b",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md": "8a3e89ec803780c2e96b4b55b80bdecdd0525373d10e6cfca9401ae02496d0ac",
+        "sdd-docs/formal-reasoning/logo/prompt-history/README.md": "8ecc2d1f1d3ccf28ee54507e8036ae809c878b4d1af6b1012f041c9a4abff8b6"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-PROMPT-HISTORY-001",
+      "inputs": [
+        "AGENTS.md",
+        "README.md",
+        "PLAN.md",
+        "sdd-docs/formal-reasoning/PROJECT_MEMORY.md"
+      ],
+      "kind": "change",
+      "next": "Run acceptance checks in a Windows environment.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the prompt history change and its evidence.",
+      "suppliedRequirements": [
+        "PHK-001",
+        "PHK-004"
       ]
     }
   ],

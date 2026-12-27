@@ -293,3 +293,10 @@ Gate LOGO-TOOLBAR-MENU-001 validates TBM-001 through TBM-004. The
 toolbar shows Edit, Run or Stop, and More actions. The list holds
 Import, Export, Wrap and Reset session. See the [toolbar review and
 evidence](logo/toolbar-menu/README.md). Windows acceptance remains open.
+
+## Prompt history keys
+
+Gate LOGO-PROMPT-HISTORY-001 validates PHK-001 through PHK-004.
+Tab tries completion, then history recall. Shift+Tab switches between
+history and the draft. See the [review and evidence](logo/prompt-history/README.md).
+Windows acceptance remains open.

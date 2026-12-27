@@ -1,0 +1,13 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "460795dd830120b16c47bdd53d6ccc2a195f17b528937be62b3f6054cdd49d1a",
+    "docs/spec.md": "be02f7d116eaff7ad30214042f774ebc18d09f26b39bdd9b5c58511ba5270574"
+  },
+  "method": "Clause comparison, input cases and review of retained contracts",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/prompt-history/consistency.md"
+  ],
+  "blockingGaps": []
+}

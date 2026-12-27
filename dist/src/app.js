@@ -20,7 +20,8 @@ let waitTimer;
 let runner = null, generation = 0, busy = false, waitingForInput = false;
 let editorAssistance;
 let saveNotice = null;
-let historyIndex = 0, historyDraft = '';
+let historyIndex = 0;
+let historyDraft;
 function message(text) {
   element('message').textContent = element('expanded-message').textContent = text;
 }
@@ -73,6 +74,8 @@ function controls() {
     : '<path d="M7 4 21 12 7 20Z" fill="currentColor" stroke="none"/>'}</svg>`;
   editor.readOnly = locked;
   prompt.readOnly = busy || (!!runner && !waitingForInput);
+  if (prompt.readOnly || waitingForInput) prompt.removeAttribute('aria-describedby');
+  else prompt.setAttribute('aria-describedby', 'prompt-key-help');
   promptMarker.textContent = waitingForInput ? '>' : '?';
   prompt.setAttribute('aria-label', waitingForInput ? 'Logo input' : 'Logo command');
   prompt.placeholder = waitingForInput ? 'Enter a response' : 'Enter a command · EDIT opens your program';
@@ -138,6 +141,7 @@ function tick(id, response) {
       }
       if (step.value?.input) {
         waitingForInput = true;
+        clearHistoryPosition();
         prompt.value = '';
         controls(); render();
         message(`Waiting for ${step.value.input}.`);
@@ -267,7 +271,7 @@ element('reset').onclick = () => transaction(async () => {
   prompt.value = ''; editor.value = ''; editor.setSelectionRange(0, 0);
   editor.scrollTop = editor.scrollLeft = 0;
   prompt.setSelectionRange(0, 0); prompt.scrollTop = 0;
-  historyIndex = 0; historyDraft = '';
+  clearHistoryPosition();
   element('output').textContent = ''; element('output-limit').hidden = true;
   element('transcript').scrollTop = 0;
   if (overlay.open) overlay.close();
@@ -288,7 +292,8 @@ async function submit() {
   if (runner || busy || !prompt.value.trim()) return;
   const source = prompt.value;
   const instruction = maskComments(source);
-  session.remember(source); historyIndex = session.history.length; historyDraft = '';
+  session.remember(source);
+  clearHistoryPosition();
   transcript(`? ${source}\n`);
   const edit = /^\s*(?:EDIT|ED)(?:\s+([A-Za-z][A-Za-z0-9_]*))?\s*$/i.exec(instruction);
   if (edit) {
@@ -319,32 +324,69 @@ async function submit() {
   catch (error) { failure(error); }
 }
 editorAssistance = installAssistance(editor, element('completion-list'), element('syntax-hint'), changed);
+function clearHistoryPosition() {
+  historyIndex = session.history.length;
+  historyDraft = undefined;
+}
+
+function moveHistory(direction, caretAtStart = false) {
+  const latest = session.history.length;
+  const next = Math.max(0, Math.min(latest, historyIndex + direction));
+  if (next === latest && historyIndex === latest) return;
+  if (historyIndex === latest) {
+    historyDraft = {
+      text: prompt.value,
+      start: prompt.selectionStart,
+      end: prompt.selectionEnd,
+      direction: prompt.selectionDirection
+    };
+  }
+  historyIndex = next;
+  prompt.value = session.history[next] ?? historyDraft.text;
+  const caret = caretAtStart ? 0 : prompt.value.length;
+  prompt.setSelectionRange(caret, caret);
+}
+
 prompt.addEventListener('keydown', event => {
   if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || prompt.readOnly) return;
-  if (event.key === 'Tab' && !event.shiftKey && !event.ctrlKey && !event.altKey && !event.metaKey &&
-      !waitingForInput && prompt.selectionStart === prompt.selectionEnd) {
-    const edit = promptCompletion(prompt.value, prompt.selectionStart, session.program.procedures, state.globals);
-    if (edit) {
-      event.preventDefault();
-      prompt.setRangeText(edit.text, edit.start, edit.end, 'end');
-    }
-  }
   if (event.key === 'Enter' && (!event.shiftKey || waitingForInput)) {
     event.preventDefault();
     submit();
+    return;
   }
-});
-prompt.addEventListener('keydown', event => {
-  if (event.defaultPrevented || event.isComposing || event.keyCode === 229 || prompt.readOnly) return;
-  if (waitingForInput || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+  if (waitingForInput) return;
+  if (event.key === 'Tab' && !event.ctrlKey && !event.altKey && !event.metaKey) {
+    event.preventDefault();
+    if (event.shiftKey) {
+      if (historyIndex === session.history.length) moveHistory(-1);
+      else {
+        prompt.value = historyDraft.text;
+        prompt.setSelectionRange(historyDraft.start, historyDraft.end, historyDraft.direction);
+        clearHistoryPosition();
+      }
+    } else {
+      const edit = prompt.selectionStart === prompt.selectionEnd
+        ? promptCompletion(prompt.value, prompt.selectionStart, session.program.procedures, state.globals)
+        : null;
+      if (edit) prompt.setRangeText(edit.text, edit.start, edit.end, 'end');
+      else moveHistory(-1);
+    }
+    return;
+  }
+  if (event.key === 'Escape' && toolbarActions.hidden) {
+    event.preventDefault();
+    element('edit').focus();
+    return;
+  }
   if (prompt.selectionStart !== prompt.selectionEnd) return;
-  if (event.key === 'ArrowUp' && prompt.selectionStart !== 0) return;
-  if (event.key === 'ArrowDown' && prompt.selectionEnd !== prompt.value.length) return;
-  event.preventDefault();
-  if (historyIndex === session.history.length) historyDraft = prompt.value;
-  historyIndex = Math.max(0, Math.min(session.history.length, historyIndex + (event.key === 'ArrowUp' ? -1 : 1)));
-  prompt.value = session.history[historyIndex] ?? historyDraft;
-  prompt.setSelectionRange(event.key === 'ArrowUp' ? 0 : prompt.value.length, event.key === 'ArrowUp' ? 0 : prompt.value.length);
+  if (event.key === 'ArrowUp' && prompt.selectionStart === 0) {
+    event.preventDefault();
+    moveHistory(-1, true);
+  }
+  if (event.key === 'ArrowDown' && prompt.selectionEnd === prompt.value.length) {
+    event.preventDefault();
+    moveHistory(1);
+  }
 });
 const toolbar = document.querySelector('.toolbar');
 const toolbarToggle = element('toolbar-toggle');

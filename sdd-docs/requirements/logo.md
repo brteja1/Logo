@@ -1350,3 +1350,31 @@ layout and access rules in TBR-001, TBR-004, HDR-002–003 and TBC-001–002.
 They retain the minimum button size, execution and file rules, HDR-001,
 the applicable viewport checks, and PUI-004. All Logo language rules
 continue to apply.
+
+## Prompt history keys
+
+PHK-001 (supplied): At the idle `?` prompt, Tab and Shift+Tab keep
+focus in the prompt. Tab first tries completion. If completion makes
+no change, Tab recalls older commands. Shift+Tab switches between
+command history and the prompt draft.
+
+PHK-002 (interface decision): The first recall shows the most recent
+command. Tab stops at the oldest command. Shift+Tab from history
+restores the draft text, its selection and the selection direction.
+With empty history, both keys keep the current text and selection.
+Retain Up and Down recall at the caret boundaries. Recall and
+completion do not submit a command.
+
+PHK-003 (interface decision): At the idle prompt, Escape moves focus to
+Edit program or, if More actions is open, closes it and moves focus to
+More actions. Describe the Escape key in the prompt's accessible help.
+Keep input responses, composition, read-only input and other modified
+Tab keys outside the new key handling.
+
+PHK-004: Check completion priority, history boundaries, draft
+restoration, keyboard exit, input guards and Reset. Run the automated
+suite and build. Check the browser on Linux and Windows.
+
+Precedence: PHK-001–003 replace the native Tab and Shift+Tab rules at
+the idle prompt in PUI-003 and refine SES-007. Keep the other PUI and
+SES provisions. No Logo language rule changes.

@@ -1,0 +1,16 @@
+Linux 7.0.0-56-generic x86_64
+Node.js v22.22.1
+Playwright 1.66.1
+Google Chrome 159.0.8154.112
+Browser viewport 640 by 480 CSS pixels
+
+npm run build
+Built static site in dist/.
+
+npm test
+112 tests passed. See tests.txt.
+
+node sdd-docs/formal-reasoning/logo/prompt-history/browser-check.mjs
+Sandbox result: Error: listen EPERM: operation not permitted 127.0.0.1
+Permitted loopback run:
+PASS prompt history, completion priority, draft selection, focus, input guards and Reset

@@ -145,6 +145,6 @@ Bracketed IF uses the existing instruction-list parser for thenBody and an empty
 
 APL-001 puts `#apply` beside Close. Its guarded handler calls `Session.apply` to install the draft for later execution. It updates the source status. Apply is disabled during execution and source transactions. See [the Apply design](../sdd-docs/architecture/apply.md).
 
-The prompt uses direct key handlers for submission, history and Tab. The editor uses its own assistance handlers for draft suggestions and syntax hints. The status bar and Wrap checkbox read the current turtle mode during render.
+The prompt handles submission, completion and history in one key handler. History recall saves the draft and its selection. Escape provides a keyboard route to the toolbar. The editor uses its own assistance handlers for draft suggestions and syntax hints. The status bar and Wrap checkbox read the current turtle mode during render.
 
 SAV-001–003 use #save-status in the top-left identity header. A source-associated notice clears after edits or session replacement. Native completed writes show Saved; fallback initiation shows Download started without saved-baseline mutation.
