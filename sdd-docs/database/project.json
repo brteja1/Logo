@@ -30070,6 +30070,113 @@
         "HLP-003",
         "HLP-004"
       ]
+    },
+    {
+      "artifact": "sdd-docs/changes/help-recursion.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-IMPLEMENT"
+      ],
+      "fingerprints": {
+        "dist/help.html": "f0be37c00650386848e957cc9026175c94ce1715569c3d70db00ed65d7a5d840",
+        "help.html": "f0be37c00650386848e957cc9026175c94ce1715569c3d70db00ed65d7a5d840",
+        "sdd-docs/changes/help-recursion.md": "699d3c3e71c95de61a10731f74e47c9faccb673aff9934c0b73a8b5ffe27d688",
+        "sdd-docs/formal-reasoning/logo/help-recursion/scope.md": "aefe5b444943640d3752d655baae25ca52c9109858b6e51576ee515b8c075bcf"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-HELP-RECURSION-IMPLEMENT",
+      "inputs": [
+        "help.html",
+        "dist/help.html",
+        "sdd-docs/formal-reasoning/logo/help-recursion/scope.md"
+      ],
+      "kind": "implementation",
+      "next": "Check the hosted Pages workflow.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Add three recursive programs and a section link to Help.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/help-recursion.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-RECURSION-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-RECURSION-IMPLEMENT"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/changes/help-recursion.md": "699d3c3e71c95de61a10731f74e47c9faccb673aff9934c0b73a8b5ffe27d688",
+        "sdd-docs/formal-reasoning/logo/help-recursion/.assurance/observability/attempts.jsonl": "0658f8b21366c0e4615fceaf1fc4e21f4d281c6722bf04964d997faf8be375a6",
+        "sdd-docs/formal-reasoning/logo/help-recursion/inputs.sha256": "e4eb02765f6e5d2c518e56822f80b36c5f5516bda65bfbeb91a6a411ca7c7d3b",
+        "tests/pages-smoke.mjs": "eb13749a89effd8861ea1b4d573b928f069eac2d66c2a959247f5ebc87a7d076"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-HELP-RECURSION-TEST",
+      "inputs": [
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/help-recursion/inputs.sha256",
+        "sdd-docs/formal-reasoning/logo/help-recursion/.assurance/observability/attempts.jsonl"
+      ],
+      "kind": "test",
+      "next": "Check the hosted Pages workflow.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Check the section link and execute all seven examples in Linux Chrome.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/help-recursion.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-RECURSION-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-RECURSION-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/changes/help-recursion.md": "699d3c3e71c95de61a10731f74e47c9faccb673aff9934c0b73a8b5ffe27d688",
+        "sdd-docs/formal-reasoning/logo/help-recursion/ledger.json": "5470c155daeaec26830b765b123517fc08d54b88bf4db17ac4b620c88d555bc6",
+        "sdd-docs/help-recursion-navigation.html": "c5f5ac3760cb7cc04a476951bfedfbd9a78ed6f448c1581a022602ab68ffef96"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-HELP-RECURSION-MAINTAIN",
+      "inputs": [
+        "sdd-docs/help-recursion-navigation.html",
+        "sdd-docs/formal-reasoning/logo/help-recursion/ledger.json"
+      ],
+      "kind": "change",
+      "next": "Check the hosted Pages workflow.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the help content update and refresh the affected checks.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-004"
+      ]
     }
   ],
   "schemaVersion": 1

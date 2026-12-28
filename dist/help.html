@@ -16,6 +16,7 @@
       <a href="#syntax">Syntax</a>
       <a href="#graphics">Graphics commands</a>
       <a href="#examples">Drawing examples</a>
+      <a href="#recursive-examples">Recursive drawings</a>
       <a href="#canvas">Canvas modes</a>
     </nav>
   </header>
@@ -111,6 +112,92 @@ END
 
 CS PD HT
 SQUARES 90</code></pre>
+      </article>
+    </section>
+    <section id="recursive-examples">
+      <h2>Recursive drawings</h2>
+      <p>A recursive procedure calls itself, directly or through another procedure.
+        Each example reduces the depth at every call. At depth 0, it stops
+        making calls. Paste one complete program into <strong>Edit program</strong>,
+        close the editor, and select <strong>Run program</strong>.</p>
+      <article>
+        <h3>Koch snowflake</h3>
+        <p><code>KOCH</code> replaces a straight line with four shorter parts.
+          At depth 0, it draws one line. The outer loop draws a curve on each
+          side of a triangle. Change the depth in <code>KOCH 240 3</code> to
+          <code>0</code> to see the starting triangle.</p>
+        <pre><code data-example="program">TO KOCH :SIZE :DEPTH
+  IF :DEPTH = 0 [FD :SIZE STOP]
+  LOCAL "PART
+  MAKE "PART (:SIZE / 3.0)
+  KOCH :PART (:DEPTH - 1)
+  LT 60
+  KOCH :PART (:DEPTH - 1)
+  RT 120
+  KOCH :PART (:DEPTH - 1)
+  LT 60
+  KOCH :PART (:DEPTH - 1)
+END
+
+CS HT
+PU SETXY -120 70 SETHEADING 90 PD
+REPEAT 3 [KOCH 240 3 RT 120]</code></pre>
+      </article>
+      <article>
+        <h3>Hilbert curve</h3>
+        <p><code>HILBERTA</code> and <code>HILBERTB</code> call each other.
+          This is mutual recursion. Each procedure joins four smaller curves
+          into one path. At depth 4, the path visits all 256 points of a
+          16 × 16 grid. Try <code>HILBERTA 2 18</code> to see a smaller grid.</p>
+        <pre><code data-example="program">TO HILBERTA :DEPTH :STEP
+  IF :DEPTH = 0 [STOP]
+  LT 90
+  HILBERTB (:DEPTH - 1) :STEP
+  FD :STEP RT 90
+  HILBERTA (:DEPTH - 1) :STEP
+  FD :STEP
+  HILBERTA (:DEPTH - 1) :STEP
+  RT 90 FD :STEP
+  HILBERTB (:DEPTH - 1) :STEP
+  LT 90
+END
+
+TO HILBERTB :DEPTH :STEP
+  IF :DEPTH = 0 [STOP]
+  RT 90
+  HILBERTA (:DEPTH - 1) :STEP
+  FD :STEP LT 90
+  HILBERTB (:DEPTH - 1) :STEP
+  FD :STEP
+  HILBERTB (:DEPTH - 1) :STEP
+  LT 90 FD :STEP
+  HILBERTA (:DEPTH - 1) :STEP
+  RT 90
+END
+
+CS HT
+PU SETXY 135 -135 PD
+HILBERTA 4 18</code></pre>
+      </article>
+      <article>
+        <h3>Sierpiński triangle</h3>
+        <p>At depth 0, <code>GASKET</code> draws one triangle. At greater depths,
+          it draws a half-size copy at each corner. Each call restores the
+          starting position and heading. This lets the caller move to the next
+          corner with the pen up.</p>
+        <pre><code data-example="program">TO GASKET :SIZE :DEPTH
+  IF :DEPTH = 0 [REPEAT 3 [FD :SIZE LT 120] STOP]
+  LOCAL "HALF
+  MAKE "HALF (:SIZE / 2.0)
+  REPEAT 3 [
+    GASKET :HALF (:DEPTH - 1)
+    PU FD :SIZE LT 120 PD
+  ]
+END
+
+CS HT
+PU SETXY -144 -120 SETHEADING 90 PD
+GASKET 288 4</code></pre>
       </article>
     </section>
     <section id="canvas">

@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "obligation": "HELP-RECURSION",
+  "check": "browser",
+  "kind": "test",
+  "scope": "Run all seven help examples in Chrome.",
+  "inputs": {
+    "contract": "1e1ed4d1dc347c59c4147d44f6db2527b01cf9a8441388257db55c788d6b3cd6",
+    "artifacts": {
+      "inputs": "e4eb02765f6e5d2c518e56822f80b36c5f5516bda65bfbeb91a6a411ca7c7d3b",
+      "runner": "85e5287c4ae10498959a5c80e3feb8db2d0c874bf9ce77c8af0b98286a34407e",
+      "scope": "aefe5b444943640d3752d655baae25ca52c9109858b6e51576ee515b8c075bcf"
+    },
+    "inventory": [
+      "check.sh",
+      "inputs.sha256",
+      "scope.md"
+    ],
+    "unmappedInputs": {},
+    "catalog": {
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 0,
+  "output": "{\"result\":\"pass\",\"url\":\"http://127.0.0.1:38353/Logo/\",\"platform\":\"linux\",\"browser\":\"159.0.8154.112\",\"checks\":[\"help toolbar and prompt\",\"help examples\",\"entry\",\"assets\",\"PRINT\",\"fractional FORWARD and RIGHT\",\"direct and computed fractional SETXY\",\"prompt comments\",\"quoted parentheses and numeric bounds\",\"commented EDIT retains draft\",\"canvas\",\"import/export controls\",\"subset label\",\"reload\",\"project and tab icon\",\"header layout\",\"finite and infinite canvas\",\"mouse and touch pan\",\"canvas selection suppression and editor selection\",\"wheel, keyboard and menu zoom\",\"resize and reset\",\"canvas movement and snapshot modes\"],\"headerSizes\":[[1280,900],[640,480],[480,480],[360,480],[320,240],[640,320],[640,200]]}\n",
+  "checkedAt": "2026-12-28T17:16:24.153303+00:00"
+}

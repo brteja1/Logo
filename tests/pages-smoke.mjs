@@ -263,11 +263,16 @@ try {
     return guide;
   };
   const guide = await openHelp(() => helpLink.press('Enter'));
+  const recursionLink = guide.getByRole('link', { name: 'Recursive drawings' });
+  await recursionLink.click();
+  assert.equal(new URL(guide.url()).hash, '#recursive-examples');
+  assert.deepEqual(await guide.locator('#recursive-examples h3').allTextContents(),
+    ['Koch snowflake', 'Hilbert curve', 'Sierpiński triangle']);
   const samples = await guide.locator('[data-example]').evaluateAll(elements => elements.map(element => ({
     mode: element.dataset.example,
     source: element.textContent,
   })));
-  assert.equal(samples.length, 4);
+  assert.equal(samples.length, 7);
   await guide.close();
 
   const helpPrompt = page.locator('#prompt');

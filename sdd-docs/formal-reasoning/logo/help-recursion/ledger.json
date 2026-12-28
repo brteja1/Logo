@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "name": "Recursive drawings in Logo Help",
+  "dependencyGraphComplete": false,
+  "decisions": [],
+  "artifacts": [
+    {
+      "id": "scope",
+      "path": "scope.md",
+      "role": "requirement"
+    },
+    {
+      "id": "inputs",
+      "path": "inputs.sha256",
+      "role": "environment"
+    },
+    {
+      "id": "runner",
+      "path": "check.sh",
+      "role": "checker"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "HLP-001",
+      "statement": "Provide runnable graphics examples.",
+      "origin": "derived",
+      "source": "scope",
+      "locator": "HLP-001",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "The existing help requirement gate applies."
+      }
+    },
+    {
+      "id": "HLP-004",
+      "statement": "Build and check the published help.",
+      "origin": "derived",
+      "source": "scope",
+      "locator": "HLP-004",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "Implementing agent",
+        "rationale": "The existing help requirement gate applies."
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "HELP-RECURSION",
+      "statement": "Check the recursive help examples on Linux.",
+      "requirements": [
+        "HLP-001",
+        "HLP-004"
+      ],
+      "artifacts": [
+        "scope",
+        "inputs",
+        "runner"
+      ],
+      "dependsOn": [],
+      "assumptions": [
+        "Linux with Node, npm, Python, Playwright and Chrome."
+      ],
+      "catalog": [
+        {
+          "id": "urn:csabs:concept/TransitionSystem",
+          "mapping": {
+            "carrier": "Browser session, execution state and canvas.",
+            "equality": "Compare the run status and canvas pixels.",
+            "operations": "Load each program and start execution.",
+            "assumptions": "Start with a fresh finite canvas.",
+            "scope": "Browser runs of the seven programs.",
+            "limitations": "One run per sample and browser."
+          }
+        }
+      ],
+      "evidenceRequired": [
+        "test"
+      ],
+      "checks": [
+        {
+          "id": "gate",
+          "kind": "test",
+          "scope": "Check the current help requirement gate.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "gate"
+          ]
+        },
+        {
+          "id": "suite",
+          "kind": "test",
+          "scope": "Run the project test suite.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "suite"
+          ]
+        },
+        {
+          "id": "build",
+          "kind": "test",
+          "scope": "Build Pages and compare the help source and output.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "build"
+          ]
+        },
+        {
+          "id": "browser",
+          "kind": "test",
+          "scope": "Run all seven help examples in Chrome.",
+          "argv": [
+            "bash",
+            "check.sh",
+            "browser"
+          ]
+        }
+      ]
+    }
+  ]
+}

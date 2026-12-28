@@ -361,3 +361,8 @@ and [task navigator](../fractional-setxy-navigation.html).
 Gate LOGO-HELP-001 covers the help page, toolbar link, idle prompt
 action and Pages build. See the [review](../reviews/help.md).
 Recheck the guide when a documented language or interface rule changes.
+
+The Help guide also includes three recursive drawings. The
+[change record](../changes/help-recursion.md) links the Linux evidence
+and check attempts. The browser smoke test reads all seven examples
+from the guide.
