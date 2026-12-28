@@ -434,6 +434,11 @@ async function submit() {
   session.remember(source);
   clearHistoryPosition();
   transcript(`? ${source}\n`);
+  if (/^HELP$/i.test(instruction.trim())) {
+    prompt.value = '';
+    element('logo-help').click();
+    return;
+  }
   const edit = /^\s*(?:EDIT|ED)(?:\s+([A-Za-z][A-Za-z0-9_]*))?\s*$/i.exec(instruction);
   if (edit) {
     try {

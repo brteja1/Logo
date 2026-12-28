@@ -104,3 +104,6 @@ Project entry documents: [specification](../docs/spec.md) and [architecture](../
   shared numeric checks, Linux verification and the open Windows checks.
   The [task navigator](motion-consolidation-navigation.html) shows the
   work items and check attempts.
+
+- [Language help](reviews/help.md) records the guide, its toolbar and
+  prompt access, and the Pages checks.

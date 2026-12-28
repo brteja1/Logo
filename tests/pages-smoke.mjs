@@ -103,6 +103,8 @@ try {
     ].map(element => element.boundingBox()));
     const size = `${width}x${height}`;
     assert.ok(titleBox && iconBox && filenameBox && identityBox && toolbarBox, size);
+    const helpBox = await page.getByRole('link', { name: 'Logo help' }).boundingBox();
+    assert.ok(helpBox?.width >= 32 && helpBox.height >= 32, `Help target at ${size}`);
     const titleText = await heading.evaluate(element => {
       const title = [...element.childNodes].find(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim() === 'LOGO');
       const range = document.createRange();
@@ -243,8 +245,63 @@ try {
   await page.reload({ waitUntil: 'networkidle' });
   await menu.click();
   assert.equal(await infinite.isChecked(), false);
+  const helpLink = page.getByRole('link', { name: 'Logo help' });
+  await page.keyboard.press('Escape');
+  await draw('FD 20', 'Y 20.00');
+  const poseBeforeHelp = await position.textContent();
+  const sourceBeforeHelp = await page.locator('#expanded-source').inputValue();
+  const openHelp = async activate => {
+    const opened = page.context().waitForEvent('page');
+    await activate();
+    const guide = await opened;
+    await guide.getByRole('heading', { name: 'Logo help', exact: true }).waitFor();
+    assert.equal(guide.url(), new URL('help.html', url).href);
+    assert.equal(await guide.getByRole('link', { name: 'Open Logo' }).evaluate(link => link.href),
+      new URL('index.html', url).href);
+    assert.equal(await position.textContent(), poseBeforeHelp);
+    assert.equal(await page.locator('#expanded-source').inputValue(), sourceBeforeHelp);
+    return guide;
+  };
+  const guide = await openHelp(() => helpLink.press('Enter'));
+  const samples = await guide.locator('[data-example]').evaluateAll(elements => elements.map(element => ({
+    mode: element.dataset.example,
+    source: element.textContent,
+  })));
+  assert.equal(samples.length, 4);
+  await guide.close();
+
+  const helpPrompt = page.locator('#prompt');
+  await helpPrompt.fill('  hElP ! open guide');
+  const promptGuide = await openHelp(() => helpPrompt.press('Enter'));
+  await promptGuide.close();
+  await helpPrompt.fill('PRINT TYPEIN');
+  await helpPrompt.press('Enter');
+  await page.waitForFunction(() => document.querySelector('#message').textContent.includes('Waiting for'));
+  await helpPrompt.fill('HELP');
+  await helpPrompt.press('Enter');
+  await page.waitForFunction(() => document.querySelector('#output').textContent.endsWith('HELP\nHELP\n'));
+  assert.equal(page.context().pages().length, 1);
+
+  for (const { mode, source } of samples) {
+    await page.reload({ waitUntil: 'networkidle' });
+    await helpPrompt.fill('HT');
+    await helpPrompt.press('Enter');
+    await page.waitForFunction(() => document.querySelector('#message').textContent === 'Finished.');
+    const blank = await canvas.evaluate(element => element.toDataURL());
+    if (mode === 'program') {
+      await page.getByRole('button', { name: 'Edit program' }).click();
+      await sourceEditor.fill(source);
+      await page.getByRole('button', { name: 'Close program editor' }).click();
+      await page.getByRole('button', { name: 'Run program' }).click();
+    } else {
+      await helpPrompt.fill(source);
+      await helpPrompt.press('Enter');
+    }
+    await page.waitForFunction(() => document.querySelector('#message').textContent === 'Finished.');
+    assert.notEqual(await canvas.evaluate(element => element.toDataURL()), blank, `Drawing sample: ${source}`);
+  }
   assert.deepEqual(errors, []);
-  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['entry', 'assets', 'PRINT', 'fractional FORWARD and RIGHT', 'direct and computed fractional SETXY', 'prompt comments', 'quoted parentheses and numeric bounds', 'commented EDIT retains draft', 'canvas', 'import/export controls', 'subset label', 'reload', 'project and tab icon', 'header layout', 'finite and infinite canvas', 'mouse and touch pan', 'canvas selection suppression and editor selection', 'wheel, keyboard and menu zoom', 'resize and reset', 'canvas movement and snapshot modes'], headerSizes }));
+  console.log(JSON.stringify({ result: 'pass', url, platform: process.platform, browser: await browser.version(), checks: ['help toolbar and prompt', 'help examples', 'entry', 'assets', 'PRINT', 'fractional FORWARD and RIGHT', 'direct and computed fractional SETXY', 'prompt comments', 'quoted parentheses and numeric bounds', 'commented EDIT retains draft', 'canvas', 'import/export controls', 'subset label', 'reload', 'project and tab icon', 'header layout', 'finite and infinite canvas', 'mouse and touch pan', 'canvas selection suppression and editor selection', 'wheel, keyboard and menu zoom', 'resize and reset', 'canvas movement and snapshot modes'], headerSizes }));
 } finally {
   await browser?.close();
   if (server?.listening) await new Promise(accept => server.close(accept));

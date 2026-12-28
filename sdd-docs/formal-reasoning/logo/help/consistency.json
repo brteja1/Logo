@@ -1,0 +1,12 @@
+{
+  "result": "consistent",
+  "scope": "complete-revised-set",
+  "specHashes": {
+    "sdd-docs/requirements/logo.md": "45602cf046cae4b1c4f81f473437845cb9c8ce739039faad3549022f2b61ae0c"
+  },
+  "method": "Review all help requirements and their interaction with retained prompt, toolbar, interpreter, and publication clauses.",
+  "evidence": [
+    "sdd-docs/formal-reasoning/logo/help/consistency.md"
+  ],
+  "blockingGaps": []
+}

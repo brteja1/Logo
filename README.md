@@ -28,6 +28,9 @@ It also supports the Berkeley Logo extensions `REPCOUNT` (`#`),
 4. Open **More actions** and select **Import** to open a local `.logo` file
    or **Export** to save your program.
 
+Open **?** at the top right or enter `HELP` at the prompt
+for [syntax and turtle graphics help](https://brteja1.github.io/Logo/help.html).
+
 Try more [example programs](examples/README.md).
 
 The drawing area starts with a 400 × 400 unit square. To draw beyond

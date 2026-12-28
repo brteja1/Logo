@@ -5,7 +5,7 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 test('production assets resolve at a project directory', async () => {
   await import('../scripts/build.mjs');
-  for (const file of ['index.html', 'src/app.js']) {
+  for (const file of ['index.html', 'help.html', 'src/app.js']) {
     const source = await readFile(`dist/${file}`, 'utf8');
     const refs = file.endsWith('.html') ? [...source.matchAll(/(?:src|href)="(\.\/[^\"]+)"/g)].map(x => x[1]) : [...source.matchAll(/from '(\.\/[^']+)'/g)].map(x => x[1]);
     assert.ok(refs.length > 0);

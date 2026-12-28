@@ -1,0 +1,14 @@
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.inputValue: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('textbox', { name: 'Full program' })[22m
+
+    at /linuxdev/localgit/Logo/tests/pages-smoke.mjs:252:47 {
+  log: [ "  - waiting for getByRole('textbox', { name: 'Full program' })" ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.22.1

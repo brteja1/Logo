@@ -29819,6 +29819,257 @@
         "ICV-004",
         "ICV-007"
       ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/logo.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {},
+      "dependsOn": [],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-HELP-001.json": "224741de05dfddf20e3cf6ffd0bd745bb7d63ef6da5123dc28150acc45ffb4c9",
+        "sdd-docs/requirements/logo.md": "45602cf046cae4b1c4f81f473437845cb9c8ce739039faad3549022f2b61ae0c"
+      },
+      "gaps": [],
+      "id": "LOGO-HELP-SPEC",
+      "inputs": [
+        "sdd-docs/database/requirement-gates/LOGO-HELP-001.json"
+      ],
+      "kind": "requirement",
+      "next": "Continue the help increment.",
+      "revision": 1,
+      "stage": "sdd-specify",
+      "status": "complete",
+      "summary": "Specify both help entry points, guide content and Pages delivery.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-002",
+        "HLP-003",
+        "HLP-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/requirements/logo.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-SPEC": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-SPEC"
+      ],
+      "fingerprints": {
+        "sdd-docs/database/requirement-gates/LOGO-HELP-001.json": "224741de05dfddf20e3cf6ffd0bd745bb7d63ef6da5123dc28150acc45ffb4c9",
+        "sdd-docs/formal-reasoning/logo/help/consistency.json": "4b54070aed0aee7af5a8f52c3c5a9d3d93e8964518e75276446a7c00a85979bf",
+        "sdd-docs/formal-reasoning/logo/help/consistency.md": "137d5ef2d49a3270207690ee32771e9a7d5c2a93604ebd724fd84ce04b3ae1cc",
+        "sdd-docs/requirements/logo.md": "45602cf046cae4b1c4f81f473437845cb9c8ce739039faad3549022f2b61ae0c"
+      },
+      "gaps": [],
+      "id": "LOGO-HELP-VALIDATE",
+      "inputs": [
+        "sdd-docs/database/requirement-gates/LOGO-HELP-001.json",
+        "sdd-docs/formal-reasoning/logo/help/consistency.md",
+        "sdd-docs/formal-reasoning/logo/help/consistency.json"
+      ],
+      "kind": "outcome",
+      "next": "Continue the help increment.",
+      "revision": 1,
+      "stage": "sdd-validate-spec",
+      "status": "complete",
+      "summary": "Validate the help requirements with retained interface rules.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-002",
+        "HLP-003",
+        "HLP-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/architecture/help.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-VALIDATE": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-VALIDATE"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/help.md": "6f929548f0df65b4d702c31ad7e3f31bd14e9081126cccd5df2db6546d959360",
+        "sdd-docs/requirements/logo.md": "45602cf046cae4b1c4f81f473437845cb9c8ce739039faad3549022f2b61ae0c"
+      },
+      "gaps": [],
+      "id": "LOGO-HELP-DESIGN",
+      "inputs": [
+        "sdd-docs/requirements/logo.md"
+      ],
+      "kind": "architecture",
+      "next": "Continue the help increment.",
+      "revision": 1,
+      "stage": "sdd-design",
+      "status": "complete",
+      "summary": "Use a single relative link for both entry points.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-002",
+        "HLP-003",
+        "HLP-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/plans/help.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-DESIGN": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-DESIGN"
+      ],
+      "fingerprints": {
+        "sdd-docs/architecture/help.md": "6f929548f0df65b4d702c31ad7e3f31bd14e9081126cccd5df2db6546d959360",
+        "sdd-docs/plans/help.md": "6fafe1b58f9ed33d5076589dba12d32cd4dbb9e8dad89fbff1ab67363a5750cf",
+        "sdd-docs/requirements/logo.md": "45602cf046cae4b1c4f81f473437845cb9c8ce739039faad3549022f2b61ae0c"
+      },
+      "gaps": [],
+      "id": "LOGO-HELP-PLAN",
+      "inputs": [
+        "sdd-docs/requirements/logo.md",
+        "sdd-docs/architecture/help.md"
+      ],
+      "kind": "plan",
+      "next": "Continue the help increment.",
+      "revision": 1,
+      "stage": "sdd-plan",
+      "status": "complete",
+      "summary": "Plan the guide, access, checks and Pages publication.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-002",
+        "HLP-003",
+        "HLP-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/implementation/help.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-PLAN": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-PLAN"
+      ],
+      "fingerprints": {
+        "help.css": "7837fc4c7b8b2f5995a7363b1f4a6502004e62b91ab6319fa3c8f896c9d8fcdc",
+        "help.html": "21a14b40aeafd3d4ec4784dd54cf8fd4ea7d4a66b95db567c77cbe1348859b67",
+        "index.html": "89cd2cb690944c1f801837cbd4a3d6d5012cdc02574a42df606c2672d9bc5f1d",
+        "scripts/build.mjs": "6b36500ba8fd9516160a632f308ad26727552782624e8806bf7616ff7a0b09ef",
+        "sdd-docs/implementation/help.md": "1c28ab322c14f17190f8cbefcc5b76e1cb12b0afe1e55f21ab6a0c1b9688ed50",
+        "src/app.js": "8814d09739045c525d0af7764930243169442e1142c36652c96403c4bb33ab8b",
+        "style.css": "9addfc87baef4a82d65211499804d866a946df3a2b868847a3c3ebc53e3d4e97"
+      },
+      "gaps": [],
+      "id": "LOGO-HELP-IMPLEMENT",
+      "inputs": [
+        "help.html",
+        "help.css",
+        "index.html",
+        "style.css",
+        "src/app.js",
+        "scripts/build.mjs"
+      ],
+      "kind": "implementation",
+      "next": "Continue the help increment.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Add the static guide, link, prompt action and build assets.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-002",
+        "HLP-003",
+        "HLP-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/tests/help.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-IMPLEMENT"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/formal-reasoning/logo/help/browser.log": "d7a544f380d68e008c9f3bbd416ebf217960295d456dff7c4bbb897faad3bc6a",
+        "sdd-docs/formal-reasoning/logo/help/unit.log": "4771e25b940845225577fe3e150eeb13bdc6f0ae20816cb894ec16c7cec48e44",
+        "sdd-docs/tests/help.md": "49788424501314e24b7ca5a14b0765980c9f77ffa3e8267893941158f0a38536",
+        "tests/build.test.js": "d5e53c1643f2ebc85aa43c45894c5e1d76f861d613daabdd0755effbe809fedf",
+        "tests/pages-smoke.mjs": "e965830f98dc613d8776cd08ecc76a1e8c9c1fa0c814deaf353398faa770acf9"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-HELP-TEST",
+      "inputs": [
+        "tests/build.test.js",
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/help/unit.log",
+        "sdd-docs/formal-reasoning/logo/help/browser.log"
+      ],
+      "kind": "test",
+      "next": "Check the hosted workflow.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Check the guide and execute all four samples in Linux Chrome.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-002",
+        "HLP-003",
+        "HLP-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/reviews/help.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-TEST"
+      ],
+      "fingerprints": {
+        ".github/workflows/pages.yml": "9c6720a13ce4324eeb04f363e4496d1302115e5a6db0fd4e2c25b707fd6ce1d8",
+        "sdd-docs/formal-reasoning/logo/help/browser.log": "d7a544f380d68e008c9f3bbd416ebf217960295d456dff7c4bbb897faad3bc6a",
+        "sdd-docs/formal-reasoning/logo/help/inputs.sha256": "031fd589b38c5e8396fe184bf77bdb9a77b56a7df0bddbf0ec8e15c9b957103b",
+        "sdd-docs/reviews/help.md": "a61a552e364b5cd4ce61e10ecc0835ebbd4efde3b4dc835d2786a0e8ed633c9a"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-HELP-REVIEW",
+      "inputs": [
+        "sdd-docs/formal-reasoning/logo/help/inputs.sha256",
+        "sdd-docs/formal-reasoning/logo/help/browser.log",
+        ".github/workflows/pages.yml"
+      ],
+      "kind": "review",
+      "next": "Check the hosted workflow.",
+      "revision": 1,
+      "stage": "sdd-review",
+      "status": "complete",
+      "summary": "Review Linux results and identify Windows and hosted acceptance.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-002",
+        "HLP-003",
+        "HLP-004"
+      ]
     }
   ],
   "schemaVersion": 1

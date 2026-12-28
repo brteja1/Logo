@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logo help · Syntax and turtle graphics</title>
+  <link rel="icon" href="./turtle.png">
+  <link rel="stylesheet" href="./help.css">
+</head>
+<body>
+  <header>
+    <a href="./index.html">← Open Logo</a>
+    <h1>Logo help</h1>
+    <p>Learn the syntax and draw with the turtle. Keep this guide open beside your Logo session.</p>
+    <nav aria-label="On this page">
+      <a href="#syntax">Syntax</a>
+      <a href="#graphics">Graphics commands</a>
+      <a href="#examples">Drawing examples</a>
+      <a href="#canvas">Canvas modes</a>
+    </nav>
+  </header>
+  <main>
+    <section id="syntax">
+      <h2>Syntax</h2>
+      <p>At the <code>?</code> prompt, enter a command and press <kbd>Enter</kbd>.
+        Use <kbd>Shift</kbd>+<kbd>Enter</kbd> to add a line. For a complete program,
+        open <strong>Edit program</strong>, paste the source, close the editor,
+        and select <strong>Run program</strong>.</p>
+      <dl>
+        <dt>Commands and inputs</dt>
+        <dd>Put the command first, then its inputs. <code>FD 80 RT 90</code> moves
+          80 units and turns right 90 degrees. Capitalization does not change command names.</dd>
+        <dt>Numbers and expressions</dt>
+        <dd>Use a number such as <code>-25</code> or <code>12.5</code>.
+          <code>FD (20 + 10)</code> moves 30 units.</dd>
+        <dt>Words, lists, and variables</dt>
+        <dd>A leading quote makes a literal word. Square brackets group a list.
+          <code>MAKE "SIDE 80</code> sets a variable. <code>FD :SIDE</code> reads its value.
+          <code>PRINT [A SQUARE]</code> prints the items in a list.</dd>
+        <dt>Repetition and conditions</dt>
+        <dd><code>REPEAT 4 [FD 80 RT 90]</code> runs the list four times.
+          <code>IF :SIDE &lt; 15 [STOP]</code> exits the current procedure if the condition is true.</dd>
+        <dt>Procedures</dt>
+        <dd>Start a definition with <code>TO name</code> and its inputs,
+          such as <code>TO SQUARE :SIDE</code>. Put commands on the next lines.
+          Finish with <code>END</code> on its own line. Call it with <code>SQUARE 80</code>.</dd>
+        <dt>Comments</dt>
+        <dd>Put <code>!</code> at the start of a comment, separated from preceding code
+          by a space. The next <code>!</code> or the end of the line ends the comment.</dd>
+      </dl>
+    </section>
+    <section id="graphics">
+      <h2>Graphics commands</h2>
+      <p>The turtle starts at <code>(0, 0)</code> with the pen down. X increases to the
+        right and Y increases up. Heading 0 points up and heading 90 points right.</p>
+      <dl>
+        <dt><code>FORWARD distance</code> / <code>FD</code>, <code>BACKWARD distance</code> / <code>BK</code></dt>
+        <dd>Move along the current heading or in the opposite direction.</dd>
+        <dt><code>RIGHT angle</code> / <code>RT</code>, <code>LEFT angle</code> / <code>LT</code></dt>
+        <dd>Turn by the given angle in degrees.</dd>
+        <dt><code>SETXY x y</code>, <code>SETX x</code>, <code>SETY y</code>, <code>SETHEADING angle</code></dt>
+        <dd>Set the position or heading. A position change draws if the pen is down.
+          Use whole numbers for <code>SETX</code>, <code>SETY</code>, and <code>SETHEADING</code>.
+          <code>SETXY</code> also accepts fractional coordinates.</dd>
+        <dt><code>PENUP</code> / <code>PU</code>, <code>PENDOWN</code> / <code>PD</code></dt>
+        <dd>Lift the pen to move without drawing. Lower it to draw.</dd>
+        <dt><code>HIDETURTLE</code> / <code>HT</code>, <code>SHOWTURTLE</code> / <code>ST</code></dt>
+        <dd>Hide or show the turtle marker.</dd>
+        <dt><code>HOME</code>, <code>CLEARSCREEN</code> / <code>CS</code>, <code>WIPECLEAN</code> / <code>WC</code></dt>
+        <dd><code>HOME</code> moves to the center and sets heading to 0.
+          <code>CS</code> clears the drawing and resets the position and heading.
+          <code>WC</code> clears the drawing and keeps the position and heading.</dd>
+        <dt><code>LABEL value</code>, <code>SETLABELHEIGHT height</code></dt>
+        <dd>Write at the turtle or set the label height with a positive integer.
+          These are Berkeley Logo extensions. <code>REPCOUNT</code> or <code>#</code>
+          gives the current iteration number inside <code>REPEAT</code>.</dd>
+      </dl>
+    </section>
+    <section id="examples">
+      <h2>Drawing examples</h2>
+      <article>
+        <h3>Square</h3>
+        <p>Paste this line at the prompt. The turtle draws four equal sides.</p>
+        <pre><code data-example="prompt">CS PD HT REPEAT 4 [FD 80 RT 90]</code></pre>
+      </article>
+      <article>
+        <h3>Expanding spiral</h3>
+        <p>Paste this line at the prompt. Each step grows by two units and turns 91 degrees.</p>
+        <pre><code data-example="prompt">CS PD HT REPEAT 42 [FD (2 * #) RT 91]</code></pre>
+      </article>
+      <article>
+        <h3>Numbered ring</h3>
+        <p>Paste this line at the prompt. The turtle lifts its pen and places twelve
+          labels around the center. Each turn covers 30 degrees.</p>
+        <pre><code data-example="prompt">CS PU HT SETLABELHEIGHT 18 REPEAT 12 [FD 120 LABEL # BK 120 RT 30]</code></pre>
+      </article>
+      <article>
+        <h3>Rotating squares</h3>
+        <p>Paste this program in the editor and run it. Each call draws one square.
+          The next call uses a smaller side and a different heading.</p>
+        <pre><code data-example="program">TO SQUARE :SIDE
+  REPEAT 4 [FD :SIDE RT 90]
+END
+
+TO SQUARES :SIDE
+  IF :SIDE &lt; 15 [STOP]
+  SQUARE :SIDE
+  RT 20
+  SQUARES :SIDE - 15
+END
+
+CS PD HT
+SQUARES 90</code></pre>
+      </article>
+    </section>
+    <section id="canvas">
+      <h2>Canvas modes</h2>
+      <p>These examples fit the default 400 × 400 unit view. In finite mode,
+        <code>WRAP</code> continues a line at the opposite edge and <code>NOWRAP</code>
+        rejects moves outside the square. With the default Wrap setting off, the
+        turtle can move outside the square and the view clips the drawing.</p>
+      <p>For larger drawings, select <strong>More actions → Infinite canvas</strong>.
+        Drag to pan and use the mouse wheel to zoom. Select <strong>Reset view</strong>
+        to restore the initial view. <code>WRAP</code> and <code>NOWRAP</code> have
+        no effect in Infinite Canvas mode.</p>
+      <p>This app supports a subset of MIT Logo AIM-313. The browser profile adds
+        <code>REPEAT</code>, <code>BACKWARD</code>, unnumbered procedure lines,
+        and the bracketed <code>IF</code> form.</p>
+    </section>
+  </main>
+</body>
+</html>

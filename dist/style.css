@@ -20,6 +20,9 @@ h1 span { font-size: 11px; color: var(--muted); letter-spacing: .04em; font-weig
 #source-status, #editor-state { font-size: 12px; color: #e4d29c; margin: 5px 0; }
 .toolbar { position: relative; display: flex; gap: 5px; padding: 5px; border: 1px solid #425248; background: #142119ec; border-radius: 12px; }
 .toolbar > button { flex: none; width: 32px; height: 32px; min-height: 32px; padding: 6px; line-height: 1; display: grid; place-items: center; }
+#logo-help { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid var(--line); border-radius: 8px; background: #213027; color: inherit; text-decoration: none; font-weight: 700; }
+#logo-help:hover { background: #354a3b; }
+#logo-help:focus-visible { outline: 2px solid #d6f6a6; outline-offset: 3px; }
 .toolbar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .toolbar-actions { position: absolute; top: calc(100% + 4px); right: 0; width: 174px; max-height: calc(100dvh - min(12px, 2dvh) - 48px); overflow: auto; padding: 5px; border: 1px solid #425248; background: #142119; border-radius: 10px; box-shadow: 0 8px 24px #0008; }
 .toolbar-actions button, .toolbar-actions label { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 4px 8px; border: 0; border-radius: 5px; background: transparent; font-size: 13px; text-align: left; }

@@ -355,3 +355,9 @@ SETXY accepts fractional coordinates under FXY-001–003. The Linux
 suite, static build and browser prompt check passed. Windows browser
 acceptance remains open. See the [review](../reviews/fractional-setxy.md)
 and [task navigator](../fractional-setxy-navigation.html).
+
+## Language help
+
+Gate LOGO-HELP-001 covers the help page, toolbar link, idle prompt
+action and Pages build. See the [review](../reviews/help.md).
+Recheck the guide when a documented language or interface rule changes.

@@ -1505,3 +1505,36 @@ replaces the first infinite canvas proposal.
 These browser extension clauses take precedence over the affected
 browser, movement, and snapshot rules while infinite mode is active.
 A74-016 retains its historical meaning.
+
+## Language help
+
+Source: The user requested a deployed syntax guide with graphics
+examples and access from the top-right toolbar or the `?` prompt.
+
+HLP-001: Provide a static help page for the supported Logo syntax.
+Explain how to enter commands and define procedures. Include runnable
+graphics examples and explain the expected drawings. Identify the
+applicable canvas modes and the extensions used in the examples.
+
+HLP-002: Add a visible `?` control to the top-right toolbar with the
+accessible name “Logo help”. Keep the existing controls and their target
+size. Open the help page in a separate tab so that the current Logo
+session stays open.
+
+HLP-003: At the idle `?` prompt, Enter on the complete word `HELP`
+opens the same page. Match case without regard to capitalization and
+permit surrounding whitespace and comments. Keep Logo source execution,
+console response handling, and composition guards. HELP is a browser
+prompt action. The interpreter grammar stays the same.
+
+HLP-004: Include the page and its assets in the existing GitHub Pages
+build. Use links that work under the project path. Check both entry
+points, the example programs, and publication. Windows acceptance
+remains applicable.
+
+Precedence: HLP-002 increases the TBM-001 toolbar count to four and adds
+the help control after More actions. HLP-003 adds one browser dispatch
+case to the idle prompt contract. Other toolbar and prompt rules apply.
+
+Implementation choices: Provide both entry points. Use a static page
+that can open directly and has a link back to the Logo app.
