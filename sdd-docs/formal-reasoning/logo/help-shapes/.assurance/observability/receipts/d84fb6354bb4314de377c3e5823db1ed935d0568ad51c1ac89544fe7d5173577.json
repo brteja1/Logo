@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "obligation": "HELP-SHAPES",
+  "check": "gate",
+  "kind": "test",
+  "scope": "Check the current help requirement gate.",
+  "inputs": {
+    "contract": "408cf43969762215a97983a0bca1b0aa2fc6b08f11a5a881dfe9b61efc839a3c",
+    "artifacts": {
+      "inputs": "26af94719cc365ff969814803bf71a6abcc1780ca6a7559090015ef29c64324a",
+      "runner": "85e5287c4ae10498959a5c80e3feb8db2d0c874bf9ce77c8af0b98286a34407e",
+      "scope": "61945ab4f48489354db029a2db2dbf6f0edea6cddf80b8eddd495b91909ceaaa"
+    },
+    "inventory": [
+      "check.sh",
+      "inputs.sha256",
+      "scope.md"
+    ],
+    "unmappedInputs": {},
+    "catalog": {
+      "urn:csabs:concept/TransitionSystem": "e76a628e102a94068fa118baaa6eeb0b097a1c54313c5c0c32142444223e310a"
+    },
+    "gate": "7f4a83a7dc1f800417b6eb3cbb1b3ac5fcda605c048de85819342e085722e311"
+  },
+  "executable": {
+    "path": "/usr/bin/bash",
+    "sha256": "3efccc187bafa75ff1e37d246270ab3e7aa559f242c7a52bf3ec2a1b5450bdbd"
+  },
+  "leanContext": null,
+  "exitCode": 0,
+  "output": "{\"gate\": \"LOGO-HELP-001\", \"state\": \"validated\", \"specifications\": [\"sdd-docs/requirements/logo.md\"]}\n",
+  "checkedAt": "2026-12-28T17:23:11.804708+00:00"
+}

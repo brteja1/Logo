@@ -263,6 +263,8 @@ try {
     return guide;
   };
   const guide = await openHelp(() => helpLink.press('Enter'));
+  assert.deepEqual(await guide.locator('#examples h3').allTextContents(),
+    ['Square', 'Rectangle', 'Circle', 'Star', 'Ellipse', 'Expanding spiral', 'Numbered ring', 'Rotating squares']);
   const recursionLink = guide.getByRole('link', { name: 'Recursive drawings' });
   await recursionLink.click();
   assert.equal(new URL(guide.url()).hash, '#recursive-examples');
@@ -272,7 +274,7 @@ try {
     mode: element.dataset.example,
     source: element.textContent,
   })));
-  assert.equal(samples.length, 7);
+  assert.equal(samples.length, 11);
   await guide.close();
 
   const helpPrompt = page.locator('#prompt');

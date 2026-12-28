@@ -366,3 +366,6 @@ The Help guide also includes three recursive drawings. The
 [change record](../changes/help-recursion.md) links the Linux evidence
 and check attempts. The browser smoke test reads all seven examples
 from the guide.
+
+Four short shape examples bring the total to 11. The browser smoke test
+runs all 11. See the [change record](../changes/help-shapes.md).

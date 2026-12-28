@@ -85,6 +85,32 @@
         <pre><code data-example="prompt">CS PD HT REPEAT 4 [FD 80 RT 90]</code></pre>
       </article>
       <article>
+        <h3>Rectangle</h3>
+        <p>Paste this line at the prompt. Draw a 120-unit side and a 60-unit side.
+          Repeat the pair to close the rectangle.</p>
+        <pre><code data-example="prompt">CS PD HT REPEAT 2 [FD 120 RT 90 FD 60 RT 90]</code></pre>
+      </article>
+      <article>
+        <h3>Circle</h3>
+        <p>Paste this line at the prompt. The turtle takes 120 short steps.
+          It turns 3 degrees after each step. The straight segments approximate a circle.</p>
+        <pre><code data-example="prompt">CS PD HT REPEAT 120 [FD 4 RT 3]</code></pre>
+      </article>
+      <article>
+        <h3>Star</h3>
+        <p>Paste this line at the prompt. The turtle starts at the top point.
+          A 144-degree turn after each line makes a five-point star.</p>
+        <pre><code data-example="prompt">CS PU HT SETXY 0 60 RT 162 PD REPEAT 5 [FD 120 RT 144]</code></pre>
+      </article>
+      <article>
+        <h3>Ellipse</h3>
+        <p>Paste this line at the prompt. The turtle lifts its pen to move to the
+          right edge. Each step uses <code>COS</code> for X and <code>SIN</code>
+          for Y. The angles are in degrees. The 60 straight segments approximate
+          an ellipse 200 units wide and 110 units high.</p>
+        <pre><code data-example="prompt">CS PU HT SETXY 100 0 PD REPEAT 60 [SETXY (100 * COS (6 * #)) (55 * SIN (6 * #))]</code></pre>
+      </article>
+      <article>
         <h3>Expanding spiral</h3>
         <p>Paste this line at the prompt. Each step grows by two units and turns 91 degrees.</p>
         <pre><code data-example="prompt">CS PD HT REPEAT 42 [FD (2 * #) RT 91]</code></pre>

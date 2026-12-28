@@ -30177,6 +30177,113 @@
         "HLP-001",
         "HLP-004"
       ]
+    },
+    {
+      "artifact": "sdd-docs/changes/help-shapes.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-RECURSION-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-RECURSION-IMPLEMENT"
+      ],
+      "fingerprints": {
+        "dist/help.html": "c918db90c341316adbf1ddf90b0b17307cc5b32e0e29633b8256753e3581f5c6",
+        "help.html": "c918db90c341316adbf1ddf90b0b17307cc5b32e0e29633b8256753e3581f5c6",
+        "sdd-docs/changes/help-shapes.md": "67ea066be88c498078c813e0b99bb2beeed0ebd0c3c4f65ac724da5c4f48c5fa",
+        "sdd-docs/formal-reasoning/logo/help-shapes/scope.md": "61945ab4f48489354db029a2db2dbf6f0edea6cddf80b8eddd495b91909ceaaa"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-HELP-SHAPES-IMPLEMENT",
+      "inputs": [
+        "help.html",
+        "dist/help.html",
+        "sdd-docs/formal-reasoning/logo/help-shapes/scope.md"
+      ],
+      "kind": "implementation",
+      "next": "Check the hosted Pages workflow.",
+      "revision": 1,
+      "stage": "sdd-implement",
+      "status": "complete",
+      "summary": "Add four short shape programs to Help.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/help-shapes.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-SHAPES-IMPLEMENT": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-SHAPES-IMPLEMENT"
+      ],
+      "evidenceKind": "test",
+      "fingerprints": {
+        "sdd-docs/changes/help-shapes.md": "67ea066be88c498078c813e0b99bb2beeed0ebd0c3c4f65ac724da5c4f48c5fa",
+        "sdd-docs/formal-reasoning/logo/help-shapes/.assurance/observability/attempts.jsonl": "c61f36caf350ba9e488e306b27b027906d838c472d2214403d5fae2239e398ff",
+        "sdd-docs/formal-reasoning/logo/help-shapes/inputs.sha256": "26af94719cc365ff969814803bf71a6abcc1780ca6a7559090015ef29c64324a",
+        "tests/pages-smoke.mjs": "fe10e31ca95214548e15ca421210562ac21ab48adce0c7356b1e2d43cd63d291"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-HELP-SHAPES-TEST",
+      "inputs": [
+        "tests/pages-smoke.mjs",
+        "sdd-docs/formal-reasoning/logo/help-shapes/inputs.sha256",
+        "sdd-docs/formal-reasoning/logo/help-shapes/.assurance/observability/attempts.jsonl"
+      ],
+      "kind": "test",
+      "next": "Check the hosted Pages workflow.",
+      "revision": 1,
+      "stage": "sdd-test",
+      "status": "complete",
+      "summary": "Check the four shape entries and run all 11 examples in Linux Chrome.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-004"
+      ]
+    },
+    {
+      "artifact": "sdd-docs/changes/help-shapes.md",
+      "assumedRequirements": [],
+      "dependencyComplete": false,
+      "dependencyRevisions": {
+        "LOGO-HELP-SHAPES-TEST": 1
+      },
+      "dependsOn": [
+        "LOGO-HELP-SHAPES-TEST"
+      ],
+      "fingerprints": {
+        "sdd-docs/changes/help-shapes.md": "67ea066be88c498078c813e0b99bb2beeed0ebd0c3c4f65ac724da5c4f48c5fa",
+        "sdd-docs/formal-reasoning/logo/help-shapes/ledger.json": "7813db2ec0ac4f672b618d349cd585f98a6a1314a4c1a410629fe9a141109e8f",
+        "sdd-docs/help-shapes-navigation.html": "e3e5e38b217454086af836a77402426da87c7623141e84f14620e2a231b6f3a6"
+      },
+      "gaps": [
+        "Windows acceptance remains open."
+      ],
+      "id": "LOGO-HELP-SHAPES-MAINTAIN",
+      "inputs": [
+        "sdd-docs/help-shapes-navigation.html",
+        "sdd-docs/formal-reasoning/logo/help-shapes/ledger.json"
+      ],
+      "kind": "change",
+      "next": "Check the hosted Pages workflow.",
+      "revision": 1,
+      "stage": "sdd-maintain",
+      "status": "complete",
+      "summary": "Record the change and check evidence.",
+      "suppliedRequirements": [
+        "HLP-001",
+        "HLP-004"
+      ]
     }
   ],
   "schemaVersion": 1
